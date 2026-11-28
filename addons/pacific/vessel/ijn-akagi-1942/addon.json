@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "pacific/vessel/ijn-akagi-1942",
+  "publisher": "pacific",
+  "version": "1.0.0",
+  "coreRange": {
+    "min": "1.0.0",
+    "maxExclusive": "2.0.0"
+  },
+  "dependencies": [],
+  "license": "CC-BY-NC-SA-4.0",
+  "attribution": "IJN Aircraft Carrier Akagi (1942) by lxyun_2 (Sketchfab, CC-BY-NC-SA-4.0)",
+  "vessel": {
+    "id": "ijn-akagi-1942",
+    "name": "IJN Akagi (1942)",
+    "lengthM": 260.7,
+    "beamM": 31.3,
+    "heightM": 32,
+    "model": {
+      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/vessel/ijn-akagi-1942/assets/ijn-akagi-1942.glb",
+      "sha256": "56d1116138046782dd6c6ada45a115fab038ae19bfbb58b85a98ef18ada28aaa"
+    },
+    "flightDeck": {
+      "heightM": 18.5,
+      "lengthM": 249.2,
+      "widthM": 30.5,
+      "offsetX": 0,
+      "offsetZ": 0,
+      "arrestorZone": {
+        "minZ": 40,
+        "maxZ": 105,
+        "decelMps2": 20
+      },
+      "launchSlots": [
+        {
+          "id": "aft-1",
+          "x": 0,
+          "z": 90,
+          "headingOffsetDeg": 0
+        },
+        {
+          "id": "aft-2",
+          "x": 5,
+          "z": 102,
+          "headingOffsetDeg": 0
+        }
+      ]
+    }
+  },
+  "assets": [
+    {
+      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/vessel/ijn-akagi-1942/assets/ijn-akagi-1942.glb",
+      "sha256": "56d1116138046782dd6c6ada45a115fab038ae19bfbb58b85a98ef18ada28aaa"
+    }
+  ]
+}

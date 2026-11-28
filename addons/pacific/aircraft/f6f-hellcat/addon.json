@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "id": "pacific/aircraft/f6f-hellcat",
+  "publisher": "pacific",
+  "version": "1.0.0",
+  "coreRange": {
+    "min": "1.0.0",
+    "maxExclusive": "2.0.0"
+  },
+  "dependencies": [],
+  "license": "CC-BY-NC-4.0",
+  "attribution": "F6F by ThomasBeerens (Sketchfab, CC-BY-NC-4.0)",
+  "aircraft": {
+    "id": "f6f-hellcat",
+    "physics": {
+      "profile": "flight-model-v1",
+      "name": "Grumman F6F Hellcat",
+      "massKg": 5714,
+      "wingAreaM2": 31,
+      "wingspanM": 13.06,
+      "lengthM": 10.24,
+      "propulsion": {
+        "numEngines": 1,
+        "maxStaticThrustPerEngineN": 16500,
+        "fuelCapacityKg": 680
+      },
+      "specs": {
+        "id": "f6f-hellcat",
+        "name": "Grumman F6F Hellcat",
+        "type": "fighter",
+        "performanceEnvelope": {
+          "cruiseAltitudeM": 3000,
+          "startTasKnots": 185,
+          "vneKnots": 390
+        }
+      }
+    },
+    "model": {
+      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/aircraft/f6f-hellcat/assets/f6f-hellcat.glb",
+      "sha256": "263e7ad78fc622ae990004e870bfd00f2b0bdabc80630a0c9c2d6800b3a1a715"
+    },
+    "controlBindings": {
+      "azimuth": "F6F_Propellor_20",
+      "elevator": "F6F_Tail_Flap_L_14",
+      "rudder": "F6F_Rudder_13",
+      "flaps": "F6F_Flap_L_1",
+      "gear": "F6F_Gear_L_1_7"
+    },
+    "weapons": {
+      "missiles": false,
+      "guns": [
+        {
+          "id": "m2-browning-6x",
+          "caliberMm": 12.7,
+          "capacity": 2400,
+          "roundsPerSecond": 75,
+          "muzzleVelocityMps": 890,
+          "projectileMassKg": 0.045,
+          "damagePerHit": 0.16,
+          "gunRangeM": 900,
+          "muzzleOffsets": [
+            [
+              -2.4,
+              -0.1,
+              -1.3
+            ],
+            [
+              2.4,
+              -0.1,
+              -1.3
+            ],
+            [
+              -2.8,
+              -0.05,
+              -1.2
+            ],
+            [
+              2.8,
+              -0.05,
+              -1.2
+            ],
+            [
+              -3.2,
+              0,
+              -1.1
+            ],
+            [
+              3.2,
+              0,
+              -1.1
+            ]
+          ],
+          "tracerColor": "#ffaa33"
+        }
+      ]
+    }
+  },
+  "assets": [
+    {
+      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/aircraft/f6f-hellcat/assets/f6f-hellcat.glb",
+      "sha256": "263e7ad78fc622ae990004e870bfd00f2b0bdabc80630a0c9c2d6800b3a1a715"
+    }
+  ]
+}

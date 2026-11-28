@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "pacific/aircraft/a6m2-zero",
+  "publisher": "pacific",
+  "version": "1.0.0",
+  "coreRange": {
+    "min": "1.0.0",
+    "maxExclusive": "2.0.0"
+  },
+  "dependencies": [],
+  "license": "CC-BY-4.0",
+  "attribution": "A6M2 Reisen by KojfDiscord (Sketchfab, CC-BY-4.0)",
+  "aircraft": {
+    "id": "a6m2-zero",
+    "physics": {
+      "profile": "flight-model-v1",
+      "name": "Mitsubishi A6M2 Zero",
+      "massKg": 2410,
+      "wingAreaM2": 22.44,
+      "wingspanM": 12,
+      "lengthM": 9.06,
+      "propulsion": {
+        "numEngines": 1,
+        "maxStaticThrustPerEngineN": 9200,
+        "fuelCapacityKg": 380
+      },
+      "specs": {
+        "id": "a6m2-zero",
+        "name": "Mitsubishi A6M2 Zero",
+        "type": "fighter",
+        "performanceEnvelope": {
+          "cruiseAltitudeM": 3000,
+          "startTasKnots": 175,
+          "vneKnots": 350
+        }
+      }
+    },
+    "model": {
+      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/aircraft/a6m2-zero/assets/a6m2-zero.glb",
+      "sha256": "ee93dcd7ff36f17df56b0c0d131f2cffe7b9d9e7832c444979e7fa12e8768273"
+    },
+    "controlBindings": {
+      "azimuth": "NormalizedPivot"
+    },
+    "weapons": {
+      "missiles": false,
+      "guns": [
+        {
+          "id": "type99-20mm-2x",
+          "caliberMm": 20,
+          "capacity": 200,
+          "roundsPerSecond": 18,
+          "muzzleVelocityMps": 600,
+          "projectileMassKg": 0.128,
+          "damagePerHit": 0.28,
+          "gunRangeM": 750,
+          "muzzleOffsets": [
+            [
+              -1.9,
+              -0.1,
+              -1.2
+            ],
+            [
+              1.9,
+              -0.1,
+              -1.2
+            ]
+          ],
+          "tracerColor": "#ff5522"
+        }
+      ]
+    }
+  },
+  "assets": [
+    {
+      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/aircraft/a6m2-zero/assets/a6m2-zero.glb",
+      "sha256": "ee93dcd7ff36f17df56b0c0d131f2cffe7b9d9e7832c444979e7fa12e8768273"
+    }
+  ]
+}

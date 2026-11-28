@@ -1,0 +1,379 @@
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const REPO = 'stlim0727/flight3d-pacific-war';
+const RAW_BASE = `https://raw.githubusercontent.com/${REPO}/main`;
+const ROOT = process.cwd();
+
+function sha256File(relPath) {
+  const buf = fs.readFileSync(path.join(ROOT, relPath));
+  return crypto.createHash('sha256').update(buf).digest('hex');
+}
+
+function writeJson(relPath, data) {
+  const full = path.join(ROOT, relPath);
+  fs.mkdirSync(path.dirname(full), { recursive: true });
+  fs.writeFileSync(full, `${JSON.stringify(data, null, 2)}\n`);
+  return sha256File(relPath);
+}
+
+const f6fGlb = 'addons/pacific/aircraft/f6f-hellcat/assets/f6f-hellcat.glb';
+const a6m2Glb = 'addons/pacific/aircraft/a6m2-zero/assets/a6m2-zero.glb';
+const akagiGlb = 'addons/pacific/vessel/ijn-akagi-1942/assets/ijn-akagi-1942.glb';
+const usnCarrierGlb = 'addons/pacific/vessel/usn-carrier/assets/usn-carrier.glb';
+
+const f6fSha = sha256File(f6fGlb);
+const a6m2Sha = sha256File(a6m2Glb);
+const akagiSha = sha256File(akagiGlb);
+const usnCarrierSha = sha256File(usnCarrierGlb);
+
+const manifests = [
+  {
+    path: 'addons/pacific/region/midway-sea/addon.json',
+    title: 'Midway Atoll & Pacific Theatre (1942)',
+    data: {
+      schemaVersion: 1,
+      id: 'pacific/region/midway-sea',
+      publisher: 'pacific',
+      version: '1.0.0',
+      coreRange: { min: '1.0.0', maxExclusive: '2.0.0' },
+      dependencies: [],
+      license: 'CC0-1.0',
+      attribution: 'Pacific War Theatre Region Pack',
+      region: {
+        bounds: { west: -178.0, south: 27.6, east: -176.6, north: 29.0 },
+        origin: { latitude: 28.21, longitude: -177.38 },
+        verticalDatum: 'EGM2008',
+        tiles: {
+          format: 'xyz-image',
+          url: `${RAW_BASE}/addons/pacific/region/midway-sea/tiles/{z}/{y}/{x}.png`,
+          checksum: '0'.repeat(64),
+          minZoom: 8,
+          maxZoom: 13,
+        },
+        palette: {
+          sea: { deepColor: '#052b52', shallowColor: '#1ca3b8', roughness: 0.24 },
+          sky: { hazeColor: '#d4e6f5' },
+        },
+        bookmarks: [
+          {
+            id: 'midway-atoll',
+            label: 'Midway Atoll (1942)',
+            latitude: 28.21,
+            longitude: -177.38,
+            headingDeg: 270,
+            altitudeM: 1500,
+          },
+        ],
+      },
+    },
+  },
+  {
+    path: 'addons/pacific/aircraft/f6f-hellcat/addon.json',
+    title: 'Grumman F6F Hellcat (USN)',
+    data: {
+      schemaVersion: 1,
+      id: 'pacific/aircraft/f6f-hellcat',
+      publisher: 'pacific',
+      version: '1.0.0',
+      coreRange: { min: '1.0.0', maxExclusive: '2.0.0' },
+      dependencies: [],
+      license: 'CC-BY-NC-4.0',
+      attribution: 'F6F by ThomasBeerens (Sketchfab, CC-BY-NC-4.0)',
+      aircraft: {
+        id: 'f6f-hellcat',
+        physics: {
+          profile: 'flight-model-v1',
+          name: 'Grumman F6F Hellcat',
+          massKg: 5714,
+          wingAreaM2: 31.0,
+          wingspanM: 13.06,
+          lengthM: 10.24,
+          propulsion: { numEngines: 1, maxStaticThrustPerEngineN: 16500, fuelCapacityKg: 680 },
+          specs: {
+            id: 'f6f-hellcat',
+            name: 'Grumman F6F Hellcat',
+            type: 'fighter',
+            performanceEnvelope: { cruiseAltitudeM: 3000, startTasKnots: 185, vneKnots: 390 },
+          },
+        },
+        model: { url: `${RAW_BASE}/${f6fGlb}`, sha256: f6fSha },
+        controlBindings: {
+          azimuth: 'F6F_Propellor_20',
+          elevator: 'F6F_Tail_Flap_L_14',
+          rudder: 'F6F_Rudder_13',
+          flaps: 'F6F_Flap_L_1',
+          gear: 'F6F_Gear_L_1_7',
+        },
+        weapons: {
+          missiles: false,
+          guns: [
+            {
+              id: 'm2-browning-6x',
+              caliberMm: 12.7,
+              capacity: 2400,
+              roundsPerSecond: 75,
+              muzzleVelocityMps: 890,
+              projectileMassKg: 0.045,
+              damagePerHit: 0.16,
+              gunRangeM: 900,
+              muzzleOffsets: [
+                [-2.4, -0.1, -1.3],
+                [2.4, -0.1, -1.3],
+                [-2.8, -0.05, -1.2],
+                [2.8, -0.05, -1.2],
+                [-3.2, 0.0, -1.1],
+                [3.2, 0.0, -1.1],
+              ],
+              tracerColor: '#ffaa33',
+            },
+          ],
+        },
+      },
+      assets: [{ url: `${RAW_BASE}/${f6fGlb}`, sha256: f6fSha }],
+    },
+  },
+  {
+    path: 'addons/pacific/aircraft/a6m2-zero/addon.json',
+    title: 'Mitsubishi A6M2 Reisen Zero (IJN)',
+    data: {
+      schemaVersion: 1,
+      id: 'pacific/aircraft/a6m2-zero',
+      publisher: 'pacific',
+      version: '1.0.0',
+      coreRange: { min: '1.0.0', maxExclusive: '2.0.0' },
+      dependencies: [],
+      license: 'CC-BY-4.0',
+      attribution: 'A6M2 Reisen by KojfDiscord (Sketchfab, CC-BY-4.0)',
+      aircraft: {
+        id: 'a6m2-zero',
+        physics: {
+          profile: 'flight-model-v1',
+          name: 'Mitsubishi A6M2 Zero',
+          massKg: 2410,
+          wingAreaM2: 22.44,
+          wingspanM: 12.0,
+          lengthM: 9.06,
+          propulsion: { numEngines: 1, maxStaticThrustPerEngineN: 9200, fuelCapacityKg: 380 },
+          specs: {
+            id: 'a6m2-zero',
+            name: 'Mitsubishi A6M2 Zero',
+            type: 'fighter',
+            performanceEnvelope: { cruiseAltitudeM: 3000, startTasKnots: 175, vneKnots: 350 },
+          },
+        },
+        model: { url: `${RAW_BASE}/${a6m2Glb}`, sha256: a6m2Sha },
+        controlBindings: {
+          azimuth: 'NormalizedPivot',
+        },
+        weapons: {
+          missiles: false,
+          guns: [
+            {
+              id: 'type99-20mm-2x',
+              caliberMm: 20,
+              capacity: 200,
+              roundsPerSecond: 18,
+              muzzleVelocityMps: 600,
+              projectileMassKg: 0.128,
+              damagePerHit: 0.28,
+              gunRangeM: 750,
+              muzzleOffsets: [[-1.9, -0.1, -1.2], [1.9, -0.1, -1.2]],
+              tracerColor: '#ff5522',
+            },
+          ],
+        },
+      },
+      assets: [{ url: `${RAW_BASE}/${a6m2Glb}`, sha256: a6m2Sha }],
+    },
+  },
+  {
+    path: 'addons/pacific/vessel/ijn-akagi-1942/addon.json',
+    title: 'IJN Aircraft Carrier Akagi (1942)',
+    data: {
+      schemaVersion: 1,
+      id: 'pacific/vessel/ijn-akagi-1942',
+      publisher: 'pacific',
+      version: '1.0.0',
+      coreRange: { min: '1.0.0', maxExclusive: '2.0.0' },
+      dependencies: [],
+      license: 'CC-BY-NC-SA-4.0',
+      attribution: 'IJN Aircraft Carrier Akagi (1942) by lxyun_2 (Sketchfab, CC-BY-NC-SA-4.0)',
+      vessel: {
+        id: 'ijn-akagi-1942',
+        name: 'IJN Akagi (1942)',
+        lengthM: 260.7,
+        beamM: 31.3,
+        heightM: 32.0,
+        model: { url: `${RAW_BASE}/${akagiGlb}`, sha256: akagiSha },
+        flightDeck: {
+          heightM: 18.5,
+          lengthM: 249.2,
+          widthM: 30.5,
+          offsetX: 0,
+          offsetZ: 0,
+          arrestorZone: { minZ: 40, maxZ: 105, decelMps2: 20 },
+          launchSlots: [
+            { id: 'aft-1', x: 0, z: 90, headingOffsetDeg: 0 },
+            { id: 'aft-2', x: 5, z: 102, headingOffsetDeg: 0 },
+          ],
+        },
+      },
+      assets: [{ url: `${RAW_BASE}/${akagiGlb}`, sha256: akagiSha }],
+    },
+  },
+  {
+    path: 'addons/pacific/vessel/usn-carrier/addon.json',
+    title: 'USN Essex-Class Carrier (Temp Placeholder)',
+    data: {
+      schemaVersion: 1,
+      id: 'pacific/vessel/usn-carrier',
+      publisher: 'pacific',
+      version: '1.0.0',
+      coreRange: { min: '1.0.0', maxExclusive: '2.0.0' },
+      dependencies: [],
+      license: 'CC-BY-4.0',
+      attribution: 'USS Essex class by tonkermansreal (Sketchfab, CC-BY-4.0) — temporary SCB-125 placeholder pending WWII straight-deck model',
+      vessel: {
+        id: 'usn-carrier',
+        name: 'USN Aircraft Carrier',
+        lengthM: 265.8,
+        beamM: 45.0,
+        heightM: 42.0,
+        model: { url: `${RAW_BASE}/${usnCarrierGlb}`, sha256: usnCarrierSha },
+        flightDeck: {
+          heightM: 19.0,
+          lengthM: 256.0,
+          widthM: 32.0,
+          offsetX: 0,
+          offsetZ: 0,
+          arrestorZone: { minZ: 45, maxZ: 110, decelMps2: 22 },
+          launchSlots: [
+            { id: 'bow-1', x: -5, z: -80, headingOffsetDeg: 0 },
+            { id: 'aft-1', x: 0, z: 95, headingOffsetDeg: 0 },
+          ],
+        },
+      },
+      assets: [{ url: `${RAW_BASE}/${usnCarrierGlb}`, sha256: usnCarrierSha }],
+    },
+  },
+  {
+    path: 'addons/pacific/scenario/midway-dogfight/addon.json',
+    title: 'Midway Carrier Clash (USN vs IJN)',
+    data: {
+      schemaVersion: 1,
+      id: 'pacific/scenario/midway-dogfight',
+      publisher: 'pacific',
+      version: '1.0.0',
+      coreRange: { min: '1.0.0', maxExclusive: '2.0.0' },
+      dependencies: [
+        { id: 'pacific/region/midway-sea', version: '1.0.0' },
+        { id: 'pacific/aircraft/f6f-hellcat', version: '1.0.0' },
+        { id: 'pacific/aircraft/a6m2-zero', version: '1.0.0' },
+        { id: 'pacific/vessel/usn-carrier', version: '1.0.0' },
+        { id: 'pacific/vessel/ijn-akagi-1942', version: '1.0.0' },
+      ],
+      license: 'CC-BY-NC-SA-4.0',
+      attribution: 'Flight3d Pacific War Scenario Pack',
+      scenario: {
+        id: 'midway-dogfight',
+        title: 'Midway Carrier Clash (USN vs IJN)',
+        kind: 'challenge',
+        start: {
+          frame: 'wgs84',
+          latitude: 28.20,
+          longitude: -177.35,
+          altitudeM: 1800,
+          headingDeg: 270,
+          speedKnots: 195,
+        },
+        objectives: [
+          { id: 'intercept-ijn-cap', type: 'destroy-group', groupId: 'ijn-kido-butai-cap' },
+          { id: 'survive-clash', type: 'survive', durationSec: 180 },
+        ],
+        events: [
+          {
+            trigger: 'on-time-elapsed',
+            afterSec: 1,
+            action: 'set-briefing',
+            text: 'USN Task Force CAP: Intercept incoming A6M2 Zero formation west of Midway.',
+          },
+          {
+            trigger: 'on-objective-complete',
+            objectiveId: 'intercept-ijn-cap',
+            action: 'set-briefing',
+            text: 'Enemy CAP neutralized. Maintain air superiority over the fleet.',
+          },
+          {
+            trigger: 'on-objective-complete',
+            objectiveId: 'survive-clash',
+            action: 'complete-scenario',
+          },
+        ],
+        formations: [
+          {
+            id: 'usn-vf-escort',
+            faction: 'friendly',
+            aircraftId: 'f6f-hellcat',
+            count: 4,
+            pattern: 'finger-four',
+            role: 'escort',
+            start: { latitude: 28.20, longitude: -177.34, altitudeM: 1850, headingDeg: 270, speedKnots: 195 },
+            orbitRadiusM: 1600,
+          },
+          {
+            id: 'ijn-kido-butai-cap',
+            faction: 'hostile',
+            aircraftId: 'a6m2-zero',
+            count: 4,
+            pattern: 'v-formation',
+            role: 'intercept',
+            start: { latitude: 28.21, longitude: -177.45, altitudeM: 2000, headingDeg: 90, speedKnots: 180 },
+            orbitRadiusM: 1400,
+          },
+        ],
+        vessels: [
+          {
+            id: 'tf16-carrier',
+            vesselId: 'usn-carrier',
+            faction: 'friendly',
+            start: { latitude: 28.19, longitude: -177.33, headingDeg: 270, speedKnots: 22 },
+          },
+          {
+            id: 'kidobutai-akagi',
+            vesselId: 'ijn-akagi-1942',
+            faction: 'hostile',
+            start: { latitude: 28.22, longitude: -177.48, headingDeg: 90, speedKnots: 24 },
+          },
+        ],
+        requiredAddons: [
+          { id: 'pacific/region/midway-sea', version: '1.0.0' },
+          { id: 'pacific/aircraft/f6f-hellcat', version: '1.0.0' },
+          { id: 'pacific/aircraft/a6m2-zero', version: '1.0.0' },
+          { id: 'pacific/vessel/usn-carrier', version: '1.0.0' },
+          { id: 'pacific/vessel/ijn-akagi-1942', version: '1.0.0' },
+        ],
+      },
+    },
+  },
+];
+
+const catalogEntries = manifests.map(entry => {
+  const sha256 = writeJson(entry.path, entry.data);
+  return {
+    id: entry.data.id,
+    version: entry.data.version,
+    title: entry.title,
+    publisher: entry.data.publisher,
+    url: `${RAW_BASE}/${entry.path}`,
+    sha256,
+  };
+});
+
+writeJson('catalog.json', {
+  schemaVersion: 1,
+  addons: catalogEntries,
+});
+
+console.log(`Generated ${catalogEntries.length} manifests + catalog.json`);

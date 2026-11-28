@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "id": "pacific/scenario/midway-dogfight",
+  "publisher": "pacific",
+  "version": "1.0.0",
+  "coreRange": {
+    "min": "1.0.0",
+    "maxExclusive": "2.0.0"
+  },
+  "dependencies": [
+    {
+      "id": "pacific/region/midway-sea",
+      "version": "1.0.0"
+    },
+    {
+      "id": "pacific/aircraft/f6f-hellcat",
+      "version": "1.0.0"
+    },
+    {
+      "id": "pacific/aircraft/a6m2-zero",
+      "version": "1.0.0"
+    },
+    {
+      "id": "pacific/vessel/usn-carrier",
+      "version": "1.0.0"
+    },
+    {
+      "id": "pacific/vessel/ijn-akagi-1942",
+      "version": "1.0.0"
+    }
+  ],
+  "license": "CC-BY-NC-SA-4.0",
+  "attribution": "Flight3d Pacific War Scenario Pack",
+  "scenario": {
+    "id": "midway-dogfight",
+    "title": "Midway Carrier Clash (USN vs IJN)",
+    "kind": "challenge",
+    "start": {
+      "frame": "wgs84",
+      "latitude": 28.2,
+      "longitude": -177.35,
+      "altitudeM": 1800,
+      "headingDeg": 270,
+      "speedKnots": 195
+    },
+    "objectives": [
+      {
+        "id": "intercept-ijn-cap",
+        "type": "destroy-group",
+        "groupId": "ijn-kido-butai-cap"
+      },
+      {
+        "id": "survive-clash",
+        "type": "survive",
+        "durationSec": 180
+      }
+    ],
+    "events": [
+      {
+        "trigger": "on-time-elapsed",
+        "afterSec": 1,
+        "action": "set-briefing",
+        "text": "USN Task Force CAP: Intercept incoming A6M2 Zero formation west of Midway."
+      },
+      {
+        "trigger": "on-objective-complete",
+        "objectiveId": "intercept-ijn-cap",
+        "action": "set-briefing",
+        "text": "Enemy CAP neutralized. Maintain air superiority over the fleet."
+      },
+      {
+        "trigger": "on-objective-complete",
+        "objectiveId": "survive-clash",
+        "action": "complete-scenario"
+      }
+    ],
+    "formations": [
+      {
+        "id": "usn-vf-escort",
+        "faction": "friendly",
+        "aircraftId": "f6f-hellcat",
+        "count": 4,
+        "pattern": "finger-four",
+        "role": "escort",
+        "start": {
+          "latitude": 28.2,
+          "longitude": -177.34,
+          "altitudeM": 1850,
+          "headingDeg": 270,
+          "speedKnots": 195
+        },
+        "orbitRadiusM": 1600
+      },
+      {
+        "id": "ijn-kido-butai-cap",
+        "faction": "hostile",
+        "aircraftId": "a6m2-zero",
+        "count": 4,
+        "pattern": "v-formation",
+        "role": "intercept",
+        "start": {
+          "latitude": 28.21,
+          "longitude": -177.45,
+          "altitudeM": 2000,
+          "headingDeg": 90,
+          "speedKnots": 180
+        },
+        "orbitRadiusM": 1400
+      }
+    ],
+    "vessels": [
+      {
+        "id": "tf16-carrier",
+        "vesselId": "usn-carrier",
+        "faction": "friendly",
+        "start": {
+          "latitude": 28.19,
+          "longitude": -177.33,
+          "headingDeg": 270,
+          "speedKnots": 22
+        }
+      },
+      {
+        "id": "kidobutai-akagi",
+        "vesselId": "ijn-akagi-1942",
+        "faction": "hostile",
+        "start": {
+          "latitude": 28.22,
+          "longitude": -177.48,
+          "headingDeg": 90,
+          "speedKnots": 24
+        }
+      }
+    ],
+    "requiredAddons": [
+      {
+        "id": "pacific/region/midway-sea",
+        "version": "1.0.0"
+      },
+      {
+        "id": "pacific/aircraft/f6f-hellcat",
+        "version": "1.0.0"
+      },
+      {
+        "id": "pacific/aircraft/a6m2-zero",
+        "version": "1.0.0"
+      },
+      {
+        "id": "pacific/vessel/usn-carrier",
+        "version": "1.0.0"
+      },
+      {
+        "id": "pacific/vessel/ijn-akagi-1942",
+        "version": "1.0.0"
+      }
+    ]
+  }
+}

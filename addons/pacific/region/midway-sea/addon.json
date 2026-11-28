@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "pacific/region/midway-sea",
+  "publisher": "pacific",
+  "version": "1.0.0",
+  "coreRange": {
+    "min": "1.0.0",
+    "maxExclusive": "2.0.0"
+  },
+  "dependencies": [],
+  "license": "CC0-1.0",
+  "attribution": "Pacific War Theatre Region Pack",
+  "region": {
+    "bounds": {
+      "west": -178,
+      "south": 27.6,
+      "east": -176.6,
+      "north": 29
+    },
+    "origin": {
+      "latitude": 28.21,
+      "longitude": -177.38
+    },
+    "verticalDatum": "EGM2008",
+    "tiles": {
+      "format": "xyz-image",
+      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/region/midway-sea/tiles/{z}/{y}/{x}.png",
+      "checksum": "0000000000000000000000000000000000000000000000000000000000000000",
+      "minZoom": 8,
+      "maxZoom": 13
+    },
+    "palette": {
+      "sea": {
+        "deepColor": "#052b52",
+        "shallowColor": "#1ca3b8",
+        "roughness": 0.24
+      },
+      "sky": {
+        "hazeColor": "#d4e6f5"
+      }
+    },
+    "bookmarks": [
+      {
+        "id": "midway-atoll",
+        "label": "Midway Atoll (1942)",
+        "latitude": 28.21,
+        "longitude": -177.38,
+        "headingDeg": 270,
+        "altitudeM": 1500
+      }
+    ]
+  }
+}

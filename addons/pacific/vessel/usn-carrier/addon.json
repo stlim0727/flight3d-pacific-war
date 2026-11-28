@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "pacific/vessel/usn-carrier",
+  "publisher": "pacific",
+  "version": "1.0.0",
+  "coreRange": {
+    "min": "1.0.0",
+    "maxExclusive": "2.0.0"
+  },
+  "dependencies": [],
+  "license": "CC-BY-4.0",
+  "attribution": "USS Essex class by tonkermansreal (Sketchfab, CC-BY-4.0) — temporary SCB-125 placeholder pending WWII straight-deck model",
+  "vessel": {
+    "id": "usn-carrier",
+    "name": "USN Aircraft Carrier",
+    "lengthM": 265.8,
+    "beamM": 45,
+    "heightM": 42,
+    "model": {
+      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/vessel/usn-carrier/assets/usn-carrier.glb",
+      "sha256": "496770739c2c64662777036f84e103c8363d496607df6d16905eae0bc7941046"
+    },
+    "flightDeck": {
+      "heightM": 19,
+      "lengthM": 256,
+      "widthM": 32,
+      "offsetX": 0,
+      "offsetZ": 0,
+      "arrestorZone": {
+        "minZ": 45,
+        "maxZ": 110,
+        "decelMps2": 22
+      },
+      "launchSlots": [
+        {
+          "id": "bow-1",
+          "x": -5,
+          "z": -80,
+          "headingOffsetDeg": 0
+        },
+        {
+          "id": "aft-1",
+          "x": 0,
+          "z": 95,
+          "headingOffsetDeg": 0
+        }
+      ]
+    }
+  },
+  "assets": [
+    {
+      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/vessel/usn-carrier/assets/usn-carrier.glb",
+      "sha256": "496770739c2c64662777036f84e103c8363d496607df6d16905eae0bc7941046"
+    }
+  ]
+}
