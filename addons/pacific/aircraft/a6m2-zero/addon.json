@@ -12,6 +12,10 @@
   "attribution": "A6M2 Reisen by KojfDiscord (Sketchfab, CC-BY-4.0)",
   "aircraft": {
     "id": "a6m2-zero",
+    "faction": "IJN",
+    "role": "Carrier Fighter",
+    "description": "Imperial Japanese Navy carrier fighter armed with 2× 20mm Type 99 cannons.",
+    "gunsight": "reflector-mk8",
     "physics": {
       "profile": "flight-model-v1",
       "name": "Mitsubishi A6M2 Zero",
@@ -44,6 +48,7 @@
     },
     "weapons": {
       "missiles": false,
+      "rwr": false,
       "guns": [
         {
           "id": "type99-20mm-2x",

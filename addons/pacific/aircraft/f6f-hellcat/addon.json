@@ -12,6 +12,10 @@
   "attribution": "F6F by ThomasBeerens (Sketchfab, CC-BY-NC-4.0)",
   "aircraft": {
     "id": "f6f-hellcat",
+    "faction": "USN",
+    "role": "Carrier Fighter",
+    "description": "Fictionalized Midway 1942 USN carrier fighter equipped with 6× 12.7mm M2 Browning machine guns.",
+    "gunsight": "reflector-mk8",
     "physics": {
       "profile": "flight-model-v1",
       "name": "Grumman F6F Hellcat",
@@ -48,6 +52,7 @@
     },
     "weapons": {
       "missiles": false,
+      "rwr": false,
       "guns": [
         {
           "id": "m2-browning-6x",

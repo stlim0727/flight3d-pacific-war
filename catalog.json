@@ -1,5 +1,33 @@
 {
   "schemaVersion": 1,
+  "pack": {
+    "id": "pacific-war-1942",
+    "alias": "pacific",
+    "title": "Pacific War 1942",
+    "subtitle": "Midway Carrier Operations",
+    "description": "Fictionalized 1942 Midway carrier air clash featuring USN F6F Hellcat CAP with USS Enterprise (CV-6) against IJN A6M2 Zero formations and IJN Akagi.",
+    "mode": "exclusive",
+    "lobby": {
+      "layout": "theater",
+      "theme": "pacific-1942",
+      "defaultScenarioId": "pacific/scenario/midway-dogfight",
+      "defaultAircraftId": "pacific/aircraft/f6f-hellcat",
+      "playableAircraftIds": [
+        "pacific/aircraft/f6f-hellcat"
+      ],
+      "backdropRegionId": "pacific/region/midway-sea",
+      "hideBuiltin": true
+    },
+    "hud": {
+      "preset": "ww2-prop",
+      "gunsight": "reflector-mk8",
+      "showRwr": false,
+      "showMissiles": false,
+      "showAutopilot": false,
+      "showObjectives": true,
+      "showVesselsOnCompass": true
+    }
+  },
   "addons": [
     {
       "id": "pacific/region/midway-sea",
@@ -15,7 +43,7 @@
       "title": "Grumman F6F Hellcat (USN)",
       "publisher": "pacific",
       "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/aircraft/f6f-hellcat/addon.json",
-      "sha256": "61a7924061bd31783927d3259a008edddf3db7c2980beaad24e28d1003acf350"
+      "sha256": "33e9254044403f408bcc64d6d10bdae8d068c1f2dbde14833a240027312aa08b"
     },
     {
       "id": "pacific/aircraft/a6m2-zero",
@@ -23,7 +51,7 @@
       "title": "Mitsubishi A6M2 Reisen Zero (IJN)",
       "publisher": "pacific",
       "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/aircraft/a6m2-zero/addon.json",
-      "sha256": "484282f44142682f02cd8eadecc20f222b159514fbd36c046bf0921c7c3515c3"
+      "sha256": "a87b63ffa5fbedf6b173272639e7d84db650611ba5dbd4aac249e8b615a9919b"
     },
     {
       "id": "pacific/vessel/ijn-akagi-1942",
@@ -47,7 +75,7 @@
       "title": "Midway Carrier Clash (USN vs IJN)",
       "publisher": "pacific",
       "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/scenario/midway-dogfight/addon.json",
-      "sha256": "3edcd7d5623bbb5390e328fae95658092646634c406d7140797263a935c252d6"
+      "sha256": "4627bc0fe83991c8b742a6f8605a3090bf920f669786754bd74e16c1a93a3273"
     }
   ]
 }
