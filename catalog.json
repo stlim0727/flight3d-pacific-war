@@ -43,7 +43,7 @@
       "title": "Grumman F6F Hellcat (USN)",
       "publisher": "pacific",
       "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/aircraft/f6f-hellcat/addon.json",
-      "sha256": "33e9254044403f408bcc64d6d10bdae8d068c1f2dbde14833a240027312aa08b"
+      "sha256": "b6faea33890719d90ed9f4af36484b333f8ee9aa71272883a0b4b767eeec11f2"
     },
     {
       "id": "pacific/aircraft/a6m2-zero",
@@ -51,7 +51,7 @@
       "title": "Mitsubishi A6M2 Reisen Zero (IJN)",
       "publisher": "pacific",
       "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/aircraft/a6m2-zero/addon.json",
-      "sha256": "a87b63ffa5fbedf6b173272639e7d84db650611ba5dbd4aac249e8b615a9919b"
+      "sha256": "cb0d30a4c879c08adfffa1c1a4e4967b2b4fc5aa215e763ad207f9ba7994a993"
     },
     {
       "id": "pacific/vessel/ijn-akagi-1942",

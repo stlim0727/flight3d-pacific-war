@@ -22,12 +22,14 @@ const TARGETS = [
   {
     src: 'f6f.glb',
     out: 'addons/pacific/aircraft/f6f-hellcat/assets/f6f-hellcat.glb',
-    // Raw worldSize: [2.21, 0.54, 2.28], center: [0, 0.24, -0.04]
+    // The source contains a second rotated airframe and a ground plane. Keep the
+    // primary airframe with both unfolded wings; its world span is 2.21m.
     // Real F6F Hellcat wingspan = 13.06m -> scale ~5.9095
     scale: 13.06 / 2.21,
     rotateYDeg: 0,
     translate: [0, -0.24, 0.04],
     compressTextures: false,
+    removeNodes: name => name.includes('.002_') || name.startsWith('GroundPlane'),
   },
   {
     src: 'ijn_aircraft_carrier_akagi_1942.glb',
@@ -64,6 +66,19 @@ for (const job of TARGETS) {
   await doc.transform(metalRough(), dedup(), prune());
 
   const scene = doc.getRoot().getDefaultScene() ?? doc.getRoot().listScenes()[0];
+  if (job.removeNodes) {
+    const removed = doc.getRoot().listNodes().filter(node => job.removeNodes(node.getName()));
+    for (const node of removed) {
+      if (node.listParents().includes(doc.getRoot().getDefaultScene())) {
+        doc.getRoot().getDefaultScene().removeChild(node);
+      }
+      for (const parent of node.listParents()) {
+        if (typeof parent.removeChild === 'function') parent.removeChild(node);
+      }
+      node.dispose();
+    }
+    console.log(`Removed ${removed.length} unwanted nodes from ${job.src}`);
+  }
   const existingChildren = [...scene.listChildren()];
   const wrapper = doc.createNode('NormalizedRoot');
   const rad = (job.rotateYDeg * Math.PI) / 180;
