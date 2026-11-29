@@ -1,10 +1,24 @@
 import crypto from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
 const REPO = 'stlim0727/flight3d-pacific-war';
-const RAW_BASE = `https://raw.githubusercontent.com/${REPO}/main`;
 const ROOT = process.cwd();
+
+function gitInfo(args, fallback) {
+  try {
+    return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trim() || fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+const REF = process.env.ADDON_PACK_REF
+  ?? gitInfo(['symbolic-ref', '--quiet', '--short', 'HEAD'], 'main');
+const COMMIT = gitInfo(['rev-parse', 'HEAD'], 'unknown');
+const COMMIT_DATE = gitInfo(['log', '-1', '--format=%cI'], 'unknown');
+const RAW_BASE = `https://raw.githubusercontent.com/${REPO}/${REF}`;
 
 function sha256File(relPath) {
   const buf = fs.readFileSync(path.join(ROOT, relPath));
@@ -384,6 +398,14 @@ const catalogEntries = manifests.map(entry => {
 
 writeJson('catalog.json', {
   schemaVersion: 1,
+  git: {
+    repository: `https://github.com/${REPO}`,
+    ref: REF,
+    commit: COMMIT,
+    commitDate: COMMIT_DATE,
+    revision: COMMIT === 'unknown' ? COMMIT : COMMIT.slice(0, 7),
+    builtAt: new Date().toISOString(),
+  },
   pack: {
     id: 'pacific-war-1942',
     alias: 'pacific',

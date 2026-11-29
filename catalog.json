@@ -1,5 +1,13 @@
 {
   "schemaVersion": 1,
+  "git": {
+    "repository": "https://github.com/stlim0727/flight3d-pacific-war",
+    "ref": "main",
+    "commit": "unknown",
+    "commitDate": "unknown",
+    "revision": "unknown",
+    "builtAt": "2026-11-29T10:07:08.931Z"
+  },
   "pack": {
     "id": "pacific-war-1942",
     "alias": "pacific",
