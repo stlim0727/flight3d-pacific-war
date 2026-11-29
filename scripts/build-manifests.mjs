@@ -173,9 +173,9 @@ const manifests = [
           },
         },
         model: { url: `${RAW_BASE}/${a6m2Glb}`, sha256: a6m2Sha },
-        controlBindings: {
-          azimuth: 'NormalizedPivot',
-        },
+        // The source GLB has no separate prop node; rotating any available node
+        // spins the whole airframe. Leave the model static instead.
+        controlBindings: {},
         weapons: {
           missiles: false,
           rwr: false,

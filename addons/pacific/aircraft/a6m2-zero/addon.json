@@ -43,9 +43,7 @@
       "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/aircraft/a6m2-zero/assets/a6m2-zero.glb",
       "sha256": "ee93dcd7ff36f17df56b0c0d131f2cffe7b9d9e7832c444979e7fa12e8768273"
     },
-    "controlBindings": {
-      "azimuth": "NormalizedPivot"
-    },
+    "controlBindings": {},
     "weapons": {
       "missiles": false,
       "rwr": false,
