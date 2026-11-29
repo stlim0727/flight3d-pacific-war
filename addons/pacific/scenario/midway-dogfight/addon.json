@@ -34,6 +34,7 @@
   "scenario": {
     "id": "midway-dogfight",
     "title": "Midway Carrier Clash (USN vs IJN)",
+    "briefing": "Fictionalized 1942 Midway carrier air clash: launch airborne on USN Task Force CAP in an F6F Hellcat alongside CV-6 Enterprise, intercept the incoming IJN A6M2 Zero formation, and hold air superiority over the fleet.",
     "kind": "challenge",
     "start": {
       "frame": "wgs84",

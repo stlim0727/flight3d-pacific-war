@@ -83,6 +83,10 @@ const manifests = [
       attribution: 'F6F by ThomasBeerens (Sketchfab, CC-BY-NC-4.0)',
       aircraft: {
         id: 'f6f-hellcat',
+        faction: 'USN',
+        role: 'Carrier Fighter',
+        description: 'Fictionalized Midway 1942 USN carrier fighter equipped with 6× 12.7mm M2 Browning machine guns.',
+        gunsight: 'reflector-mk8',
         physics: {
           profile: 'flight-model-v1',
           name: 'Grumman F6F Hellcat',
@@ -108,6 +112,7 @@ const manifests = [
         },
         weapons: {
           missiles: false,
+          rwr: false,
           guns: [
             {
               id: 'm2-browning-6x',
@@ -148,6 +153,10 @@ const manifests = [
       attribution: 'A6M2 Reisen by KojfDiscord (Sketchfab, CC-BY-4.0)',
       aircraft: {
         id: 'a6m2-zero',
+        faction: 'IJN',
+        role: 'Carrier Fighter',
+        description: 'Imperial Japanese Navy carrier fighter armed with 2× 20mm Type 99 cannons.',
+        gunsight: 'reflector-mk8',
         physics: {
           profile: 'flight-model-v1',
           name: 'Mitsubishi A6M2 Zero',
@@ -169,6 +178,7 @@ const manifests = [
         },
         weapons: {
           missiles: false,
+          rwr: false,
           guns: [
             {
               id: 'type99-20mm-2x',
@@ -279,6 +289,7 @@ const manifests = [
       scenario: {
         id: 'midway-dogfight',
         title: 'Midway Carrier Clash (USN vs IJN)',
+        briefing: 'Fictionalized 1942 Midway carrier air clash: launch airborne on USN Task Force CAP in an F6F Hellcat alongside CV-6 Enterprise, intercept the incoming IJN A6M2 Zero formation, and hold air superiority over the fleet.',
         kind: 'challenge',
         start: {
           frame: 'wgs84',
@@ -373,6 +384,32 @@ const catalogEntries = manifests.map(entry => {
 
 writeJson('catalog.json', {
   schemaVersion: 1,
+  pack: {
+    id: 'pacific-war-1942',
+    alias: 'pacific',
+    title: 'Pacific War 1942',
+    subtitle: 'Midway Carrier Operations',
+    description: 'Fictionalized 1942 Midway carrier air clash featuring USN F6F Hellcat CAP with USS Enterprise (CV-6) against IJN A6M2 Zero formations and IJN Akagi.',
+    mode: 'exclusive',
+    lobby: {
+      layout: 'theater',
+      theme: 'pacific-1942',
+      defaultScenarioId: 'pacific/scenario/midway-dogfight',
+      defaultAircraftId: 'pacific/aircraft/f6f-hellcat',
+      playableAircraftIds: ['pacific/aircraft/f6f-hellcat'],
+      backdropRegionId: 'pacific/region/midway-sea',
+      hideBuiltin: true,
+    },
+    hud: {
+      preset: 'ww2-prop',
+      gunsight: 'reflector-mk8',
+      showRwr: false,
+      showMissiles: false,
+      showAutopilot: false,
+      showObjectives: true,
+      showVesselsOnCompass: true,
+    },
+  },
   addons: catalogEntries,
 });
 
