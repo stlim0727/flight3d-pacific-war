@@ -40,14 +40,16 @@ const TARGETS = [
     compressTextures: true,
   },
   {
-    src: 'uss_essex_class.glb',
+    src: 'cv-6_uss_enterprise_war_thunder.glb',
     out: 'addons/pacific/vessel/usn-carrier/assets/usn-carrier.glb',
-    // Raw worldSize: [4.16, 0.76, 0.98], center: [0, 0, 0] (length along X)
-    // Real Essex length = 265.8m -> scale ~63.894, rotate 90deg so bow aligns -Z
-    scale: 265.8 / 4.16,
-    rotateYDeg: 90,
-    translate: [0, 0.08, 0],
+    // Raw worldSize: [36.98, 57.83, 246.55], worldMin.y = -7.05 (already 1:1 metre scale, Z-aligned, waterline y=0)
+    scale: 1.0,
+    rotateYDeg: 0,
+    translate: [0, 0, 0],
     compressTextures: true,
+    simplifyRatio: 0.2,
+    simplifyError: 0.05,
+    webpTextures: true,
   },
 ];
 
@@ -79,9 +81,20 @@ for (const job of TARGETS) {
 
   await io.write(outPath, doc);
 
+  if (job.simplifyRatio) {
+    const cli = path.join(ROOT_DIR, 'node_modules/.bin/gltf-transform');
+    const err = String(job.simplifyError ?? 0.01);
+    execFileSync(cli, ['simplify', outPath, outPath, '--ratio', String(job.simplifyRatio), '--error', err], { stdio: 'inherit' });
+  }
+
   if (job.compressTextures) {
     const cli = path.join(ROOT_DIR, 'node_modules/.bin/gltf-transform');
     execFileSync(cli, ['resize', outPath, outPath, '--width', '512', '--height', '512'], { stdio: 'inherit' });
+  }
+
+  if (job.webpTextures) {
+    const cli = path.join(ROOT_DIR, 'node_modules/.bin/gltf-transform');
+    execFileSync(cli, ['webp', outPath, outPath, '--quality', '78'], { stdio: 'inherit' });
   }
 
   const sizeMB = (fs.statSync(outPath).size / (1024 * 1024)).toFixed(2);

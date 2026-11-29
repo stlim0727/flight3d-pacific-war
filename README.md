@@ -10,7 +10,7 @@ External distributed addon repository for [Flight3d](https://github.com/stlim072
 | `pacific/aircraft/f6f-hellcat` | `aircraft` | Grumman F6F Hellcat (USN) with 6× 12.7mm wing guns & animated control nodes |
 | `pacific/aircraft/a6m2-zero` | `aircraft` | Mitsubishi A6M2 Reisen Zero (IJN) with 2× 20mm wing cannons (converted to standard metallicRoughness PBR) |
 | `pacific/vessel/ijn-akagi-1942` | `vessel` | IJN Aircraft Carrier *Akagi* (1942) — 260.7m, `-Z` bow, waterline-aligned, 19.8 MB |
-| `pacific/vessel/usn-carrier` | `vessel` | USN Essex-class carrier (temporary SCB-125 placeholder pending a WWII straight-deck Yorktown/Essex GLB) |
+| `pacific/vessel/usn-carrier` | `vessel` | USS Aircraft Carrier *Enterprise* CV-6 (1942) — Yorktown-class straight-deck, 246.7m, `-Z` bow, waterline-aligned |
 | `pacific/scenario/midway-dogfight` | `scenario` | USN vs IJN carrier task forces + friendly F6F CAP & hostile A6M2 formations |
 
 ## Asset Normalization
@@ -25,4 +25,4 @@ All GLBs were normalized from source meshes using `scripts/normalize-glbs.mjs`:
 - **A6M2 Reisen**: KojfDiscord (Sketchfab, CC-BY-4.0)
 - **F6F Hellcat**: ThomasBeerens (Sketchfab, CC-BY-NC-4.0)
 - **IJN Akagi (1942)**: lxyun_2 (Sketchfab, CC-BY-NC-SA-4.0)
-- **USS Essex class (temp)**: tonkermansreal (Sketchfab, CC-BY-4.0)
+- **USS Enterprise CV-6 (1942)**: KojfDiscord (Sketchfab, CC-BY-4.0)

@@ -36,10 +36,10 @@
     {
       "id": "pacific/vessel/usn-carrier",
       "version": "1.0.0",
-      "title": "USN Essex-Class Carrier (Temp Placeholder)",
+      "title": "USS Enterprise CV-6 (1942)",
       "publisher": "pacific",
       "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/vessel/usn-carrier/addon.json",
-      "sha256": "9086318b2f6fd407ea3f583190ccba442e37bfd54ea62b5055cf263ed86cbff9"
+      "sha256": "d622179ffbf2f4013c6841f939894010fcfe511dc4cc8a479f3d7f9e2472e4a8"
     },
     {
       "id": "pacific/scenario/midway-dogfight",
