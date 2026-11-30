@@ -3,10 +3,10 @@
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
     "ref": "main",
-    "commit": "e859abe2ef9b700ca455a1c1746edd0ad27e655b",
-    "commitDate": "2026-11-30T14:52:57+09:00",
-    "revision": "e859abe",
-    "builtAt": "2026-11-30T06:08:23.751Z"
+    "commit": "077ca25a51bcbdf95097a9032abf8bdc8564d03c",
+    "commitDate": "2026-11-30T06:18:59Z",
+    "revision": "077ca25",
+    "builtAt": "2026-11-30T06:19:18.883Z"
   },
   "pack": {
     "id": "pacific-war-1942",
@@ -84,6 +84,14 @@
       "publisher": "pacific",
       "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/scenario/midway-dogfight/addon.json",
       "sha256": "4627bc0fe83991c8b742a6f8605a3090bf920f669786754bd74e16c1a93a3273"
+    },
+    {
+      "id": "pacific/scenario/cv6-carrier-landing",
+      "version": "1.0.0",
+      "title": "CV-6 Carrier Landing Demo",
+      "publisher": "pacific",
+      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/scenario/cv6-carrier-landing/addon.json",
+      "sha256": "777737f71dbf779b7d20d7d837de2213a04fbaad57d45faab062c99838ed327a"
     }
   ]
 }

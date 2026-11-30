@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "id": "pacific/scenario/cv6-carrier-landing",
+  "publisher": "pacific",
+  "version": "1.0.0",
+  "coreRange": {
+    "min": "1.0.0",
+    "maxExclusive": "2.0.0"
+  },
+  "dependencies": [
+    {
+      "id": "pacific/region/midway-sea",
+      "version": "1.0.0"
+    },
+    {
+      "id": "pacific/aircraft/f6f-hellcat",
+      "version": "1.0.0"
+    },
+    {
+      "id": "pacific/vessel/usn-carrier",
+      "version": "1.0.0"
+    }
+  ],
+  "license": "CC-BY-NC-SA-4.0",
+  "attribution": "Flight3d Pacific War Scenario Pack",
+  "scenario": {
+    "id": "cv6-carrier-landing",
+    "title": "CV-6 Carrier Landing Demo",
+    "briefing": "Fly an F6F Hellcat recovery on USS Enterprise CV-6. Hold the grove, call the ball, and trap in the arrestor zone. Trap judging is owned by the trusted carrier mission; this scenario only publishes the setup and completion event.",
+    "kind": "challenge",
+    "start": {
+      "frame": "wgs84",
+      "latitude": 28.19,
+      "longitude": -177.318,
+      "altitudeM": 92,
+      "headingDeg": 270,
+      "speedKnots": 135
+    },
+    "objectives": [
+      {
+        "id": "trap-on-cv6",
+        "type": "land-on-vessel",
+        "vesselId": "tf16-carrier-recovery"
+      }
+    ],
+    "events": [
+      {
+        "trigger": "on-time-elapsed",
+        "afterSec": 1,
+        "action": "set-briefing",
+        "text": "Hellcat leader, call the ball. Fly the centerline and hold the groove."
+      },
+      {
+        "trigger": "on-objective-complete",
+        "objectiveId": "trap-on-cv6",
+        "action": "complete-scenario"
+      }
+    ],
+    "vessels": [
+      {
+        "id": "tf16-carrier-recovery",
+        "vesselId": "usn-carrier",
+        "faction": "friendly",
+        "start": {
+          "latitude": 28.19,
+          "longitude": -177.33,
+          "headingDeg": 270,
+          "speedKnots": 22
+        }
+      }
+    ],
+    "requiredAddons": [
+      {
+        "id": "pacific/region/midway-sea",
+        "version": "1.0.0"
+      },
+      {
+        "id": "pacific/aircraft/f6f-hellcat",
+        "version": "1.0.0"
+      },
+      {
+        "id": "pacific/vessel/usn-carrier",
+        "version": "1.0.0"
+      }
+    ]
+  }
+}
