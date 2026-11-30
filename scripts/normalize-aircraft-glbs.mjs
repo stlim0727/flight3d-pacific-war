@@ -12,18 +12,20 @@ const TARGETS = [
     src: 'a6m2_reisen_war_thunder.glb',
     out: 'addons/pacific/aircraft/a6m2-zero/assets/a6m2-zero.glb',
     wingspanM: 12.0,
-    rawWingspan: 11.68,
+    // Source nose points +Z; yaw 180 degrees so the engine's forward axis is -Z.
+    rotation: [-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1],
     propNode: 'A6M2_Propeller',
-    propOffset: [0, 0, -3.6],
+    propOffset: [0, 0, -4.2],
   },
   {
     src: 'f6f.glb',
     out: 'addons/pacific/aircraft/f6f-hellcat/assets/f6f-hellcat.glb',
     wingspanM: 13.06,
-    rawWingspan: 9.7282,
+    // Source airframe faces -X; yaw +90 degrees about Y to face -Z.
+    rotation: [0, 0, -1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1],
     removePattern: /\.00\d_|GroundPlane|Object_88/i,
     propNode: 'F6F_Propellor_20',
-    propOffset: [0, 0, -4.0],
+    propOffset: [0, 0, -4.8],
   },
 ];
 
@@ -46,9 +48,9 @@ function matrixOf(node) {
   const wz = w * z2;
   const [sx, sy, sz] = scale;
   return [
-    (1 - (yy + zz)) * sx, (xy - wz) * sx, (xz + wy) * sx, 0,
-    (xy + wz) * sy, (1 - (xx + zz)) * sy, (yz - wx) * sy, 0,
-    (xz - wy) * sz, (yz + wx) * sz, (1 - (xx + yy)) * sz, 0,
+    (1 - (yy + zz)) * sx, (xy + wz) * sx, (xz - wy) * sx, 0,
+    (xy - wz) * sy, (1 - (xx + zz)) * sy, (yz + wx) * sy, 0,
+    (xz + wy) * sz, (yz - wx) * sz, (1 - (xx + yy)) * sz, 0,
     translation[0], translation[1], translation[2], 1,
   ];
 }
@@ -65,11 +67,13 @@ function multiply(out, a, b) {
   out.splice(0, 16, ...result);
 }
 
+const IDENTITY = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+
 function bakeWorldTransform(node, parentWorld) {
   const world = [...parentWorld];
   multiply(world, parentWorld, matrixOf(node));
   const mesh = node.getMesh();
-  if (mesh && world.some((value, index) => Math.abs(value - parentWorld[index]) > 1e-8)) {
+  if (mesh && world.some((value, index) => Math.abs(value - IDENTITY[index]) > 1e-8)) {
     for (const prim of mesh.listPrimitives()) transformPrimitive(prim, world);
   }
   node.setTranslation([0, 0, 0]);
@@ -79,16 +83,15 @@ function bakeWorldTransform(node, parentWorld) {
 }
 
 function removeMatching(root, pattern) {
-  const walk = node => {
-    for (const child of [...node.listChildren()]) {
-      if (pattern.test(child.getName() ?? '')) {
-        node.removeChild(child);
-      } else {
-        walk(child);
-      }
+  for (const node of [...root.listNodes()]) {
+
+    if (!pattern.test(node.getName() ?? '')) continue;
+    for (const child of [...node.listChildren()]) node.removeChild(child);
+    for (const parent of [...node.listParents()]) {
+      if (typeof parent.removeChild === 'function') parent.removeChild(node);
     }
-  };
-  for (const scene of root.listScenes()) walk(scene);
+    node.dispose();
+  }
 }
 
 function vertexBounds(doc) {
@@ -123,14 +126,18 @@ for (const job of TARGETS) {
   await doc.transform(metalRough(), dedup(), weld(), prune());
   const root = doc.getRoot();
   const scene = root.getDefaultScene() ?? root.listScenes()[0];
-  if (job.removePattern) removeMatching(root, job.removePattern);
-  for (const child of scene.listChildren()) bakeWorldTransform(child, [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+  if (job.removePattern) {
+    removeMatching(root, job.removePattern);
+    await doc.transform(prune());
+  }
+  for (const child of scene.listChildren()) bakeWorldTransform(child, job.rotation);
   for (const node of root.listNodes()) {
     if (node.getMesh()) node.setTranslation([0, 0, 0]);
   }
   const { minimum, maximum } = vertexBounds(doc);
   const center = minimum.map((value, index) => (value + maximum[index]) / 2);
-  const scale = job.wingspanM / job.rawWingspan;
+  const span = maximum[0] - minimum[0];
+  const scale = job.wingspanM / span;
   const wrapper = doc.createNode('NormalizedRoot');
   wrapper.setTranslation([0, 0, 0]);
   wrapper.setScale([scale, scale, scale]);
