@@ -216,6 +216,11 @@
         root.updateMatrixWorld(true);
         scene.add(root);
         scene.add(makeAxes(Math.max(size.x, size.y, size.z) * .12));
+        const noseMarker = new THREE.Mesh(new THREE.ConeGeometry(Math.max(size.x, size.y, size.z) * .035, Math.max(size.x, size.y, size.z) * .12, 12), new THREE.MeshBasicMaterial({ color: 0xffd166, depthTest: false }));
+        noseMarker.rotation.x = -Math.PI / 2;
+        noseMarker.position.set(0, 0, center.z - size.z / 2 - Math.max(size.x, size.y, size.z) * .08);
+        noseMarker.renderOrder = 10;
+        scene.add(noseMarker);
         viewer.radius = Math.max(size.x, size.y, size.z) * 1.65;
         badge.hidden = false;
         badge.textContent = `bbox ${size.x.toFixed(1)} × ${size.y.toFixed(1)} × ${size.z.toFixed(1)} m · center (${center.x.toFixed(2)}, ${center.y.toFixed(2)}, ${center.z.toFixed(2)})`;

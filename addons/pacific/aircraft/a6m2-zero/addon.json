@@ -40,7 +40,7 @@
       }
     },
     "model": {
-      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/feat/asset-preview-page/addons/pacific/aircraft/a6m2-zero/assets/a6m2-zero.glb",
+      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/aircraft/a6m2-zero/assets/a6m2-zero.glb",
       "sha256": "865d70e8ba9c2f4d0eda0b5eabf78335e93cf4a41e208cb4ee7d8cb9ccd70747"
     },
     "controlBindings": {
@@ -78,7 +78,7 @@
   },
   "assets": [
     {
-      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/feat/asset-preview-page/addons/pacific/aircraft/a6m2-zero/assets/a6m2-zero.glb",
+      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/aircraft/a6m2-zero/assets/a6m2-zero.glb",
       "sha256": "865d70e8ba9c2f4d0eda0b5eabf78335e93cf4a41e208cb4ee7d8cb9ccd70747"
     }
   ]

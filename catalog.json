@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
-    "ref": "feat/asset-preview-page",
-    "commit": "ddda8f5251f2352b412cd4a30a0f2f97cc543488",
-    "commitDate": "2026-11-30T09:42:05+09:00",
-    "revision": "ddda8f5",
-    "builtAt": "2026-11-30T02:51:23.905Z"
+    "ref": "main",
+    "commit": "8f6d54f539032748a91792636617551aa177a71f",
+    "commitDate": "2026-11-29T21:17:14+09:00",
+    "revision": "8f6d54f",
+    "builtAt": "2026-11-30T00:41:10.144Z"
   },
   "pack": {
     "id": "pacific-war-1942",
@@ -42,47 +42,47 @@
       "version": "1.0.0",
       "title": "Midway Atoll & Pacific Theatre (1942)",
       "publisher": "pacific",
-      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/feat/asset-preview-page/addons/pacific/region/midway-sea/addon.json",
-      "sha256": "b83f51c03b80180ab0714681404186458af67e330693e06644a6146e55194ae8"
+      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/region/midway-sea/addon.json",
+      "sha256": "9c7c0cf0797359eeb573e85eda8f6fc3468d9bc837aa131fa24ea86fcbad35eb"
     },
     {
       "id": "pacific/aircraft/f6f-hellcat",
       "version": "1.0.0",
       "title": "Grumman F6F Hellcat (USN)",
       "publisher": "pacific",
-      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/feat/asset-preview-page/addons/pacific/aircraft/f6f-hellcat/addon.json",
-      "sha256": "686531fa094cf58e01ed6c604942091cc379a64f6e88326a4a8d0465941658d1"
+      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/aircraft/f6f-hellcat/addon.json",
+      "sha256": "46b966b02e3ca57371d289257d4a8a4c7661b071b3b32c6158f03ee98676a509"
     },
     {
       "id": "pacific/aircraft/a6m2-zero",
       "version": "1.0.0",
       "title": "Mitsubishi A6M2 Reisen Zero (IJN)",
       "publisher": "pacific",
-      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/feat/asset-preview-page/addons/pacific/aircraft/a6m2-zero/addon.json",
-      "sha256": "2a66c47ba0727460c1eb6a7b93fb49592591df8b06bfb988b28a0d73f91151ce"
+      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/aircraft/a6m2-zero/addon.json",
+      "sha256": "399355b028f0b3d91a2e6d83628f1b2c138e77e0b8ae965f48f95bbc7ce1c231"
     },
     {
       "id": "pacific/vessel/ijn-akagi-1942",
       "version": "1.0.0",
       "title": "IJN Aircraft Carrier Akagi (1942)",
       "publisher": "pacific",
-      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/feat/asset-preview-page/addons/pacific/vessel/ijn-akagi-1942/addon.json",
-      "sha256": "a03aede9b7322b3745aa2da9947f0ab3a29375fc0c3ab579f43b18c4d8d3d82d"
+      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/vessel/ijn-akagi-1942/addon.json",
+      "sha256": "d1edc26e97b0fcad5a42085f7e51036a12eaadcfff3ccc7fa511c64db81635a8"
     },
     {
       "id": "pacific/vessel/usn-carrier",
       "version": "1.0.0",
       "title": "USS Enterprise CV-6 (1942)",
       "publisher": "pacific",
-      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/feat/asset-preview-page/addons/pacific/vessel/usn-carrier/addon.json",
-      "sha256": "282420671e44b7dfa1caea3c69950d0a1260125653391d53c00115d85838a057"
+      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/vessel/usn-carrier/addon.json",
+      "sha256": "d622179ffbf2f4013c6841f939894010fcfe511dc4cc8a479f3d7f9e2472e4a8"
     },
     {
       "id": "pacific/scenario/midway-dogfight",
       "version": "1.0.0",
       "title": "Midway Carrier Clash (USN vs IJN)",
       "publisher": "pacific",
-      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/feat/asset-preview-page/addons/pacific/scenario/midway-dogfight/addon.json",
+      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/scenario/midway-dogfight/addon.json",
       "sha256": "4627bc0fe83991c8b742a6f8605a3090bf920f669786754bd74e16c1a93a3273"
     }
   ]
