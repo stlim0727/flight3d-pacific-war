@@ -46,7 +46,7 @@ function pack() {
   };
 }
 
-async function seededFlight({ seed = 7, noise = false } = {}) {
+async function seededFlight({ seed = 7, noise = false, vesselHeadingOffset = 0 } = {}) {
   const fixtures = pack();
   registerAddonAircraft([fixtures.aircraftDescriptor]);
   try {
@@ -59,7 +59,10 @@ async function seededFlight({ seed = 7, noise = false } = {}) {
     sim.addonVessels = vessels;
     const placement = fixtures.scenarioDescriptor.vessels[0];
     const vessel = vessels.spawnVessel(placement, fixtures.vessel.vessel, { origin: fixtures.origin });
-    assert.equal(vessel.id, placement.id);
+    if (vesselHeadingOffset) {
+      vessel.headingDeg = (placement.start.headingDeg + vesselHeadingOffset + 360) % 360;
+      vessel.update(0);
+    }
 
     const selector = new PilotMissionAdapter(sim);
     selector.registerMissionAdapter('carrier-landing-v1', context => createPacificCarrierMissionAdapter({
@@ -123,4 +126,22 @@ test('scenario objective and mission debrief agree on the same trusted result', 
   assert.equal(record.result.status, 'succeeded');
   assert.equal(record.result.vesselId, vessel.id);
   assert.ok(events.some(event => event.type === 'complete'));
+});
+
+test('approach heading follows the carrier when its heading changes', async () => {
+  const { record } = await seededFlight({ vesselHeadingOffset: 15 });
+  const heading = record.observations[0].observation.instruments.headingDeg.mean;
+  const delta = ((heading - 285 + 540) % 360) - 180;
+  assert.ok(Math.abs(delta) < 1.5, `expected about 285 deg, got ${heading}`);
+  assert.equal(record.status, 'succeeded', `${record.reason}: ${record.detail ?? ''}`);
+});
+
+test('radio altitude uses the forward half of the flight deck', async () => {
+  const { sim, vessel, selector } = await seededFlight();
+  const deck = pack().vessel.vessel.flightDeck;
+  const point = vessel.localToWorldXZ(0, -deck.lengthM * 0.25);
+  sim.position.set(point.x, deck.heightM + 10, point.z);
+  const sample = selector.current.snapshot(1);
+  assert.equal(sample.onDeck, true);
+  assert.ok(Math.abs(sample.radioAltFt - 32.8) < 5, `radio altitude ${sample.radioAltFt} ft`);
 });

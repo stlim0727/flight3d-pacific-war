@@ -22,8 +22,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Checkout Flight3d core with the adapter hook
+        uses: actions/checkout@v4
+        with:
+          repository: stlim0727/flight3d
+          ref: ${{ vars.FLIGHT3D_CORE_REF || 'main' }}
+          path: flight3d
+          fetch-depth: 1
       - run: npm ci
-      - run: npm test
+      - run: npm ci
+        working-directory: flight3d
+      - run: FLIGHT3D_CORE_DIR=flight3d npm test
 
   build:
     if: github.event_name != 'pull_request'

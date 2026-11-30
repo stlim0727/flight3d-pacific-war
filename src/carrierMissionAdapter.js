@@ -98,7 +98,8 @@ export function createPacificCarrierMissionAdapter({ sim, options, core }) {
       x: instance.position.x + localX * Math.cos(currentHeading) - localZ * Math.sin(currentHeading),
       z: instance.position.z + localX * Math.sin(currentHeading) + localZ * Math.cos(currentHeading),
       y: finite(scenario.start.altitudeM, 100),
-      headingDeg: finite(scenario.start.headingDeg, instance.headingDeg),
+      headingDeg: wrapDeg(finite(scenario.start.headingDeg, instance.headingDeg)
+        + finite(instance.headingDeg, placement.start.headingDeg) - finite(placement.start.headingDeg, instance.headingDeg)),
       localX, localZ,
     };
   }
@@ -137,7 +138,7 @@ export function createPacificCarrierMissionAdapter({ sim, options, core }) {
     const terrainHeight = finite(sim.currentTerrain?.getHeight?.(position.x, position.z), 0);
     const deckHeight = instance.position.y + deck.heightM;
     const nearDeck = Math.abs(relative.lx) <= deck.widthM * 0.5 + 15
-      && relative.lz >= -20 && relative.lz <= deck.lengthM + 80;
+      && relative.lz >= -deck.lengthM * 0.5 - 20 && relative.lz <= deck.lengthM * 0.5 + 80;
     const surfaceHeight = nearDeck ? Math.max(deckHeight, terrainHeight) : terrainHeight;
 
     const gearContacts = (sim.gear.contacts ?? []).map(contact => {
