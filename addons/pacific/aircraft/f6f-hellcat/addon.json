@@ -63,7 +63,7 @@
     },
     "model": {
       "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/aircraft/f6f-hellcat/assets/f6f-hellcat.glb",
-      "sha256": "6a9a1c401d6ca279380c4b1fd9661f64dde8986cce00f06bc1abebe5a877a109"
+      "sha256": "7ed99cc11ee79b75cb1693f62b6a3348a857bf5de7fc19d375cbba89785ae751"
     },
     "controlBindings": {
       "azimuth": "F6F_Propellor_20",
@@ -77,7 +77,7 @@
       "controls": {
         "azimuth": {
           "node": "F6F_Propellor_20",
-          "axis": "z",
+          "axis": "x",
           "input": "rpm",
           "continuous": true,
           "rpmRange": [
@@ -143,7 +143,7 @@
   "assets": [
     {
       "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/aircraft/f6f-hellcat/assets/f6f-hellcat.glb",
-      "sha256": "6a9a1c401d6ca279380c4b1fd9661f64dde8986cce00f06bc1abebe5a877a109"
+      "sha256": "7ed99cc11ee79b75cb1693f62b6a3348a857bf5de7fc19d375cbba89785ae751"
     }
   ]
 }
