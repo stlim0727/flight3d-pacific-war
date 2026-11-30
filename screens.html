@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pacific War 1942 — Aircraft Model Preview</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --bg: #08111c;
+      --surface: #101e30;
+      --card: #16273d;
+      --line: #29405c;
+      --text: #edf4fc;
+      --muted: #92a8c2;
+      --accent: #5fd0ff;
+      --accent-dim: rgba(95, 208, 255, .16);
+      --danger: #ff9c8f;
+      color-scheme: dark;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); }
+    a { color: var(--accent); }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(8, 17, 28, .94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 16px 28px; }
+    .top { max-width: 1500px; margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap; }
+    h1 { margin: 0 0 6px; font-size: 1.35rem; }
+    .subtitle { color: var(--muted); font-size: .88rem; max-width: 780px; line-height: 1.5; }
+    .links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .link, button { border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); padding: 8px 12px; font: inherit; font-size: .82rem; text-decoration: none; cursor: pointer; }
+    .link:hover, button:hover { border-color: var(--accent); color: var(--accent); }
+    main { max-width: 1500px; margin: 0 auto; padding: 24px 28px 48px; }
+    .notice { border: 1px solid rgba(95, 208, 255, .35); background: var(--accent-dim); padding: 12px 16px; border-radius: 10px; line-height: 1.55; font-size: .86rem; margin-bottom: 20px; }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    button.active { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+    .card h2 { font-size: 1rem; margin: 0; }
+    .card-meta { color: var(--muted); font-size: .76rem; font-family: ui-monospace, monospace; }
+    .card-head { padding: 14px 16px; display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; border-bottom: 1px solid var(--line); }
+    .viewport { position: relative; aspect-ratio: 16 / 10; background: radial-gradient(circle at 50% 35%, #1b314a, #07111d 70%); }
+    .viewport canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+    .status { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: .85rem; background: rgba(7, 17, 29, .75); }
+    .status.error { color: var(--danger); }
+    .badge { position: absolute; left: 12px; bottom: 12px; background: rgba(7, 17, 29, .78); border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; font-size: .72rem; color: var(--muted); }
+    .info { padding: 14px 16px; font-size: .8rem; color: var(--muted); line-height: 1.55; }
+    .axis-key { display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+    .axis { display: inline-flex; align-items: center; gap: 5px; }
+    .swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+    .footer { color: var(--muted); font-size: .78rem; padding: 0 28px 32px; text-align: center; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } header, main { padding-left: 16px; padding-right: 16px; } }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="top">
+      <div>
+        <h1>Pacific War 1942 — Aircraft model preview</h1>
+        <div class="subtitle">Renders the published GLBs directly from the addon pack. Compare perspective, top-down, and front views to check that each model is centered and its nose points along scene <code>-Z</code> (down in top view).</div>
+      </div>
+      <nav class="links">
+        <a class="link" href="https://github.com/stlim0727/flight3d-pacific-war" target="_blank" rel="noopener">Repository</a>
+        <a class="link" href="catalog.json" target="_blank" rel="noopener">Catalog</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="notice">These previews use the same browser-facing GLB URLs that Flight3d downloads. The engine convention is <strong>+Y up</strong> and <strong>-Z forward</strong>; red/green/blue axis guides mark +X/+Y/+Z.</div>
+    <div class="toolbar" id="toolbar" aria-label="Camera view controls"></div>
+    <div class="grid" id="grid"></div>
+  </main>
+  <div class="footer">Pacific War 1942 addon pack · live three.js GLB verification</div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const BASE = new URL('addons/pacific/aircraft/', window.location.href).href.replace(/\/$/, '');
+    const MODELS = [
+      {
+        id: 'f6f-hellcat',
+        title: 'Grumman F6F Hellcat',
+        meta: 'USN · 13.06 m span',
+        url: `${BASE}/f6f-hellcat/assets/f6f-hellcat.glb`,
+        note: 'Single airframe; duplicate mirrored mesh and ground plane removed. Propeller node retained.',
+      },
+      {
+        id: 'a6m2-zero',
+        title: 'Mitsubishi A6M2 Zero',
+        meta: 'IJN · 12.0 m span',
+        url: `${BASE}/a6m2-zero/assets/a6m2-zero.glb`,
+        note: 'Single centered airframe with a dedicated propeller node for animation.',
+      },
+    ];
+    const VIEWS = {
+      perspective: { label: 'Perspective', position: [1, .55, 1.25], up: [0, 1, 0] },
+      top: { label: 'Top (-Z down)', position: [0, 1, 0], up: [0, 0, 1] },
+      front: { label: 'Front', position: [0, .12, -1.4], up: [0, 1, 0] },
+      side: { label: 'Side', position: [1.5, .12, 0], up: [0, 1, 0] },
+    };
+    let activeView = 'perspective';
+
+    const grid = document.getElementById('grid');
+    const toolbar = document.getElementById('toolbar');
+    const viewers = [];
+
+    for (const [key, view] of Object.entries(VIEWS)) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = view.label;
+      button.dataset.view = key;
+      button.classList.toggle('active', key === activeView);
+      button.addEventListener('click', () => {
+        activeView = key;
+        for (const item of toolbar.querySelectorAll('button')) item.classList.toggle('active', item.dataset.view === key);
+        for (const viewer of viewers) viewer.applyView(key);
+      });
+      toolbar.appendChild(button);
+    }
+
+    function makeAxes(size) {
+      const group = new THREE.Group();
+      const axes = [
+        { dir: new THREE.Vector3(1, 0, 0), color: 0xff4d4d },
+        { dir: new THREE.Vector3(0, 1, 0), color: 0x4dff88 },
+        { dir: new THREE.Vector3(0, 0, 1), color: 0x4d9cff },
+      ];
+      for (const { dir, color } of axes) {
+        const arrow = new THREE.ArrowHelper(dir, new THREE.Vector3(), size, color, size * .14, size * .07);
+        group.add(arrow);
+      }
+      return group;
+    }
+
+    for (const model of MODELS) {
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="card-head"><h2>${model.title}</h2><span class="card-meta">${model.meta}</span></div>
+        <div class="viewport">
+          <canvas></canvas>
+          <div class="status">Loading ${model.id}.glb…</div>
+          <div class="badge" hidden></div>
+        </div>
+        <div class="info">${model.note}
+          <div class="axis-key">
+            <span class="axis"><i class="swatch" style="background:#ff4d4d"></i>+X</span>
+            <span class="axis"><i class="swatch" style="background:#4dff88"></i>+Y</span>
+            <span class="axis"><i class="swatch" style="background:#4d9cff"></i>+Z (tailward)</span>
+          </div>
+        </div>`;
+      grid.appendChild(card);
+      const canvas = card.querySelector('canvas');
+      const status = card.querySelector('.status');
+      const badge = card.querySelector('.badge');
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.1;
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x0b1726);
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+      const hemi = new THREE.HemisphereLight(0xcfe8ff, 0x25364a, 2.2);
+      scene.add(hemi);
+      const key = new THREE.DirectionalLight(0xffffff, 2.2);
+      key.position.set(6, 9, 4);
+      scene.add(key);
+      const camera = new THREE.PerspectiveCamera(38, 1, .01, 2000);
+      const controls = new OrbitControls(camera, canvas);
+      controls.enableDamping = true;
+      controls.dampingFactor = .08;
+      controls.autoRotate = false;
+      const viewer = {
+        applyView(viewKey) {
+          const preset = VIEWS[viewKey];
+          const radius = viewer.radius ?? 20;
+          camera.position.copy(new THREE.Vector3(...preset.position).normalize().multiplyScalar(radius));
+          camera.up.set(...preset.up);
+          controls.target.set(0, 0, 0);
+          camera.lookAt(controls.target);
+          controls.update();
+          renderer.render(scene, camera);
+        },
+        radius: 20,
+      };
+      viewers.push(viewer);
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        renderer.setSize(rect.width, rect.height, false);
+        camera.aspect = rect.width / rect.height;
+        camera.updateProjectionMatrix();
+        viewer.applyView(activeView);
+      }
+      new ResizeObserver(resize).observe(canvas);
+
+      new GLTFLoader().load(model.url, gltf => {
+        const root = gltf.scene;
+        const box = new THREE.Box3().setFromObject(root);
+        const size = box.getSize(new THREE.Vector3());
+        const center = box.getCenter(new THREE.Vector3());
+        root.position.sub(center);
+        root.updateMatrixWorld(true);
+        scene.add(root);
+        scene.add(makeAxes(Math.max(size.x, size.y, size.z) * .12));
+        viewer.radius = Math.max(size.x, size.y, size.z) * 1.65;
+        badge.hidden = false;
+        badge.textContent = `bbox ${size.x.toFixed(1)} × ${size.y.toFixed(1)} × ${size.z.toFixed(1)} m · center (${center.x.toFixed(2)}, ${center.y.toFixed(2)}, ${center.z.toFixed(2)})`;
+        status.remove();
+        resize();
+        const animate = () => {
+          controls.update();
+          renderer.render(scene, camera);
+          requestAnimationFrame(animate);
+        };
+        animate();
+      }, undefined, error => {
+        status.classList.add('error');
+        status.textContent = `Failed to load ${model.id}.glb: ${error?.message ?? error}`;
+      });
+    }
+  </script>
+</body>
+</html>
