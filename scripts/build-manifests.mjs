@@ -110,6 +110,15 @@ const manifests = [
           lengthM: 10.24,
           propulsion: { numEngines: 1, maxStaticThrustPerEngineN: 34000, fuelCapacityKg: 680 },
           propulsionNote: 'F6F-3 R-2800-10 calibration: published 330 kt at critical altitude; thrust/drag are simulator tuning values fitted to measured envelope.',
+          cockpit: {
+            hasPhotoCockpit: false,
+            captainEyePos: { x: 0, y: 1.6, z: -1.2 },
+            defaultLookPitchRad: 0,
+            defaultFov: 68,
+            exteriorFov: 55,
+            chaseDistance: 16,
+            chaseHeight: 4,
+          },
           specs: {
             id: 'f6f-hellcat',
             name: 'Grumman F6F Hellcat',
@@ -125,6 +134,12 @@ const manifests = [
           rudder: 'F6F_Rudder_13',
           flaps: 'F6F_Flap_L_1',
           gear: 'F6F_Gear_L_1_7',
+        },
+        animation: {
+          schema: 'transform-v1',
+          controls: {
+            azimuth: { node: 'F6F_Propellor_20', axis: 'z', input: 'rpm', continuous: true, rpmRange: [25, 100] },
+          },
         },
         weapons: {
           missiles: false,
