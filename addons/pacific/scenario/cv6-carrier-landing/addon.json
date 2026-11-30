@@ -37,7 +37,9 @@
         "centerlineGain": 0.12,
         "centerRateGain": 0.9,
         "headingGain": 0.08,
-        "rolloutBrake": 0.8
+        "rolloutBrake": 0.8,
+        "throttleBase": 0.28,
+        "rampSinkFpm": -300
       },
       "recommendedSpeeds": {
         "approachKnots": 135
@@ -48,7 +50,7 @@
       "frame": "wgs84",
       "latitude": 28.19,
       "longitude": -177.318,
-      "altitudeM": 92,
+      "altitudeM": 79.3,
       "headingDeg": 270,
       "speedKnots": 135
     },

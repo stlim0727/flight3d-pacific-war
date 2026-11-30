@@ -1,10 +1,11 @@
 {
   "name": "flight3d-pacific-war",
+  "type": "module",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test tests/*.test.js tests/*.test.mjs"
   },
   "keywords": [],
   "author": "",

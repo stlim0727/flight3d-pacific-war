@@ -12,6 +12,27 @@ External distributed addon repository for [Flight3d](https://github.com/stlim072
 | `pacific/vessel/ijn-akagi-1942` | `vessel` | IJN Aircraft Carrier *Akagi* (1942) — 260.7m, `-Z` bow, waterline-aligned, 19.8 MB |
 | `pacific/vessel/usn-carrier` | `vessel` | USS Aircraft Carrier *Enterprise* CV-6 (1942) — Yorktown-class straight-deck, 246.7m, `-Z` bow, waterline-aligned |
 | `pacific/scenario/midway-dogfight` | `scenario` | USN vs IJN carrier task forces + friendly F6F CAP & hostile A6M2 formations |
+| `pacific/scenario/cv6-carrier-landing` | `scenario` | F6F CV-6 recovery groove with an addon mission adapter and trusted trap judge |
+
+
+## Carrier mission adapter
+
+`src/carrierMissionAdapter.js` is the addon-side bridge for `carrier-landing-v1`.
+It reads the F6F descriptor, CV-6 deck descriptor, and the scenario `pilotProfile`
+rather than hard-coding aircraft or vessel data in Flight3d core. Flight3d keeps
+the mission runner, trusted trap judge, carrier pilot skills, perception, and
+briefing protocol; this adapter only prepares the carrier-relative approach and
+shapes observations from trusted snapshots.
+
+Run the seeded integration test from a sibling Flight3d checkout:
+
+```sh
+FLIGHT3D_CORE_DIR=../flight3d npm test
+```
+
+The test proves the F6F starts on a carrier-relative groove, the pilot drives it
+with protocol-valid controls, the trusted judge reports a trap, and the scenario
+objective and mission debrief agree on that result.
 
 ## Asset Normalization
 

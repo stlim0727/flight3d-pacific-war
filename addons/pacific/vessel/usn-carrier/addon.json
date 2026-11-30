@@ -29,7 +29,7 @@
       "arrestorZone": {
         "minZ": 45,
         "maxZ": 105,
-        "decelMps2": 22
+        "decelMps2": 35
       },
       "launchSlots": [
         {

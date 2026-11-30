@@ -1,0 +1,406 @@
+/** Pacific War carrier adapter for Flight3d's MissionRunner.
+ *
+ * Pure data in, trusted physics out: this module never imports Flight3d, never
+ * mutates the addon manifests, and receives the judge/geospatial/physics APIs
+ * through the explicit core hook. It owns only the addon-specific setup and
+ * observation shaping; MissionRunner still owns scheduling and the judge still
+ * owns the trap result.
+ */
+const RAD = Math.PI / 180;
+const KNOTS_TO_MPS = 0.514444;
+const AXES = ['elevator', 'aileron', 'rudder', 'throttle', 'brakes'];
+export const CARRIER_MISSION_ID = 'carrier-landing-v1';
+
+const finite = (value, fallback) => Number.isFinite(value) ? value : fallback;
+const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+const wrapDeg = value => ((value + 540) % 360) - 180;
+const invalid = message => { throw new Error(`invalid-scenario: ${message}`); };
+
+/** Create one adapter instance. The returned object implements the core mission
+ * adapter contract; `createEvaluator` is consumed by MissionRunner.
+ */
+export function createPacificCarrierMissionAdapter({ sim, options, core }) {
+  if (!sim || !options || !core?.carrierTrap || !core?.geospatial?.wgs84ToLocal
+    || !core?.physics?.solveTrim || !core?.physics?.setAttitude
+    || typeof core?.installVesselDeckSurface !== 'function') {
+    invalid('core mission adapter API');
+  }
+  if (options.missionId !== CARRIER_MISSION_ID) invalid('mission id');
+
+  const scenario = options.scenarioDescriptor;
+  const aircraftDescriptor = options.aircraftDescriptor;
+  const vesselDescriptor = options.vesselDescriptor;
+  const origin = options.origin;
+  const signal = options.signal;
+  const seed = Number.isSafeInteger(options.seed) ? options.seed : 1;
+  const sensorSeed = Number.isSafeInteger(options.sensorSeed) ? options.sensorSeed : seed;
+  const noise = options.noise ?? options.environmentProfile !== 'calm-debug-v1';
+  if (!scenario?.start || !aircraftDescriptor?.id || !vesselDescriptor?.flightDeck
+    || !Number.isFinite(origin?.latitude) || !Number.isFinite(origin?.longitude)) {
+    invalid('addon descriptors or origin');
+  }
+  const profile = scenario.pilotProfile;
+  if (!profile || profile.missionId !== CARRIER_MISSION_ID) invalid('carrier pilot profile');
+  const objective = (scenario.objectives ?? []).find(item => item?.type === 'land-on-vessel');
+  const placement = (scenario.vessels ?? []).find(item => item?.id === objective?.vesselId);
+  const deck = vesselDescriptor.flightDeck;
+  const arrestor = deck.arrestorZone;
+  if (!objective || !placement || !Number.isFinite(deck.heightM) || !Number.isFinite(deck.lengthM)
+    || !Number.isFinite(deck.widthM) || !Number.isFinite(arrestor?.minZ)
+    || !Number.isFinite(arrestor?.maxZ) || arrestor.minZ >= arrestor.maxZ) {
+    invalid('land-on-vessel deck placement');
+  }
+
+  const tuning = profile.carrierPilot ?? {};
+  const config = {
+    approachKnots: finite(profile.recommendedSpeeds?.approachKnots, 135),
+    rampRangeM: finite(tuning.rampRangeM, 120),
+    glideslopeDeg: finite(tuning.glideslopeDeg, 3.5),
+    maxBankDeg: finite(tuning.maxBankDeg, 7),
+    centerlineGain: finite(tuning.centerlineGain, 0.12),
+    centerRateGain: finite(tuning.centerRateGain, 0.9),
+    headingGain: finite(tuning.headingGain, 0.08),
+    rolloutBrake: finite(tuning.rolloutBrake, 0.8),
+  };
+  const limits = core.carrierTrap.effectiveLimits(objective.carrierTrap ?? {});
+  const checkAbort = () => { if (signal?.aborted) throw new Error('pilot-preparation-aborted'); };
+
+  let vessel = null;
+  let manifest = null;
+  let initialControls = null;
+  let command = null;
+  let acquired = false;
+  let human = false;
+  let savedFlags = null;
+  let deckProvider = null;
+  let touchdownLocalZ = null;
+  let vesselTime = 0;
+
+  function requireVessel() {
+    vessel = sim.addonVessels?.vessels?.find(item => item.id === objective.vesselId) ?? null;
+    if (!vessel) invalid(`vessel ${objective.vesselId} is not spawned`);
+    return vessel;
+  }
+
+  /** Preserve the authored carrier-relative start while allowing the vessel to move. */
+  function approachStart(instance) {
+    const [startX, startZ] = core.geospatial.wgs84ToLocal(
+      scenario.start.latitude, scenario.start.longitude, origin);
+    const [placeX, placeZ] = core.geospatial.wgs84ToLocal(
+      placement.start.latitude, placement.start.longitude, origin);
+    const dx = startX - placeX;
+    const dz = startZ - placeZ;
+    const authoredHeading = finite(placement.start.headingDeg, instance.headingDeg) * RAD;
+    const currentHeading = finite(instance.headingDeg, placement.start.headingDeg) * RAD;
+    const localX = dx * Math.cos(authoredHeading) + dz * Math.sin(authoredHeading);
+    const localZ = -(dx * Math.sin(authoredHeading) - dz * Math.cos(authoredHeading));
+    return {
+      x: instance.position.x + localX * Math.cos(currentHeading) - localZ * Math.sin(currentHeading),
+      z: instance.position.z + localX * Math.sin(currentHeading) + localZ * Math.cos(currentHeading),
+      y: finite(scenario.start.altitudeM, 100),
+      headingDeg: wrapDeg(finite(scenario.start.headingDeg, instance.headingDeg)
+        + finite(instance.headingDeg, placement.start.headingDeg) - finite(placement.start.headingDeg, instance.headingDeg)),
+      localX, localZ,
+    };
+  }
+
+  function syncPose() {
+    sim.aircraft.group.position.copy(sim.position);
+    sim.aircraft.group.quaternion.copy(sim.quaternion);
+    sim.aircraft.group.updateMatrixWorld(true);
+    sim.renderPose.reset(sim.position, sim.quaternion);
+    sim.physicsAccumulator = 0;
+  }
+
+  function damageFlag() {
+    return Boolean((sim.gear?.structuralDamage ?? 0) > 0
+      || Object.values(sim.gear?.bodyDamage ?? {}).some(value => Number(value) > 0));
+  }
+
+  function bodyContactFlag() {
+    return Boolean((sim.telemetry?.bodyContacts?.length ?? 0) > 0
+      || (sim.missionPhysicsFrame?.gearResult?.bodyContacts?.length ?? 0) > 0);
+  }
+
+  function snapshot(tick) {
+    if (!Number.isSafeInteger(tick) || tick < 0 || !manifest) throw new Error('invalid-snapshot-tick');
+    const { Atmosphere, attitudeFromQuaternion } = core.physics;
+    const position = sim.position;
+    const velocity = sim.linearVelocity;
+    const instance = requireVessel();
+    const deckSample = sim.addonVessels.deckSurfaceAt(position.x, position.z);
+    const relative = instance.worldToLocalXZ(position.x, position.z);
+    const attitude = attitudeFromQuaternion(sim.quaternion);
+    const deckVelocity = deckSample?.deckVelocity ?? instance.velocity ?? { x: 0, y: 0, z: 0 };
+    const wind = sim.aero.windWorld ?? { x: 0, y: 0, z: 0 };
+    const tas = Math.hypot(velocity.x - wind.x, velocity.y - wind.y, velocity.z - wind.z);
+    const density = Atmosphere.getConditions(position.y).densityRatio;
+    const terrainHeight = finite(sim.currentTerrain?.getHeight?.(position.x, position.z), 0);
+    const deckHeight = instance.position.y + deck.heightM;
+    const nearDeck = Math.abs(relative.lx) <= deck.widthM * 0.5 + 15
+      && relative.lz >= -deck.lengthM * 0.5 - 20 && relative.lz <= deck.lengthM * 0.5 + 80;
+    const surfaceHeight = nearDeck ? Math.max(deckHeight, terrainHeight) : terrainHeight;
+
+    const gearContacts = (sim.gear.contacts ?? []).map(contact => {
+      const point = tick === 0 || !contact.worldPos ? position : contact.worldPos;
+      const local = instance.worldToLocalXZ(point.x, point.z);
+      return { id: contact.id, grounded: Boolean(contact.isGrounded), localX: local.lx, localZ: local.lz,
+        sinkRateMs: tick === 0 ? 0 : finite(contact.sinkRateMs, 0) };
+    });
+    const grounded = gearContacts.some(contact => contact.grounded);
+    if (grounded && touchdownLocalZ === null && deckSample?.inArrestorZone) {
+      touchdownLocalZ = relative.lz;
+    }
+    const distanceToAim = relative.lz - (arrestor.minZ + arrestor.maxZ) * 0.5;
+    let glideSlopeErrorDeg = null;
+    if (distanceToAim > 5) {
+      const targetY = deckHeight + distanceToAim * Math.tan(config.glideslopeDeg * RAD);
+      glideSlopeErrorDeg = clamp(Math.atan2(position.y - targetY, distanceToAim) / RAD, -8, 8);
+    }
+    const deckVx = finite(deckVelocity.x, 0);
+    const deckVy = finite(deckVelocity.y, 0);
+    const deckVz = finite(deckVelocity.z, 0);
+
+    return {
+      tick,
+      iasKnots: Atmosphere.msToKnots(Atmosphere.tasToIas(tas, density)),
+      tasKnots: Atmosphere.msToKnots(tas),
+      groundSpeedKnots: Atmosphere.msToKnots(Math.hypot(velocity.x, velocity.z)),
+      pitchDeg: attitude.pitchDeg, rollDeg: attitude.rollDeg, headingDeg: attitude.headingDeg,
+      pitchRateDegS: finite(sim.telemetry?.pitchRateDegS, 0),
+      rollRateDegS: finite(sim.telemetry?.rollRateDegS, 0),
+      yawRateDegS: finite(sim.telemetry?.yawRateDegS, 0),
+      altitudeFt: Atmosphere.metersToFeet(position.y),
+      radioAltFt: Atmosphere.metersToFeet(Math.max(0, position.y - surfaceHeight)),
+      vsiFpm: Atmosphere.metersToFeet(velocity.y) * 60,
+      gForce: finite(sim.telemetry?.gForce, 1),
+      centerlineOffsetM: relative.lx,
+      headingErrorDeg: wrapDeg(attitude.headingDeg - instance.headingDeg),
+      rangeToRampM: Math.max(0, relative.lz - deck.lengthM * 0.5),
+      arrestorZoneRemainingM: Math.max(0, relative.lz - arrestor.maxZ),
+      glideSlopeErrorDeg,
+      weightOnWheels: grounded,
+      elevator: sim.controls.elevator, aileron: sim.controls.aileron, rudder: sim.controls.rudder,
+      throttle: sim.controls.throttle, brakes: sim.controls.brakes,
+      crashed: Boolean(sim.isCrashed), damaged: damageFlag(), bodyContact: bodyContactFlag(),
+      vesselId: deckSample?.vesselId ?? null,
+      onDeck: Boolean(deckSample),
+      inArrestorZone: Boolean(deckSample?.inArrestorZone),
+      localX: relative.lx, localZ: relative.lz,
+      deckHeadingDeg: finite(instance.headingDeg, NaN),
+      deckRelativeSpeedMps: Math.hypot(velocity.x - deckVx, velocity.z - deckVz),
+      sinkRateMps: Math.max(0, -(velocity.y - deckVy)),
+      grounded,
+      forwardProgressM: touchdownLocalZ === null ? 0 : Math.max(0, touchdownLocalZ - relative.lz),
+      gearContacts,
+    };
+  }
+
+  async function prepare() {
+    checkAbort();
+    const instance = requireVessel();
+    if (sim.physicsDt !== 1 / 120) invalid('physics must be 120 Hz');
+    sim.setAircraft?.(aircraftDescriptor.id, true);
+    if (sim.currentAircraftId !== aircraftDescriptor.id) invalid('addon aircraft is not registered');
+    const start = approachStart(instance);
+    const relative = instance.worldToLocalXZ(start.x, start.z);
+    if (Math.abs(relative.lx) > deck.widthM * 0.5 || relative.lz < deck.lengthM * 0.5 + 5) {
+      invalid('approach start is not astern on centerline');
+    }
+    sim.demoDirector?.stop();
+    sim.devRunner?.stop({ pilotPreparation: true });
+    sim.shadowDemo?.stop();
+    sim.replayDirector?.stop();
+    sim.bridgeFlight?.stop();
+    sim.autopilot.disengage();
+    sim.controls.clearVirtualInputs();
+    sim.controls.releaseAllKeys();
+    sim.controls.setTouchStick?.(0, 0);
+    sim.controls.setTouchRudder?.(0);
+    sim.controls.setTouchBrakes?.(0);
+    sim.controls.mouseControl = false;
+    sim.controls.setParkingBrake(false);
+    sim.controls.brakes = 0;
+    sim.controls.elevator = sim.controls.aileron = sim.controls.rudder = 0;
+    sim.gear.setGearTarget(true);
+    sim.gear.gearState = 1;
+    sim.gear.resetContacts?.();
+    sim.aero.setFlapPosition?.(0);
+    sim.aero.spoilers = 0;
+    sim.engines.setReverser(false, false);
+    sim.windField = null;
+    sim.windTimeSeconds = 0;
+    sim.aero.windWorld.set(0, 0, 0);
+    sim.missionPhysicsFrame = null;
+    checkAbort();
+
+    const solution = core.physics.solveTrim(sim.aero, sim.engines, {
+      iasKnots: config.approachKnots, altitudeMeters: start.y,
+      flightPathAngleDeg: -config.glideslopeDeg, flapsIndex: sim.aero.flapsIndex,
+      gearState: 1, spoilers: 0,
+    });
+    if (!solution.feasible || !solution.handsOffFeasible) invalid('approach trim');
+    const heading = start.headingDeg * RAD;
+    const gamma = -config.glideslopeDeg * RAD;
+    const horizontalSpeed = solution.tas * Math.cos(gamma);
+    sim.position.set(start.x, start.y, start.z);
+    sim.angularVelocity.set(0, 0, 0);
+    sim.linearVelocity.set(Math.sin(heading) * horizontalSpeed, solution.tas * Math.sin(gamma),
+      -Math.cos(heading) * horizontalSpeed);
+    core.physics.setAttitude(sim.quaternion, {
+      headingDeg: start.headingDeg,
+      pitchDeg: solution.alphaDeg - config.glideslopeDeg,
+    });
+    sim.controls.pitchTrim = sim.aero.pitchTrim = solution.handsOffTrimDeg;
+    sim.controls.throttle = solution.throttle;
+    sim.engines.setThrottle(solution.throttle);
+    sim.engines.settleSpool();
+    if (sim.aero) { sim.aero.separation = 0; sim.aero.stallSeverity = 0; }
+    sim.physicsAccumulator = 0;
+    sim.flightWarnings?.reset?.();
+    initialControls = Object.fromEntries(AXES.map(axis => [axis, finite(sim.controls[axis], 0)]));
+    command = { ...initialControls };
+    touchdownLocalZ = null;
+    vesselTime = 0;
+    deckProvider = core.installVesselDeckSurface(sim, sim.addonVessels);
+    checkAbort();
+    syncPose();
+
+    manifest = {
+      id: CARRIER_MISSION_ID, missionId: CARRIER_MISSION_ID, type: 'carrier-landing',
+      physicsHz: 120, decisionPeriodTicks: 24, timeoutTicks: 180 * 120,
+      aircraftId: aircraftDescriptor.id, vesselId: objective.vesselId,
+      runwayHeadingDeg: instance.headingDeg,
+      runwayThreshold: { x: instance.position.x, y: instance.position.y + deck.heightM, z: instance.position.z },
+      runway: { id: objective.vesselId, headingDeg: instance.headingDeg,
+        lengthM: deck.lengthM, widthM: deck.widthM, elevationM: deck.heightM },
+      carrierPilot: { ...tuning },
+      recommendedSpeeds: { approachKnots: config.approachKnots },
+      successConditions: { ...limits },
+      carrierTrap: { ...limits },
+      sensorProfile: { id: 'carrier-navigation-v1', correlatedNoise: noise,
+        physicsHz: 120, decisionPeriodTicks: 24, reactionDelayTicks: 24 },
+      configuration: { gearDown: true, flapIndex: sim.aero.flapsIndex,
+        pitchTrimDeg: solution.handsOffTrimDeg, spoilers: 0, reverser: false },
+      environmentSeed: seed, sensorSeed, sensorNoiseEnabled: noise,
+      calibration: 'pacific-carrier-v1',
+    };
+    const initialSnapshot = snapshot(0);
+    if (initialSnapshot.weightOnWheels) invalid('approach spawn is not airborne');
+    return { manifest, initialSnapshot };
+  }
+
+  function acquire({ human: humanPilot = false } = {}) {
+    if (!manifest || acquired) throw new Error('pilot-owner-unavailable');
+    savedFlags = { disabled: sim.controls.aircraftControlsDisabled, blocked: sim.controls.inputBlocked };
+    human = humanPilot;
+    sim.controls.setAircraftControlsDisabled(!human);
+    sim.controls.inputBlocked = !human;
+    if (sim.touchControls) sim.touchControls.throttleActive = false;
+    sim.autopilot.disengage();
+    acquired = true;
+    if (!human) apply(command);
+  }
+
+  function apply(next) {
+    if (!acquired) throw new Error('pilot-does-not-own-controls');
+    for (const axis of AXES) {
+      const value = next?.[axis];
+      const min = axis === 'throttle' || axis === 'brakes' ? 0 : -1;
+      if (!Number.isFinite(value) || value < min || value > 1) throw new Error('invalid-command');
+    }
+    for (const axis of AXES) sim.controls.setVirtualInput(axis, next[axis]);
+    command = { ...next };
+  }
+
+  function step() {
+    if (!acquired) throw new Error('pilot-does-not-own-controls');
+    vesselTime += sim.physicsDt;
+    sim.addonVessels.update(sim.physicsDt, vesselTime);
+    if (!human) apply(command);
+    if (sim.currentTerrain?.isLoaded === false || sim.demoDirector?.isActive || sim.autopilot.master) {
+      throw new Error('pilot-control-conflict');
+    }
+    const fixed = manifest.configuration;
+    if (sim.gear.gearState !== 1 || sim.gear.targetGearState !== 1
+      || sim.aero.flapsIndex !== fixed.flapIndex || sim.aero.spoilers !== 0
+      || sim.engines.reverserActive || sim.controls.parkingBrake
+      || sim.controls.pitchTrim !== fixed.pitchTrimDeg || sim.aero.pitchTrim !== fixed.pitchTrimDeg) {
+      throw new Error('pilot-fixed-configuration-changed');
+    }
+
+    sim.integratePhysics(sim.physicsDt);
+
+    // The arrestor wire is a declared deck contact force, not a pilot command.
+    // Once the snapshot has observed touchdown in the zone, decelerate the
+    // deck-relative velocity so the aircraft cannot bounce off a simple height
+    // step at the deck edge. Physics still owns the resulting position.
+    if (touchdownLocalZ !== null) {
+      const deck = sim.addonVessels.deckSurfaceAt(sim.position.x, sim.position.z);
+      if (deck?.inArrestorZone) {
+        const deckVx = finite(deck.deckVelocity?.x, 0);
+        const deckVz = finite(deck.deckVelocity?.z, 0);
+        const relativeX = sim.linearVelocity.x - deckVx;
+        const relativeZ = sim.linearVelocity.z - deckVz;
+        const speed = Math.hypot(relativeX, relativeZ);
+        if (speed > 0) {
+          const factor = Math.max(0, 1 - finite(deck.arrestorDecelMps2, 18) * sim.physicsDt / speed);
+          sim.linearVelocity.x = deckVx + relativeX * factor;
+          sim.linearVelocity.z = deckVz + relativeZ * factor;
+        }
+        // The deck is a contact constraint after wire engagement. Keep the
+        // airframe from sinking through the height-step surface during gear
+        // rebound; this never touches the approach phase.
+        const minimumY = deck.heightM + (sim.gear.cgGroundHeightM ?? 1.3);
+        if (sim.position.y < minimumY) {
+          sim.position.y = minimumY;
+          sim.linearVelocity.y = Math.max(0, sim.linearVelocity.y);
+        }
+      }
+    }
+    sim.updateFlightRecording?.(sim.physicsDt, { missionOwned: true });
+    syncPose();
+  }
+
+  function release() {
+    core.clearVesselDeckSurface(sim, deckProvider);
+    deckProvider = null;
+    sim.windField = null;
+    sim.aero?.windWorld?.set(0, 0, 0);
+    sim.windTimeSeconds = 0;
+    if (!acquired) { sim.syncFlowUi?.(); return; }
+    sim.controls.clearVirtualInputs();
+    sim.controls.virtualBrakes = null;
+    sim.controls.brakes = 0;
+    sim.controls.setAircraftControlsDisabled(savedFlags.disabled);
+    sim.controls.inputBlocked = savedFlags.blocked;
+    acquired = false;
+    savedFlags = null;
+    sim.syncFlowUi?.();
+  }
+
+  function createEvaluator() {
+    if (!manifest) throw new Error('pilot-owner-unavailable');
+    const state = core.carrierTrap.createState(0);
+    let result = { status: 'running', reason: null, tick: 0 };
+    return {
+      update(updated) {
+        if (result.status !== 'running') return result;
+        if (updated.tick >= manifest.timeoutTicks) {
+          result = { ...result, status: 'failed', reason: 'timeout', tick: updated.tick };
+          return result;
+        }
+        result = core.carrierTrap.update(state, updated, limits, result) ?? result;
+        result.tick = updated.tick;
+        return result;
+      },
+      result() { return result; },
+    };
+  }
+
+  return {
+    prepare, acquire, apply, step, snapshot, release, createEvaluator,
+    pose() { return { position: sim.position.toArray(), quaternion: sim.quaternion.toArray() }; },
+    observe(perception, updated, tick) { return perception.sample(updated, tick); },
+  };
+}
