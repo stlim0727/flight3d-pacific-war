@@ -26,7 +26,23 @@
   "scenario": {
     "id": "cv6-carrier-landing",
     "title": "CV-6 Carrier Landing Demo",
-    "briefing": "Fly an F6F Hellcat recovery on USS Enterprise CV-6. Hold the grove, call the ball, and trap in the arrestor zone. Trap judging is owned by the trusted carrier mission; this scenario only publishes the setup and completion event.",
+    "briefing": "Fly an F6F Hellcat recovery on USS Enterprise CV-6. Hold the groove, call the ball, and trap in the arrestor zone. Trap judging is owned by the trusted carrier mission; this scenario only publishes the setup and completion event.",
+    "pilotProfile": {
+      "id": "f6f-cv6-recovery-v1",
+      "missionId": "carrier-landing-v1",
+      "carrierPilot": {
+        "rampRangeM": 120,
+        "glideslopeDeg": 3.5,
+        "maxBankDeg": 7,
+        "centerlineGain": 0.12,
+        "centerRateGain": 0.9,
+        "headingGain": 0.08,
+        "rolloutBrake": 0.8
+      },
+      "recommendedSpeeds": {
+        "approachKnots": 135
+      }
+    },
     "kind": "challenge",
     "start": {
       "frame": "wgs84",
