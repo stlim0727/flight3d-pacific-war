@@ -105,11 +105,12 @@ function deriveF6FAlignment(doc) {
     if (!node) throw new Error(`cannot derive F6F alignment: missing ${name}`);
     return node;
   };
-  const prop = nodeWorldPosition(find('F6F_Propellor_20'));
-  const rudder = nodeWorldPosition(find('F6F_Rudder_13'));
+  const propNode = find('F6F_Propellor_20');
+  const propMatrix = nodeWorldMatrix(propNode);
+  const origin = [propMatrix[12], propMatrix[13], propMatrix[14]];
+  const forward = normalize(transformPoint(propMatrix, [1, 0, 0]).map((value, index) => value - origin[index]));
   const wingLeft = nodeWorldPosition(find('F6F_Wing_Flap_L_16'));
   const wingRight = nodeWorldPosition(find('F6F_Wing_Flap_R_18'));
-  const forward = normalize(subtract(prop, rudder));
   const wingAxis = normalize(subtract(wingRight, wingLeft));
   const dot = wingAxis.reduce((sum, value, index) => sum + value * forward[index], 0);
   let right = normalize(subtract(wingAxis, forward.map(value => value * dot)));
@@ -122,7 +123,7 @@ function deriveF6FAlignment(doc) {
     0, 0, 0, 1,
   ];
   const alignedForward = transformPoint(rotation, forward);
-  console.log(`F6F alignment: forward ${forward.map(v => v.toFixed(4))}, yaw ${(Math.atan2(forward[0], -forward[2]) * 180 / Math.PI).toFixed(3)} deg, pitch ${(Math.asin(forward[1]) * 180 / Math.PI).toFixed(3)} deg -> ${alignedForward.map(v => v.toFixed(4))}`);
+  console.log(`F6F prop-shaft alignment: forward ${forward.map(v => v.toFixed(4))}, yaw ${(Math.atan2(forward[0], -forward[2]) * 180 / Math.PI).toFixed(3)} deg, pitch ${(Math.asin(forward[1]) * 180 / Math.PI).toFixed(3)} deg -> ${alignedForward.map(v => v.toFixed(4))}`);
   return rotation;
 }
 
