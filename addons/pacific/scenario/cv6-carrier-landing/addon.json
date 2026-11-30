@@ -47,7 +47,7 @@
     },
     "missionAdapter": {
       "missionId": "carrier-landing-v1",
-      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/src/carrierMissionAdapter.js",
+      "url": "../../../../src/carrierMissionAdapter.js",
       "sha256": "6024706f478238677d69b04589fcfbe8a0767b4277fe632a29e80dcb306c1d2a",
       "export": "createPacificCarrierMissionAdapter"
     },

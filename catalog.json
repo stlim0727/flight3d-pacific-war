@@ -3,10 +3,10 @@
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
     "ref": "main",
-    "commit": "3f794036ab9b9d4cfeb6ac10d21d6fbd55d02c4f",
-    "commitDate": "2026-11-30T17:52:13+09:00",
-    "revision": "3f79403",
-    "builtAt": "2026-11-30T09:02:47.917Z"
+    "commit": "82242b26b8b1b0fb47992110aac65d70f8fb4f73",
+    "commitDate": "2026-12-01T03:53:52+09:00",
+    "revision": "82242b2",
+    "builtAt": "2026-11-30T19:05:34.804Z"
   },
   "pack": {
     "id": "pacific-war-1942",
@@ -42,47 +42,47 @@
       "version": "1.0.0",
       "title": "Midway Atoll & Pacific Theatre (1942)",
       "publisher": "pacific",
-      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/region/midway-sea/addon.json",
-      "sha256": "9c7c0cf0797359eeb573e85eda8f6fc3468d9bc837aa131fa24ea86fcbad35eb"
+      "url": "addons/pacific/region/midway-sea/addon.json",
+      "sha256": "f517be8d12034ae69591e4133f3e84d73d50db4a6089f976d5e68329b676481a"
     },
     {
       "id": "pacific/aircraft/f6f-hellcat",
       "version": "1.0.0",
       "title": "Grumman F6F Hellcat (USN)",
       "publisher": "pacific",
-      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/aircraft/f6f-hellcat/addon.json",
-      "sha256": "d703e068e11392a526f5bf1133956b5db4b35b3e924694a228f1b40d48a173af"
+      "url": "addons/pacific/aircraft/f6f-hellcat/addon.json",
+      "sha256": "7c915137e7a48ede022b2fc2fecf10ea0a31e555a6a18c108b07d467a93424a6"
     },
     {
       "id": "pacific/aircraft/a6m2-zero",
       "version": "1.0.0",
       "title": "Mitsubishi A6M2 Reisen Zero (IJN)",
       "publisher": "pacific",
-      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/aircraft/a6m2-zero/addon.json",
-      "sha256": "6ec6ef5df956be40fefa37b49916c16dc7524a09924712e3f782a19917cf2214"
+      "url": "addons/pacific/aircraft/a6m2-zero/addon.json",
+      "sha256": "f596b5d7d330611b5289a30e56f322b63ea38a33adf1a5bf39b63db557d75e6f"
     },
     {
       "id": "pacific/vessel/ijn-akagi-1942",
       "version": "1.0.0",
       "title": "IJN Aircraft Carrier Akagi (1942)",
       "publisher": "pacific",
-      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/vessel/ijn-akagi-1942/addon.json",
-      "sha256": "d1edc26e97b0fcad5a42085f7e51036a12eaadcfff3ccc7fa511c64db81635a8"
+      "url": "addons/pacific/vessel/ijn-akagi-1942/addon.json",
+      "sha256": "78344b137e3e0053ce622da7fb7af80c283e39581b46bd19bb8655c75c87ff1f"
     },
     {
       "id": "pacific/vessel/usn-carrier",
       "version": "1.0.0",
       "title": "USS Enterprise CV-6 (1942)",
       "publisher": "pacific",
-      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/vessel/usn-carrier/addon.json",
-      "sha256": "a3e7b47c6d6a45fd190758249c67c03e08e305fb28b9ad3edbb98aacdc56285b"
+      "url": "addons/pacific/vessel/usn-carrier/addon.json",
+      "sha256": "f7b1e8e34627da0e3bd059b15426824d2187964906bf60355b5bfc5618c3f82a"
     },
     {
       "id": "pacific/scenario/midway-dogfight",
       "version": "1.0.0",
       "title": "Midway Carrier Clash (USN vs IJN)",
       "publisher": "pacific",
-      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/scenario/midway-dogfight/addon.json",
+      "url": "addons/pacific/scenario/midway-dogfight/addon.json",
       "sha256": "4627bc0fe83991c8b742a6f8605a3090bf920f669786754bd74e16c1a93a3273"
     },
     {
@@ -90,8 +90,8 @@
       "version": "1.0.0",
       "title": "CV-6 Carrier Landing Demo",
       "publisher": "pacific",
-      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/scenario/cv6-carrier-landing/addon.json",
-      "sha256": "217a32268732f7894bde2f495058b3116fe242ffb26379b1bd47d96201dce37d"
+      "url": "addons/pacific/scenario/cv6-carrier-landing/addon.json",
+      "sha256": "5cb0108584bf23ffc9cce4c19c6a71a2b4d089866c0ae522b4746f7e5b8f61a8"
     }
   ]
 }

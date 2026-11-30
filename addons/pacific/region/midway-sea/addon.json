@@ -24,7 +24,7 @@
     "verticalDatum": "EGM2008",
     "tiles": {
       "format": "xyz-image",
-      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/region/midway-sea/tiles/{z}/{y}/{x}.png",
+      "url": "tiles/{z}/{y}/{x}.png",
       "checksum": "0000000000000000000000000000000000000000000000000000000000000000",
       "minZoom": 8,
       "maxZoom": 13
