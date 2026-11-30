@@ -1,5 +1,6 @@
 {
   "name": "flight3d-pacific-war",
+  "type": "module",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
