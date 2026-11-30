@@ -19,15 +19,16 @@
     "physics": {
       "profile": "flight-model-v1",
       "name": "Grumman F6F Hellcat",
-      "massKg": 5714,
+      "massKg": 5528,
       "wingAreaM2": 31,
       "wingspanM": 13.06,
       "lengthM": 10.24,
       "propulsion": {
         "numEngines": 1,
-        "maxStaticThrustPerEngineN": 16500,
+        "maxStaticThrustPerEngineN": 34000,
         "fuelCapacityKg": 680
       },
+      "propulsionNote": "F6F-3 R-2800-10 calibration: published 330 kt at critical altitude; thrust/drag are simulator tuning values fitted to measured envelope.",
       "specs": {
         "id": "f6f-hellcat",
         "name": "Grumman F6F Hellcat",
@@ -35,8 +36,16 @@
         "performanceEnvelope": {
           "cruiseAltitudeM": 3000,
           "startTasKnots": 185,
-          "vneKnots": 390
+          "vneKnots": 330,
+          "minSpecFraction": 0.8,
+          "maxSpecFraction": 1.25
         }
+      },
+      "aerodynamics": {
+        "cd0Clean": 0.015,
+        "claPerRad": 5.5,
+        "oswaldEfficiency": 0.8,
+        "alphaStallDeg": 16
       }
     },
     "model": {
