@@ -50,7 +50,7 @@
     },
     "model": {
       "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/aircraft/a6m2-zero/assets/a6m2-zero.glb",
-      "sha256": "2061ccca0afe3677d3e7ba0e51b3e2e1c17147f461ad755c14f6a93c14fac31e"
+      "sha256": "5e03c4c841d580f62c6768e25eaa689d51ffbca61c17b7c89429bf11958a3e2a"
     },
     "controlBindings": {
       "azimuth": "A6M2_Propeller"
@@ -91,7 +91,7 @@
   "assets": [
     {
       "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/aircraft/a6m2-zero/assets/a6m2-zero.glb",
-      "sha256": "2061ccca0afe3677d3e7ba0e51b3e2e1c17147f461ad755c14f6a93c14fac31e"
+      "sha256": "5e03c4c841d580f62c6768e25eaa689d51ffbca61c17b7c89429bf11958a3e2a"
     }
   ]
 }

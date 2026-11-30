@@ -138,7 +138,7 @@ const manifests = [
         animation: {
           schema: 'transform-v1',
           controls: {
-            azimuth: { node: 'F6F_Propellor_20', axis: 'z', input: 'rpm', continuous: true, rpmRange: [25, 100] },
+            azimuth: { node: 'F6F_Propellor_20', axis: 'x', input: 'rpm', continuous: true, rpmRange: [25, 100] },
           },
         },
         weapons: {

@@ -25,9 +25,7 @@ const TARGETS = [
     // Derived from the primary airframe's propeller, rudder, and wing nodes.
     alignment: 'f6f',
     removePattern: /\.00\d_|GroundPlane|Object_88/i,
-    removeEmptyPropNode: 'F6F_Propellor_20',
-    localizePropMesh: 'F6F_Propellor_20',
-    localizePropHub: [0.11661842713612912, 0.27736035953549776, -0.10824334557374678],
+    propNode: 'F6F_Propellor_20',
   },
 ];
 
@@ -154,26 +152,6 @@ function removeMatching(root, pattern) {
   }
 }
 
-function removeEmptyNode(root, name) {
-  for (const node of root.listNodes()) {
-    if (node.getName() !== name || node.getMesh() || node.listChildren().length > 0) continue;
-    for (const parent of node.listParents()) {
-      if (typeof parent.removeChild === 'function') parent.removeChild(node);
-    }
-    node.dispose();
-  }
-}
-
-function localizePropMesh(root, name, hub) {
-  const pivot = root.listNodes().find(node => node.getName() === name && node.listChildren().some(child => child.getMesh()));
-  if (!pivot) throw new Error(`cannot localize propeller mesh: missing ${name}`);
-  const translation = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -hub[0], -hub[1], -hub[2], 1];
-  for (const child of pivot.listChildren()) {
-    const mesh = child.getMesh();
-    if (mesh) for (const prim of mesh.listPrimitives()) transformPrimitive(prim, translation);
-  }
-}
-
 function vertexBounds(doc) {
   const minimum = [Infinity, Infinity, Infinity];
   const maximum = [-Infinity, -Infinity, -Infinity];
@@ -210,7 +188,6 @@ for (const job of TARGETS) {
     removeMatching(root, job.removePattern);
     await doc.transform(prune());
   }
-  if (job.removeEmptyPropNode) removeEmptyNode(root, job.removeEmptyPropNode);
   const rotation = job.alignment === 'f6f' ? deriveF6FAlignment(doc) : job.rotation;
   for (const child of scene.listChildren()) bakeWorldTransform(child, rotation);
   for (const node of root.listNodes()) {
@@ -229,7 +206,6 @@ for (const job of TARGETS) {
   for (const child of scene.listChildren()) pivot.addChild(child);
   wrapper.addChild(pivot);
   scene.addChild(wrapper);
-  if (job.localizePropMesh) localizePropMesh(root, job.localizePropMesh, job.localizePropHub);
   if (job.createPropNode) {
     const prop = doc.createNode(job.createPropNode);
     prop.setTranslation(job.propOffset);
