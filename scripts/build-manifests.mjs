@@ -215,7 +215,7 @@ const manifests = [
         animation: {
           schema: 'transform-v1',
           controls: {
-            azimuth: { node: 'A6M2_Propeller', axis: 'x', input: 'rpm', continuous: true, rpmRange: [25, 100] },
+            azimuth: { node: 'A6M2_Propeller', axis: 'z', input: 'rpm', continuous: true, rpmRange: [25, 100] },
           },
         },
         weapons: {
