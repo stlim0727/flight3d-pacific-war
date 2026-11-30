@@ -57,7 +57,10 @@
           "roundsPerSecond": 18,
           "muzzleVelocityMps": 600,
           "projectileMassKg": 0.128,
-          "damagePerHit": 0.28,
+          "damagePerHit": 90,
+          "targetRadiusM": 1.6,
+          "damageRangeM": 3.4,
+          "integrity": 1000,
           "gunRangeM": 750,
           "muzzleOffsets": [
             [
