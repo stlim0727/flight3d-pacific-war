@@ -16,6 +16,7 @@ const TARGETS = [
     rotation: [-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1],
     propNode: 'A6M2_Propeller',
     propOffset: [0, 0, -4.2],
+    createPropNode: 'A6M2_Propeller',
   },
   {
     src: 'f6f.glb',
@@ -25,7 +26,6 @@ const TARGETS = [
     alignment: 'f6f',
     removePattern: /\.00\d_|GroundPlane|Object_88/i,
     propNode: 'F6F_Propellor_20',
-    propOffset: [0, 0, -4.8],
   },
 ];
 
@@ -206,9 +206,11 @@ for (const job of TARGETS) {
   for (const child of scene.listChildren()) pivot.addChild(child);
   wrapper.addChild(pivot);
   scene.addChild(wrapper);
-  const prop = doc.createNode(job.propNode);
-  prop.setTranslation(job.propOffset);
-  wrapper.addChild(prop);
+  if (job.createPropNode) {
+    const prop = doc.createNode(job.createPropNode);
+    prop.setTranslation(job.propOffset);
+    wrapper.addChild(prop);
+  }
   const output = path.join(ROOT_DIR, job.out);
   await io.write(output, doc);
   console.log(`Normalized ${job.src} -> ${job.out}`);
