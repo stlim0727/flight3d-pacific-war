@@ -58,19 +58,65 @@
         "cd0Clean": 0.015,
         "claPerRad": 5.5,
         "oswaldEfficiency": 0.8,
-        "alphaStallDeg": 16
+        "alphaStallDeg": 16,
+        "flapAngles": [
+          0,
+          20,
+          40
+        ]
+      },
+      "landingGear": {
+        "isFixed": false,
+        "cgGroundHeightM": 2.2,
+        "gearTransitTimeSec": 4,
+        "contacts": [
+          {
+            "id": "mainLeft",
+            "localPos": {
+              "x": -1.2,
+              "y": -1.9,
+              "z": -2.08
+            },
+            "wheelRadius": 0.31,
+            "restLength": 0.28,
+            "kSpring": 180000,
+            "cDamper": 20000
+          },
+          {
+            "id": "mainRight",
+            "localPos": {
+              "x": 1.2,
+              "y": -1.9,
+              "z": -2.08
+            },
+            "wheelRadius": 0.31,
+            "restLength": 0.28,
+            "kSpring": 180000,
+            "cDamper": 20000
+          },
+          {
+            "id": "tail",
+            "localPos": {
+              "x": 0,
+              "y": -0.8,
+              "z": 3.71
+            },
+            "wheelRadius": 0.12,
+            "restLength": 0.18,
+            "kSpring": 90000,
+            "cDamper": 9000,
+            "isSteerable": true,
+            "maxSteeringDeg": 25
+          }
+        ]
       }
     },
     "model": {
       "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/aircraft/f6f-hellcat/assets/f6f-hellcat.glb",
-      "sha256": "7ed99cc11ee79b75cb1693f62b6a3348a857bf5de7fc19d375cbba89785ae751"
+      "sha256": "e8f1a03a68786041da3409dfee27e20fb67c72500d74d96145b07fc657fe8ffc"
     },
     "controlBindings": {
-      "azimuth": "F6F_Propellor_20",
-      "elevator": "F6F_Tail_Flap_L_14",
-      "rudder": "F6F_Rudder_13",
-      "flaps": "F6F_Flap_L_1",
-      "gear": "F6F_Gear_L_1_7"
+      "azimuth": "F6F_Propellor_20"
     },
     "animation": {
       "schema": "transform-v1",
@@ -84,6 +130,146 @@
             25,
             100
           ]
+        },
+        "elevator": {
+          "node": "F6F_Tail_Flap_L_14",
+          "axis": "x",
+          "input": "elevator",
+          "rangeDeg": [
+            -20,
+            20
+          ],
+          "invert": true
+        },
+        "elevatorRight": {
+          "node": "F6F_Tail_Flap_R_15",
+          "axis": "x",
+          "input": "elevator",
+          "rangeDeg": [
+            -20,
+            20
+          ],
+          "invert": true
+        },
+        "rudder": {
+          "node": "F6F_Rudder_13",
+          "axis": "y",
+          "input": "rudder",
+          "rangeDeg": [
+            -25,
+            25
+          ]
+        },
+        "aileronLeft": {
+          "node": "F6F_Wing_Flap_L_16",
+          "axis": "x",
+          "input": "aileron",
+          "rangeDeg": [
+            -20,
+            20
+          ]
+        },
+        "aileronRight": {
+          "node": "F6F_Wing_Flap_R_18",
+          "axis": "x",
+          "input": "aileron",
+          "rangeDeg": [
+            -20,
+            20
+          ],
+          "invert": true
+        },
+        "flaps": {
+          "node": "F6F_SplitFlap_L",
+          "axis": "x",
+          "input": "flapsIndex",
+          "rangeDeg": [
+            0,
+            40
+          ]
+        },
+        "flapsRight": {
+          "node": "F6F_SplitFlap_R",
+          "axis": "x",
+          "input": "flapsIndex",
+          "rangeDeg": [
+            0,
+            40
+          ]
+        },
+        "gear": {
+          "node": "F6F_Gear_L_1_7",
+          "axis": "x",
+          "input": "gearState",
+          "rangeDeg": [
+            -97,
+            0
+          ]
+        },
+        "gearRight": {
+          "node": "F6F_Gear_R_1_10",
+          "axis": "x",
+          "input": "gearState",
+          "rangeDeg": [
+            -97,
+            0
+          ]
+        },
+        "gearTail": {
+          "node": "F6F_Gear_B_4",
+          "axis": "x",
+          "input": "gearState",
+          "rangeDeg": [
+            -105,
+            0
+          ]
+        },
+        "gearDoorLeft": {
+          "node": "F6F_Flap_L_1",
+          "axis": "z",
+          "input": "gearState",
+          "rangeDeg": [
+            -85,
+            0
+          ]
+        },
+        "gearDoorRight": {
+          "node": "F6F_Flap_R_2",
+          "axis": "z",
+          "input": "gearState",
+          "rangeDeg": [
+            0,
+            85
+          ],
+          "invert": true
+        },
+        "gearDoorTail": {
+          "node": "F6F_Flap_B_0",
+          "axis": "x",
+          "input": "gearState",
+          "rangeDeg": [
+            -55,
+            0
+          ]
+        },
+        "gearWheelLeft": {
+          "node": "F6F_Wheel_L_5",
+          "axis": "y",
+          "input": "gearState",
+          "rangeDeg": [
+            -90,
+            0
+          ]
+        },
+        "gearWheelRight": {
+          "node": "F6F_Wheel_R_8",
+          "axis": "y",
+          "input": "gearState",
+          "rangeDeg": [
+            0,
+            90
+          ],
+          "invert": true
         }
       }
     },
@@ -143,7 +329,7 @@
   "assets": [
     {
       "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/aircraft/f6f-hellcat/assets/f6f-hellcat.glb",
-      "sha256": "7ed99cc11ee79b75cb1693f62b6a3348a857bf5de7fc19d375cbba89785ae751"
+      "sha256": "e8f1a03a68786041da3409dfee27e20fb67c72500d74d96145b07fc657fe8ffc"
     }
   ]
 }
