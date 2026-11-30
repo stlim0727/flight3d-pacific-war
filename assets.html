@@ -31,6 +31,8 @@
     .link:hover, button:hover { border-color: var(--accent); color: var(--accent); }
     main { max-width: 1500px; margin: 0 auto; padding: 24px 28px 48px; }
     .notice { border: 1px solid rgba(95, 208, 255, .35); background: var(--accent-dim); padding: 12px 16px; border-radius: 10px; line-height: 1.55; font-size: .86rem; margin-bottom: 20px; }
+    .notice.scrolled { display: none; }
+    .build-info { font-size: .72rem; color: var(--muted); font-family: ui-monospace, monospace; margin-top: 6px; }
     .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
     button.active { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px; }
@@ -66,6 +68,7 @@
       <div>
         <h1>Pacific War 1942 — 3D Asset Gallery</h1>
         <div class="subtitle">Renders every published GLB directly from the addon pack. Compare perspective, top-down, and front views to inspect centering, scale, and the scene convention: <code>+Y</code> up and <code>-Z</code> forward for aircraft and vessel bows.</div>
+        <div class="build-info" id="build-info">Build info loading…</div>
       </div>
       <nav class="links">
         <a class="link" href="https://github.com/stlim0727/flight3d-pacific-war" target="_blank" rel="noopener">Repository</a>
@@ -87,6 +90,20 @@
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
     const BASE = new URL('addons/', window.location.href).href.replace(/\/$/, '');
+    const buildInfo = document.getElementById('build-info');
+    fetch(new URL('catalog.json', window.location.href), { cache: 'no-store' })
+      .then(response => response.ok ? response.json() : Promise.reject(new Error(`catalog HTTP ${response.status}`)))
+      .then(catalog => {
+        const git = catalog.git ?? {};
+        const revision = git.revision ?? (git.commit ?? '').slice(0, 7) ?? 'unknown';
+        const when = git.commitDate ?? git.builtAt ?? 'unknown';
+        buildInfo.textContent = `git ${git.ref ?? 'unknown'}@${revision} · ${when}`;
+      })
+      .catch(error => { buildInfo.textContent = `git info unavailable: ${error.message}`; });
+    const notice = document.querySelector('.notice');
+    const updateNotice = () => notice?.classList.toggle('scrolled', window.scrollY > 24);
+    addEventListener('scroll', updateNotice, { passive: true });
+    updateNotice();
     const MODELS = [
       {
         id: 'f6f-hellcat',
