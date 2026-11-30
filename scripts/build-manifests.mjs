@@ -116,7 +116,7 @@ const manifests = [
             performanceEnvelope: { cruiseAltitudeM: 3000, startTasKnots: 185, vneKnots: 390 },
           },
         },
-        model: { url: `${RAW_BASE}/${f6fGlb}`, sha256: f6fSha, yawOffsetDeg: -90 },
+        model: { url: `${RAW_BASE}/${f6fGlb}`, sha256: f6fSha },
         controlBindings: {
           azimuth: 'F6F_Propellor_20',
           elevator: 'F6F_Tail_Flap_L_14',
@@ -186,10 +186,10 @@ const manifests = [
             performanceEnvelope: { cruiseAltitudeM: 3000, startTasKnots: 175, vneKnots: 350 },
           },
         },
-        model: { url: `${RAW_BASE}/${a6m2Glb}`, sha256: a6m2Sha, yawOffsetDeg: -90 },
-        // The source GLB has no separate prop node; rotating any available node
-        // spins the whole airframe. Leave the model static instead.
-        controlBindings: {},
+        model: { url: `${RAW_BASE}/${a6m2Glb}`, sha256: a6m2Sha },
+        controlBindings: {
+          azimuth: 'A6M2_Propeller',
+        },
         weapons: {
           missiles: false,
           rwr: false,
