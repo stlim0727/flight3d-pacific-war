@@ -21,8 +21,8 @@ const TARGETS = [
     src: 'f6f.glb',
     out: 'addons/pacific/aircraft/f6f-hellcat/assets/f6f-hellcat.glb',
     wingspanM: 13.06,
-    // Source airframe faces -X; yaw +90 degrees about Y to face -Z.
-    rotation: [0, 0, -1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1],
+    // Derived from the primary airframe's propeller, rudder, and wing nodes.
+    alignment: 'f6f',
     removePattern: /\.00\d_|GroundPlane|Object_88/i,
     propNode: 'F6F_Propellor_20',
     propOffset: [0, 0, -4.8],
@@ -55,6 +55,14 @@ function matrixOf(node) {
   ];
 }
 
+function transformPoint(matrix, xyz) {
+  return [
+    matrix[0] * xyz[0] + matrix[4] * xyz[1] + matrix[8] * xyz[2] + matrix[12],
+    matrix[1] * xyz[0] + matrix[5] * xyz[1] + matrix[9] * xyz[2] + matrix[13],
+    matrix[2] * xyz[0] + matrix[6] * xyz[1] + matrix[10] * xyz[2] + matrix[14],
+  ];
+}
+
 function multiply(out, a, b) {
   const result = new Array(16);
   for (let column = 0; column < 4; column++) {
@@ -68,6 +76,55 @@ function multiply(out, a, b) {
 }
 
 const IDENTITY = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+
+function subtract(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
+function normalize(v) {
+  const length = Math.hypot(v[0], v[1], v[2]) || 1;
+  return [v[0] / length, v[1] / length, v[2] / length];
+}
+function cross(a, b) {
+  return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+}
+function parentNode(node) {
+  return node.listParents().find(parent => typeof parent.getTranslation === 'function' && typeof parent.listChildren === 'function');
+}
+function nodeWorldMatrix(node) {
+  const chain = [];
+  for (let current = node; current; current = parentNode(current)) chain.unshift(current);
+  let result = matrixOf(chain.shift());
+  for (const item of chain) { const next = new Array(16); multiply(next, result, matrixOf(item)); result = next; }
+  return result;
+}
+function nodeWorldPosition(node) {
+  return [nodeWorldMatrix(node)[12], nodeWorldMatrix(node)[13], nodeWorldMatrix(node)[14]];
+}
+function deriveF6FAlignment(doc) {
+  const nodes = doc.getRoot().listNodes();
+  const find = name => {
+    const node = nodes.find(item => item.getName() === name);
+    if (!node) throw new Error(`cannot derive F6F alignment: missing ${name}`);
+    return node;
+  };
+  const prop = nodeWorldPosition(find('F6F_Propellor_20'));
+  const rudder = nodeWorldPosition(find('F6F_Rudder_13'));
+  const wingLeft = nodeWorldPosition(find('F6F_Wing_Flap_L_16'));
+  const wingRight = nodeWorldPosition(find('F6F_Wing_Flap_R_18'));
+  const forward = normalize(subtract(prop, rudder));
+  const wingAxis = normalize(subtract(wingRight, wingLeft));
+  const dot = wingAxis.reduce((sum, value, index) => sum + value * forward[index], 0);
+  let right = normalize(subtract(wingAxis, forward.map(value => value * dot)));
+  let up = normalize(cross(right, forward));
+  if (up[1] < 0) { up = up.map(value => -value); right = right.map(value => -value); }
+  const rotation = [
+    right[0], up[0], -forward[0], 0,
+    right[1], up[1], -forward[1], 0,
+    right[2], up[2], -forward[2], 0,
+    0, 0, 0, 1,
+  ];
+  const alignedForward = transformPoint(rotation, forward);
+  console.log(`F6F alignment: forward ${forward.map(v => v.toFixed(4))}, yaw ${(Math.atan2(forward[0], -forward[2]) * 180 / Math.PI).toFixed(3)} deg, pitch ${(Math.asin(forward[1]) * 180 / Math.PI).toFixed(3)} deg -> ${alignedForward.map(v => v.toFixed(4))}`);
+  return rotation;
+}
 
 function bakeWorldTransform(node, parentWorld) {
   const world = [...parentWorld];
@@ -130,7 +187,8 @@ for (const job of TARGETS) {
     removeMatching(root, job.removePattern);
     await doc.transform(prune());
   }
-  for (const child of scene.listChildren()) bakeWorldTransform(child, job.rotation);
+  const rotation = job.alignment === 'f6f' ? deriveF6FAlignment(doc) : job.rotation;
+  for (const child of scene.listChildren()) bakeWorldTransform(child, rotation);
   for (const node of root.listNodes()) {
     if (node.getMesh()) node.setTranslation([0, 0, 0]);
   }
