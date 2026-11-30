@@ -16,7 +16,8 @@ function gitInfo(args, fallback) {
 
 const REF = process.env.ADDON_PACK_REF
   ?? gitInfo(['symbolic-ref', '--quiet', '--short', 'HEAD'], 'main');
-const COMMIT = gitInfo(['rev-parse', 'HEAD'], 'unknown');
+const COMMIT = process.env.GITHUB_SHA
+  ?? gitInfo(['rev-parse', 'HEAD'], 'unknown');
 const COMMIT_DATE = gitInfo(['log', '-1', '--format=%cI'], 'unknown');
 const RAW_BASE = `https://raw.githubusercontent.com/${REPO}/${REF}`;
 
