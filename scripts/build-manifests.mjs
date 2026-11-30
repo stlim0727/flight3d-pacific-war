@@ -502,7 +502,7 @@ const manifests = [
           frame: 'wgs84',
           latitude: 28.1900,
           longitude: -177.3180,
-          altitudeM: 78.5,
+          altitudeM: 79.3,
           headingDeg: 270,
           speedKnots: 135,
         },
