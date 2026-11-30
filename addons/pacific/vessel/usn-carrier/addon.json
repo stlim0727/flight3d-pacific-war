@@ -18,7 +18,7 @@
     "heightM": 50.8,
     "model": {
       "url": "assets/usn-carrier.glb",
-      "sha256": "3eed3f01d85dced0cb5fc436be05bbc9616299d0e5cbbb15be14de051f6425bd"
+      "sha256": "29575c5f2531b18971bf01aed6c2c57b749151725d3ef573a2396fa387a2c74d"
     },
     "flightDeck": {
       "heightM": 16.5,
@@ -50,7 +50,7 @@
   "assets": [
     {
       "url": "assets/usn-carrier.glb",
-      "sha256": "3eed3f01d85dced0cb5fc436be05bbc9616299d0e5cbbb15be14de051f6425bd"
+      "sha256": "29575c5f2531b18971bf01aed6c2c57b749151725d3ef573a2396fa387a2c74d"
     }
   ]
 }

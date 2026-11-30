@@ -3,10 +3,10 @@
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
     "ref": "main",
-    "commit": "82242b26b8b1b0fb47992110aac65d70f8fb4f73",
-    "commitDate": "2026-12-01T03:53:52+09:00",
-    "revision": "82242b2",
-    "builtAt": "2026-11-30T19:05:34.804Z"
+    "commit": "df4af5035671e4e4546f900005826e17d4f7f582",
+    "commitDate": "2026-11-30T19:19:49Z",
+    "revision": "df4af50",
+    "builtAt": "2026-11-30T19:19:54.098Z"
   },
   "pack": {
     "id": "pacific-war-1942",
@@ -75,7 +75,7 @@
       "title": "USS Enterprise CV-6 (1942)",
       "publisher": "pacific",
       "url": "addons/pacific/vessel/usn-carrier/addon.json",
-      "sha256": "f7b1e8e34627da0e3bd059b15426824d2187964906bf60355b5bfc5618c3f82a"
+      "sha256": "92292874aa18d6eef6b62a8f2f8225d335e621d10337130043530a403ee1129d"
     },
     {
       "id": "pacific/scenario/midway-dogfight",
