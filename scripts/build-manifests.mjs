@@ -3,7 +3,6 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const REPO = 'stlim0727/flight3d-pacific-war';
 const ROOT = process.cwd();
 
 function gitInfo(args, fallback) {
@@ -14,8 +13,22 @@ function gitInfo(args, fallback) {
   }
 }
 
+function repoSlug(value) {
+  const trimmed = String(value ?? '').trim().replace(/\/+$/, '').replace(/\.git$/, '');
+  return (/(?:^|@|\/\/)github\.com[:/]([A-Za-z0-9._-]+\/[A-Za-z0-9._-]+)$/.exec(trimmed)
+    ?? /^([A-Za-z0-9._-]+\/[A-Za-z0-9._-]+)$/.exec(trimmed))?.[1] ?? null;
+}
+
+function resolveRepo() {
+  const explicit = process.env.ADDON_PACK_REPO || process.env.GITHUB_REPOSITORY;
+  const slug = explicit ? repoSlug(explicit) : repoSlug(gitInfo(['remote', 'get-url', 'origin'], ''));
+  if (!slug) throw new Error('Cannot determine GitHub repo; set ADDON_PACK_REPO=owner/repo');
+  return slug;
+}
+
+const REPO = resolveRepo();
 const REF = process.env.ADDON_PACK_REF
-  ?? gitInfo(['symbolic-ref', '--quiet', '--short', 'HEAD'], 'main');
+  ?? gitInfo(['symbolic-ref', '--quiet', '--short', 'HEAD'], process.env.GITHUB_REF_NAME || 'main');
 const COMMIT = process.env.GITHUB_SHA
   ?? gitInfo(['rev-parse', 'HEAD'], 'unknown');
 const COMMIT_DATE = gitInfo(['log', '-1', '--format=%cI'], 'unknown');
