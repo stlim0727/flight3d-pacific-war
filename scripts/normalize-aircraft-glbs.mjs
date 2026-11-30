@@ -2,6 +2,7 @@ import path from 'node:path';
 import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { dedup, metalRough, prune, transformPrimitive, weld } from '@gltf-transform/functions';
+import { rigA6M2 } from './rig-a6m2.mjs';
 import { splitA6m2Propeller } from './split-a6m2-propeller.mjs';
 
 const SRC_DIR = path.join(process.env.HOME, 'fff/pacific');
@@ -15,7 +16,10 @@ const TARGETS = [
     wingspanM: 12.0,
     // Source nose points +Z; yaw 180 degrees so the engine's forward axis is -Z.
     rotation: [-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1],
-    splitPropeller: splitA6m2Propeller,
+    rig(doc, pivot) {
+      splitA6m2Propeller(doc, pivot);
+      rigA6M2(doc);
+    },
   },
   {
     src: 'f6f.glb',
@@ -205,8 +209,8 @@ for (const job of TARGETS) {
   for (const child of scene.listChildren()) pivot.addChild(child);
   wrapper.addChild(pivot);
   scene.addChild(wrapper);
-  if (job.splitPropeller) {
-    job.splitPropeller(doc, pivot);
+  if (job.rig) {
+    job.rig(doc, pivot);
     await doc.transform(prune({ keepLeaves: true }));
   }
   const output = path.join(ROOT_DIR, job.out);
