@@ -231,7 +231,20 @@ const manifests = [
             type: 'fighter',
             performanceEnvelope: { cruiseAltitudeM: 3000, startTasKnots: 175, vneKnots: 288, minSpecFraction: 0.8, maxSpecFraction: 1.25 },
           },
-          aerodynamics: { cd0Clean: 0.014, claPerRad: 5.8, oswaldEfficiency: 0.8, alphaStallDeg: 17 },
+          aerodynamics: {
+            cd0Clean: 0.014, claPerRad: 5.8, oswaldEfficiency: 0.8, alphaStallDeg: 17,
+            flapAngles: [0, 20, 40],
+          },
+          landingGear: {
+            isFixed: false,
+            cgGroundHeightM: 1.94,
+            gearTransitTimeSec: 4,
+            contacts: [
+              { id: 'mainLeft', localPos: { x: -2.01, y: -1.67, z: -2.57 }, wheelRadius: 0.32, restLength: 0.25, kSpring: 130000, cDamper: 15000 },
+              { id: 'mainRight', localPos: { x: 2.01, y: -1.67, z: -2.57 }, wheelRadius: 0.32, restLength: 0.25, kSpring: 130000, cDamper: 15000 },
+              { id: 'tail', localPos: { x: 0, y: -0.53, z: 3.69 }, wheelRadius: 0.16, restLength: 0.16, kSpring: 65000, cDamper: 7000, isSteerable: true, maxSteeringDeg: 25 },
+            ],
+          },
         },
         model: { url: `${RAW_BASE}/${a6m2Glb}`, sha256: a6m2Sha },
         controlBindings: {
@@ -241,6 +254,16 @@ const manifests = [
           schema: 'transform-v1',
           controls: {
             azimuth: { node: 'A6M2_Propeller', axis: 'z', input: 'rpm', continuous: true, rpmRange: [25, 100] },
+            elevator: { node: 'A6M2_elevatorLeft', axis: 'x', input: 'elevator', rangeDeg: [-20, 20], invert: true },
+            elevatorRight: { node: 'A6M2_elevatorRight', axis: 'x', input: 'elevator', rangeDeg: [-20, 20], invert: true },
+            rudder: { node: 'A6M2_rudder', axis: 'y', input: 'rudder', rangeDeg: [-25, 25] },
+            aileronLeft: { node: 'A6M2_aileronLeft', axis: 'x', input: 'aileron', rangeDeg: [-20, 20] },
+            aileronRight: { node: 'A6M2_aileronRight', axis: 'x', input: 'aileron', rangeDeg: [-20, 20], invert: true },
+            flaps: { node: 'A6M2_flapsLeft', axis: 'x', input: 'flapsIndex', rangeDeg: [0, 40] },
+            flapsRight: { node: 'A6M2_flapsRight', axis: 'x', input: 'flapsIndex', rangeDeg: [0, 40] },
+            gear: { node: 'A6M2_gearLeft', axis: 'z', input: 'gearState', rangeDeg: [-90, 0], invert: true },
+            gearRight: { node: 'A6M2_gearRight', axis: 'z', input: 'gearState', rangeDeg: [0, 90] },
+            gearTail: { node: 'A6M2_gearTail', axis: 'x', input: 'gearState', rangeDeg: [0, 65] },
           },
         },
         weapons: {
