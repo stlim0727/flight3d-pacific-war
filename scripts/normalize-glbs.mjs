@@ -44,9 +44,10 @@ const TARGETS = [
   {
     src: 'cv-6_uss_enterprise_war_thunder.glb',
     out: 'addons/pacific/vessel/usn-carrier/assets/usn-carrier.glb',
-    // Raw worldSize: [36.98, 57.83, 246.55], worldMin.y = -7.05 (already 1:1 metre scale, Z-aligned, waterline y=0)
-    scale: 1.0,
-    rotateYDeg: 0,
+    // Raw worldSize: [36.98, 57.83, 246.55], worldMin.y = -7.05 (1:1 metre scale, waterline y=0).
+    // The source is Z-aligned but bow-forward is +Z; rotate 180deg so the bow
+    // is -Z and the starboard island stays on +X in the engine frame.
+    rotateYDeg: 180,
     translate: [0, 0, 0],
     compressTextures: true,
     simplifyRatio: 0.2,
