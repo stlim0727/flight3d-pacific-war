@@ -3,10 +3,10 @@
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
     "ref": "main",
-    "commit": "9d7fcf244752a0c768fb7073dcd691b145b7a2b0",
-    "commitDate": "2026-11-30T16:55:26+09:00",
-    "revision": "9d7fcf2",
-    "builtAt": "2026-11-30T08:08:10.781Z"
+    "commit": "8d3ae5bc751b7395aeffeb2553f74862908c38e2",
+    "commitDate": "2026-11-30T17:09:01+09:00",
+    "revision": "8d3ae5b",
+    "builtAt": "2026-11-30T08:49:03.262Z"
   },
   "pack": {
     "id": "pacific-war-1942",
@@ -59,7 +59,7 @@
       "title": "Mitsubishi A6M2 Reisen Zero (IJN)",
       "publisher": "pacific",
       "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/aircraft/a6m2-zero/addon.json",
-      "sha256": "7dd78bb07a00b32f6e704b1c13bc9a9f38879493ae26fc099c9e5a8aa44d7941"
+      "sha256": "02692ac0258c451628460ef5ee5290d54b778531b19994f8843cf1c1b5cc7595"
     },
     {
       "id": "pacific/vessel/ijn-akagi-1942",
