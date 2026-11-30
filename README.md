@@ -15,6 +15,18 @@ External distributed addon repository for [Flight3d](https://github.com/stlim072
 | `pacific/scenario/cv6-carrier-landing` | `scenario` | F6F CV-6 recovery groove with an addon mission adapter and trusted trap judge |
 
 
+## Building and forking the catalog
+
+`node scripts/build-manifests.mjs` regenerates the manifests and `catalog.json`.
+The `owner/repo` in the generated raw URLs comes from the `origin` remote (or
+`GITHUB_REPOSITORY` in Actions); override it for a fork with
+`ADDON_PACK_REPO=owner/repo node scripts/build-manifests.mjs`. Set
+`ADDON_PACK_REF` when publishing a branch other than `main`.
+
+Flight3d loads a fork with `?pack=<owner>/<repo>` or a GitHub/raw catalog URL.
+The fork must publish its own regenerated `catalog.json` at that ref; otherwise
+the core still fetches the upstream URLs baked into the catalog.
+
 ## Carrier mission adapter
 
 `src/carrierMissionAdapter.js` is the addon-side bridge for `carrier-landing-v1`.
