@@ -97,7 +97,7 @@
         const git = catalog.git ?? {};
         const revision = git.revision ?? (git.commit ?? '').slice(0, 7) ?? 'unknown';
         const when = git.commitDate ?? git.builtAt ?? 'unknown';
-        buildInfo.textContent = `git ${git.ref ?? 'unknown'}@${revision} · ${when}`;
+        buildInfo.textContent = `catalog ${git.ref ?? 'unknown'}@${revision} · ${when}`;
       })
       .catch(error => { buildInfo.textContent = `git info unavailable: ${error.message}`; });
     const notice = document.querySelector('.notice');
