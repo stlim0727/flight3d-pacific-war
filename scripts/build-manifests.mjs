@@ -37,11 +37,13 @@ const f6fGlb = 'addons/pacific/aircraft/f6f-hellcat/assets/f6f-hellcat.glb';
 const a6m2Glb = 'addons/pacific/aircraft/a6m2-zero/assets/a6m2-zero.glb';
 const akagiGlb = 'addons/pacific/vessel/ijn-akagi-1942/assets/ijn-akagi-1942.glb';
 const usnCarrierGlb = 'addons/pacific/vessel/usn-carrier/assets/usn-carrier.glb';
+const adapterJs = 'src/carrierMissionAdapter.js';
 
 const f6fSha = sha256File(f6fGlb);
 const a6m2Sha = sha256File(a6m2Glb);
 const akagiSha = sha256File(akagiGlb);
 const usnCarrierSha = sha256File(usnCarrierGlb);
+const adapterSha = sha256File(adapterJs);
 
 const manifests = [
   {
@@ -496,6 +498,12 @@ const manifests = [
             rampSinkFpm: -300,
           },
           recommendedSpeeds: { approachKnots: 135 },
+        },
+        missionAdapter: {
+          missionId: 'carrier-landing-v1',
+          url: `${RAW_BASE}/${adapterJs}`,
+          sha256: adapterSha,
+          export: 'createPacificCarrierMissionAdapter',
         },
         kind: 'challenge',
         start: {
