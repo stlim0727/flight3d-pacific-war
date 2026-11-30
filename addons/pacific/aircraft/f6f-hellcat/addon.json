@@ -77,7 +77,7 @@
       "controls": {
         "azimuth": {
           "node": "F6F_Propellor_20",
-          "axis": "x",
+          "axis": "z",
           "input": "rpm",
           "continuous": true,
           "rpmRange": [
