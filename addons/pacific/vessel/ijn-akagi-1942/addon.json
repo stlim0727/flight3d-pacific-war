@@ -17,7 +17,7 @@
     "beamM": 31.3,
     "heightM": 32,
     "model": {
-      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/vessel/ijn-akagi-1942/assets/ijn-akagi-1942.glb",
+      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/feat/asset-preview-page/addons/pacific/vessel/ijn-akagi-1942/assets/ijn-akagi-1942.glb",
       "sha256": "56d1116138046782dd6c6ada45a115fab038ae19bfbb58b85a98ef18ada28aaa"
     },
     "flightDeck": {
@@ -49,7 +49,7 @@
   },
   "assets": [
     {
-      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/vessel/ijn-akagi-1942/assets/ijn-akagi-1942.glb",
+      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/feat/asset-preview-page/addons/pacific/vessel/ijn-akagi-1942/assets/ijn-akagi-1942.glb",
       "sha256": "56d1116138046782dd6c6ada45a115fab038ae19bfbb58b85a98ef18ada28aaa"
     }
   ]

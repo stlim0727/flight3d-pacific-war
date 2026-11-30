@@ -17,7 +17,7 @@
     "beamM": 33.4,
     "heightM": 50.8,
     "model": {
-      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/vessel/usn-carrier/assets/usn-carrier.glb",
+      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/feat/asset-preview-page/addons/pacific/vessel/usn-carrier/assets/usn-carrier.glb",
       "sha256": "3eed3f01d85dced0cb5fc436be05bbc9616299d0e5cbbb15be14de051f6425bd"
     },
     "flightDeck": {
@@ -49,7 +49,7 @@
   },
   "assets": [
     {
-      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/main/addons/pacific/vessel/usn-carrier/assets/usn-carrier.glb",
+      "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/feat/asset-preview-page/addons/pacific/vessel/usn-carrier/assets/usn-carrier.glb",
       "sha256": "3eed3f01d85dced0cb5fc436be05bbc9616299d0e5cbbb15be14de051f6425bd"
     }
   ]
