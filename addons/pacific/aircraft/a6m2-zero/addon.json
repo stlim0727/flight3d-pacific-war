@@ -25,9 +25,10 @@
       "lengthM": 9.06,
       "propulsion": {
         "numEngines": 1,
-        "maxStaticThrustPerEngineN": 9200,
+        "maxStaticThrustPerEngineN": 18000,
         "fuelCapacityKg": 380
       },
+      "propulsionNote": "A6M2 Model 21 Sakae 12 calibration: published 288 kt at 4,550 m; thrust/drag are simulator tuning values fitted to measured envelope.",
       "specs": {
         "id": "a6m2-zero",
         "name": "Mitsubishi A6M2 Zero",
@@ -35,8 +36,16 @@
         "performanceEnvelope": {
           "cruiseAltitudeM": 3000,
           "startTasKnots": 175,
-          "vneKnots": 350
+          "vneKnots": 288,
+          "minSpecFraction": 0.8,
+          "maxSpecFraction": 1.25
         }
+      },
+      "aerodynamics": {
+        "cd0Clean": 0.014,
+        "claPerRad": 5.8,
+        "oswaldEfficiency": 0.8,
+        "alphaStallDeg": 17
       }
     },
     "model": {
