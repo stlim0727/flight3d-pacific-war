@@ -29,14 +29,44 @@ const { AddonVesselLayer } = await coreImport('src/environment/AddonVessels.js')
 const { createPilot } = await coreImport('src/pilot/examples/carrierApproach.js');
 const { validateCommand } = await coreImport('src/pilot/PilotProtocol.js');
 
+const MANIFEST_PATHS = [
+  'addons/pacific/aircraft/f6f-hellcat/addon.json',
+  'addons/pacific/vessel/usn-carrier/addon.json',
+  'addons/pacific/region/midway-sea/addon.json',
+  'addons/pacific/scenario/cv6-carrier-landing/addon.json',
+];
+
+// The pack publishes resource URLs relative to each addon.json. Resolve them
+// against the pinned manifest URL before handing manifests to core bindings.
+function normalizeManifestUrls(manifest, baseUrl) {
+  const visit = value => {
+    if (Array.isArray(value)) { value.forEach(visit); return; }
+    if (!value || typeof value !== 'object') return;
+    for (const [key, child] of Object.entries(value)) {
+      if (key === 'url' && typeof child === 'string' && child) {
+        value[key] = new URL(child, baseUrl).href;
+      } else {
+        visit(child);
+      }
+    }
+  };
+  visit(manifest);
+  return manifest;
+}
+
+function readPinnedManifest(relative) {
+  const manifest = readJson(relative);
+  const url = new URL(relative, 'https://addons.example/pacific/catalog.json').href;
+  normalizeManifestUrls(manifest, url);
+  return { manifest, url };
+}
+
 function pack() {
-  const aircraft = readJson('addons/pacific/aircraft/f6f-hellcat/addon.json');
-  const vessel = readJson('addons/pacific/vessel/usn-carrier/addon.json');
-  const region = readJson('addons/pacific/region/midway-sea/addon.json');
-  const scenario = readJson('addons/pacific/scenario/cv6-carrier-landing/addon.json');
-  const pins = [aircraft, vessel, region, scenario].map(manifest => ({
-    id: manifest.id, version: manifest.version, sha256: sha, manifest,
+  const pinned = MANIFEST_PATHS.map(readPinnedManifest);
+  const pins = pinned.map(({ manifest, url }) => ({
+    id: manifest.id, version: manifest.version, url, sha256: sha, manifest,
   }));
+  const [aircraft, vessel, region, scenario] = pinned.map(({ manifest }) => manifest);
   const profile = { schemaVersion: 1, coreVersion: '1.8.0', pins };
   return {
     aircraft, vessel, region, scenario,

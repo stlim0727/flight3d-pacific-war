@@ -32,18 +32,29 @@ const REF = process.env.ADDON_PACK_REF
 const COMMIT = process.env.GITHUB_SHA
   ?? gitInfo(['rev-parse', 'HEAD'], 'unknown');
 const COMMIT_DATE = gitInfo(['log', '-1', '--format=%cI'], 'unknown');
-const RAW_BASE = `https://raw.githubusercontent.com/${REPO}/${REF}`;
+
+function readSource(relPath) {
+  try {
+    return execFileSync('git', ['show', `HEAD:${relPath}`], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 });
+  } catch {
+    return fs.readFileSync(path.join(ROOT, relPath));
+  }
+}
 
 function sha256File(relPath) {
-  const buf = fs.readFileSync(path.join(ROOT, relPath));
-  return crypto.createHash('sha256').update(buf).digest('hex');
+  return crypto.createHash('sha256').update(readSource(relPath)).digest('hex');
 }
 
 function writeJson(relPath, data) {
   const full = path.join(ROOT, relPath);
   fs.mkdirSync(path.dirname(full), { recursive: true });
-  fs.writeFileSync(full, `${JSON.stringify(data, null, 2)}\n`);
-  return sha256File(relPath);
+  const bytes = Buffer.from(`${JSON.stringify(data, null, 2)}\n`);
+  fs.writeFileSync(full, bytes);
+  return crypto.createHash('sha256').update(bytes).digest('hex');
+}
+
+function relativeFrom(manifestPath, target) {
+  return path.posix.relative(path.posix.dirname(manifestPath), target);
 }
 
 const f6fGlb = 'addons/pacific/aircraft/f6f-hellcat/assets/f6f-hellcat.glb';
@@ -51,6 +62,12 @@ const a6m2Glb = 'addons/pacific/aircraft/a6m2-zero/assets/a6m2-zero.glb';
 const akagiGlb = 'addons/pacific/vessel/ijn-akagi-1942/assets/ijn-akagi-1942.glb';
 const usnCarrierGlb = 'addons/pacific/vessel/usn-carrier/assets/usn-carrier.glb';
 const adapterJs = 'src/carrierMissionAdapter.js';
+const midwayManifest = 'addons/pacific/region/midway-sea/addon.json';
+const f6fManifest = 'addons/pacific/aircraft/f6f-hellcat/addon.json';
+const a6m2Manifest = 'addons/pacific/aircraft/a6m2-zero/addon.json';
+const akagiManifest = 'addons/pacific/vessel/ijn-akagi-1942/addon.json';
+const usnCarrierManifest = 'addons/pacific/vessel/usn-carrier/addon.json';
+const cv6Manifest = 'addons/pacific/scenario/cv6-carrier-landing/addon.json';
 
 const f6fSha = sha256File(f6fGlb);
 const a6m2Sha = sha256File(a6m2Glb);
@@ -77,7 +94,7 @@ const manifests = [
         verticalDatum: 'EGM2008',
         tiles: {
           format: 'xyz-image',
-          url: `${RAW_BASE}/addons/pacific/region/midway-sea/tiles/{z}/{y}/{x}.png`,
+          url: relativeFrom(midwayManifest, 'addons/pacific/region/midway-sea/tiles/{z}/{y}/{x}.png'),
           checksum: '0'.repeat(64),
           minZoom: 8,
           maxZoom: 13,
@@ -156,7 +173,7 @@ const manifests = [
             ],
           },
         },
-        model: { url: `${RAW_BASE}/${f6fGlb}`, sha256: f6fSha },
+        model: { url: relativeFrom(f6fManifest, f6fGlb), sha256: f6fSha },
         controlBindings: {
           azimuth: 'F6F_Propellor_20',
         },
@@ -210,7 +227,7 @@ const manifests = [
           ],
         },
       },
-      assets: [{ url: `${RAW_BASE}/${f6fGlb}`, sha256: f6fSha }],
+      assets: [{ url: relativeFrom(f6fManifest, f6fGlb), sha256: f6fSha }],
     },
   },
   {
@@ -261,7 +278,7 @@ const manifests = [
             ],
           },
         },
-        model: { url: `${RAW_BASE}/${a6m2Glb}`, sha256: a6m2Sha },
+        model: { url: relativeFrom(a6m2Manifest, a6m2Glb), sha256: a6m2Sha },
         controlBindings: {
           azimuth: 'A6M2_Propeller',
         },
@@ -303,7 +320,7 @@ const manifests = [
           ],
         },
       },
-      assets: [{ url: `${RAW_BASE}/${a6m2Glb}`, sha256: a6m2Sha }],
+      assets: [{ url: relativeFrom(a6m2Manifest, a6m2Glb), sha256: a6m2Sha }],
     },
   },
   {
@@ -324,7 +341,7 @@ const manifests = [
         lengthM: 260.7,
         beamM: 31.3,
         heightM: 32.0,
-        model: { url: `${RAW_BASE}/${akagiGlb}`, sha256: akagiSha },
+        model: { url: relativeFrom(akagiManifest, akagiGlb), sha256: akagiSha },
         flightDeck: {
           heightM: 18.5,
           lengthM: 249.2,
@@ -338,7 +355,7 @@ const manifests = [
           ],
         },
       },
-      assets: [{ url: `${RAW_BASE}/${akagiGlb}`, sha256: akagiSha }],
+      assets: [{ url: relativeFrom(akagiManifest, akagiGlb), sha256: akagiSha }],
     },
   },
   {
@@ -359,7 +376,7 @@ const manifests = [
         lengthM: 246.7,
         beamM: 33.4,
         heightM: 50.8,
-        model: { url: `${RAW_BASE}/${usnCarrierGlb}`, sha256: usnCarrierSha },
+        model: { url: relativeFrom(usnCarrierManifest, usnCarrierGlb), sha256: usnCarrierSha },
         flightDeck: {
           heightM: 16.5,
           lengthM: 245.0,
@@ -373,7 +390,7 @@ const manifests = [
           ],
         },
       },
-      assets: [{ url: `${RAW_BASE}/${usnCarrierGlb}`, sha256: usnCarrierSha }],
+      assets: [{ url: relativeFrom(usnCarrierManifest, usnCarrierGlb), sha256: usnCarrierSha }],
     },
   },
   {
@@ -514,7 +531,7 @@ const manifests = [
         },
         missionAdapter: {
           missionId: 'carrier-landing-v1',
-          url: `${RAW_BASE}/${adapterJs}`,
+          url: relativeFrom(cv6Manifest, adapterJs),
           sha256: adapterSha,
           export: 'createPacificCarrierMissionAdapter',
         },
@@ -572,7 +589,7 @@ const catalogEntries = manifests.map(entry => {
     version: entry.data.version,
     title: entry.title,
     publisher: entry.data.publisher,
-    url: `${RAW_BASE}/${entry.path}`,
+    url: entry.path,
     sha256,
   };
 });

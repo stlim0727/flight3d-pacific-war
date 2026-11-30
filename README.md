@@ -18,14 +18,18 @@ External distributed addon repository for [Flight3d](https://github.com/stlim072
 ## Building and forking the catalog
 
 `node scripts/build-manifests.mjs` regenerates the manifests and `catalog.json`.
-The `owner/repo` in the generated raw URLs comes from the `origin` remote (or
-`GITHUB_REPOSITORY` in Actions); override it for a fork with
-`ADDON_PACK_REPO=owner/repo node scripts/build-manifests.mjs`. Set
-`ADDON_PACK_REF` when publishing a branch other than `main`.
+Catalog entries are relative to `catalog.json`, and manifest assets are relative
+to each `addon.json`; no owner, repo, host, or branch is baked into resource
+URLs. Flight3d resolves them against the catalog/manifest URL it loaded.
+`ADDON_PACK_REPO` and `GITHUB_REPOSITORY` only set `git.repository` metadata;
+`ADDON_PACK_REF` and `GITHUB_REF_NAME` set `git.ref`.
+Asset digests are read from committed blobs, so local uncommitted asset edits are
+not reflected in a generated catalog until they are committed.
 
 Flight3d loads a fork with `?pack=<owner>/<repo>` or a GitHub/raw catalog URL.
 The fork must publish its own regenerated `catalog.json` at that ref; otherwise
-the core still fetches the upstream URLs baked into the catalog.
+the catalog still describes the upstream pack. This requires Flight3d core with
+relative addon URL resolution.
 
 ## Carrier mission adapter
 
