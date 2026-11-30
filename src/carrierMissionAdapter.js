@@ -75,6 +75,7 @@ export function createPacificCarrierMissionAdapter({ sim, options, core }) {
   let deckProvider = null;
   let touchdownLocalZ = null;
   let vesselTime = 0;
+  let previousAttitude = null;
 
   function requireVessel() {
     vessel = sim.addonVessels?.vessels?.find(item => item.id === objective.vesselId) ?? null;
@@ -131,6 +132,12 @@ export function createPacificCarrierMissionAdapter({ sim, options, core }) {
     const deckSample = sim.addonVessels.deckSurfaceAt(position.x, position.z);
     const relative = instance.worldToLocalXZ(position.x, position.z);
     const attitude = attitudeFromQuaternion(sim.quaternion);
+    const rates = previousAttitude && tick > 0 ? {
+      pitch: (attitude.pitchDeg - previousAttitude.pitchDeg) / sim.physicsDt,
+      roll: (attitude.rollDeg - previousAttitude.rollDeg) / sim.physicsDt,
+      yaw: wrapDeg(attitude.headingDeg - previousAttitude.headingDeg) / sim.physicsDt,
+    } : { pitch: 0, roll: 0, yaw: 0 };
+    previousAttitude = attitude;
     const deckVelocity = deckSample?.deckVelocity ?? instance.velocity ?? { x: 0, y: 0, z: 0 };
     const wind = sim.aero.windWorld ?? { x: 0, y: 0, z: 0 };
     const tas = Math.hypot(velocity.x - wind.x, velocity.y - wind.y, velocity.z - wind.z);
@@ -167,9 +174,9 @@ export function createPacificCarrierMissionAdapter({ sim, options, core }) {
       tasKnots: Atmosphere.msToKnots(tas),
       groundSpeedKnots: Atmosphere.msToKnots(Math.hypot(velocity.x, velocity.z)),
       pitchDeg: attitude.pitchDeg, rollDeg: attitude.rollDeg, headingDeg: attitude.headingDeg,
-      pitchRateDegS: finite(sim.telemetry?.pitchRateDegS, 0),
-      rollRateDegS: finite(sim.telemetry?.rollRateDegS, 0),
-      yawRateDegS: finite(sim.telemetry?.yawRateDegS, 0),
+      pitchRateDegS: rates.pitch,
+      rollRateDegS: rates.roll,
+      yawRateDegS: rates.yaw,
       altitudeFt: Atmosphere.metersToFeet(position.y),
       radioAltFt: Atmosphere.metersToFeet(Math.max(0, position.y - surfaceHeight)),
       vsiFpm: Atmosphere.metersToFeet(velocity.y) * 60,
@@ -262,6 +269,8 @@ export function createPacificCarrierMissionAdapter({ sim, options, core }) {
     command = { ...initialControls };
     touchdownLocalZ = null;
     vesselTime = 0;
+    previousAttitude = null;
+    if (sim.addonVessels) sim.addonVessels.missionOwned = true;
     deckProvider = core.installVesselDeckSurface(sim, sim.addonVessels);
     checkAbort();
     syncPose();
@@ -324,9 +333,15 @@ export function createPacificCarrierMissionAdapter({ sim, options, core }) {
     const fixed = manifest.configuration;
     if (sim.gear.gearState !== 1 || sim.gear.targetGearState !== 1
       || sim.aero.flapsIndex !== fixed.flapIndex || sim.aero.spoilers !== 0
-      || sim.engines.reverserActive || sim.controls.parkingBrake
+      || sim.engines.reverserActive
       || sim.controls.pitchTrim !== fixed.pitchTrimDeg || sim.aero.pitchTrim !== fixed.pitchTrimDeg) {
-      throw new Error('pilot-fixed-configuration-changed');
+      throw new Error(`pilot-fixed-configuration-changed: ${JSON.stringify({
+        gear: sim.gear.gearState, targetGear: sim.gear.targetGearState,
+        flaps: sim.aero.flapsIndex, expectedFlaps: fixed.flapIndex,
+        pitchTrim: sim.controls.pitchTrim, aeroTrim: sim.aero.pitchTrim,
+        expectedTrim: fixed.pitchTrimDeg, spoilers: sim.aero.spoilers,
+        reverser: sim.engines.reverserActive, parkingBrake: sim.controls.parkingBrake,
+      })}`);
     }
 
     sim.integratePhysics(sim.physicsDt);
@@ -363,6 +378,7 @@ export function createPacificCarrierMissionAdapter({ sim, options, core }) {
   }
 
   function release() {
+    if (sim.addonVessels) sim.addonVessels.missionOwned = false;
     core.clearVesselDeckSurface(sim, deckProvider);
     deckProvider = null;
     sim.windField = null;
