@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "pacific/scenario/cv6-long-final",
+  "publisher": "pacific",
+  "version": "1.0.0",
+  "coreRange": {
+    "min": "1.1.0",
+    "maxExclusive": "2.0.0"
+  },
+  "dependencies": [
+    {
+      "id": "pacific/region/midway-sea",
+      "version": "1.0.0"
+    },
+    {
+      "id": "pacific/aircraft/f6f-hellcat",
+      "version": "1.0.0"
+    },
+    {
+      "id": "pacific/vessel/usn-carrier",
+      "version": "1.0.0"
+    }
+  ],
+  "license": "CC-BY-NC-SA-4.0",
+  "attribution": "Flight3d Pacific War Scenario Pack",
+  "scenario": {
+    "id": "cv6-long-final",
+    "title": "CV-6 Long Final",
+    "briefing": "Start farther astern of Enterprise. Establish a steady glide path and keep the deck in sight as you close to the arrestor zone.",
+    "pilotProfile": {
+      "id": "f6f-cv6-long-final-v1",
+      "missionId": "carrier-landing-v1",
+      "carrierPilot": {
+        "rampRangeM": 120,
+        "glideslopeDeg": 3.5,
+        "maxBankDeg": 7,
+        "centerlineGain": 0.13,
+        "centerRateGain": 0.9,
+        "headingGain": 0.08,
+        "rolloutBrake": 0.8,
+        "throttleBase": 0.28,
+        "rampSinkFpm": -300
+      },
+      "recommendedSpeeds": {
+        "approachKnots": 135
+      }
+    },
+    "recovery": "carrier-landing-v1",
+    "behavior": {
+      "abiVersion": 1,
+      "kind": "carrier-approach-light",
+      "vesselId": "tf16-carrier-recovery",
+      "capabilities": [
+        "deck.read",
+        "light.setState"
+      ],
+      "url": "../../../../src/approachLight.js",
+      "sha256": "2c286bbed3f32b0647d49efadc5e0fe9f0379a5bfc55c5d4fa99119511b1c794"
+    },
+    "kind": "challenge",
+    "start": {
+      "frame": "wgs84",
+      "latitude": 28.19,
+      "longitude": -177.314,
+      "altitudeM": 102,
+      "headingDeg": 270,
+      "speedKnots": 135
+    },
+    "objectives": [
+      {
+        "id": "trap-on-cv6",
+        "type": "land-on-vessel",
+        "vesselId": "tf16-carrier-recovery"
+      }
+    ],
+    "events": [
+      {
+        "trigger": "on-time-elapsed",
+        "afterSec": 1,
+        "action": "set-briefing",
+        "text": "Enterprise is ahead. Establish the glide path and hold the centerline."
+      },
+      {
+        "trigger": "on-objective-complete",
+        "objectiveId": "trap-on-cv6",
+        "action": "complete-scenario"
+      }
+    ],
+    "vessels": [
+      {
+        "id": "tf16-carrier-recovery",
+        "vesselId": "usn-carrier",
+        "faction": "friendly",
+        "start": {
+          "latitude": 28.19,
+          "longitude": -177.33,
+          "headingDeg": 270,
+          "speedKnots": 22
+        }
+      }
+    ],
+    "requiredAddons": [
+      {
+        "id": "pacific/region/midway-sea",
+        "version": "1.0.0"
+      },
+      {
+        "id": "pacific/aircraft/f6f-hellcat",
+        "version": "1.0.0"
+      },
+      {
+        "id": "pacific/vessel/usn-carrier",
+        "version": "1.0.0"
+      }
+    ]
+  }
+}
