@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
-    "ref": "codex/remove-cv6-carrier-landing",
-    "commit": "2be7484b21097d32bfab79ee545ab4364313d67e",
-    "commitDate": "2026-12-01T08:20:04Z",
-    "revision": "2be7484",
-    "builtAt": "2026-12-01T08:30:30.274Z"
+    "ref": "codex/carrier-steam-trail",
+    "commit": "337d46d0d74c02fbc303001aa1da374526170f5f",
+    "commitDate": "2026-12-01T08:48:13Z",
+    "revision": "337d46d",
+    "builtAt": "2026-12-01T09:35:28.386Z"
   },
   "pack": {
     "id": "pacific-war-1942",
@@ -51,7 +51,7 @@
       "title": "Grumman F6F Hellcat (USN)",
       "publisher": "pacific",
       "url": "addons/pacific/aircraft/f6f-hellcat/addon.json",
-      "sha256": "7c915137e7a48ede022b2fc2fecf10ea0a31e555a6a18c108b07d467a93424a6"
+      "sha256": "0c7626aea9d0ad81e7c57b70678ce88a4d3c72738f629e70543ff5b19ab1c3a6"
     },
     {
       "id": "pacific/aircraft/a6m2-zero",
