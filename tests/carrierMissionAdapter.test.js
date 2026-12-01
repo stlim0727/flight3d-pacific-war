@@ -119,10 +119,20 @@ async function seededFlight({ seed = 7, noise = false, vesselHeadingOffset = 0 }
       hostFactory: () => host,
       yieldFrame: async () => { await new Promise(resolve => setImmediate(resolve)); },
     });
+    const before = {
+      pitchTrim: sim.controls.pitchTrim,
+      aeroPitchTrim: sim.aero.pitchTrim,
+      throttle: sim.controls.throttle,
+      flapIndex: sim.aero.flapsIndex,
+      spoilers: sim.aero.spoilers,
+      gearState: sim.gear.gearState,
+      gearTarget: sim.gear.targetGearState,
+      windField: sim.windField,
+    };
     const record = await runner.start('seeded-carrier-pilot', {
       missionId: 'carrier-landing-v1', seed, environmentProfile: 'calm-debug-v1', noise,
     });
-    return { record, sim, vessel, runner, selector };
+    return { record, sim, vessel, runner, selector, before };
   } finally {
     unregisterAddonAircraft(fixtures.aircraftDescriptor.id);
   }
@@ -139,6 +149,18 @@ test('addon adapter traps the F6F using only normal pilot commands', async () =>
   assert.ok(record.commands.length > 1);
   assert.ok(record.commands.some(item => item.elevator !== 0 || item.throttle !== selector.current.command?.throttle));
   assert.equal(sim.terrainProviderOverride, null, 'deck surface must be released with the mission');
+});
+
+test('mission release restores pre-mission trim and configuration', async () => {
+  const { sim, before } = await seededFlight();
+  assert.equal(sim.controls.pitchTrim, before.pitchTrim);
+  assert.equal(sim.aero.pitchTrim, before.aeroPitchTrim);
+  assert.equal(sim.controls.throttle, before.throttle);
+  assert.equal(sim.aero.flapsIndex, before.flapIndex);
+  assert.equal(sim.aero.spoilers, before.spoilers);
+  assert.equal(sim.gear.gearState, before.gearState);
+  assert.equal(sim.gear.targetGearState, before.gearTarget);
+  assert.equal(sim.windField, before.windField);
 });
 
 test('scenario objective and mission debrief agree on the same trusted result', async () => {
