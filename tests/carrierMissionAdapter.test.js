@@ -5,6 +5,7 @@ import crypto from 'node:crypto';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import * as light from '../src/approachLight.js';
+import * as board from '../src/deckStatusBoard.js';
 import { createPacificCarrierMissionAdapter } from '../src/carrierMissionAdapter.js';
 
 // Integration requires a sibling Flight3d checkout with the adapter hook.
@@ -74,11 +75,11 @@ function pack(longFinal = false) {
     id: manifest.id, version: manifest.version, url, sha256: sha, manifest,
   }));
   const [aircraft, vessel, region, scenario] = pinned.map(({ manifest }) => manifest);
-  const profile = { schemaVersion: 1, coreVersion: '1.8.0', pins };
+  const profile = { schemaVersion: 1, coreVersion: '1.2.0', pins };
   return {
     aircraft, vessel, region, scenario, profile,
-    aircraftDescriptor: aircraftPackFromProfile(profile, aircraft.id, { coreVersion: '1.8.0' }),
-    scenarioDescriptor: scenarioPackFromProfile(profile, scenario.id, { coreVersion: '1.8.0' }),
+    aircraftDescriptor: aircraftPackFromProfile(profile, aircraft.id, { coreVersion: '1.2.0' }),
+    scenarioDescriptor: scenarioPackFromProfile(profile, scenario.id, { coreVersion: '1.2.0' }),
     origin: region.region.origin,
   };
 }
@@ -90,7 +91,7 @@ async function seededFlight({
   const fixtures = pack(longFinal);
   registerAddonAircraft([fixtures.aircraftDescriptor]);
   try {
-    const validation = validateAddonManifest(fixtures.scenario, { coreVersion: '1.8.0' });
+    const validation = validateAddonManifest(fixtures.scenario, { coreVersion: '1.2.0' });
     assert.deepEqual(validation.errors, []);
     assert.equal(fixtures.scenarioDescriptor.pilotProfile.missionId, 'carrier-landing-v1');
 
@@ -165,7 +166,7 @@ async function seededFlight({
       missionOwned: vessels.missionOwned,
     };
     const options = {
-      ...request, loadBehavior: async () => lightModule,
+      ...request, loadBehavior: async behavior => behavior.kind === 'carrier-deck-status-board' ? board : lightModule,
       missionId: 'carrier-landing-v1', seed, environmentProfile: 'calm-debug-v1', noise,
     };
     let record = await runner.start('seeded-carrier-pilot', options);
@@ -313,4 +314,18 @@ test('the published CV-6 Long Final completes a seeded trap', async () => {
   assert.equal(record.result.reason, 'trapped');
   assert.equal(scenarioRunner.status, 'completed');
   assert.equal(scenarioRunner.scenario.id, 'cv6-long-final');
+  assert.equal(record.behavior.kind, 'carrier-deck-status-board');
+  assert.deepEqual(record.behavior.events.filter(event => event.type === 'state').map(event => event.state),
+    ['approach', 'touchdown', 'arrested']);
+});
+
+
+test('the Long Final manifest pins the deck board and limits its capabilities', async () => {
+  const doc = pack(true).scenario;
+  const source = fs.readFileSync(path.join(ROOT, 'src/deckStatusBoard.js'));
+  assert.equal(crypto.createHash('sha256').update(source).digest('hex'), doc.scenario.behavior.sha256);
+  assert.equal(validateAddonManifest(doc, { coreVersion: '1.1.0' }).ok, false);
+  assert.equal(validateAddonManifest(doc, { coreVersion: '1.2.0' }).ok, true);
+  doc.scenario.behavior.capabilities.push('aircraft.write');
+  assert.equal(validateAddonManifest(doc, { coreVersion: '1.2.0' }).ok, false);
 });
