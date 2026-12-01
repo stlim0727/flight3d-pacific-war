@@ -48,7 +48,7 @@
     "missionAdapter": {
       "missionId": "carrier-landing-v1",
       "url": "../../../../src/carrierMissionAdapter.js",
-      "sha256": "57c0720f8acfeff5a17905641f5a03c2b1c222b1bb88685084d3cffa976b9e9a",
+      "sha256": "bba77a8f3cdd4391b7055cf7d495679298c02308fea5895465155797d1f84e99",
       "export": "createPacificCarrierMissionAdapter"
     },
     "kind": "challenge",

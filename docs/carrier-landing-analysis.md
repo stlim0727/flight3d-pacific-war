@@ -329,3 +329,41 @@ while MissionRunner owns physics; `release()` ends it.
 Fix belongs in Flight3d core: pass the deck surface velocity into the gear
 contact calculation (or retain an arrestor hold after mission result). No core
 change is included here; the manifest width fix above is independent.
+
+## 11. Rate-sensor bug and carrier pilot patch (2026-12-01)
+
+`PilotPerception` exposes `pitchRateDegS` / `rollRateDegS` with 0.15°/s noise,
+but the carrier adapter always reported 0. `MissionRunner` calls
+`adapter.snapshot(tick)` both at a decision boundary and at the end of the
+previous physics tick **with the same `tick`**. The adapter recomputed rates
+from `previousAttitude` on every call, so the decision observation subtracted
+two attitudes from the same instant. This is why the valley pilot's
+sensor-rate pattern (`read(instruments.pitchRateDegS)` with finite-difference
+fallback) could not be used by the carrier pilot.
+
+`src/carrierMissionAdapter.js` now caches rates by tick: repeated snapshots at
+the same tick reuse the last rates, and new ticks divide the attitude delta by
+`(tick - previousAttitudeTick) * physicsDt`. Verified: decision observations
+now carry real rates (e.g. 1.69, 2.94, 2.48°/s during the first approach
+seconds) instead of 0.
+
+`docs/carrier-pilot-rate-sensor.patch` applies the validated core-pilot change
+(Flight3d `src/pilot/examples/carrierLanding.js`): use the low-noise sensor
+rates with finite-difference fallback, as in `valley.js`, and convert glide
+error into a path error in metres, as in `landing.js`, while keeping the F6F's
+original gains and −650 fpm target clamp. Direct gain porting from the B738
+pilot was tested and rejected: pitch SD rose from 0.76° to ~1.4° and traps fell
+from 13/22 to 2/22.
+
+Renderless comparison on build `2fbdae19915a` with the current addon files:
+
+| pilot | traps / 22 noisy seeds | pitch SD (calm seed 7) | elevator SD (calm seed 7) |
+| --- | --- | --- | --- |
+| baseline carrier pilot | 13 | 0.763° | 0.145 |
+| sensor rates only | 5 | 0.531° | 0.126 |
+| sensor rates + path error (`carrier-pilot-rate-sensor.patch`) | **12** | **0.531°** | **0.126** |
+
+The patch keeps trap rate statistically level while cutting pitch dispersion
+~30%. It is delivered as a patch file because the Flight3d core checkout is a
+separate repository with unrelated user work in progress; no core files were
+modified here.
