@@ -5,6 +5,7 @@ import crypto from 'node:crypto';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import * as board from '../src/deckStatusBoard.js';
+import * as steam from '../src/carrierSteamTrail.js';
 
 // Integration requires a sibling Flight3d checkout with the adapter hook.
 // Override with FLIGHT3D_CORE_DIR when the checkout lives elsewhere.
@@ -153,7 +154,7 @@ async function seededFlight({
       missionOwned: vessels.missionOwned,
     };
     const options = {
-      ...request, loadBehavior: async () => board,
+      ...request, loadBehavior: async () => board, loadEffects: async () => steam,
       missionId: 'carrier-landing-v1', seed, environmentProfile: 'calm-debug-v1', noise,
     };
     let record = await runner.start('seeded-carrier-pilot', options);
@@ -276,6 +277,20 @@ test('the published CV-6 Long Final completes a seeded trap', async () => {
   assert.deepEqual(states.map(event => event.state), ['approach', 'touchdown', 'arrested']);
   assert.ok(states.slice(1).some(event => event.tick % 24 !== 0), 'record trap phases between pilot decision ticks');
   assert.ok(states[2].tick > states[1].tick, 'preserve touchdown and arrestment as separate events');
+  assert.equal(record.effects.kind, 'carrier-effects');
+  assert.ok(record.effects.events.some(event => event.type === 'emit' && event.effects.some(effect => effect.type === 'steam-puff')));
+  assert.ok(record.effects.events.some(event => event.type === 'emit' && event.effects.some(effect => effect.type === 'wake-trail')));
+  assert.deepEqual(record.effects.events.at(-1), { tick: record.tick, type: 'ended' });
+});
+
+
+test('the Long Final manifest pins the steam effects and limits its capabilities', () => {
+  const doc = pack().scenario;
+  const source = fs.readFileSync(path.join(ROOT, 'src/carrierSteamTrail.js'));
+  assert.equal(crypto.createHash('sha256').update(source).digest('hex'), doc.scenario.effects.sha256);
+  assert.deepEqual(doc.scenario.effects.capabilities, ['vessel.motion.read', 'effects.emitPuff']);
+  doc.scenario.effects.capabilities.push('scene.write');
+  assert.equal(validateAddonManifest(doc, { coreVersion: '1.2.0' }).ok, false);
 });
 
 

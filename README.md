@@ -46,6 +46,10 @@ regenerated manifest and an updated Flight3d allowlist. The module requires
 Flight3d add-on API 1.2.0 and runs as checksum-pinned code in a bounded
 QuickJS Worker.
 
+The same scenario also pins `src/carrierSteamTrail.js`, a separate
+`carrier-effects` behavior. It emits steam puffs and a wake trail from bounded
+deck-relative commands; Flight3d owns geometry, lifetimes, replay, and cleanup.
+
 Run the seeded integration tests from a sibling Flight3d checkout:
 
 ```sh

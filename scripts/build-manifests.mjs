@@ -62,6 +62,7 @@ const a6m2Glb = 'addons/pacific/aircraft/a6m2-zero/assets/a6m2-zero.glb';
 const akagiGlb = 'addons/pacific/vessel/ijn-akagi-1942/assets/ijn-akagi-1942.glb';
 const usnCarrierGlb = 'addons/pacific/vessel/usn-carrier/assets/usn-carrier.glb';
 const boardJs = 'src/deckStatusBoard.js';
+const steamJs = 'src/carrierSteamTrail.js';
 const midwayManifest = 'addons/pacific/region/midway-sea/addon.json';
 const f6fManifest = 'addons/pacific/aircraft/f6f-hellcat/addon.json';
 const a6m2Manifest = 'addons/pacific/aircraft/a6m2-zero/addon.json';
@@ -74,6 +75,7 @@ const a6m2Sha = sha256File(a6m2Glb);
 const akagiSha = sha256File(akagiGlb);
 const usnCarrierSha = sha256File(usnCarrierGlb);
 const boardSha = sha256File(boardJs);
+const steamSha = sha256File(steamJs);
 
 const manifests = [
   {
@@ -537,6 +539,14 @@ const manifests = [
           capabilities: ['recovery.phase.read', 'board.setState'],
           url: relativeFrom(cv6Manifest, boardJs),
           sha256: boardSha,
+        },
+        effects: {
+          abiVersion: 1,
+          kind: 'carrier-effects',
+          vesselId: 'tf16-carrier-recovery',
+          capabilities: ['vessel.motion.read', 'effects.emitPuff'],
+          url: relativeFrom(cv6Manifest, steamJs),
+          sha256: steamSha,
         },
         kind: 'challenge',
         start: {
