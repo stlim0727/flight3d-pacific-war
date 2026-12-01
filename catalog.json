@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
-    "ref": "codex/cv6-short-groove",
-    "commit": "127b282dfd067adb06ffb6daccfe0a2433e4befc",
-    "commitDate": "2026-12-01T15:12:41+09:00",
-    "revision": "127b282",
-    "builtAt": "2026-12-01T06:57:29.730Z"
+    "ref": "codex/cv6-deck-status-board",
+    "commit": "dca64e9f5558fbfd5f7cfc3f2dc6fbc82315b524",
+    "commitDate": "2026-12-01T07:05:36Z",
+    "revision": "dca64e9",
+    "builtAt": "2026-12-01T07:05:36.458Z"
   },
   "pack": {
     "id": "pacific-war-1942",
@@ -95,11 +95,11 @@
     },
     {
       "id": "pacific/scenario/cv6-long-final",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "CV-6 Long Final",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/cv6-long-final/addon.json",
-      "sha256": "a622d7136803c1082af67d99a577090889f6e1f917079beafb8668bcfe8914f8"
+      "sha256": "c490b15696fd5ea76ca35eda395cde411c6ac57f64d4d70f056290b7a87bd0ca"
     }
   ]
 }
