@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
-    "ref": "main",
-    "commit": "0f68f589e0c3f69095ba755b6e6db984b0781767",
-    "commitDate": "2026-12-01T03:29:40Z",
-    "revision": "0f68f58",
-    "builtAt": "2026-12-01T03:29:46.410Z"
+    "ref": "codex/pacific-recovery",
+    "commit": "96be7bd29fafb9ad1693fe0b05878f7d0f243be8",
+    "commitDate": "2026-12-01T06:04:07Z",
+    "revision": "96be7bd",
+    "builtAt": "2026-12-01T06:04:07.560Z"
   },
   "pack": {
     "id": "pacific-war-1942",
@@ -87,11 +87,11 @@
     },
     {
       "id": "pacific/scenario/cv6-carrier-landing",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "CV-6 Carrier Landing Demo",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/cv6-carrier-landing/addon.json",
-      "sha256": "ce534feed52bde3d368f2980ceaa71fa5bf7daffa62ca1e31f3cafb4798f9fc3"
+      "sha256": "1ea9aa1ba53bc960b6521489dd5edefb15c32e9d2a2837392407209429ac6555"
     }
   ]
 }
