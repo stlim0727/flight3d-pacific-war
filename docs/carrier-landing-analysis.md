@@ -286,3 +286,46 @@ Not implemented here: F6F stability-coefficient calibration (no validated
 target values; hands-off run was already stable), flight-report control-input
 instrumentation, and a core-side glide-reference change. Those remain phases 2
 and 3 in the plan above and need changes in the Flight3d core repository.
+
+## 10. Issue #39 — apparent scale and post-trap drift (2026-12-01)
+
+Report `755f8091-…` (`buildCommit 3cb5e9756dc6`, F6F, `pilotMode: ai`, 26.84 s)
+contains two complaints: “the aircraft looks too large beside the carrier deck;
+is the scale accurate?” and “after a successful trap the aircraft seems to be
+dragged backwards.”
+
+### 10.1 Scale is correct now; manifest width was not
+
+- F6F GLB world bounds: `13.06 × 4.416 × 10.105 m`, matching the declared
+  `wingspanM 13.06` and `lengthM 10.24`.
+- CV-6 GLB cross-section at deck height is about `34 m` wide, matching the
+  historical Yorktown-class flight deck (`33.37 m`), not the hull waterline
+  (`25.34 m`). Source: [Yorktown class specifications](https://naval-encyclopedia.com/ww2/us/yorktown-class-aircraft-carriers.php).
+- The published vessel manifest had those two values reversed in effect:
+  `beamM 33.4` used the flight-deck width, while `flightDeck.widthM 26.2` used
+  a waterline-beam-sized value for the collision surface. Changed to
+  `beamM 25.34` and `flightDeck.widthM 33.37`; regenerated manifests and
+  catalog. F6F wingspan is 39% of the deck width, which is historically right.
+  The chase camera (`chaseDistance 16 m`, `chaseHeight 4 m`) makes the aircraft
+  look larger than that ratio in a close screenshot.
+
+### 10.2 Post-trap drift is a core ground-friction bug
+
+| time (s) | world x (m) | IAS (kt) | reading |
+| --- | --- | --- | --- |
+| 21.0 | -1395.28 | 22.87 | deck-relative stop: aircraft moving with carrier |
+| 23.8 | -1427.09 | 21.98 | still locked to 22 kt carrier speed |
+| 24.0 | -1429.36 | 22.32 | trap confirmed; adapter released (~3 s of `stopTicks`) |
+| 26.8 | -1439.19 | 0.26 | world speed ~0, carrier still ~11.3 m/s |
+
+From 21.0–23.8 s the aircraft covers 31.81 m in 2.8 s (11.36 m/s), equal to
+the carrier's 22 kt. That is correct arrested motion. After mission release,
+`LandingGear` derives wheel contact velocity from `sim.linearVelocity` only, so
+rolling friction pulls the airframe to zero world velocity. The carrier keeps
+moving, and the aircraft slides aft relative to the deck. The adapter's
+deck-relative compensation (`src/carrierMissionAdapter.js:407-433`) runs only
+while MissionRunner owns physics; `release()` ends it.
+
+Fix belongs in Flight3d core: pass the deck surface velocity into the gear
+contact calculation (or retain an arrestor hold after mission result). No core
+change is included here; the manifest width fix above is independent.
