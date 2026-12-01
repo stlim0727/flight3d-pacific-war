@@ -182,8 +182,8 @@ test('addon adapter traps the F6F using only normal pilot commands', async () =>
   assert.equal(sim.terrainProviderOverride?.kind, 'addon-flight-deck', 'a successful trap keeps the deck for handoff');
 });
 
-test('mission release restores pre-mission trim and configuration', async () => {
-  const { sim, before } = await seededFlight();
+test('mission release restores pre-mission trim and configuration after manual takeover', async () => {
+  const { sim, before } = await seededFlight({ stopAtStart: 'manual-takeover' });
   assert.equal(sim.controls.pitchTrim, before.pitchTrim);
   assert.equal(sim.aero.pitchTrim, before.aeroPitchTrim);
   assert.equal(sim.controls.throttle, before.throttle);
@@ -192,6 +192,15 @@ test('mission release restores pre-mission trim and configuration', async () => 
   assert.equal(sim.gear.gearState, before.gearState);
   assert.equal(sim.gear.targetGearState, before.gearTarget);
   assert.equal(sim.windField, before.windField);
+});
+
+test('trapped release keeps the landing configuration and pilot control', async () => {
+  const { sim } = await seededFlight();
+  assert.equal(sim.gear.gearState, 1);
+  assert.equal(sim.gear.targetGearState, 1);
+  assert.equal(sim.aero.spoilers, 0);
+  assert.equal(sim.controls.throttle, 0.25);
+  assert.equal(sim.controls.inputBlocked, false);
 });
 
 test('scenario objective and mission debrief agree on the same trusted result', async () => {
