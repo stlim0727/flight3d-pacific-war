@@ -29,7 +29,7 @@ Analysis only — no flight code is changed here. Prepared 2026-12-01.
 
 | Item | Source |
 | --- | --- |
-| Addon adapter | `src/carrierMissionAdapter.js`, `addons/pacific/scenario/cv6-carrier-landing/addon.json`, `addons/pacific/vessel/usn-carrier/addon.json` |
+| Addon adapter | `src/carrierMissionAdapter.js`, `addons/pacific/vessel/usn-carrier/addon.json`; the analyzed scenario was the removed `cv6-carrier-landing` manifest |
 | Trap judge / pilot used in reproduction | Flight3d core commit `c748a666` (`src/arena/carrierTrap.js`, `src/pilot/examples/carrierLanding.js`) |
 | Issue report build | Flight3d core commit `2fbdae19915a` |
 | Integration test | `tests/carrierMissionAdapter.test.js`, run with `FLIGHT3D_CORE_DIR` pointed at a carrier-capable core checkout |

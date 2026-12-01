@@ -61,20 +61,18 @@ const f6fGlb = 'addons/pacific/aircraft/f6f-hellcat/assets/f6f-hellcat.glb';
 const a6m2Glb = 'addons/pacific/aircraft/a6m2-zero/assets/a6m2-zero.glb';
 const akagiGlb = 'addons/pacific/vessel/ijn-akagi-1942/assets/ijn-akagi-1942.glb';
 const usnCarrierGlb = 'addons/pacific/vessel/usn-carrier/assets/usn-carrier.glb';
-const lightJs = 'src/approachLight.js';
 const boardJs = 'src/deckStatusBoard.js';
 const midwayManifest = 'addons/pacific/region/midway-sea/addon.json';
 const f6fManifest = 'addons/pacific/aircraft/f6f-hellcat/addon.json';
 const a6m2Manifest = 'addons/pacific/aircraft/a6m2-zero/addon.json';
 const akagiManifest = 'addons/pacific/vessel/ijn-akagi-1942/addon.json';
 const usnCarrierManifest = 'addons/pacific/vessel/usn-carrier/addon.json';
-const cv6Manifest = 'addons/pacific/scenario/cv6-carrier-landing/addon.json';
+const cv6Manifest = 'addons/pacific/scenario/cv6-long-final/addon.json';
 
 const f6fSha = sha256File(f6fGlb);
 const a6m2Sha = sha256File(a6m2Glb);
 const akagiSha = sha256File(akagiGlb);
 const usnCarrierSha = sha256File(usnCarrierGlb);
-const lightSha = sha256File(lightJs);
 const boardSha = sha256File(boardJs);
 
 const manifests = [
@@ -496,14 +494,14 @@ const manifests = [
     },
   },
   {
-    path: 'addons/pacific/scenario/cv6-carrier-landing/addon.json',
-    title: 'CV-6 Carrier Landing Demo',
+    path: cv6Manifest,
+    title: 'CV-6 Long Final',
     data: {
       schemaVersion: 1,
-      id: 'pacific/scenario/cv6-carrier-landing',
+      id: 'pacific/scenario/cv6-long-final',
       publisher: 'pacific',
       version: '1.1.0',
-      coreRange: { min: '1.1.0', maxExclusive: '2.0.0' },
+      coreRange: { min: '1.2.0', maxExclusive: '2.0.0' },
       dependencies: [
         { id: 'pacific/region/midway-sea', version: '1.0.0' },
         { id: 'pacific/aircraft/f6f-hellcat', version: '1.0.0' },
@@ -512,17 +510,17 @@ const manifests = [
       license: 'CC-BY-NC-SA-4.0',
       attribution: 'Flight3d Pacific War Scenario Pack',
       scenario: {
-        id: 'cv6-carrier-landing',
-        title: 'CV-6 Carrier Landing Demo',
-        briefing: 'Fly an F6F Hellcat recovery on USS Enterprise CV-6. Hold the groove, call the ball, and trap in the arrestor zone. Trap judging is owned by the trusted carrier mission; this scenario only publishes the setup and completion event.',
+        id: 'cv6-long-final',
+        title: 'CV-6 Long Final',
+        briefing: 'Start farther astern of Enterprise. Establish a steady glide path and keep the deck in sight as you close to the arrestor zone.',
         pilotProfile: {
-          id: 'f6f-cv6-recovery-v1',
+          id: 'f6f-cv6-long-final-v1',
           missionId: 'carrier-landing-v1',
           carrierPilot: {
             rampRangeM: 120,
             glideslopeDeg: 3.5,
             maxBankDeg: 7,
-            centerlineGain: 0.12,
+            centerlineGain: 0.13,
             centerRateGain: 0.9,
             headingGain: 0.08,
             rolloutBrake: 0.8,
@@ -534,18 +532,18 @@ const manifests = [
         recovery: 'carrier-landing-v1',
         behavior: {
           abiVersion: 1,
-          kind: 'carrier-approach-light',
+          kind: 'carrier-deck-status-board',
           vesselId: 'tf16-carrier-recovery',
-          capabilities: ['deck.read', 'light.setState'],
-          url: relativeFrom(cv6Manifest, lightJs),
-          sha256: lightSha,
+          capabilities: ['recovery.phase.read', 'board.setState'],
+          url: relativeFrom(cv6Manifest, boardJs),
+          sha256: boardSha,
         },
         kind: 'challenge',
         start: {
           frame: 'wgs84',
           latitude: 28.1900,
-          longitude: -177.3180,
-          altitudeM: 79.3,
+          longitude: -177.3140,
+          altitudeM: 102,
           headingDeg: 270,
           speedKnots: 135,
         },
@@ -561,7 +559,7 @@ const manifests = [
             trigger: 'on-time-elapsed',
             afterSec: 1,
             action: 'set-briefing',
-            text: 'Hellcat leader, call the ball. Fly the centerline and hold the groove.',
+            text: 'Enterprise is ahead. Establish the glide path and hold the centerline.',
           },
           {
             trigger: 'on-objective-complete',
@@ -586,31 +584,6 @@ const manifests = [
     },
   },
 ];
-
-const longFinal = structuredClone(manifests.find(entry => entry.path === cv6Manifest));
-const longFinalId = 'cv6-long-final';
-longFinal.path = `addons/pacific/scenario/${longFinalId}/addon.json`;
-longFinal.title = 'CV-6 Long Final';
-longFinal.data.id = `pacific/scenario/${longFinalId}`;
-longFinal.data.version = '1.1.0';
-longFinal.data.coreRange.min = '1.2.0';
-const recovery = longFinal.data.scenario;
-recovery.id = longFinalId;
-recovery.title = longFinal.title;
-recovery.briefing = 'Start farther astern of Enterprise. Establish a steady glide path and keep the deck in sight as you close to the arrestor zone.';
-recovery.start.longitude = -177.314;
-recovery.start.altitudeM = 102;
-recovery.pilotProfile.id = 'f6f-cv6-long-final-v1';
-recovery.pilotProfile.carrierPilot.centerlineGain = 0.13;
-recovery.events[0].text = 'Enterprise is ahead. Establish the glide path and hold the centerline.';
-recovery.behavior = {
-  ...recovery.behavior,
-  kind: 'carrier-deck-status-board',
-  capabilities: ['recovery.phase.read', 'board.setState'],
-  url: relativeFrom(longFinal.path, boardJs),
-  sha256: boardSha,
-};
-manifests.push(longFinal);
 
 const catalogEntries = manifests.map(entry => {
   const sha256 = writeJson(entry.path, entry.data);

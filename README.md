@@ -12,7 +12,6 @@ External distributed addon repository for [Flight3d](https://github.com/stlim072
 | `pacific/vessel/ijn-akagi-1942` | `vessel` | IJN Aircraft Carrier *Akagi* (1942) — 260.7m, `-Z` bow, waterline-aligned, 19.8 MB |
 | `pacific/vessel/usn-carrier` | `vessel` | USS Aircraft Carrier *Enterprise* CV-6 (1942) — Yorktown-class straight-deck, 246.7m, `-Z` bow, waterline-aligned |
 | `pacific/scenario/midway-dogfight` | `scenario` | USN vs IJN carrier task forces + friendly F6F CAP & hostile A6M2 formations |
-| `pacific/scenario/cv6-carrier-landing` | `scenario` | F6F CV-6 recovery with a built-in trap judge and a pack-authored approach light |
 | `pacific/scenario/cv6-long-final` | `scenario` | F6F recovery on Enterprise with a longer, higher start on final approach |
 
 ## Building and forking the catalog
@@ -39,18 +38,13 @@ pilot tuning, and completion event. Flight3d owns aircraft setup, moving-deck
 contact, arrestment, and trap scoring. Older pinned scenarios still use
 `src/carrierMissionAdapter.js`.
 
-The manifest also pins `src/approachLight.js`. The light shows green within the
-module's centerline and glide-slope tolerances, amber when outside them, and
-turns off beyond approach range or on touchdown. Flight3d reviews and
-allowlists the module digest before execution. A source change requires
-a regenerated manifest and an updated Flight3d allowlist before the new module
-can run.
-
-CV-6 Long Final reuses the same carrier with a longer, higher initial
-approach. Its deck status board reads the trusted recovery phase and shows
-APPROACH, ON DECK, or WIRE CAUGHT. The board requires Flight3d add-on API 1.2.0.
-Both pack modules run as reviewed, checksum-pinned code in a bounded QuickJS
-Worker.
+CV-6 Long Final publishes a longer, higher initial approach on the same carrier.
+Its manifest pins `src/deckStatusBoard.js`, which reads the trusted recovery
+phase and shows APPROACH, ON DECK, or WIRE CAUGHT. Flight3d reviews and
+allowlists the module digest before execution; a source change requires a
+regenerated manifest and an updated Flight3d allowlist. The module requires
+Flight3d add-on API 1.2.0 and runs as checksum-pinned code in a bounded
+QuickJS Worker.
 
 Run the seeded integration tests from a sibling Flight3d checkout:
 
