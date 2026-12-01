@@ -20,6 +20,19 @@ the user-visible symptom was fixed. That is the main process failure.
 - **Mission completion flow:** the AI challenge completes and enters a scored
   or frozen state. "Controls are technically enabled" was incorrectly treated
   as equivalent to "the game is continuing as a free-flight sortie."
+- **Deck-relative friction:** the heavy dragged feeling was initially suspected
+  to be wheel friction computed in world coordinates. Flight3d already contains
+  the deck-relative fix in `flightsim-core` commit `a0ba121`. The final
+  renderless trace with correctly installed dependencies shows deck-relative
+  speed staying near `0.25 m/s`, so the original world-frame friction drag is
+  not the remaining cause.
+- **Post-trap attitude:** after a trap the F6F settles at a high nose-up
+  attitude (~22° at trap, ~13–14° while stationary). With gear down and thrust
+  along the body axis, the aircraft can remain near carrier speed even when
+  throttle is advanced. This can still feel like being dragged. This was not
+  distinguished from deck friction until the final renderless trace.
+  A later force decomposition showed the gear contact force had an approximately
+  `18 kN` rearward component, nearly cancelling the `18.7 kN` engine thrust.
 
 ## Why the problem was not identified or fixed reliably
 
@@ -38,6 +51,10 @@ the user-visible symptom was fixed. That is the main process failure.
   mobile viewport, post-trap screenshots, and a telemetry dump.
 - Chased deployment/version differences after each merge, which made the
   feedback loop noisier.
+- Did not verify that the renderless harness was using the intended installed
+  dependency version. A stale `node_modules` symlink made an early drag trace
+  reproduce an old physics package; after reinstalling from `package-lock.json`
++  the result showed deck-relative friction was already correct.
 
 ## What should have been done first
 
@@ -53,11 +70,18 @@ the user-visible symptom was fixed. That is the main process failure.
   - aircraft Y and tail-contact clearance
 - Take a screenshot sequence from touchdown through 10 seconds after the trap.
 - Compare the live bundle marker and catalog commit before and after each patch.
+- Verify dependency resolution in the harness:
+  - `readlink -f node_modules/@stlim0727/flightsim-core`
+  - presence of `getSurfaceVelocity` in the installed `LandingGear.js`
+  - installed package commit matching `package-lock.json`
 - Require concrete symptom-level acceptance:
   - tail visibly above the deck
   - tail wheel grounded
   - throttle input changes engine output, airspeed, and ground speed
   - aircraft can accelerate along the deck
+  - deck-relative speed stays near zero during carrier-speed travel
+  - post-trap pitch/attitude is recorded and compared against a known
+    takeoff-ready attitude
 - Ship one hypothesis at a time and verify the symptom disappears before
   merging.
 
@@ -66,3 +90,26 @@ the user-visible symptom was fixed. That is the main process failure.
 The earlier PRs fixed real defects, but they were overclaimed as final fixes.
 The reliable lesson is to establish a live post-trap diagnostic loop before
 patching, rather than relying on source-level inference.
+
+## Renderless verification result (current main)
+
+A renderless seeded trap followed by a manual throttle-up segment produced:
+
+- trap succeeded at tick 3635 with gear down, throttle 0.25, controls enabled
+- at trap, aircraft velocity exactly matched carrier velocity
+  (`-11.317768 m/s` x), deck-relative velocity was zero
+- with the corrected installed physics package, deck-relative speed stayed
+  around `0.24–0.28 m/s` over the next 5 seconds instead of increasing to
+  `6+ m/s`
+- aircraft stayed at carrier speed (~11.3 m/s) and did not accelerate, despite
+  engine thrust near `18.7 kN`
+- post-trap pitch was ~22° at trap and ~13–14° thereafter, so thrust was largely
+  vertical rather than along the deck
+- gear force decomposition showed an approximately `18 kN` rearward component,
+  nearly equal and opposite to engine thrust
+
+Conclusion: current `main` no longer has the original world-frame wheel-friction
+drag. The remaining failure to accelerate is a post-trap attitude/control
+problem: the aircraft remains nose-high after the trap, so thrust is mostly
+vertical and ground friction/trim balance the along-deck component. It is not
+the arrestor wire.
