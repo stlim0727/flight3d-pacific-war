@@ -191,7 +191,7 @@ test('addon adapter traps the F6F using only normal pilot commands', async () =>
   assert.equal(record.result.vesselId, vessel.id);
   assert.ok(record.commands.length > 1);
   assert.ok(record.commands.some(item => item.elevator !== 0 || item.throttle !== selector.current.command?.throttle));
-  assert.equal(sim.terrainProviderOverride, null, 'deck surface must be released with the mission');
+  assert.equal(sim.terrainProviderOverride?.kind, 'addon-flight-deck', 'a successful trap keeps the deck for handoff');
 });
 
 test('mission release restores pre-mission trim and configuration', async () => {
