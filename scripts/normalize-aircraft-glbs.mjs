@@ -213,6 +213,11 @@ for (const job of TARGETS) {
     job.rig(doc, pivot);
     await doc.transform(prune({ keepLeaves: true }));
   }
+  if (job.alignment === 'f6f') {
+    const glass = root.listMaterials().find(material => material.getName() === 'Mat_Aircraft_Glass');
+    if (!glass) throw new Error('F6F canopy glass material is missing');
+    glass.setAlpha(0.2);
+  }
   const output = path.join(ROOT_DIR, job.out);
   await io.write(output, doc);
   console.log(`Normalized ${job.src} -> ${job.out}`);
