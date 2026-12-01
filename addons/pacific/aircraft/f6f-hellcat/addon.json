@@ -104,8 +104,8 @@
               "z": 3.71
             },
             "wheelRadius": 0.12,
-            "restLength": 0.18,
-            "kSpring": 90000,
+            "restLength": 0.3,
+            "kSpring": 120000,
             "cDamper": 9000,
             "isSteerable": true,
             "maxSteeringDeg": 25

@@ -203,6 +203,25 @@ test('trapped release keeps the landing configuration and pilot control', async 
   assert.equal(sim.controls.inputBlocked, false);
 });
 
+test('Hellcat tail wheel supports the aircraft for 30 seconds after a trap', async () => {
+  const { sim, record } = await seededFlight();
+  assert.equal(record.result.reason, 'trapped');
+  sim.tireSmokeSystem.emitSmokeBurst = () => {};
+  const tail = sim.gear.contacts.find(contact => contact.id === 'tail');
+  const steps = Math.round(30 / sim.physicsDt);
+  let tailBodyContact = false;
+  for (let i = 0; i < steps; i++) {
+    sim.addonVessels.update(sim.physicsDt);
+    sim.integratePhysics(sim.physicsDt);
+    tailBodyContact ||= sim.missionPhysicsFrame.gearResult.bodyContacts.some(contact => contact.id === 'tail');
+  }
+  assert.equal(sim.isCrashed, false);
+  assert.equal(tail.damageState, 'normal');
+  assert.equal(tail.damage, 0);
+  assert.equal(tail.isGrounded, true);
+  assert.equal(tailBodyContact, false);
+});
+
 test('scenario objective and mission debrief agree on the same trusted result', async () => {
   const { record, vessel } = await seededFlight();
   const runner = new AddonScenarioRunner();
