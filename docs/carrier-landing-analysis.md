@@ -272,11 +272,15 @@ No repository source files were changed by the analysis itself.
   stop instead of leaving the zone at 40+ m/s.
 - `tests/carrierMissionAdapter.test.js`: new test asserts that trim, throttle,
   flaps, spoilers, gear and wind are restored on release.
+- Regenerated the scenario manifest and catalog after the adapter source commit:
+  the published `missionAdapter.sha256` now matches the source, so
+  checksum-validated loading accepts the updated adapter. A regression test
+  asserts this equality.
 
 Measured effect on the same 22 noisy seeds: **13 trapped / 4 bolter /
 6 `touchdown-outside-arrestor-zone`**, up from 4 / 7 / 12. The calm-mode trap
 test and heading-offset case still pass. `npm test` with the carrier-capable
-core revision: **8 passed / 0 failed**.
+core revision: **9 passed / 0 failed**.
 
 Not implemented here: F6F stability-coefficient calibration (no validated
 target values; hands-off run was already stable), flight-report control-input

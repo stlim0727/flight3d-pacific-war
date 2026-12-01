@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createPacificCarrierMissionAdapter } from '../src/carrierMissionAdapter.js';
@@ -196,4 +197,11 @@ test('radio altitude uses the forward half of the flight deck', async () => {
   const sample = selector.current.snapshot(1);
   assert.equal(sample.onDeck, true);
   assert.ok(Math.abs(sample.radioAltFt - 32.8) < 5, `radio altitude ${sample.radioAltFt} ft`);
+});
+
+test('published adapter checksum matches the adapter source', () => {
+  const manifest = readJson('addons/pacific/scenario/cv6-carrier-landing/addon.json');
+  const source = fs.readFileSync(path.join(ROOT, 'src/carrierMissionAdapter.js'));
+  const digest = crypto.createHash('sha256').update(source).digest('hex');
+  assert.equal(manifest.scenario.missionAdapter.sha256, digest);
 });
