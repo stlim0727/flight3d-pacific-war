@@ -13,7 +13,7 @@ External distributed addon repository for [Flight3d](https://github.com/stlim072
 | `pacific/vessel/usn-carrier` | `vessel` | USS Aircraft Carrier *Enterprise* CV-6 (1942) — Yorktown-class straight-deck, 246.7m, `-Z` bow, waterline-aligned |
 | `pacific/scenario/midway-dogfight` | `scenario` | USN vs IJN carrier task forces + friendly F6F CAP & hostile A6M2 formations |
 | `pacific/scenario/cv6-carrier-landing` | `scenario` | F6F CV-6 recovery with a built-in trap judge and a pack-authored approach light |
-
+| `pacific/scenario/cv6-long-final` | `scenario` | F6F recovery on Enterprise with a longer, higher start on final approach |
 
 ## Building and forking the catalog
 
@@ -45,6 +45,9 @@ turns off beyond approach range or on touchdown. Flight3d reviews and
 allowlists the module digest for same-realm execution. A source change requires
 a regenerated manifest and an updated Flight3d allowlist before the new module
 can run.
+
+CV-6 Long Final reuses the same carrier and light with a longer, higher
+initial approach and its own tuning.
 
 Run the seeded integration tests from a sibling Flight3d checkout:
 

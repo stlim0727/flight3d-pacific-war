@@ -585,6 +585,24 @@ const manifests = [
   },
 ];
 
+const longFinal = structuredClone(manifests.find(entry => entry.path === cv6Manifest));
+const longFinalId = 'cv6-long-final';
+longFinal.path = `addons/pacific/scenario/${longFinalId}/addon.json`;
+longFinal.title = 'CV-6 Long Final';
+longFinal.data.id = `pacific/scenario/${longFinalId}`;
+longFinal.data.version = '1.0.0';
+const recovery = longFinal.data.scenario;
+recovery.id = longFinalId;
+recovery.title = longFinal.title;
+recovery.briefing = 'Start farther astern of Enterprise. Establish a steady glide path and keep the deck in sight as you close to the arrestor zone.';
+recovery.start.longitude = -177.314;
+recovery.start.altitudeM = 102;
+recovery.pilotProfile.id = 'f6f-cv6-long-final-v1';
+recovery.pilotProfile.carrierPilot.centerlineGain = 0.13;
+recovery.events[0].text = 'Enterprise is ahead. Establish the glide path and hold the centerline.';
+recovery.behavior.url = relativeFrom(longFinal.path, lightJs);
+manifests.push(longFinal);
+
 const catalogEntries = manifests.map(entry => {
   const sha256 = writeJson(entry.path, entry.data);
   return {

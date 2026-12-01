@@ -65,8 +65,11 @@ function readPinnedManifest(relative) {
   return { manifest, url };
 }
 
-function pack() {
-  const pinned = MANIFEST_PATHS.map(readPinnedManifest);
+function pack(longFinal = false) {
+  const paths = longFinal
+    ? [...MANIFEST_PATHS.slice(0, -1), 'addons/pacific/scenario/cv6-long-final/addon.json']
+    : MANIFEST_PATHS;
+  const pinned = paths.map(readPinnedManifest);
   const pins = pinned.map(({ manifest, url }) => ({
     id: manifest.id, version: manifest.version, url, sha256: sha, manifest,
   }));
@@ -82,9 +85,9 @@ function pack() {
 
 async function seededFlight({
   seed = 7, noise = false, vesselHeadingOffset = 0, legacy = false, alternate = false,
-  lightModule = light, stopAtStart = null, retry = false,
+  lightModule = light, stopAtStart = null, retry = false, longFinal = false,
 } = {}) {
-  const fixtures = pack();
+  const fixtures = pack(longFinal);
   registerAddonAircraft([fixtures.aircraftDescriptor]);
   try {
     const validation = validateAddonManifest(fixtures.scenario, { coreVersion: '1.8.0' });
@@ -301,4 +304,13 @@ test('retry starts a fresh behavior and scores a new trap after abort', async ()
   assert.equal(record.status, 'succeeded', record.detail ?? record.reason);
   assert.equal(record.behavior.checkpoints[0].tick, 0);
   assert.deepEqual(record.behavior.events.at(-1), { tick: record.tick, type: 'ended' });
+});
+
+
+test('the published CV-6 Long Final completes a seeded trap', async () => {
+  const { record, scenarioRunner } = await seededFlight({ longFinal: true });
+  assert.equal(record.status, 'succeeded', record.detail ?? record.reason);
+  assert.equal(record.result.reason, 'trapped');
+  assert.equal(scenarioRunner.status, 'completed');
+  assert.equal(scenarioRunner.scenario.id, 'cv6-long-final');
 });
