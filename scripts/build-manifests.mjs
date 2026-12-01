@@ -174,7 +174,7 @@ const manifests = [
             contacts: [
               { id: 'mainLeft', localPos: { x: -1.2, y: -1.9, z: -2.08 }, wheelRadius: 0.31, restLength: 0.28, kSpring: 180000, cDamper: 20000 },
               { id: 'mainRight', localPos: { x: 1.2, y: -1.9, z: -2.08 }, wheelRadius: 0.31, restLength: 0.28, kSpring: 180000, cDamper: 20000 },
-              { id: 'tail', localPos: { x: 0, y: -0.8, z: 3.71 }, wheelRadius: 0.12, restLength: 0.18, kSpring: 90000, cDamper: 9000, isSteerable: true, maxSteeringDeg: 25 },
+              { id: 'tail', localPos: { x: 0, y: -0.8, z: 3.71 }, wheelRadius: 0.12, restLength: 0.30, kSpring: 120000, cDamper: 9000, isSteerable: true, maxSteeringDeg: 25 },
             ],
             bodySupportPoints: [
               { id: 'engineL', position: [-1.5, -0.8415, -2.816] },
