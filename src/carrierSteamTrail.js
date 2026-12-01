@@ -27,22 +27,22 @@ export function step(handle, tick, observation) {
     const jitter = handle.random() - 0.5;
     effects.push({
       type: 'steam-puff',
-      localPosition: [jitter * 1.2, 15 + handle.random() * 2, 82 + handle.random() * 6],
+      localPosition: [10.5 + jitter * 1.6, 21 + handle.random() * 2, 82 + handle.random() * 6],
       radius: 1.2 + handle.random() * 0.8,
       opacity: 0.28 + handle.random() * 0.12,
       lifeSec: 1.8 + handle.random() * 0.7,
-      drift: [-1.2 - speedMps * 0.08, 1.5 + handle.random(), 3 + speedMps * 0.3],
+      drift: [3 + speedMps * 0.15, 2.5 + handle.random(), 3 + speedMps * 0.3],
     });
   }
   if (tick % WAKE_INTERVAL_TICKS === 0) {
     effects.push({
       type: 'wake-trail',
-      localPosition: [0, 0.25, 112],
-      width: 11 + speedMps * 0.25,
-      length: 55 + speedMps * 1.6,
-      opacity: 0.1 + Math.min(0.16, speedMps * 0.006),
-      lifeSec: 6 + speedMps * 0.1,
-      drift: [0, 0, 4 + speedMps * 0.6],
+      localPosition: [0, 1.5, 112],
+      width: 22 + speedMps * 0.5,
+      length: 140 + speedMps * 3,
+      opacity: 0.28 + Math.min(0.22, speedMps * 0.012),
+      lifeSec: 8 + speedMps * 0.15,
+      drift: [0, 0, 7 + speedMps * 0.9],
     });
   }
   return { state: handle.state, effects: effects.slice(0, MAX_PUFFS_PER_TICK) };
