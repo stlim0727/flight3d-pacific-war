@@ -315,8 +315,10 @@ test('the published CV-6 Long Final completes a seeded trap', async () => {
   assert.equal(scenarioRunner.status, 'completed');
   assert.equal(scenarioRunner.scenario.id, 'cv6-long-final');
   assert.equal(record.behavior.kind, 'carrier-deck-status-board');
-  assert.deepEqual(record.behavior.events.filter(event => event.type === 'state').map(event => event.state),
-    ['approach', 'touchdown', 'arrested']);
+  const states = record.behavior.events.filter(event => event.type === 'state');
+  assert.deepEqual(states.map(event => event.state), ['approach', 'touchdown', 'arrested']);
+  assert.ok(states.slice(1).some(event => event.tick % 24 !== 0), 'record trap phases between pilot decision ticks');
+  assert.ok(states[2].tick > states[1].tick, 'preserve touchdown and arrestment as separate events');
 });
 
 
