@@ -383,7 +383,7 @@ const manifests = [
           widthM: 26.2,
           offsetX: 0,
           offsetZ: 0,
-          arrestorZone: { minZ: 45, maxZ: 105, decelMps2: 35 },
+          arrestorZone: { minZ: 20, maxZ: 120, decelMps2: 35 },
           launchSlots: [
             { id: 'bow-1', x: -4, z: -75, headingOffsetDeg: 0 },
             { id: 'aft-1', x: 0, z: 90, headingOffsetDeg: 0 },

@@ -72,6 +72,7 @@ export function createPacificCarrierMissionAdapter({ sim, options, core }) {
   let acquired = false;
   let human = false;
   let savedFlags = null;
+  let savedEnvironment = null;
   let deckProvider = null;
   let touchdownLocalZ = null;
   let vesselTime = 0;
@@ -81,6 +82,62 @@ export function createPacificCarrierMissionAdapter({ sim, options, core }) {
     vessel = sim.addonVessels?.vessels?.find(item => item.id === objective.vesselId) ?? null;
     if (!vessel) invalid(`vessel ${objective.vesselId} is not spawned`);
     return vessel;
+  }
+  /** Snapshot everything prepare() overrides so manual takeover inherits the
+   *  pre-mission aircraft state instead of approach trim/configuration. */
+  function captureEnvironment() {
+    const wind = sim.aero?.windWorld;
+    savedEnvironment = {
+      pitchTrim: sim.controls.pitchTrim,
+      aeroPitchTrim: sim.aero?.pitchTrim,
+      throttle: sim.controls.throttle,
+      elevator: sim.controls.elevator,
+      aileron: sim.controls.aileron,
+      rudder: sim.controls.rudder,
+      brakes: sim.controls.brakes,
+      mouseControl: sim.controls.mouseControl,
+      parkingBrake: sim.controls.parkingBrake,
+      gearState: sim.gear?.gearState,
+      gearTarget: sim.gear?.targetGearState,
+      flapIndex: sim.aero?.flapsIndex,
+      spoilers: sim.aero?.spoilers,
+      reverser: sim.engines?.reverserActive,
+      windField: sim.windField,
+      windTimeSeconds: sim.windTimeSeconds,
+      windWorld: wind ? { x: wind.x, y: wind.y, z: wind.z } : null,
+      missionPhysicsFrame: sim.missionPhysicsFrame,
+    };
+  }
+
+  function restoreEnvironment() {
+    const saved = savedEnvironment;
+    if (!saved) return;
+    savedEnvironment = null;
+    sim.engines?.setReverser?.(Boolean(saved.reverser), Boolean(saved.reverser));
+    if (Number.isFinite(saved.flapIndex) && sim.aero) {
+      sim.aero.setFlapPosition?.(saved.flapIndex);
+      sim.aero.flapsIndex = saved.flapIndex;
+    }
+    if (Number.isFinite(saved.spoilers) && sim.aero) sim.aero.spoilers = saved.spoilers;
+    if (Number.isFinite(saved.gearState) && sim.gear) sim.gear.gearState = saved.gearState;
+    if (Number.isFinite(saved.gearTarget)) sim.gear?.setGearTarget?.(saved.gearTarget);
+    if (Number.isFinite(saved.pitchTrim)) sim.controls.pitchTrim = saved.pitchTrim;
+    if (Number.isFinite(saved.aeroPitchTrim) && sim.aero) sim.aero.pitchTrim = saved.aeroPitchTrim;
+    if (Number.isFinite(saved.throttle)) {
+      sim.controls.throttle = saved.throttle;
+      sim.engines?.setThrottle?.(saved.throttle);
+    }
+    for (const axis of ['elevator', 'aileron', 'rudder', 'brakes']) {
+      if (Number.isFinite(saved[axis])) sim.controls[axis] = saved[axis];
+    }
+    sim.controls.mouseControl = saved.mouseControl;
+    sim.controls.setParkingBrake?.(Boolean(saved.parkingBrake));
+    sim.windField = saved.windField;
+    sim.windTimeSeconds = saved.windTimeSeconds;
+    if (saved.windWorld && sim.aero?.windWorld) {
+      sim.aero.windWorld.set(saved.windWorld.x, saved.windWorld.y, saved.windWorld.z);
+    }
+    sim.missionPhysicsFrame = saved.missionPhysicsFrame;
   }
 
   /** Preserve the authored carrier-relative start while allowing the vessel to move. */
@@ -205,6 +262,7 @@ export function createPacificCarrierMissionAdapter({ sim, options, core }) {
 
   async function prepare() {
     checkAbort();
+    captureEnvironment();
     const instance = requireVessel();
     if (sim.physicsDt !== 1 / 120) invalid('physics must be 120 Hz');
     sim.setAircraft?.(aircraftDescriptor.id, true);
@@ -381,17 +439,16 @@ export function createPacificCarrierMissionAdapter({ sim, options, core }) {
     if (sim.addonVessels) sim.addonVessels.missionOwned = false;
     core.clearVesselDeckSurface(sim, deckProvider);
     deckProvider = null;
-    sim.windField = null;
-    sim.aero?.windWorld?.set(0, 0, 0);
-    sim.windTimeSeconds = 0;
-    if (!acquired) { sim.syncFlowUi?.(); return; }
-    sim.controls.clearVirtualInputs();
-    sim.controls.virtualBrakes = null;
-    sim.controls.brakes = 0;
-    sim.controls.setAircraftControlsDisabled(savedFlags.disabled);
-    sim.controls.inputBlocked = savedFlags.blocked;
-    acquired = false;
-    savedFlags = null;
+    if (acquired) {
+      sim.controls.clearVirtualInputs();
+      sim.controls.virtualBrakes = null;
+      sim.controls.brakes = 0;
+      sim.controls.setAircraftControlsDisabled(savedFlags.disabled);
+      sim.controls.inputBlocked = savedFlags.blocked;
+      acquired = false;
+      savedFlags = null;
+    }
+    restoreEnvironment();
     sim.syncFlowUi?.();
   }
 

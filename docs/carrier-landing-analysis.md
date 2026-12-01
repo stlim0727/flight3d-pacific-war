@@ -257,4 +257,28 @@ compare the pitch trace with #1185 before closing that issue.
   #1185 oscillation.
 - Issue #1185 report zip downloaded and parsed; 113 samples inspected.
 
-No repository source files were changed by this analysis.
+No repository source files were changed by the analysis itself.
+
+## 9. Implemented fix (2026-12-01)
+
+- `src/carrierMissionAdapter.js`: `prepare()` now snapshots the aircraft's
+  pre-mission trim, throttle, gear, flaps, spoilers, reverser, wind and control
+  state; `release()` restores it. Manual takeover no longer inherits approach
+  trim/configuration. This addresses the most plausible session-state
+  contributor to #1185; the report cannot prove that it was the cause.
+- `scripts/build-manifests.mjs`, generated CV-6 manifest and `catalog.json`:
+  arrestor zone widened from `minZ 45 / maxZ 105` to `minZ 20 / maxZ 120`
+  (100 m), keeping `decelMps2 35`. This gives noisy approaches enough deck to
+  stop instead of leaving the zone at 40+ m/s.
+- `tests/carrierMissionAdapter.test.js`: new test asserts that trim, throttle,
+  flaps, spoilers, gear and wind are restored on release.
+
+Measured effect on the same 22 noisy seeds: **13 trapped / 4 bolter /
+6 `touchdown-outside-arrestor-zone`**, up from 4 / 7 / 12. The calm-mode trap
+test and heading-offset case still pass. `npm test` with the carrier-capable
+core revision: **8 passed / 0 failed**.
+
+Not implemented here: F6F stability-coefficient calibration (no validated
+target values; hands-off run was already stable), flight-report control-input
+instrumentation, and a core-side glide-reference change. Those remain phases 2
+and 3 in the plan above and need changes in the Flight3d core repository.

@@ -27,8 +27,8 @@
       "offsetX": 0,
       "offsetZ": 0,
       "arrestorZone": {
-        "minZ": 45,
-        "maxZ": 105,
+        "minZ": 20,
+        "maxZ": 120,
         "decelMps2": 35
       },
       "launchSlots": [
