@@ -222,6 +222,36 @@ test('Hellcat tail wheel supports the aircraft for 30 seconds after a trap', asy
   assert.equal(tailBodyContact, false);
 });
 
+test('Hellcat takes off again from CV-6 after a trap', async () => {
+  const { sim, vessel, record } = await seededFlight();
+  assert.equal(record.result.reason, 'trapped');
+  sim.tireSmokeSystem.emitSmokeBurst = () => {};
+  const deckHeight = vessel.position.y + vessel.descriptor.flightDeck.heightM;
+  let liftedFromDeck = false;
+  for (let i = 0; i < 12 * sim.physicsHz; i++) {
+    const aboveDeck = sim.position.y - deckHeight;
+    const elevator = aboveDeck > 4.5
+      ? Math.max(-0.65, Math.min(0.65, (9 - sim.telemetry.pitchDeg) * 0.065))
+      : sim.telemetry.iasKnots >= 70 ? 0.4 : 0;
+    sim.controls.setVirtualInput('throttle', 1);
+    sim.controls.setVirtualInput('brakes', 0);
+    sim.controls.setVirtualInput('elevator', elevator);
+    sim.addonVessels.update(sim.physicsDt);
+    sim.integratePhysics(sim.physicsDt);
+
+    assert.equal(sim.isCrashed, false);
+    for (const contact of sim.gear.contacts) {
+      assert.equal(contact.damageState, 'normal', contact.id);
+    }
+    if (!sim.telemetry.onGround && sim.position.y - deckHeight > 3) {
+      liftedFromDeck ||= sim.addonVessels.deckSurfaceAt(sim.position.x, sim.position.z)?.vesselId === vessel.id;
+    }
+  }
+  assert.equal(liftedFromDeck, true);
+  assert.equal(sim.telemetry.onGround, false);
+  assert.ok(sim.position.y - deckHeight > 25);
+});
+
 test('scenario objective and mission debrief agree on the same trusted result', async () => {
   const { record, vessel } = await seededFlight();
   const runner = new AddonScenarioRunner();

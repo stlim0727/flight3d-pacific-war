@@ -181,7 +181,7 @@ const manifests = [
               { id: 'engineR', position: [1.5, -0.8415, -2.816] },
               { id: 'belly', position: [0, -0.99, 0] },
               { id: 'nose', position: [0, -0.8415, -4.352] },
-              { id: 'tail', position: [0, -0.4, 4.608] },
+              { id: 'tail', position: [0, -0.35, 4.608] },
               { id: 'wingL', position: [-6.53, 0.792, -0.4096] },
               { id: 'wingR', position: [6.53, 0.792, -0.4096] },
             ],
