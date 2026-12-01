@@ -77,6 +77,8 @@ export function createPacificCarrierMissionAdapter({ sim, options, core }) {
   let touchdownLocalZ = null;
   let vesselTime = 0;
   let previousAttitude = null;
+  let previousAttitudeTick = null;
+  let lastRates = { pitch: 0, roll: 0, yaw: 0 };
 
   function requireVessel() {
     vessel = sim.addonVessels?.vessels?.find(item => item.id === objective.vesselId) ?? null;
@@ -189,12 +191,18 @@ export function createPacificCarrierMissionAdapter({ sim, options, core }) {
     const deckSample = sim.addonVessels.deckSurfaceAt(position.x, position.z);
     const relative = instance.worldToLocalXZ(position.x, position.z);
     const attitude = attitudeFromQuaternion(sim.quaternion);
-    const rates = previousAttitude && tick > 0 ? {
-      pitch: (attitude.pitchDeg - previousAttitude.pitchDeg) / sim.physicsDt,
-      roll: (attitude.rollDeg - previousAttitude.rollDeg) / sim.physicsDt,
-      yaw: wrapDeg(attitude.headingDeg - previousAttitude.headingDeg) / sim.physicsDt,
-    } : { pitch: 0, roll: 0, yaw: 0 };
-    previousAttitude = attitude;
+    let rates = lastRates;
+    if (!previousAttitude || tick !== previousAttitudeTick) {
+      const ticks = previousAttitude ? tick - previousAttitudeTick : 0;
+      rates = previousAttitude && ticks > 0 ? {
+        pitch: (attitude.pitchDeg - previousAttitude.pitchDeg) / (ticks * sim.physicsDt),
+        roll: (attitude.rollDeg - previousAttitude.rollDeg) / (ticks * sim.physicsDt),
+        yaw: wrapDeg(attitude.headingDeg - previousAttitude.headingDeg) / (ticks * sim.physicsDt),
+      } : { pitch: 0, roll: 0, yaw: 0 };
+      previousAttitude = attitude;
+      previousAttitudeTick = tick;
+      lastRates = rates;
+    }
     const deckVelocity = deckSample?.deckVelocity ?? instance.velocity ?? { x: 0, y: 0, z: 0 };
     const wind = sim.aero.windWorld ?? { x: 0, y: 0, z: 0 };
     const tas = Math.hypot(velocity.x - wind.x, velocity.y - wind.y, velocity.z - wind.z);
@@ -328,6 +336,8 @@ export function createPacificCarrierMissionAdapter({ sim, options, core }) {
     touchdownLocalZ = null;
     vesselTime = 0;
     previousAttitude = null;
+    previousAttitudeTick = null;
+    lastRates = { pitch: 0, roll: 0, yaw: 0 };
     if (sim.addonVessels) sim.addonVessels.missionOwned = true;
     deckProvider = core.installVesselDeckSurface(sim, sim.addonVessels);
     checkAbort();
