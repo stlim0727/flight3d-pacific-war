@@ -62,6 +62,7 @@ const a6m2Glb = 'addons/pacific/aircraft/a6m2-zero/assets/a6m2-zero.glb';
 const akagiGlb = 'addons/pacific/vessel/ijn-akagi-1942/assets/ijn-akagi-1942.glb';
 const usnCarrierGlb = 'addons/pacific/vessel/usn-carrier/assets/usn-carrier.glb';
 const lightJs = 'src/approachLight.js';
+const boardJs = 'src/deckStatusBoard.js';
 const midwayManifest = 'addons/pacific/region/midway-sea/addon.json';
 const f6fManifest = 'addons/pacific/aircraft/f6f-hellcat/addon.json';
 const a6m2Manifest = 'addons/pacific/aircraft/a6m2-zero/addon.json';
@@ -74,6 +75,7 @@ const a6m2Sha = sha256File(a6m2Glb);
 const akagiSha = sha256File(akagiGlb);
 const usnCarrierSha = sha256File(usnCarrierGlb);
 const lightSha = sha256File(lightJs);
+const boardSha = sha256File(boardJs);
 
 const manifests = [
   {
@@ -590,7 +592,8 @@ const longFinalId = 'cv6-long-final';
 longFinal.path = `addons/pacific/scenario/${longFinalId}/addon.json`;
 longFinal.title = 'CV-6 Long Final';
 longFinal.data.id = `pacific/scenario/${longFinalId}`;
-longFinal.data.version = '1.0.0';
+longFinal.data.version = '1.1.0';
+longFinal.data.coreRange.min = '1.2.0';
 const recovery = longFinal.data.scenario;
 recovery.id = longFinalId;
 recovery.title = longFinal.title;
@@ -600,7 +603,13 @@ recovery.start.altitudeM = 102;
 recovery.pilotProfile.id = 'f6f-cv6-long-final-v1';
 recovery.pilotProfile.carrierPilot.centerlineGain = 0.13;
 recovery.events[0].text = 'Enterprise is ahead. Establish the glide path and hold the centerline.';
-recovery.behavior.url = relativeFrom(longFinal.path, lightJs);
+recovery.behavior = {
+  ...recovery.behavior,
+  kind: 'carrier-deck-status-board',
+  capabilities: ['recovery.phase.read', 'board.setState'],
+  url: relativeFrom(longFinal.path, boardJs),
+  sha256: boardSha,
+};
 manifests.push(longFinal);
 
 const catalogEntries = manifests.map(entry => {

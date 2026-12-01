@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "id": "pacific/scenario/cv6-long-final",
   "publisher": "pacific",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "coreRange": {
-    "min": "1.1.0",
+    "min": "1.2.0",
     "maxExclusive": "2.0.0"
   },
   "dependencies": [
@@ -48,14 +48,14 @@
     "recovery": "carrier-landing-v1",
     "behavior": {
       "abiVersion": 1,
-      "kind": "carrier-approach-light",
+      "kind": "carrier-deck-status-board",
       "vesselId": "tf16-carrier-recovery",
       "capabilities": [
-        "deck.read",
-        "light.setState"
+        "recovery.phase.read",
+        "board.setState"
       ],
-      "url": "../../../../src/approachLight.js",
-      "sha256": "2c286bbed3f32b0647d49efadc5e0fe9f0379a5bfc55c5d4fa99119511b1c794"
+      "url": "../../../../src/deckStatusBoard.js",
+      "sha256": "8f1e014b44755e3f2fc852299ddfb5e516656042995b13f7e045387903155013"
     },
     "kind": "challenge",
     "start": {

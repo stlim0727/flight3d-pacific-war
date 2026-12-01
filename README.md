@@ -42,12 +42,15 @@ contact, arrestment, and trap scoring. Older pinned scenarios still use
 The manifest also pins `src/approachLight.js`. The light shows green within the
 module's centerline and glide-slope tolerances, amber when outside them, and
 turns off beyond approach range or on touchdown. Flight3d reviews and
-allowlists the module digest for same-realm execution. A source change requires
+allowlists the module digest before execution. A source change requires
 a regenerated manifest and an updated Flight3d allowlist before the new module
 can run.
 
-CV-6 Long Final reuses the same carrier and light with a longer, higher
-initial approach and its own tuning.
+CV-6 Long Final reuses the same carrier with a longer, higher initial
+approach. Its deck status board reads the trusted recovery phase and shows
+APPROACH, ON DECK, or WIRE CAUGHT. The board requires Flight3d add-on API 1.2.0.
+Both pack modules run as reviewed, checksum-pinned code in a bounded QuickJS
+Worker.
 
 Run the seeded integration tests from a sibling Flight3d checkout:
 
