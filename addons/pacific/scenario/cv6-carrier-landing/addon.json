@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "id": "pacific/scenario/cv6-carrier-landing",
   "publisher": "pacific",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "coreRange": {
-    "min": "1.0.0",
+    "min": "1.1.0",
     "maxExclusive": "2.0.0"
   },
   "dependencies": [
@@ -45,11 +45,17 @@
         "approachKnots": 135
       }
     },
-    "missionAdapter": {
-      "missionId": "carrier-landing-v1",
-      "url": "../../../../src/carrierMissionAdapter.js",
-      "sha256": "bba77a8f3cdd4391b7055cf7d495679298c02308fea5895465155797d1f84e99",
-      "export": "createPacificCarrierMissionAdapter"
+    "recovery": "carrier-landing-v1",
+    "behavior": {
+      "abiVersion": 1,
+      "kind": "carrier-approach-light",
+      "vesselId": "tf16-carrier-recovery",
+      "capabilities": [
+        "deck.read",
+        "light.setState"
+      ],
+      "url": "../../../../src/approachLight.js",
+      "sha256": "2c286bbed3f32b0647d49efadc5e0fe9f0379a5bfc55c5d4fa99119511b1c794"
     },
     "kind": "challenge",
     "start": {

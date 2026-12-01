@@ -61,7 +61,7 @@ const f6fGlb = 'addons/pacific/aircraft/f6f-hellcat/assets/f6f-hellcat.glb';
 const a6m2Glb = 'addons/pacific/aircraft/a6m2-zero/assets/a6m2-zero.glb';
 const akagiGlb = 'addons/pacific/vessel/ijn-akagi-1942/assets/ijn-akagi-1942.glb';
 const usnCarrierGlb = 'addons/pacific/vessel/usn-carrier/assets/usn-carrier.glb';
-const adapterJs = 'src/carrierMissionAdapter.js';
+const lightJs = 'src/approachLight.js';
 const midwayManifest = 'addons/pacific/region/midway-sea/addon.json';
 const f6fManifest = 'addons/pacific/aircraft/f6f-hellcat/addon.json';
 const a6m2Manifest = 'addons/pacific/aircraft/a6m2-zero/addon.json';
@@ -73,7 +73,7 @@ const f6fSha = sha256File(f6fGlb);
 const a6m2Sha = sha256File(a6m2Glb);
 const akagiSha = sha256File(akagiGlb);
 const usnCarrierSha = sha256File(usnCarrierGlb);
-const adapterSha = sha256File(adapterJs);
+const lightSha = sha256File(lightJs);
 
 const manifests = [
   {
@@ -500,8 +500,8 @@ const manifests = [
       schemaVersion: 1,
       id: 'pacific/scenario/cv6-carrier-landing',
       publisher: 'pacific',
-      version: '1.0.0',
-      coreRange: { min: '1.0.0', maxExclusive: '2.0.0' },
+      version: '1.1.0',
+      coreRange: { min: '1.1.0', maxExclusive: '2.0.0' },
       dependencies: [
         { id: 'pacific/region/midway-sea', version: '1.0.0' },
         { id: 'pacific/aircraft/f6f-hellcat', version: '1.0.0' },
@@ -529,11 +529,14 @@ const manifests = [
           },
           recommendedSpeeds: { approachKnots: 135 },
         },
-        missionAdapter: {
-          missionId: 'carrier-landing-v1',
-          url: relativeFrom(cv6Manifest, adapterJs),
-          sha256: adapterSha,
-          export: 'createPacificCarrierMissionAdapter',
+        recovery: 'carrier-landing-v1',
+        behavior: {
+          abiVersion: 1,
+          kind: 'carrier-approach-light',
+          vesselId: 'tf16-carrier-recovery',
+          capabilities: ['deck.read', 'light.setState'],
+          url: relativeFrom(cv6Manifest, lightJs),
+          sha256: lightSha,
         },
         kind: 'challenge',
         start: {

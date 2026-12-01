@@ -12,7 +12,7 @@ External distributed addon repository for [Flight3d](https://github.com/stlim072
 | `pacific/vessel/ijn-akagi-1942` | `vessel` | IJN Aircraft Carrier *Akagi* (1942) — 260.7m, `-Z` bow, waterline-aligned, 19.8 MB |
 | `pacific/vessel/usn-carrier` | `vessel` | USS Aircraft Carrier *Enterprise* CV-6 (1942) — Yorktown-class straight-deck, 246.7m, `-Z` bow, waterline-aligned |
 | `pacific/scenario/midway-dogfight` | `scenario` | USN vs IJN carrier task forces + friendly F6F CAP & hostile A6M2 formations |
-| `pacific/scenario/cv6-carrier-landing` | `scenario` | F6F CV-6 recovery groove with an addon mission adapter and trusted trap judge |
+| `pacific/scenario/cv6-carrier-landing` | `scenario` | F6F CV-6 recovery with a built-in trap judge and a pack-authored approach light |
 
 
 ## Building and forking the catalog
@@ -31,24 +31,26 @@ The fork must publish its own regenerated `catalog.json` at that ref; otherwise
 the catalog still describes the upstream pack. This requires Flight3d core with
 relative addon URL resolution.
 
-## Carrier mission adapter
+## Carrier recovery
 
-`src/carrierMissionAdapter.js` is the addon-side bridge for `carrier-landing-v1`.
-It reads the F6F descriptor, CV-6 deck descriptor, and the scenario `pilotProfile`
-rather than hard-coding aircraft or vessel data in Flight3d core. Flight3d keeps
-the mission runner, trusted trap judge, carrier pilot skills, perception, and
-briefing protocol; this adapter only prepares the carrier-relative approach and
-shapes observations from trusted snapshots.
+The CV-6 scenario selects the built-in `carrier-landing-v1` recovery in Flight3d
+add-on API 1.1.0. The scenario supplies the approach, target vessel placement,
+pilot tuning, and completion event. Flight3d owns aircraft setup, moving-deck
+contact, arrestment, and trap scoring. Older pinned scenarios still use
+`src/carrierMissionAdapter.js`.
 
-Run the seeded integration test from a sibling Flight3d checkout:
+The manifest also pins `src/approachLight.js`. The light shows green within the
+module's centerline and glide-slope tolerances, amber when outside them, and
+turns off beyond approach range or on touchdown. Flight3d reviews and
+allowlists the module digest for same-realm execution. A source change requires
+a regenerated manifest and an updated Flight3d allowlist before the new module
+can run.
+
+Run the seeded integration tests from a sibling Flight3d checkout:
 
 ```sh
 FLIGHT3D_CORE_DIR=../flight3d npm test
 ```
-
-The test proves the F6F starts on a carrier-relative groove, the pilot drives it
-with protocol-valid controls, the trusted judge reports a trap, and the scenario
-objective and mission debrief agree on that result.
 
 ## Asset Normalization
 

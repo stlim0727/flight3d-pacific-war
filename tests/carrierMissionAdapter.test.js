@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import * as light from '../src/approachLight.js';
 import { createPacificCarrierMissionAdapter } from '../src/carrierMissionAdapter.js';
 
 // Integration requires a sibling Flight3d checkout with the adapter hook.
@@ -23,11 +24,13 @@ const {
 }))();
 const { aircraftPackFromProfile } = await coreImport('src/addons/aircraftPackBinding.js');
 const { scenarioPackFromProfile } = await coreImport('src/addons/scenarioPackBinding.js');
-const { validateAddonManifest } = await coreImport('src/addons/addonContract.js');
+const { resolveProfile, validateAddonManifest } = await coreImport('src/addons/addonContract.js');
 const { registerAddonAircraft, unregisterAddonAircraft } = await coreImport('src/config/aircraftConfigs.js');
 const { createHeadlessSimulation } = await coreImport('src/core/HeadlessSimulation.js');
 const { AddonVesselLayer } = await coreImport('src/environment/AddonVessels.js');
 const { createPilot } = await coreImport('src/pilot/examples/carrierApproach.js');
+const { addonMissionRequest } = await coreImport('src/arena/addonMissionAdapterLoader.js');
+const { vesselPackFromProfile } = await coreImport('src/addons/vesselPackBinding.js');
 const { validateCommand } = await coreImport('src/pilot/PilotProtocol.js');
 
 const MANIFEST_PATHS = [
@@ -70,14 +73,17 @@ function pack() {
   const [aircraft, vessel, region, scenario] = pinned.map(({ manifest }) => manifest);
   const profile = { schemaVersion: 1, coreVersion: '1.8.0', pins };
   return {
-    aircraft, vessel, region, scenario,
+    aircraft, vessel, region, scenario, profile,
     aircraftDescriptor: aircraftPackFromProfile(profile, aircraft.id, { coreVersion: '1.8.0' }),
     scenarioDescriptor: scenarioPackFromProfile(profile, scenario.id, { coreVersion: '1.8.0' }),
     origin: region.region.origin,
   };
 }
 
-async function seededFlight({ seed = 7, noise = false, vesselHeadingOffset = 0 } = {}) {
+async function seededFlight({
+  seed = 7, noise = false, vesselHeadingOffset = 0, legacy = false, alternate = false,
+  lightModule = light, stopAtStart = null, retry = false,
+} = {}) {
   const fixtures = pack();
   registerAddonAircraft([fixtures.aircraftDescriptor]);
   try {
@@ -88,27 +94,51 @@ async function seededFlight({ seed = 7, noise = false, vesselHeadingOffset = 0 }
     const sim = createHeadlessSimulation({ aircraftId: fixtures.aircraftDescriptor.id, airportId: 'coastal' });
     const vessels = new AddonVesselLayer(null, { water: null });
     sim.addonVessels = vessels;
-    const placement = fixtures.scenarioDescriptor.vessels[0];
+    let descriptor = structuredClone(fixtures.scenarioDescriptor);
+    if (alternate) {
+      descriptor.start.longitude -= 0.0001;
+      descriptor.pilotProfile.carrierPilot.centerlineGain = 0.13;
+      const decoy = { ...descriptor.vessels[0], id: 'decoy',
+        start: { ...descriptor.vessels[0].start, latitude: 28.3 } };
+      descriptor.vessels.unshift(decoy);
+      vessels.spawnVessel(decoy, fixtures.vessel.vessel, { origin: fixtures.origin });
+    }
+    if (legacy) {
+      descriptor.recovery = null;
+      descriptor.behavior = null;
+      descriptor.missionAdapter = { missionId: descriptor.pilotProfile.missionId };
+    } else if (!lightModule) {
+      descriptor.behavior = null;
+    }
+    const placement = descriptor.vessels.find(item => item.id === 'tf16-carrier-recovery');
     const vessel = vessels.spawnVessel(placement, fixtures.vessel.vessel, { origin: fixtures.origin });
     if (vesselHeadingOffset) {
       vessel.headingDeg = (placement.start.headingDeg + vesselHeadingOffset + 360) % 360;
       vessel.update(0);
     }
 
+    const scenarioRunner = new AddonScenarioRunner();
+    scenarioRunner.start(descriptor);
+    sim.updateAddonScenario = (dt, carrierTrapResult) => scenarioRunner.update(dt, { carrierTrapResult });
     const selector = new PilotMissionAdapter(sim);
-    selector.registerMissionAdapter('carrier-landing-v1', context => createPacificCarrierMissionAdapter({
-      ...context,
-      options: {
-        ...context.options,
-        aircraftDescriptor: fixtures.aircraftDescriptor,
-        vesselDescriptor: fixtures.vessel.vessel,
-        scenarioDescriptor: fixtures.scenarioDescriptor,
-        origin: fixtures.origin,
-      },
-    }));
+    if (legacy) selector.registerMissionAdapter('carrier-landing-v1', createPacificCarrierMissionAdapter);
+    const request = addonMissionRequest({
+      profile: fixtures.profile,
+      scenarios: [descriptor],
+      aircrafts: [fixtures.aircraftDescriptor],
+      vessels: [vesselPackFromProfile(fixtures.profile, fixtures.vessel.id)],
+    }, 'carrier-landing-v1', descriptor.packId);
+    assert.equal(request.placementId, vessel.id);
     const pilot = createPilot();
+    let stopReason = stopAtStart;
     const host = {
-      async start(source, briefing) { pilot.reset(briefing); },
+      async start(source, briefing) {
+        pilot.reset(briefing);
+        if (stopReason) {
+          runner.stop(stopReason);
+          stopReason = null;
+        }
+      },
       async tick(observation, meta) {
         const validated = validateCommand(pilot.onTick(observation));
         if (!validated.ok) throw new Error(`invalid-command: ${validated.error}`);
@@ -129,11 +159,20 @@ async function seededFlight({ seed = 7, noise = false, vesselHeadingOffset = 0 }
       gearState: sim.gear.gearState,
       gearTarget: sim.gear.targetGearState,
       windField: sim.windField,
+      missionOwned: vessels.missionOwned,
     };
-    const record = await runner.start('seeded-carrier-pilot', {
+    const options = {
+      ...request, loadBehavior: async () => lightModule,
       missionId: 'carrier-landing-v1', seed, environmentProfile: 'calm-debug-v1', noise,
-    });
-    return { record, sim, vessel, runner, selector, before };
+    };
+    let record = await runner.start('seeded-carrier-pilot', options);
+    if (retry) {
+      assert.equal(record.status, 'aborted');
+      assert.equal(sim.terrainProviderOverride, null);
+      assert.equal(vessels.views.get(vessel.id).getObjectByName('CarrierApproachLight'), undefined);
+      record = await runner.start('seeded-carrier-pilot', options);
+    }
+    return { record, sim, vessel, runner, selector, before, scenarioRunner };
   } finally {
     unregisterAddonAircraft(fixtures.aircraftDescriptor.id);
   }
@@ -199,9 +238,67 @@ test('radio altitude uses the forward half of the flight deck', async () => {
   assert.ok(Math.abs(sample.radioAltFt - 32.8) < 5, `radio altitude ${sample.radioAltFt} ft`);
 });
 
-test('published adapter checksum matches the adapter source', () => {
+test('published behavior checksum matches the module source', () => {
   const manifest = readJson('addons/pacific/scenario/cv6-carrier-landing/addon.json');
-  const source = fs.readFileSync(path.join(ROOT, 'src/carrierMissionAdapter.js'));
+  const source = fs.readFileSync(path.join(ROOT, 'src/approachLight.js'));
   const digest = crypto.createHash('sha256').update(source).digest('hex');
-  assert.equal(manifest.scenario.missionAdapter.sha256, digest);
+  assert.equal(manifest.scenario.behavior.sha256, digest);
+});
+
+
+test('legacy and built-in recovery produce the same trap result', async () => {
+  const { record: legacy } = await seededFlight({ legacy: true });
+  const { record: current, scenarioRunner } = await seededFlight();
+  assert.equal(legacy.status, 'succeeded');
+  assert.deepEqual(current.result, legacy.result);
+  assert.equal(scenarioRunner.status, 'completed');
+  assert.ok(current.behavior.events.some(event => event.state === 'green'));
+  assert.ok(current.behavior.checkpoints.length > 0);
+});
+
+test('alternate recovery selects the landing objective deck in a multi-vessel scenario', async () => {
+  const { record, vessel } = await seededFlight({ alternate: true });
+  assert.equal(record.status, 'succeeded', record.detail ?? record.reason);
+  assert.equal(record.result.vesselId, vessel.id);
+});
+
+test('invalid behavior removes the light without changing the trap result', async () => {
+  const { record: failed, sim, vessel } = await seededFlight({
+    lightModule: { ...light, step: () => ({ state: 'green', target: 'decoy' }) },
+  });
+  const { record: disabled } = await seededFlight({ lightModule: null });
+  assert.deepEqual(failed.behavior.events, [{ tick: 0, type: 'failed' }]);
+  assert.equal(sim.addonVessels.views.get(vessel.id).getObjectByName('CarrierApproachLight'), undefined);
+  assert.deepEqual(failed.result, disabled.result);
+});
+
+test('manual takeover releases the deck and removes the light', async () => {
+  const { sim, vessel, record, before } = await seededFlight({ stopAtStart: 'manual-takeover' });
+  assert.equal(record.status, 'aborted');
+  assert.equal(sim.terrainProviderOverride, null);
+  assert.equal(sim.addonVessels.missionOwned, before.missionOwned);
+  assert.equal(sim.addonVessels.views.get(vessel.id).getObjectByName('CarrierApproachLight'), undefined);
+});
+
+
+test('published catalog resolves the behavior pin against its relative manifest URL', async () => {
+  const catalog = readJson('catalog.json');
+  const catalogUrl = 'https://addons.example/pacific/catalog.json';
+  const id = 'pacific/scenario/cv6-carrier-landing';
+  const fetchImpl = async url => {
+    const relative = new URL(url).pathname.replace('/pacific/', '');
+    return new Response(fs.readFileSync(path.join(ROOT, relative)));
+  };
+  const profile = await resolveProfile(catalog, [id], { coreVersion: '1.1.0', catalogUrl, fetchImpl });
+  const descriptor = scenarioPackFromProfile(profile, id);
+  assert.equal(descriptor.behavior.url, 'https://addons.example/pacific/src/approachLight.js');
+  await assert.rejects(resolveProfile(catalog, [id], { coreVersion: '1.0.0', catalogUrl, fetchImpl }), /core/);
+});
+
+
+test('retry starts a fresh behavior and scores a new trap after abort', async () => {
+  const { record } = await seededFlight({ stopAtStart: 'retry', retry: true });
+  assert.equal(record.status, 'succeeded', record.detail ?? record.reason);
+  assert.equal(record.behavior.checkpoints[0].tick, 0);
+  assert.deepEqual(record.behavior.events.at(-1), { tick: record.tick, type: 'ended' });
 });
