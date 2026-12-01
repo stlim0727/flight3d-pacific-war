@@ -147,7 +147,10 @@ const manifests = [
           propulsionNote: 'F6F-3 R-2800-10 calibration: published 330 kt at critical altitude; thrust/drag are simulator tuning values fitted to measured envelope.',
           cockpit: {
             hasPhotoCockpit: false,
-            captainEyePos: { x: 0, y: 1.6, z: -1.2 },
+            // Center the eye inside the authored canopy, including in portrait.
+            captainEyePos: { x: 0, y: 1.34, z: -1.05 },
+            portraitEyeX: 0,
+            portraitEyeY: 1.34,
             defaultLookPitchRad: 0,
             defaultFov: 68,
             exteriorFov: 55,
@@ -353,6 +356,10 @@ const manifests = [
         beamM: 31.3,
         heightM: 32.0,
         model: { url: relativeFrom(akagiManifest, akagiGlb), sha256: akagiSha },
+        collisionBoxes: [
+          { min: [-18.5, 18.5, 2.5], max: [-11.4, 24, 3] },
+          { min: [-15.2, 18.5, 2.5], max: [-14.7, 27.8, 5.1] },
+        ],
         flightDeck: {
           heightM: 18.5,
           lengthM: 249.2,
@@ -388,6 +395,13 @@ const manifests = [
         beamM: 25.34,
         heightM: 50.8,
         model: { url: relativeFrom(usnCarrierManifest, usnCarrierGlb), sha256: usnCarrierSha },
+        collisionBoxes: [
+          { min: [8.3, 16.5, -33.2], max: [18.3, 20, 14] },
+          { min: [5, 20, -33.2], max: [18.3, 27.9, 14] },
+          { min: [3.3, 25.5, -28.5], max: [18.6, 37.6, 13.5] },
+          { min: [8.3, 37.6, -22], max: [16.4, 42.2, 9.5] },
+          { min: [10.5, 37.6, 2.5], max: [12.2, 50.8, 9.5] },
+        ],
         flightDeck: {
           heightM: 16.5,
           lengthM: 245.0,
