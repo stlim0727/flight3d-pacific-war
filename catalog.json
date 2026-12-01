@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
-    "ref": "fix/carrier-effects-placement",
-    "commit": "dd08a43074a841f0ed156f7ad663699fee1be403",
-    "commitDate": "2026-12-01T18:46:23+09:00",
-    "revision": "dd08a43",
-    "builtAt": "2026-12-01T10:08:18.304Z"
+    "ref": "main",
+    "commit": "a17b94b44e08eee443b4e222efbc00ffe7026c91",
+    "commitDate": "2026-12-01T19:13:30+09:00",
+    "revision": "a17b94b",
+    "builtAt": "2026-12-01T12:46:07.135Z"
   },
   "pack": {
     "id": "pacific-war-1942",
@@ -51,7 +51,7 @@
       "title": "Grumman F6F Hellcat (USN)",
       "publisher": "pacific",
       "url": "addons/pacific/aircraft/f6f-hellcat/addon.json",
-      "sha256": "0c7626aea9d0ad81e7c57b70678ce88a4d3c72738f629e70543ff5b19ab1c3a6"
+      "sha256": "53b2a2d69037206e47336b868885913e89c424805e1325bb0f4c26f76982da56"
     },
     {
       "id": "pacific/aircraft/a6m2-zero",
@@ -67,7 +67,7 @@
       "title": "IJN Aircraft Carrier Akagi (1942)",
       "publisher": "pacific",
       "url": "addons/pacific/vessel/ijn-akagi-1942/addon.json",
-      "sha256": "78344b137e3e0053ce622da7fb7af80c283e39581b46bd19bb8655c75c87ff1f"
+      "sha256": "e65781247eb969363c6942a06ed37aec9d9ab075ce7a716d596a2c6fd8f6faf4"
     },
     {
       "id": "pacific/vessel/usn-carrier",
@@ -75,7 +75,7 @@
       "title": "USS Enterprise CV-6 (1942)",
       "publisher": "pacific",
       "url": "addons/pacific/vessel/usn-carrier/addon.json",
-      "sha256": "8d2cad125ae8c88ea82cbd3c6b74040d238ee55c28f181de14f0cbb2f76ec9fe"
+      "sha256": "bef532ac04cb90c7835bfa138afaf72b98ea8f2ea46ce7f49f75b9c46a4d20f9"
     },
     {
       "id": "pacific/scenario/midway-dogfight",

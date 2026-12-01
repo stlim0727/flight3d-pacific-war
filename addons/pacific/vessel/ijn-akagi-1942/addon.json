@@ -20,6 +20,32 @@
       "url": "assets/ijn-akagi-1942.glb",
       "sha256": "56d1116138046782dd6c6ada45a115fab038ae19bfbb58b85a98ef18ada28aaa"
     },
+    "collisionBoxes": [
+      {
+        "min": [
+          -18.5,
+          18.5,
+          2.5
+        ],
+        "max": [
+          -11.4,
+          24,
+          3
+        ]
+      },
+      {
+        "min": [
+          -15.2,
+          18.5,
+          2.5
+        ],
+        "max": [
+          -14.7,
+          27.8,
+          5.1
+        ]
+      }
+    ],
     "flightDeck": {
       "heightM": 18.5,
       "lengthM": 249.2,
