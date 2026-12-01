@@ -22,11 +22,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Checkout Flight3d core with the adapter hook
+      - name: Checkout Flight3d main for pack compatibility
         uses: actions/checkout@v4
         with:
           repository: stlim0727/flight3d
-          ref: ${{ vars.FLIGHT3D_CORE_REF || 'main' }}
+          ref: main
           path: flight3d
           fetch-depth: 1
       - run: npm ci
