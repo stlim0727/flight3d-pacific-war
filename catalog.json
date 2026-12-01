@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
-    "ref": "codex/carrier-steam-trail",
-    "commit": "337d46d0d74c02fbc303001aa1da374526170f5f",
-    "commitDate": "2026-12-01T08:48:13Z",
-    "revision": "337d46d",
-    "builtAt": "2026-12-01T09:35:28.386Z"
+    "ref": "fix/carrier-effects-placement",
+    "commit": "dd08a43074a841f0ed156f7ad663699fee1be403",
+    "commitDate": "2026-12-01T18:46:23+09:00",
+    "revision": "dd08a43",
+    "builtAt": "2026-12-01T10:08:18.304Z"
   },
   "pack": {
     "id": "pacific-war-1942",
@@ -91,7 +91,7 @@
       "title": "CV-6 Long Final",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/cv6-long-final/addon.json",
-      "sha256": "bd2090afc2b086d7f26cf778f2a41b83374c6ae703242ad1861020f999400c03"
+      "sha256": "41ddca57c8a19bf36f76a42f08eb5e29212599f6a15203741d07dfe31b7c5f34"
     }
   ]
 }
