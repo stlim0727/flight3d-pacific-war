@@ -106,10 +106,17 @@ A renderless seeded trap followed by a manual throttle-up segment produced:
 - post-trap pitch was ~22° at trap and ~13–14° thereafter, so thrust was largely
   vertical rather than along the deck
 - gear force decomposition showed an approximately `18 kN` rearward component,
-  nearly equal and opposite to engine thrust
+  nearly equal and opposite to engine thrust. This is not wheel rolling
+  resistance: the remaining body-support geometry still has the tail hull patch
+  touching the deck. Body-support sliding friction uses `muSlide ≈ 0.45`, while
+  wheel rolling resistance is only `0.02`, so a lightly loaded hull patch can
+  produce several kN of drag. At F6F weight, full-weight sliding friction would
+  be about `24 kN`, so an ~`18 kN` rearward load is plausible while the tail
+  patch carries a large share of the vertical load.
 
 Conclusion: current `main` no longer has the original world-frame wheel-friction
-drag. The remaining failure to accelerate is a post-trap attitude/control
-problem: the aircraft remains nose-high after the trap, so thrust is mostly
-vertical and ground friction/trim balance the along-deck component. It is not
-the arrestor wire.
+drag. The remaining failure to accelerate is dominated by body-support contact:
+the tail hull patch is still touching the deck and applying high-friction
+sliding resistance. The nose-high attitude increases this by loading the tail,
+but ordinary wheel rolling friction is far too small to explain the measured
+force. It is not the arrestor wire.
