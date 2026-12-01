@@ -331,3 +331,15 @@ test('the Long Final manifest pins the deck board and limits its capabilities', 
   doc.scenario.behavior.capabilities.push('aircraft.write');
   assert.equal(validateAddonManifest(doc, { coreVersion: '1.2.0' }).ok, false);
 });
+
+test('adjacent touchdown and arrestment between decisions both reach the board', async () => {
+  const { record } = await seededFlight({ longFinal: true, noise: true, seed: 2 });
+  assert.equal(record.status, 'succeeded', record.detail ?? record.reason);
+  const [approach, touchdown, arrested] = record.behavior.events.filter(event => event.type === 'state');
+  assert.equal(approach.state, 'approach');
+  assert.equal(touchdown.state, 'touchdown');
+  assert.equal(arrested.state, 'arrested');
+  assert.notEqual(touchdown.tick % 24, 0);
+  assert.equal(arrested.tick, touchdown.tick + 1);
+  assert.equal(Math.floor(arrested.tick / 24), Math.floor(touchdown.tick / 24));
+});
