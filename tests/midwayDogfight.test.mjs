@@ -6,11 +6,12 @@ import { pathToFileURL } from 'node:url';
 
 const coreDir = path.resolve(process.env.FLIGHT3D_CORE_DIR ?? '../flight3d');
 const fromCore = relative => import(pathToFileURL(path.join(coreDir, relative)));
-const [{ resolveExclusivePackCatalog }, { registerAddonAircraft, unregisterAddonAircraft }, { AirToAirMissileSystem }] =
+const [{ resolveExclusivePackCatalog }, { registerAddonAircraft, unregisterAddonAircraft }, { AirToAirMissileSystem }, { planFlightUi }] =
   await Promise.all([
     fromCore('src/addons/addonCatalogBrowser.js'),
     fromCore('src/config/aircraftConfigs.js'),
     fromCore('src/weapons/AirToAirMissileSystem.js'),
+    fromCore('src/ui/FlightUiPlanner.js'),
   ]);
 
 const root = new URL('../', import.meta.url);
@@ -32,6 +33,28 @@ test('the published 4v4 demo resolves, acquires both squadrons, and exchanges da
   assert.equal(pack.defaultScenario.id, 'midway-dogfight');
   const scenario = pack.scenarios.find(item => item.id === 'midway-4v4');
   assert.ok(scenario?.spectator);
+  assert.equal(scenario.version, '1.1.0');
+  assert.equal(scenario.flightUi.length, 1);
+  assert.equal(Object.isFrozen(scenario.flightUi[0]), true);
+  assert.equal(scenario.flightUi[0].id, 'midway-4v4-brief');
+  assert.equal(scenario.flightUi[0].essential, false);
+
+  const spectatorPanel = { id: 'spectator-controls', essential: true, priority: 100, minWidth: 300 };
+  assert.deepEqual(planFlightUi([scenario.flightUi[0], spectatorPanel], { width: 760, height: 180 }), {
+    visible: [spectatorPanel, scenario.flightUi[0]],
+    collapsed: [],
+    disclosureBeside: false,
+  });
+  assert.deepEqual(planFlightUi([scenario.flightUi[0], spectatorPanel], { width: 374, height: 180 }), {
+    visible: [spectatorPanel],
+    collapsed: [scenario.flightUi[0]],
+    disclosureBeside: false,
+  });
+  assert.deepEqual(planFlightUi([scenario.flightUi[0], spectatorPanel], { width: 560, height: 90 }), {
+    visible: [spectatorPanel],
+    collapsed: [scenario.flightUi[0]],
+    disclosureBeside: true,
+  });
   registerAddonAircraft(pack.aircrafts);
   t.after(() => pack.aircrafts.forEach(aircraft => unregisterAddonAircraft(aircraft.id)));
   const combat = new AirToAirMissileSystem();
