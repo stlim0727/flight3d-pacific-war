@@ -175,6 +175,10 @@
       "url": "assets/f6f-hellcat.glb",
       "sha256": "947bab43b77e64c95206cc93e993029b1610bae4c1a50f6d55802297a3592ddb"
     },
+    "cockpit": {
+      "url": "assets/f6f-cockpit.glb",
+      "sha256": "e9e604f1247374f6668cb122d90652b32356f9339f9df906ed13778588d292e9"
+    },
     "controlBindings": {
       "azimuth": "F6F_Propellor_20"
     },
@@ -390,6 +394,10 @@
     {
       "url": "assets/f6f-hellcat.glb",
       "sha256": "947bab43b77e64c95206cc93e993029b1610bae4c1a50f6d55802297a3592ddb"
+    },
+    {
+      "url": "assets/f6f-cockpit.glb",
+      "sha256": "e9e604f1247374f6668cb122d90652b32356f9339f9df906ed13778588d292e9"
     }
   ]
 }

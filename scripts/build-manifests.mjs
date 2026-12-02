@@ -58,6 +58,7 @@ function relativeFrom(manifestPath, target) {
 }
 
 const f6fGlb = 'addons/pacific/aircraft/f6f-hellcat/assets/f6f-hellcat.glb';
+const f6fCockpitGlb = 'addons/pacific/aircraft/f6f-hellcat/assets/f6f-cockpit.glb';
 const a6m2Glb = 'addons/pacific/aircraft/a6m2-zero/assets/a6m2-zero.glb';
 const akagiGlb = 'addons/pacific/vessel/ijn-akagi-1942/assets/ijn-akagi-1942.glb';
 const usnCarrierGlb = 'addons/pacific/vessel/usn-carrier/assets/usn-carrier.glb';
@@ -71,6 +72,7 @@ const usnCarrierManifest = 'addons/pacific/vessel/usn-carrier/addon.json';
 const cv6Manifest = 'addons/pacific/scenario/cv6-long-final/addon.json';
 
 const f6fSha = sha256File(f6fGlb);
+const f6fCockpitSha = sha256File(f6fCockpitGlb);
 const a6m2Sha = sha256File(a6m2Glb);
 const akagiSha = sha256File(akagiGlb);
 const usnCarrierSha = sha256File(usnCarrierGlb);
@@ -188,6 +190,7 @@ const manifests = [
           },
         },
         model: { url: relativeFrom(f6fManifest, f6fGlb), sha256: f6fSha },
+        cockpit: { url: relativeFrom(f6fManifest, f6fCockpitGlb), sha256: f6fCockpitSha },
         controlBindings: {
           azimuth: 'F6F_Propellor_20',
         },
@@ -241,7 +244,10 @@ const manifests = [
           ],
         },
       },
-      assets: [{ url: relativeFrom(f6fManifest, f6fGlb), sha256: f6fSha }],
+      assets: [
+        { url: relativeFrom(f6fManifest, f6fGlb), sha256: f6fSha },
+        { url: relativeFrom(f6fManifest, f6fCockpitGlb), sha256: f6fCockpitSha },
+      ],
     },
   },
   {
