@@ -104,7 +104,11 @@ test('the published 4v4 demo resolves, acquires both squadrons, and exchanges da
   start();
   const [lead, successor, wingman] = combat.targets;
   lead.alive = false;
-  for (let tick = 0; tick < 25 * 120; tick++) combat.update(dt, world);
-  assert.ok(Number.isFinite(successor.dogfight.lastCallAt));
-  assert.ok(wingman.dogfight.call.ready > successor.dogfight.lastCallAt);
+  let successorCall;
+  for (let tick = 0; tick < 25 * 120; tick++) {
+    combat.update(dt, world);
+    const call = wingman.dogfight.pendingCalls?.get(successor.dogfightKey) ?? wingman.dogfight.call;
+    if (call?.observedAt === successor.dogfight.lastCallAt) successorCall = call;
+  }
+  assert.ok(successorCall && successorCall.ready > successorCall.observedAt);
 });
