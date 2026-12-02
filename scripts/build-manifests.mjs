@@ -531,7 +531,7 @@ const manifests = [
       schemaVersion: 1,
       id: 'pacific/scenario/midway-4v4',
       publisher: 'pacific',
-      version: '1.0.0',
+      version: '1.1.0',
       coreRange: { min: '1.0.0', maxExclusive: '2.0.0' },
       dependencies: [
         { id: 'pacific/region/midway-sea', version: '1.0.0' },
@@ -547,6 +547,16 @@ const manifests = [
         spectator: true,
         timeOfDay: 11,
         briefing: 'Watch four Hellcats and four Zeros approach from opposite sides of the sea. Switch aircraft to follow either squadron as it spots and engages the other.',
+        flightUi: [
+          {
+            id: 'midway-4v4-brief',
+            title: 'Midway 4v4',
+            text: '4 F6F vs 4 A6M2 · 8 km, 1,850 m\nVisual spotting & calls · 3 min\nHellcat extends; Zero turns.',
+            essential: false,
+            priority: 10,
+            minWidth: 240,
+          },
+        ],
         start: { frame: 'wgs84', latitude: 28.16, longitude: -177.42, altitudeM: 1850, headingDeg: 270, speedKnots: 195 },
         objectives: [{ id: 'watch-encounter', type: 'survive', durationSec: 180 }],
         events: [],
