@@ -35,9 +35,9 @@ def material(name, color, roughness=0.82, metalness=0.0, emission=None):
 
 
 def init_materials():
-    material("usn-zinc-chromate-green", (0.29, 0.34, 0.17), 0.86, 0.06)
-    material("usn-interior-green-dark", (0.19, 0.23, 0.12), 0.90, 0.04)
-    material("usn-interior-green-wear", (0.42, 0.46, 0.26), 0.67, 0.12)
+    material("usn-zinc-chromate-green", (0.17, 0.19, 0.10), 0.86, 0.06)
+    material("usn-interior-green-dark", (0.09, 0.105, 0.06), 0.90, 0.04)
+    material("usn-interior-green-wear", (0.25, 0.26, 0.15), 0.67, 0.12)
     material("matte-black-panel", (0.025, 0.027, 0.029), 0.95, 0.0)
     material("dark-bezel", (0.045, 0.048, 0.050), 0.58, 0.28)
     material("gunmetal", (0.20, 0.21, 0.21), 0.48, 0.72)
@@ -46,10 +46,10 @@ def init_materials():
     material("canvas-strap", (0.28, 0.25, 0.16), 0.96, 0.0)
     material("switch-red", (0.48, 0.05, 0.035), 0.68, 0.02)
     material("dial-face", (0.83, 0.83, 0.75), 0.91, 0.0)
-    glass = material("dial-glass", (0.62, 0.70, 0.72), 0.16, 0.10, emission=(0.03, 0.04, 0.05))
+    glass = material("dial-glass", (0.67, 0.75, 0.75), 0.16, 0.10, emission=(0.03, 0.04, 0.05))
     glass.blend_method = "BLEND"
     glass.use_nodes = True
-    glass.node_tree.nodes.get("Principled BSDF").inputs["Alpha"].default_value = 0.22
+    glass.node_tree.nodes.get("Principled BSDF").inputs["Alpha"].default_value = 0.13
 
 
 def mesh_object(name, verts, faces, mat, parent=None, uv_center=None, local=False):
@@ -172,7 +172,6 @@ def dial_face(name, center, radius, kind, accent=(0.75, 0.66, 0.33)):
     """Bake a crisp procedural dial into a small RGBA PNG via Blender's image API."""
     size = 128
     pixels = [0.0] * (size * size * 4)
-    horizon = (0.30, 0.52, 0.72) if kind == "attitude" else (0.06, 0.06, 0.07)
 
     def put(x, y, color, alpha=1.0):
         ix, iy = int(x + 0.5), int(y + 0.5)
@@ -195,34 +194,41 @@ def dial_face(name, center, radius, kind, accent=(0.75, 0.66, 0.33)):
                 if (xx - cx) ** 2 + (yy - cy) ** 2 <= radius_px ** 2:
                     put(xx, yy, color)
 
-    face = (0.055, 0.055, 0.058) if kind in ("attitude", "turn") else (0.86, 0.85, 0.77)
-    ink = (0.93, 0.93, 0.88) if kind in ("attitude", "turn") else (0.08, 0.08, 0.08)
+    face = (0.024, 0.025, 0.024)
+    ink = (0.77, 0.74, 0.63)
     c = (size - 1) / 2
     for yy in range(size):
         for xx in range(size):
-            if (xx - c) ** 2 + (yy - c) ** 2 <= (c - 1) ** 2:
-                put(xx, yy, face)
+            distance = math.hypot(xx - c, yy - c)
+            if distance <= c - 1:
+                color = face
+                if kind == "attitude" and distance < 43:
+                    color = (0.22, 0.44, 0.61) if yy >= c else (0.26, 0.15, 0.075)
+                put(xx, yy, color)
     if kind == "attitude":
-        disc(c, c + 20, 46, horizon)
-        line(c - 45, c + 20, c + 45, c + 20, (0.95, 0.94, 0.80), 1)
-        line(c, c - 8, c, c + 48, (0.95, 0.94, 0.80), 1)
+        line(c - 42, c, c + 42, c, ink)
+        line(c - 26, c - 5, c - 8, c - 5, accent)
+        line(c + 8, c - 5, c + 26, c - 5, accent)
+        for offset in (-26, -14, 14, 26):
+            line(c - 8, c + offset, c + 8, c + offset, ink, 0)
     if kind == "turn":
         disc(c, c + 16, 15, (0.12, 0.12, 0.13))
         line(c - 14, c + 16, c + 14, c + 16, ink)
-    for index in range(12):
-        angle = 2 * math.pi * index / 12
-        inner = c - (8 if index % 3 else 13)
+    for index in range(48):
+        angle = 2 * math.pi * index / 48
+        inner = c - (7 if index % 4 else 13)
         line(c + math.sin(angle) * inner, c + math.cos(angle) * inner,
-             c + math.sin(angle) * (c - 3), c + math.cos(angle) * (c - 3), ink)
+             c + math.sin(angle) * (c - 3), c + math.cos(angle) * (c - 3), ink, int(index % 4 == 0))
     if kind == "compass":
         for index, label_y in enumerate((c + 31, c - 31)):
             line(c - 8, label_y, c + 8, label_y, accent, 1)
-    if kind in ("attitude", "turn"):
+    if kind == "turn":
         line(c, c - 22, c, c - 42, accent, 2)
-    else:
+    elif kind != "attitude":
         angle = 2 * math.pi * (0.12 if kind == "pressure" else 0.40 if kind == "rpm" else 0.27)
         line(c, c, c + math.sin(angle) * (c - 25), c + math.cos(angle) * (c - 25), accent, 2)
-    disc(c, c, 3.5, accent)
+    if kind != "attitude":
+        disc(c, c, 3.5, accent)
 
     image = bpy.data.images.new(name, width=size, height=size, alpha=True)
     image.pixels.foreach_set(pixels)
@@ -266,42 +272,75 @@ def build():
     floor = -0.08
     side_x = 0.53
 
-    # Glareshield and coaming: closes the forward gap beneath the armored sill
-    # without crossing the glass or reproducing the exterior canopy frame.
-    box("Coaming_Top", (0, 1.045, -1.705), (0.70, 0.055, 0.24), "usn-zinc-chromate-green")
-    box("Coaming_Lip", (0, 1.085, -1.805), (0.66, 0.075, 0.055), "matte-black-panel")
-    box("Coaming_Down", (0, 0.91, -1.665), (0.62, 0.24, 0.028), "matte-black-panel")
-    for sign in (-1, 1):
-        box(f"Coaming_Side_{sign}", (sign * 0.37, 0.98, -1.66),
-            (0.025, 0.18, 0.20), "usn-zinc-chromate-green")
+    # The three-dimensional brow follows the windshield sill. Its rolled edge
+    # wraps over the black panel and leaves the exterior canopy to the airframe.
+    brow = [(-0.41, 0.80), (-0.385, 0.90), (-0.33, 0.98), (-0.24, 1.045),
+            (-0.125, 1.085), (0, 1.10), (0.125, 1.085), (0.24, 1.045),
+            (0.33, 0.98), (0.385, 0.90), (0.41, 0.80)]
+    width = len(brow)
+    coaming = mesh_object(
+        "Curved_Coaming",
+        [(x, y, z) for z in (-1.81, -1.575) for x, y in brow],
+        [(i, i + width, i + width + 1, i + 1) for i in range(width - 1)],
+        "usn-zinc-chromate-green",
+    )
+    for polygon in coaming.data.polygons:
+        polygon.use_smooth = True
 
-    # Mk 8 reflector sight housing/combiner, kept below the pilot's horizon.
-    box("Gunsight_Pedestal", (0, 0.88, -1.545), (0.09, 0.07, 0.06), "dark-bezel")
-    box("Gunsight_Housing", (0, 0.99, -1.575), (0.205, 0.13, 0.16), "dark-bezel")
-    box("Gunsight_Combiner", (0, 1.052, -1.585), (0.16, 0.006, 0.12), "dial-glass")
+    # Rounded lip with a continuous cross-section at each bend.
+    lip_vertices = []
+    for i, (x, y) in enumerate(brow):
+        before = Vector(brow[max(0, i - 1)])
+        after = Vector(brow[min(width - 1, i + 1)])
+        dx, dy = (after - before).normalized()
+        for segment in range(8):
+            angle = segment * math.tau / 8
+            offset = 0.017 * math.cos(angle)
+            lip_vertices.append((x - dy * offset, y + dx * offset, -1.575 + 0.019 * math.sin(angle)))
+    lip_faces = [(i * 8 + j, i * 8 + (j + 1) % 8,
+                  (i + 1) * 8 + (j + 1) % 8, (i + 1) * 8 + j) for i in range(width - 1) for j in range(8)]
+    lip = mesh_object("Rolled_Coaming_Lip", lip_vertices, lip_faces, "usn-interior-green-wear")
+    for polygon in lip.data.polygons:
+        polygon.use_smooth = True
+    for index, (x, y) in enumerate(brow[1:-1]):
+        cylinder(f"Coaming_Fastener_{index}", (x, y, -1.553), 0.0035, 0.003,
+                 "aluminum-wear", axis="z", segments=8)
 
-    # Main instrument panel: black recessed bezel field, green lower sub-panels.
-    box("Panel_Substructure", (0, 0.86, panel_z - 0.05), (0.79, 0.46, 0.075), "usn-interior-green-dark")
-    box("Panel_Face", (0, 0.85, panel_z - 0.005), (0.73, 0.40, 0.018), "matte-black-panel")
+    # Curved black instrument face and a removable central instrument cluster.
+    outline = [(-0.41, 0.65), (0.41, 0.65)] + list(reversed(brow))
+    mesh_object("Panel_Face", [(x, y, panel_z) for x, y in outline],
+                [tuple(range(len(outline)))], "matte-black-panel")
+    box("Main_Instrument_Cluster", (0, 0.845, panel_z + 0.002),
+        (0.41, 0.33, 0.012), "matte-black-panel")
+    for i, (x, y) in enumerate(((-0.193, 0.99), (0.193, 0.99), (-0.193, 0.69), (0.193, 0.69))):
+        cylinder(f"Panel_Screw_{i}", (x, y, panel_z + 0.010), 0.006, 0.004,
+                 "gunmetal", axis="z", segments=8)
+
+    # Upright Mk 8 combiner with separate side brackets and charcoal housing.
+    box("Gunsight_Pedestal", (0, 0.975, -1.542), (0.070, 0.14, 0.06), "gunmetal")
+    box("Gunsight_Housing", (0, 1.042, -1.568), (0.135, 0.063, 0.127), "dark-bezel")
     for sign in (-1, 1):
-        box(f"Panel_SideBox_{sign}", (sign * 0.355, 0.72, panel_z - 0.06),
-            (0.09, 0.20, 0.03), "matte-black-panel")
+        box(f"Gunsight_Bracket_{sign}", (sign * 0.056, 1.077, -1.545),
+            (0.009, 0.060, 0.025), "dark-bezel")
+    box("Gunsight_Combiner", (0, 1.095, -1.551), (0.111, 0.062, 0.004), "dial-glass")
 
     instruments = [
-        (-0.245, 1.005, 0.068, "attitude", "Artificial_Horizon"),
-        (0.245, 1.005, 0.068, "attitude", "Attitude_Repeater"),
-        (0.0, 1.005, 0.080, "attitude", "Gyro_Compass"),
-        (-0.245, 0.88, 0.068, "airspeed", "Airspeed"),
-        (0.245, 0.88, 0.068, "rpm", "Tachometer"),
-        (0.0, 0.875, 0.080, "attitude", "Directional_Gyro"),
-        (-0.335, 0.88, 0.045, "pressure", "Manifold_Pressure"),
-        (0.335, 0.88, 0.045, "pressure", "Oil_Pressure"),
-        (-0.335, 0.78, 0.045, "rpm", "Fuel_Pressure"),
-        (0.335, 0.78, 0.045, "rpm", "Oil_Temp"),
-        (-0.235, 0.77, 0.048, "turn", "Turn_and_Bank"),
-        (0.235, 0.77, 0.048, "pressure", "Altimeter"),
-        (-0.130, 0.755, 0.043, "pressure", "VSI"),
-        (0.130, 0.755, 0.043, "pressure", "Fuel_Gauge"),
+        (-0.260, 0.939, 0.035, "pressure", "Oil_Pressure"),
+        (-0.124, 0.948, 0.042, "airspeed", "Airspeed"),
+        (0.0, 0.948, 0.045, "attitude", "Artificial_Horizon"),
+        (0.124, 0.948, 0.042, "rpm", "Tachometer"),
+        (0.260, 0.939, 0.035, "pressure", "Manifold_Pressure"),
+        (-0.267, 0.841, 0.040, "pressure", "Fuel_Pressure"),
+        (-0.124, 0.836, 0.044, "pressure", "Altimeter"),
+        (0.0, 0.836, 0.047, "compass", "Directional_Gyro"),
+        (0.124, 0.836, 0.044, "pressure", "VSI"),
+        (0.253, 0.836, 0.037, "pressure", "Oil_Temp"),
+        (0.346, 0.831, 0.028, "pressure", "Fuel_Gauge"),
+        (-0.267, 0.739, 0.035, "compass", "Gyro_Compass"),
+        (-0.124, 0.735, 0.031, "turn", "Turn_and_Bank"),
+        (0.124, 0.735, 0.031, "pressure", "Suction"),
+        (0.253, 0.739, 0.033, "rpm", "Propeller_RPM"),
+        (0.346, 0.739, 0.028, "pressure", "Hydraulic_Pressure"),
     ]
     for x, y, radius, kind, label in instruments:
         z = panel_z + 0.010
@@ -397,7 +436,6 @@ def build():
     rod("Cable_Port", (-0.27, 0.12, -1.46), (-0.05, 0.20, -0.70), 0.006, "gunmetal", segments=6)
     rod("Cable_Starboard", (0.27, 0.12, -1.46), (0.05, 0.20, -0.70), 0.006, "gunmetal", segments=6)
 
-    scene = bpy.context.scene
     for obj in bpy.context.selected_objects:
         obj.select_set(False)
     bpy.ops.export_scene.gltf(

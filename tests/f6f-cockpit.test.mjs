@@ -74,6 +74,7 @@ function bounds(vertices) {
 test('F6F cockpit GLB checksum, materials, bounds and forward sightline', async () => {
   const bytes = await readFile(new URL('addons/pacific/aircraft/f6f-hellcat/assets/f6f-cockpit.glb', root));
   assert.equal(createHash('sha256').update(bytes).digest('hex'), manifest.aircraft.cockpit.sha256);
+  assert.equal(manifest.aircraft.cockpit.showExterior, true, 'interior relies on the exterior airframe');
   assert.ok(manifest.assets.some(asset => asset.url === manifest.aircraft.cockpit.url
     && asset.sha256 === manifest.aircraft.cockpit.sha256), 'cockpit is checksum-pinned in assets[]');
 
