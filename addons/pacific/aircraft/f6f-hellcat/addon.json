@@ -173,7 +173,7 @@
     },
     "model": {
       "url": "assets/f6f-hellcat.glb",
-      "sha256": "a6f5431e69ca93aa93c92f39c84463275dddcc1eff855e4e2715d871995f6ff5"
+      "sha256": "947bab43b77e64c95206cc93e993029b1610bae4c1a50f6d55802297a3592ddb"
     },
     "controlBindings": {
       "azimuth": "F6F_Propellor_20"
@@ -389,7 +389,7 @@
   "assets": [
     {
       "url": "assets/f6f-hellcat.glb",
-      "sha256": "a6f5431e69ca93aa93c92f39c84463275dddcc1eff855e4e2715d871995f6ff5"
+      "sha256": "947bab43b77e64c95206cc93e993029b1610bae4c1a50f6d55802297a3592ddb"
     }
   ]
 }
