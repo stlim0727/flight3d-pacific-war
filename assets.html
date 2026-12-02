@@ -110,16 +110,34 @@
         title: 'Grumman F6F Hellcat',
         meta: 'Aircraft · USN · 13.06 m span',
         url: `${BASE}/pacific/aircraft/f6f-hellcat/assets/f6f-hellcat.glb`,
+        pilotUrl: `${BASE}/pacific/aircraft/f6f-hellcat/assets/f6f-pilot.glb`,
         prop: { node: 'F6F_Propellor_20', axis: 'z', rpm: 90 },
-        note: 'Single airframe; duplicate mirrored mesh and ground plane removed. Propeller spins around its centered hub.',
+        note: 'Single airframe with seated USN pilot mounted in cockpit. Propeller spins around its centered hub.',
       },
       {
         id: 'a6m2-zero',
         title: 'Mitsubishi A6M2 Zero',
         meta: 'Aircraft · IJN · 12.0 m span',
         url: `${BASE}/pacific/aircraft/a6m2-zero/assets/a6m2-zero.glb`,
+        pilotUrl: `${BASE}/pacific/aircraft/a6m2-zero/assets/a6m2-pilot.glb`,
         prop: { node: 'A6M2_Propeller', axis: 'z', rpm: 90 },
-        note: 'Single centered airframe with a dedicated propeller node for animation.',
+        note: 'Single centered airframe with seated IJN pilot mounted in cockpit and dedicated propeller node.',
+      },
+      {
+        id: 'f6f-pilot',
+        title: 'USN F6F Hellcat Pilot',
+        meta: 'Pilot · USN · 1,842 tris',
+        url: `${BASE}/pacific/aircraft/f6f-hellcat/assets/f6f-pilot.glb`,
+        perspectivePosition: [-1, .42, -1.25],
+        note: 'Khaki suit, yellow Mae West vest, parachute harness, leather helmet, goggles, oxygen mask, and Pilot_Head node.',
+      },
+      {
+        id: 'a6m2-pilot',
+        title: 'IJN A6M2 Zero Pilot',
+        meta: 'Pilot · IJN · 1,862 tris',
+        url: `${BASE}/pacific/aircraft/a6m2-zero/assets/a6m2-pilot.glb`,
+        perspectivePosition: [-1, .42, -1.25],
+        note: 'Dark brown suit, white silk scarf, parachute harness, fur-trimmed leather helmet, goggles, and Pilot_Head node.',
       },
       {
         id: 'ijn-akagi-1942',
@@ -221,8 +239,11 @@
       const viewer = {
         applyView(viewKey) {
           const preset = VIEWS[viewKey];
+          const position = viewKey === 'perspective' && model.perspectivePosition
+            ? model.perspectivePosition
+            : preset.position;
           const radius = viewer.radius ?? 20;
-          camera.position.copy(new THREE.Vector3(...preset.position).normalize().multiplyScalar(radius));
+          camera.position.copy(new THREE.Vector3(...position).normalize().multiplyScalar(radius));
           camera.up.set(...preset.up);
           controls.target.set(0, 0, 0);
           camera.lookAt(controls.target);
@@ -243,19 +264,31 @@
       }
       new ResizeObserver(resize).observe(canvas);
 
-      new GLTFLoader().load(model.url, gltf => {
+      const loader = new GLTFLoader();
+      const pilotPromise = model.pilotUrl
+        ? loader.loadAsync(model.pilotUrl).catch(error => {
+          console.warn(`Failed to load pilot ${model.pilotUrl}:`, error);
+          return null;
+        })
+        : Promise.resolve(null);
+
+      loader.load(model.url, async gltf => {
         const root = gltf.scene;
         const propNode = model.prop ? root.getObjectByName(model.prop.node) : null;
         const box = new THREE.Box3().setFromObject(root);
         const size = box.getSize(new THREE.Vector3());
         const center = box.getCenter(new THREE.Vector3());
         root.position.sub(center);
+        const pilotGltf = await pilotPromise;
+        if (pilotGltf) root.add(pilotGltf.scene);
         root.updateMatrixWorld(true);
         scene.add(root);
-        scene.add(makeAxes(Math.max(size.x, size.y, size.z) * .12));
-        viewer.radius = Math.max(size.x, size.y, size.z) * 1.65;
+        const maxDim = Math.max(size.x, size.y, size.z);
+        scene.add(makeAxes(maxDim * .12));
+        viewer.radius = maxDim * (maxDim < 3 ? 1.9 : 1.65);
+        const decimals = maxDim < 3 ? 2 : 1;
         badge.hidden = false;
-        badge.textContent = `bbox ${size.x.toFixed(1)} × ${size.y.toFixed(1)} × ${size.z.toFixed(1)} m · center (${center.x.toFixed(2)}, ${center.y.toFixed(2)}, ${center.z.toFixed(2)})`;
+        badge.textContent = `bbox ${size.x.toFixed(decimals)} × ${size.y.toFixed(decimals)} × ${size.z.toFixed(decimals)} m · center (${center.x.toFixed(2)}, ${center.y.toFixed(2)}, ${center.z.toFixed(2)})`;
         if (propBadge) {
           propBadge.hidden = !propNode;
           propBadge.textContent = propNode ? `Prop: ${model.prop.axis}-axis spin` : 'Prop: node missing';
