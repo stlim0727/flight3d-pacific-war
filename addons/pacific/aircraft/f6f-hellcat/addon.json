@@ -177,7 +177,8 @@
     },
     "cockpit": {
       "url": "assets/f6f-cockpit.glb",
-      "sha256": "e9e604f1247374f6668cb122d90652b32356f9339f9df906ed13778588d292e9"
+      "sha256": "320cf72a3899105d9aee85e5de685b507f3f2f813e1c87049db4df321a2e515e",
+      "showExterior": true
     },
     "controlBindings": {
       "azimuth": "F6F_Propellor_20"
@@ -397,7 +398,7 @@
     },
     {
       "url": "assets/f6f-cockpit.glb",
-      "sha256": "e9e604f1247374f6668cb122d90652b32356f9339f9df906ed13778588d292e9"
+      "sha256": "320cf72a3899105d9aee85e5de685b507f3f2f813e1c87049db4df321a2e515e"
     }
   ]
 }

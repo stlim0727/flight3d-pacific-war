@@ -3,10 +3,10 @@
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
     "ref": "main",
-    "commit": "c97ecf33bac9d78641fe130e218a1e580209ac81",
-    "commitDate": "2026-12-02T06:28:05Z",
-    "revision": "c97ecf3",
-    "builtAt": "2026-12-02T06:28:05.686Z"
+    "commit": "a4d93457e154df018784ad98ed8c22d9892bfcba",
+    "commitDate": "2026-12-02T06:50:38Z",
+    "revision": "a4d9345",
+    "builtAt": "2026-12-02T06:50:39.176Z"
   },
   "pack": {
     "id": "pacific-war-1942",
@@ -51,7 +51,7 @@
       "title": "Grumman F6F Hellcat (USN)",
       "publisher": "pacific",
       "url": "addons/pacific/aircraft/f6f-hellcat/addon.json",
-      "sha256": "2430fd6c1dd17c698aa73acbc42a74cd570782cb081c74b3ecc363c76d7ebd95"
+      "sha256": "e96e8ab019cb8739ec4f51fb8d4f46f3a3d9ef1aae2f810e2631c0821b4d36fb"
     },
     {
       "id": "pacific/aircraft/a6m2-zero",
