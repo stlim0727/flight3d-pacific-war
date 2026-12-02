@@ -190,7 +190,7 @@ const manifests = [
           },
         },
         model: { url: relativeFrom(f6fManifest, f6fGlb), sha256: f6fSha },
-        cockpit: { url: relativeFrom(f6fManifest, f6fCockpitGlb), sha256: f6fCockpitSha },
+        cockpit: { url: relativeFrom(f6fManifest, f6fCockpitGlb), sha256: f6fCockpitSha, showExterior: true },
         controlBindings: {
           azimuth: 'F6F_Propellor_20',
         },
