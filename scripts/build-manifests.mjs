@@ -45,8 +45,14 @@ function sha256File(relPath) {
   return crypto.createHash('sha256').update(readSource(relPath)).digest('hex');
 }
 
-function sha256WorkingFile(relPath) {
-  return crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, relPath))).digest('hex');
+// Tier-0 resources require HTTPS. Hash the same committed bytes the URL serves.
+function pinnedResource(relPath) {
+  if (!/^[a-f0-9]{40}$/.test(COMMIT)) throw new Error('Tier-0 resources require a Git commit SHA');
+  const bytes = execFileSync('git', ['show', `${COMMIT}:${relPath}`], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 });
+  return {
+    url: `https://raw.githubusercontent.com/${REPO}/${COMMIT}/${relPath}`,
+    sha256: crypto.createHash('sha256').update(bytes).digest('hex'),
+  };
 }
 
 function writeJson(relPath, data) {
@@ -84,22 +90,18 @@ const akagiSha = sha256File(akagiGlb);
 const usnCarrierSha = sha256File(usnCarrierGlb);
 const boardSha = sha256File(boardJs);
 const steamSha = sha256File(steamJs);
-const carrierPilotSha = sha256WorkingFile(carrierPilotJs);
+const carrierPilotSha = crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, carrierPilotJs))).digest('hex');
 const midway4v4PanelSha = sha256File(midway4v4PanelJs);
 
-// Tier-0 scripts and entity assets require absolute HTTPS URLs.
-const rawPackUrl = `https://raw.githubusercontent.com/${REPO}/main/`;
 const carrierAaScript = {
   id: 'carrier-aa',
   kind: 'scenario-script',
   abiVersion: 1,
-  url: rawPackUrl + 'src/carrierAa.js',
-  sha256: sha256WorkingFile('src/carrierAa.js'),
+  ...pinnedResource('src/carrierAa.js'),
   capabilities: ['world.clock', 'world.vessels', 'world.aircraft', 'world.player', 'entities.spawn', 'entities.setPose', 'fx.emit'],
   entityAssets: [{
     id: 'aa-mount',
-    url: rawPackUrl + 'assets/carrier-aa.glb',
-    sha256: sha256WorkingFile('assets/carrier-aa.glb'),
+    ...pinnedResource('assets/carrier-aa.glb'),
   }],
 };
 

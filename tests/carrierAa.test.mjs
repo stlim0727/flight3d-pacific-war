@@ -42,6 +42,12 @@ test('all Pacific carrier scenarios load the pinned AA guest and mount in the Fl
     await t.test(scenario.id, async t => {
       const script = scenario.scripts.find(item => item.id === 'carrier-aa');
       assert.ok(script);
+      const pinnedUrl = new URL(catalog.git.repository);
+      pinnedUrl.hostname = 'raw.githubusercontent.com';
+      pinnedUrl.pathname += `/${catalog.git.commit}/`;
+      assert.match(catalog.git.commit, /^[a-f0-9]{40}$/);
+      assert.equal(script.url, new URL('src/carrierAa.js', pinnedUrl).href);
+      assert.equal(script.entityAssets[0].url, new URL('assets/carrier-aa.glb', pinnedUrl).href);
       const model = await loadScenarioEntityModel(script.entityAssets[0], { fetchImpl });
       assert.ok(model.getObjectByProperty('isMesh', true));
 

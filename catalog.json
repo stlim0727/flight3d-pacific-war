@@ -3,10 +3,10 @@
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
     "ref": "main",
-    "commit": "ba93d6409a6b049b3e17a931305c93b5daab7f81",
-    "commitDate": "2026-12-03T15:59:00+09:00",
-    "revision": "ba93d64",
-    "builtAt": "2026-12-03T09:30:00.748Z"
+    "commit": "9b6e5fd89a4debfd1d58e1487d14aa52bf6824d0",
+    "commitDate": "2026-12-03T09:30:31Z",
+    "revision": "9b6e5fd",
+    "builtAt": "2026-12-03T09:34:56.457Z"
   },
   "pack": {
     "id": "pacific-war-1942",
@@ -86,7 +86,7 @@
       "title": "Midway Carrier Clash (USN vs IJN)",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/midway-dogfight/addon.json",
-      "sha256": "ded33875873df01e7b3e84b36dca243bfa75c8c696498fd42f295e09765ffb8f"
+      "sha256": "12a0cbb15f1d12b9f068b17323f03b32ecbe97bc1a7cba6787e853619c4dbe35"
     },
     {
       "id": "pacific/scenario/midway-4v4",
@@ -102,7 +102,7 @@
       "title": "CV-6 Long Final",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/cv6-long-final/addon.json",
-      "sha256": "697496c0b14325469713e2a5fdbf1466e0439f72825f7358ecb4d11d0b56bb68"
+      "sha256": "924c6ad5ec5b51808632c61ad23b794d482bc6f043a97551cc019d16793ed135"
     }
   ]
 }

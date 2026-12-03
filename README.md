@@ -21,11 +21,11 @@ Catalog entries are relative to `catalog.json`, and manifest assets are relative
 to each `addon.json` by default. Flight3d resolves these paths against the
 catalog or manifest URL it loaded.
 Tier-0 scenario scripts and their entity models use SHA-256-pinned HTTPS URLs
-under the selected GitHub repository's `main` branch.
-`ADDON_PACK_REPO` and `GITHUB_REPOSITORY` only set `git.repository` metadata;
-`ADDON_PACK_REF` and `GITHUB_REF_NAME` set `git.ref`.
-Most asset digests come from committed blobs. The carrier pilot, AA script, and
-AA model digests use working files.
+for the catalog's Git commit. Commit changes to these resources before
+regenerating the catalog, and publish that commit so Flight3d can fetch them.
+`ADDON_PACK_REPO` and `GITHUB_REPOSITORY` select the repository for catalog
+metadata and Tier-0 URLs. `ADDON_PACK_REF` and `GITHUB_REF_NAME` set `git.ref`.
+The carrier pilot digest uses its working file.
 
 Carrier Clash equips Enterprise and Akagi with one AA mount each. The mounts
 track and fire visible bursts at opposing aircraft within 3 km. Long Final
