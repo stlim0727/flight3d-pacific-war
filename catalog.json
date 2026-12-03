@@ -3,10 +3,10 @@
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
     "ref": "main",
-    "commit": "bdf47482931ef5e01c32c40a09f1c03910cca047",
-    "commitDate": "2026-12-03T13:27:21Z",
-    "revision": "bdf4748",
-    "builtAt": "2026-12-03T13:27:36.851Z"
+    "commit": "181eb10e3c302b3b2f720ea450eaa61787b6e5cf",
+    "commitDate": "2026-12-03T13:29:54Z",
+    "revision": "181eb10",
+    "builtAt": "2026-12-03T13:29:55.002Z"
   },
   "pack": {
     "id": "pacific-war-1942",
@@ -86,7 +86,7 @@
       "title": "Midway Carrier Clash (USN vs IJN)",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/midway-dogfight/addon.json",
-      "sha256": "e26347d1f4adc69f2b9012e35ec2220b7d26fb17c5240312ff882200bb23891a"
+      "sha256": "7d93304157f5a2ba914550f4ddf76dcac8dbb9058d842fabdfda46e0638ac3bb"
     },
     {
       "id": "pacific/scenario/midway-4v4",
@@ -102,7 +102,7 @@
       "title": "USS Enterprise Carrier Defense",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/carrier-defense/addon.json",
-      "sha256": "2194be293f9b832f3b566797f36e81357151a4c4b8329948fcee841dfff20c13"
+      "sha256": "97878f0c3ef8c854e55d518280cf4ddde21c5d913889294b4cda13a192e3df46"
     },
     {
       "id": "pacific/scenario/cv6-long-final",
@@ -110,7 +110,7 @@
       "title": "CV-6 Long Final",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/cv6-long-final/addon.json",
-      "sha256": "a18a2e3818a8330861e675e4d3d8aa54ba571184327ba4f589b02dae35239d63"
+      "sha256": "e3c267f4014bf8833905a7f13c774d6f40883ec33b0fcd5b9e926b4428a71894"
     },
     {
       "id": "pacific/scenario/enterprise-deck-scramble",
@@ -118,7 +118,7 @@
       "title": "USS Enterprise Deck Scramble",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/enterprise-deck-scramble/addon.json",
-      "sha256": "f918e64bf716e423d8377958723680a314ef9d25397b65562d3ea2f2cfb3df1e"
+      "sha256": "a921694d32c93d6f2cb8346c97faf7bd92ff33759f9e8e7ff7c632886eb754ad"
     }
   ]
 }

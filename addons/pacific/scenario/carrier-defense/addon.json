@@ -38,7 +38,7 @@
         "id": "carrier-defense",
         "kind": "scenario-script",
         "abiVersion": 1,
-        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/bdf47482931ef5e01c32c40a09f1c03910cca047/src/carrierDefense.js",
+        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/181eb10e3c302b3b2f720ea450eaa61787b6e5cf/src/carrierDefense.js",
         "sha256": "8280e811c74361206fb7491408cf57d062d4218e176e7cd4ee4b9f672141d42f",
         "capabilities": [
           "world.raid",
@@ -53,17 +53,17 @@
         "entityAssets": [
           {
             "id": "aa-battery",
-            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/bdf47482931ef5e01c32c40a09f1c03910cca047/assets/enterprise-aa-battery.glb",
+            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/181eb10e3c302b3b2f720ea450eaa61787b6e5cf/assets/enterprise-aa-battery.glb",
             "sha256": "bbd63a85674b0acd12b1154f71aca064d38db9d0f8619e61e2a60759364606c7"
           },
           {
             "id": "d3a",
-            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/bdf47482931ef5e01c32c40a09f1c03910cca047/assets/d3a-single.glb",
-            "sha256": "96c9c8c810e76ab6014626d500b76ced2962be9d73f0fad31eeb74b4740153a8"
+            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/181eb10e3c302b3b2f720ea450eaa61787b6e5cf/assets/d3a-single.glb",
+            "sha256": "1df1ce21ec98bf14c5322abe06c374cb1198042a5b59ddc2e472276a6108a667"
           },
           {
             "id": "payload",
-            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/bdf47482931ef5e01c32c40a09f1c03910cca047/assets/raid-payload.glb",
+            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/181eb10e3c302b3b2f720ea450eaa61787b6e5cf/assets/raid-payload.glb",
             "sha256": "6a5a21ab8fc6d8bad7715477d5dc1d6cdd5aad3e85bafef84e41a017adfbac79"
           }
         ]
