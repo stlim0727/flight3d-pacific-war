@@ -28,7 +28,7 @@ const { resolveProfile, validateAddonManifest } = await coreImport('src/addons/a
 const { registerAddonAircraft, unregisterAddonAircraft } = await coreImport('src/config/aircraftConfigs.js');
 const { createHeadlessSimulation } = await coreImport('src/core/HeadlessSimulation.js');
 const { AddonVesselLayer } = await coreImport('src/environment/AddonVessels.js');
-const { createPilot } = await coreImport('src/pilot/examples/carrierApproach.js');
+const { createPilot } = await import('../src/carrierLandingPilot.js');
 const { addonMissionRequest } = await coreImport('src/arena/addonMissionAdapterLoader.js');
 const { vesselPackFromProfile } = await coreImport('src/addons/vesselPackBinding.js');
 const { validateCommand } = await coreImport('src/pilot/PilotProtocol.js');
@@ -82,7 +82,7 @@ function pack() {
 
 async function seededFlight({
   seed = 7, noise = false, vesselHeadingOffset = 0, alternate = false,
-  stopAtStart = null, retry = false,
+  stopAtStart = null, retry = false, useAddonPilot = false,
 } = {}) {
   const fixtures = pack();
   registerAddonAircraft([fixtures.aircraftDescriptor]);
@@ -139,7 +139,10 @@ async function seededFlight({
       stop() {},
     };
     const runner = new MissionRunner(selector, {
-      hostFactory: () => host,
+      hostFactory: () => {
+        assert.equal(useAddonPilot, false, 'an approved pilot must use the add-on runtime');
+        return host;
+      },
       yieldFrame: async () => { await new Promise(resolve => setImmediate(resolve)); },
     });
     const before = {
@@ -155,7 +158,7 @@ async function seededFlight({
     };
     const options = {
       ...request, loadBehavior: async () => board, loadEffects: async () => steam,
-      missionId: 'carrier-landing-v1', seed, environmentProfile: 'calm-debug-v1', noise,
+      missionId: 'carrier-landing-v1', seed, environmentProfile: 'calm-debug-v1', noise, useAddonPilot,
     };
     let record = await runner.start('seeded-carrier-pilot', options);
     if (retry) {
@@ -372,4 +375,26 @@ test('adjacent touchdown and arrestment between decisions both reach the board',
   assert.notEqual(touchdown.tick % 24, 0);
   assert.equal(arrested.tick, touchdown.tick + 1);
   assert.equal(Math.floor(arrested.tick / 24), Math.floor(touchdown.tick / 24));
+});
+
+test('the approved pack pilot traps the Hellcat through QuickJS', {
+  skip: !fs.existsSync(path.join(CORE_DIR, 'src/pilot/AddonPilotHost.js')),
+}, async t => {
+  const { createNodeAddonWorker } = await coreImport('tests/helpers/nodeAddonWorker.js');
+  const worker = globalThis.Worker;
+  globalThis.Worker = function AddonWorker() { return createNodeAddonWorker(); };
+  t.after(() => { globalThis.Worker = worker; });
+  const approval = readJson('behavior-approvals.json');
+  const { scenario } = pack();
+  const source = fs.readFileSync(path.join(ROOT, 'src/carrierLandingPilot.js'), 'utf8');
+  t.mock.method(globalThis, 'fetch', async url => {
+    if (url.endsWith('/behavior-approvals.json')) return Response.json(approval);
+    if (url === scenario.scenario.pilotProgram.url) return new Response(source);
+    assert.fail(`unexpected guest fetch: ${url}`);
+  });
+
+  const { record } = await seededFlight({ useAddonPilot: true });
+  assert.equal(record.status, 'succeeded', `${record.reason}: ${record.detail ?? ''}`);
+  assert.equal(record.reason, 'trapped');
+  assert.equal(record.sourceHash, scenario.scenario.pilotProgram.sha256);
 });

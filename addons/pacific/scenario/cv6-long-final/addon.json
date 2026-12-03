@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "pacific/scenario/cv6-long-final",
   "publisher": "pacific",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "coreRange": {
     "min": "1.2.0",
     "maxExclusive": "2.0.0"
@@ -46,6 +46,16 @@
       }
     },
     "recovery": "carrier-landing-v1",
+    "pilotProgram": {
+      "kind": "carrier-recovery-pilot",
+      "abiVersion": 1,
+      "url": "../../../../src/carrierLandingPilot.js",
+      "sha256": "906dcdc50a2011eaaab063f7d88109b4b5ad8aa91fa72b5f3be3ea244b0ca2b9",
+      "capabilities": [
+        "pilot.observation.read",
+        "pilot.controls.propose"
+      ]
+    },
     "behavior": {
       "abiVersion": 1,
       "kind": "carrier-deck-status-board",

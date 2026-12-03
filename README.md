@@ -47,6 +47,10 @@ contact, arrestment, and trap scoring. Older pinned scenarios still use
 `src/carrierMissionAdapter.js`.
 
 CV-6 Long Final publishes a longer, higher initial approach on the same carrier.
+The manifest pins the default recovery pilot in `src/carrierLandingPilot.js`.
+Flight3D verifies the approval before running it in QuickJS. The program sees
+the carrier pilot briefing and observations and can return the five flight
+control axes. Flight3D applies the commands and judges the trap.
 Its manifest pins `src/deckStatusBoard.js`, which reads the trusted recovery
 phase and shows APPROACH, ON DECK, or WIRE CAUGHT. Flight3d checks the module digest against the published
 `behavior-approvals.json` before execution. A source change requires a

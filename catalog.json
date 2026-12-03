@@ -3,16 +3,17 @@
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
     "ref": "main",
-    "commit": "bbf2d904c5ca6518090ad3c8b3398a3e46b05e27",
-    "commitDate": "2026-12-03T06:31:24Z",
-    "revision": "bbf2d90",
-    "builtAt": "2026-12-03T06:32:35.375Z"
+    "commit": "c4eea8b105067542eadce8c24ceef18f15830b1d",
+    "commitDate": "2026-12-03T06:56:57Z",
+    "revision": "c4eea8b",
+    "builtAt": "2026-12-03T06:57:53.818Z"
   },
   "pack": {
     "id": "pacific-war-1942",
     "alias": "pacific",
     "title": "Pacific War 1942",
     "subtitle": "Midway Carrier Operations",
+    "pickerNotice": "This pack uses its own 1942 aircraft and scenarios. Base free flight is unavailable while the pack is active.",
     "description": "Fictionalized 1942 Midway carrier air clash featuring USN F6F Hellcat CAP with USS Enterprise (CV-6) against IJN A6M2 Zero formations and IJN Akagi.",
     "mode": "exclusive",
     "lobby": {
@@ -28,6 +29,8 @@
     },
     "hud": {
       "preset": "ww2-prop",
+      "flightOverlay": "reflector",
+      "engineReadout": "propeller",
       "gunsight": "reflector-mk8",
       "showRwr": false,
       "showMissiles": false,
@@ -95,11 +98,11 @@
     },
     {
       "id": "pacific/scenario/cv6-long-final",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "title": "CV-6 Long Final",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/cv6-long-final/addon.json",
-      "sha256": "41ddca57c8a19bf36f76a42f08eb5e29212599f6a15203741d07dfe31b7c5f34"
+      "sha256": "d03bd6f7a0cd0d5fa462b93c62001429f0d1a371b250c52c22ecf2f4cb77738d"
     }
   ]
 }
