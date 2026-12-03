@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
-    "ref": "aa-tracer-visuals",
-    "commit": "3e12e9c9c5b0e2a3b5e52bc8b0a7b4d32921e331",
-    "commitDate": "2026-12-03T13:44:17Z",
-    "revision": "3e12e9c",
-    "builtAt": "2026-12-03T13:44:17.806Z"
+    "ref": "main",
+    "commit": "3a02ed04b77874b6103e06d7667c9eb47ff42da1",
+    "commitDate": "2026-12-03T13:47:20Z",
+    "revision": "3a02ed0",
+    "builtAt": "2026-12-03T13:47:27.281Z"
   },
   "pack": {
     "id": "pacific-war-1942",
@@ -103,7 +103,7 @@
       "title": "Midway Carrier Clash (USN vs IJN)",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/midway-dogfight/addon.json",
-      "sha256": "f74d99643aa7070859250ab3136b5ca639ec8eea88e5e12ac376dc272efdd91e"
+      "sha256": "fe217c17a3d101b18d538e9ea0d7b183b1f9288e02daf622ee2516562fe7502f"
     },
     {
       "id": "pacific/scenario/midway-4v4",
@@ -115,11 +115,11 @@
     },
     {
       "id": "pacific/scenario/carrier-defense",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "USS Enterprise Carrier Defense",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/carrier-defense/addon.json",
-      "sha256": "24518850c3c488962d92b107828a495487192382583e478f93c6d8421b91dafe"
+      "sha256": "d7f6098ab0356a46fb275e029358792951bed8e653f1b4a438a55f476c203572"
     },
     {
       "id": "pacific/scenario/cv6-long-final",
@@ -127,7 +127,7 @@
       "title": "CV-6 Long Final",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/cv6-long-final/addon.json",
-      "sha256": "8c3dcaf15ed2da740e97afbfe530d70d08aa2b4d69b875a852e1452be0e94035"
+      "sha256": "6c01aadbd6a30efb6ca1794723b70258b2b72b8a850abb8bd7c9cbdd0298da8d"
     },
     {
       "id": "pacific/scenario/enterprise-deck-scramble",
@@ -135,7 +135,7 @@
       "title": "USS Enterprise Deck Scramble",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/enterprise-deck-scramble/addon.json",
-      "sha256": "ed3102f94f5fce84579968e4026d1cab3fb131af484b82cfeb39bbd5a4cf5a9a"
+      "sha256": "981bdc142c291b242df4b15d4271a72ad24d43de6b40fc603eab95a36527109a"
     }
   ]
 }
