@@ -28,7 +28,7 @@ const fetchImpl = async url => {
 const dt = 1 / 120;
 const world = { spectator: true, active: false, terrainHeight: () => 0 };
 
-test('the published 4v4 demo resolves, acquires both squadrons, and exchanges damage deterministically', async t => {
+test('the published 4v4 demo acquires both squadrons, fires and records damage or losses deterministically', async t => {
   const pack = await resolveExclusivePackCatalog(catalog, { catalogUrl, fetchImpl, coreVersion: '1.3.0' });
   assert.equal(pack.defaultScenario.id, 'midway-dogfight');
   const scenario = pack.scenarios.find(item => item.id === 'midway-4v4');
@@ -91,7 +91,8 @@ test('the published 4v4 demo resolves, acquires both squadrons, and exchanges da
       }
       if (firstShot === null && combat.targets.some(target => target.dogfightCannon.ammoRatio < 1)) firstShot = tick;
       for (const event of events) {
-        if (event.type === 'damage') hitFactions.add(event.target.faction);
+        // A fatal aircraft contact emits a kill directly, without intermediate damage.
+        if (event.type === 'damage' || event.type === 'kill') hitFactions.add(event.target.faction);
       }
     }
     return { firstContact, firstShot, hitFactions };
