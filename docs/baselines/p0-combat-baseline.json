@@ -1,0 +1,2538 @@
+{
+  "generatedAt": "2026-12-03T19:35:54.634Z",
+  "flight3d": {
+    "revision": "49135659",
+    "coreVersion": "1.4.0"
+  },
+  "pack": {
+    "revision": "7878462"
+  },
+  "seeds": [
+    72,
+    73,
+    74,
+    75,
+    76,
+    77
+  ],
+  "fps": [
+    30,
+    60
+  ],
+  "runs": [
+    {
+      "scenario": "carrier-defense",
+      "seed": 72,
+      "fps": 30,
+      "status": "completed",
+      "hull": 1,
+      "durationSec": 74,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 24,
+          "rejoins": 31,
+          "longestChaseSec": 32,
+          "closestM": 6,
+          "pairsWithin20m": 8,
+          "pilotsWhoFired": 2
+        },
+        "chase": {
+          "runs": 59,
+          "p50Sec": 9.4,
+          "p90Sec": 15,
+          "maxSec": 32
+        },
+        "gun": {
+          "opportunities": 6,
+          "opportunitySec": 4.6,
+          "bursts": 2,
+          "roundsFired": 7,
+          "pilotsWithOpportunity": 6,
+          "pilotsWhoFired": 2,
+          "pilots": 16
+        },
+        "modes": {
+          "seconds": {
+            "engage": 576.6,
+            "extend": 34.2,
+            "formation": 38.6,
+            "rejoin": 125.2,
+            "search": 66.4,
+            "separate": 48.6,
+            "support": 27.6,
+            "withdraw": 90
+          },
+          "transitions": {
+            "engage>extend": 7,
+            "engage>rejoin": 26,
+            "engage>search": 2,
+            "engage>separate": 15,
+            "extend>search": 7,
+            "extend>separate": 2,
+            "formation>engage": 16,
+            "rejoin>engage": 24,
+            "rejoin>search": 1,
+            "rejoin>separate": 5,
+            "search>engage": 8,
+            "search>separate": 2,
+            "search>support": 4,
+            "separate>engage": 8,
+            "separate>extend": 2,
+            "separate>rejoin": 5,
+            "separate>search": 3,
+            "separate>withdraw": 2,
+            "support>engage": 3,
+            "support>search": 1
+          }
+        },
+        "separation": {
+          "episodes": 24,
+          "contactsAfterSeparation": 3
+        },
+        "contacts": {
+          "total": 3,
+          "sameSide": 2,
+          "list": [
+            {
+              "timeSec": 28.43,
+              "aircraft": [
+                "ENTERPRISE-SCRAMBLE 3",
+                "IJN-RAID-ESCORT 4"
+              ],
+              "sameSide": false,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 1
+            },
+            {
+              "timeSec": 28.87,
+              "aircraft": [
+                "IJN-RAID-ESCORT 1",
+                "IJN-RAID-ESCORT 3"
+              ],
+              "sameSide": true,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 0.93
+            },
+            {
+              "timeSec": 31.37,
+              "aircraft": [
+                "IJN-RAID-ESCORT 6",
+                "IJN-RAID-ESCORT 7"
+              ],
+              "sameSide": true,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 1
+            }
+          ]
+        },
+        "passes": {
+          "count": 189,
+          "sameSide": 153,
+          "opposing": 36,
+          "under10m": 1,
+          "under20m": 4,
+          "under50m": 28,
+          "p10M": 39.5,
+          "p50M": 70.9
+        }
+      }
+    },
+    {
+      "scenario": "carrier-defense",
+      "seed": 72,
+      "fps": 60,
+      "status": "completed",
+      "hull": 1,
+      "durationSec": 74,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 24,
+          "rejoins": 31,
+          "longestChaseSec": 32,
+          "closestM": 6,
+          "pairsWithin20m": 8,
+          "pilotsWhoFired": 2
+        },
+        "chase": {
+          "runs": 59,
+          "p50Sec": 9.4,
+          "p90Sec": 15,
+          "maxSec": 32
+        },
+        "gun": {
+          "opportunities": 6,
+          "opportunitySec": 4.6,
+          "bursts": 2,
+          "roundsFired": 7,
+          "pilotsWithOpportunity": 6,
+          "pilotsWhoFired": 2,
+          "pilots": 16
+        },
+        "modes": {
+          "seconds": {
+            "engage": 576.6,
+            "extend": 34.2,
+            "formation": 38.6,
+            "rejoin": 125.2,
+            "search": 66.4,
+            "separate": 48.6,
+            "support": 27.6,
+            "withdraw": 90
+          },
+          "transitions": {
+            "engage>extend": 7,
+            "engage>rejoin": 26,
+            "engage>search": 2,
+            "engage>separate": 15,
+            "extend>search": 7,
+            "extend>separate": 2,
+            "formation>engage": 16,
+            "rejoin>engage": 24,
+            "rejoin>search": 1,
+            "rejoin>separate": 5,
+            "search>engage": 8,
+            "search>separate": 2,
+            "search>support": 4,
+            "separate>engage": 8,
+            "separate>extend": 2,
+            "separate>rejoin": 5,
+            "separate>search": 3,
+            "separate>withdraw": 2,
+            "support>engage": 3,
+            "support>search": 1
+          }
+        },
+        "separation": {
+          "episodes": 24,
+          "contactsAfterSeparation": 3
+        },
+        "contacts": {
+          "total": 3,
+          "sameSide": 2,
+          "list": [
+            {
+              "timeSec": 28.43,
+              "aircraft": [
+                "ENTERPRISE-SCRAMBLE 3",
+                "IJN-RAID-ESCORT 4"
+              ],
+              "sameSide": false,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 1
+            },
+            {
+              "timeSec": 28.87,
+              "aircraft": [
+                "IJN-RAID-ESCORT 1",
+                "IJN-RAID-ESCORT 3"
+              ],
+              "sameSide": true,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 0.93
+            },
+            {
+              "timeSec": 31.35,
+              "aircraft": [
+                "IJN-RAID-ESCORT 6",
+                "IJN-RAID-ESCORT 7"
+              ],
+              "sameSide": true,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 1
+            }
+          ]
+        },
+        "passes": {
+          "count": 197,
+          "sameSide": 159,
+          "opposing": 38,
+          "under10m": 1,
+          "under20m": 5,
+          "under50m": 29,
+          "p10M": 39.5,
+          "p50M": 70.9
+        }
+      }
+    },
+    {
+      "scenario": "carrier-defense",
+      "seed": 73,
+      "fps": 30,
+      "status": "failed",
+      "hull": 0,
+      "durationSec": 70,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 24,
+          "rejoins": 30,
+          "longestChaseSec": 28,
+          "closestM": 6,
+          "pairsWithin20m": 8,
+          "pilotsWhoFired": 2
+        },
+        "chase": {
+          "runs": 56,
+          "p50Sec": 9.4,
+          "p90Sec": 15,
+          "maxSec": 28
+        },
+        "gun": {
+          "opportunities": 6,
+          "opportunitySec": 4.6,
+          "bursts": 2,
+          "roundsFired": 7,
+          "pilotsWithOpportunity": 6,
+          "pilotsWhoFired": 2,
+          "pilots": 16
+        },
+        "modes": {
+          "seconds": {
+            "engage": 545.8,
+            "extend": 34.2,
+            "formation": 38.6,
+            "rejoin": 116,
+            "search": 66.4,
+            "separate": 48.6,
+            "support": 27.6,
+            "withdraw": 82
+          },
+          "transitions": {
+            "engage>extend": 7,
+            "engage>rejoin": 25,
+            "engage>search": 2,
+            "engage>separate": 15,
+            "extend>search": 7,
+            "extend>separate": 2,
+            "formation>engage": 16,
+            "rejoin>engage": 21,
+            "rejoin>search": 1,
+            "rejoin>separate": 5,
+            "search>engage": 8,
+            "search>separate": 2,
+            "search>support": 4,
+            "separate>engage": 8,
+            "separate>extend": 2,
+            "separate>rejoin": 5,
+            "separate>search": 3,
+            "separate>withdraw": 2,
+            "support>engage": 3,
+            "support>search": 1
+          }
+        },
+        "separation": {
+          "episodes": 24,
+          "contactsAfterSeparation": 3
+        },
+        "contacts": {
+          "total": 3,
+          "sameSide": 2,
+          "list": [
+            {
+              "timeSec": 28.43,
+              "aircraft": [
+                "ENTERPRISE-SCRAMBLE 3",
+                "IJN-RAID-ESCORT 4"
+              ],
+              "sameSide": false,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 1
+            },
+            {
+              "timeSec": 28.87,
+              "aircraft": [
+                "IJN-RAID-ESCORT 1",
+                "IJN-RAID-ESCORT 3"
+              ],
+              "sameSide": true,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 0.93
+            },
+            {
+              "timeSec": 31.37,
+              "aircraft": [
+                "IJN-RAID-ESCORT 6",
+                "IJN-RAID-ESCORT 7"
+              ],
+              "sameSide": true,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 1
+            }
+          ]
+        },
+        "passes": {
+          "count": 186,
+          "sameSide": 151,
+          "opposing": 35,
+          "under10m": 1,
+          "under20m": 4,
+          "under50m": 28,
+          "p10M": 39.5,
+          "p50M": 70.9
+        }
+      }
+    },
+    {
+      "scenario": "carrier-defense",
+      "seed": 73,
+      "fps": 60,
+      "status": "failed",
+      "hull": 0,
+      "durationSec": 70,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 24,
+          "rejoins": 30,
+          "longestChaseSec": 28,
+          "closestM": 6,
+          "pairsWithin20m": 8,
+          "pilotsWhoFired": 2
+        },
+        "chase": {
+          "runs": 56,
+          "p50Sec": 9.4,
+          "p90Sec": 15,
+          "maxSec": 28
+        },
+        "gun": {
+          "opportunities": 6,
+          "opportunitySec": 4.6,
+          "bursts": 2,
+          "roundsFired": 7,
+          "pilotsWithOpportunity": 6,
+          "pilotsWhoFired": 2,
+          "pilots": 16
+        },
+        "modes": {
+          "seconds": {
+            "engage": 545.8,
+            "extend": 34.2,
+            "formation": 38.6,
+            "rejoin": 116,
+            "search": 66.4,
+            "separate": 48.6,
+            "support": 27.6,
+            "withdraw": 82
+          },
+          "transitions": {
+            "engage>extend": 7,
+            "engage>rejoin": 25,
+            "engage>search": 2,
+            "engage>separate": 15,
+            "extend>search": 7,
+            "extend>separate": 2,
+            "formation>engage": 16,
+            "rejoin>engage": 21,
+            "rejoin>search": 1,
+            "rejoin>separate": 5,
+            "search>engage": 8,
+            "search>separate": 2,
+            "search>support": 4,
+            "separate>engage": 8,
+            "separate>extend": 2,
+            "separate>rejoin": 5,
+            "separate>search": 3,
+            "separate>withdraw": 2,
+            "support>engage": 3,
+            "support>search": 1
+          }
+        },
+        "separation": {
+          "episodes": 24,
+          "contactsAfterSeparation": 3
+        },
+        "contacts": {
+          "total": 3,
+          "sameSide": 2,
+          "list": [
+            {
+              "timeSec": 28.43,
+              "aircraft": [
+                "ENTERPRISE-SCRAMBLE 3",
+                "IJN-RAID-ESCORT 4"
+              ],
+              "sameSide": false,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 1
+            },
+            {
+              "timeSec": 28.87,
+              "aircraft": [
+                "IJN-RAID-ESCORT 1",
+                "IJN-RAID-ESCORT 3"
+              ],
+              "sameSide": true,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 0.93
+            },
+            {
+              "timeSec": 31.35,
+              "aircraft": [
+                "IJN-RAID-ESCORT 6",
+                "IJN-RAID-ESCORT 7"
+              ],
+              "sameSide": true,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 1
+            }
+          ]
+        },
+        "passes": {
+          "count": 194,
+          "sameSide": 157,
+          "opposing": 37,
+          "under10m": 1,
+          "under20m": 5,
+          "under50m": 29,
+          "p10M": 39.5,
+          "p50M": 70.9
+        }
+      }
+    },
+    {
+      "scenario": "carrier-defense",
+      "seed": 74,
+      "fps": 30,
+      "status": "completed",
+      "hull": 2,
+      "durationSec": 74,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 24,
+          "rejoins": 31,
+          "longestChaseSec": 32,
+          "closestM": 6,
+          "pairsWithin20m": 8,
+          "pilotsWhoFired": 2
+        },
+        "chase": {
+          "runs": 59,
+          "p50Sec": 9.4,
+          "p90Sec": 15,
+          "maxSec": 32
+        },
+        "gun": {
+          "opportunities": 6,
+          "opportunitySec": 4.6,
+          "bursts": 2,
+          "roundsFired": 7,
+          "pilotsWithOpportunity": 6,
+          "pilotsWhoFired": 2,
+          "pilots": 16
+        },
+        "modes": {
+          "seconds": {
+            "engage": 576.6,
+            "extend": 34.2,
+            "formation": 38.6,
+            "rejoin": 125.2,
+            "search": 66.4,
+            "separate": 48.6,
+            "support": 27.6,
+            "withdraw": 90
+          },
+          "transitions": {
+            "engage>extend": 7,
+            "engage>rejoin": 26,
+            "engage>search": 2,
+            "engage>separate": 15,
+            "extend>search": 7,
+            "extend>separate": 2,
+            "formation>engage": 16,
+            "rejoin>engage": 24,
+            "rejoin>search": 1,
+            "rejoin>separate": 5,
+            "search>engage": 8,
+            "search>separate": 2,
+            "search>support": 4,
+            "separate>engage": 8,
+            "separate>extend": 2,
+            "separate>rejoin": 5,
+            "separate>search": 3,
+            "separate>withdraw": 2,
+            "support>engage": 3,
+            "support>search": 1
+          }
+        },
+        "separation": {
+          "episodes": 24,
+          "contactsAfterSeparation": 3
+        },
+        "contacts": {
+          "total": 3,
+          "sameSide": 2,
+          "list": [
+            {
+              "timeSec": 28.43,
+              "aircraft": [
+                "ENTERPRISE-SCRAMBLE 3",
+                "IJN-RAID-ESCORT 4"
+              ],
+              "sameSide": false,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 1
+            },
+            {
+              "timeSec": 28.87,
+              "aircraft": [
+                "IJN-RAID-ESCORT 1",
+                "IJN-RAID-ESCORT 3"
+              ],
+              "sameSide": true,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 0.93
+            },
+            {
+              "timeSec": 31.37,
+              "aircraft": [
+                "IJN-RAID-ESCORT 6",
+                "IJN-RAID-ESCORT 7"
+              ],
+              "sameSide": true,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 1
+            }
+          ]
+        },
+        "passes": {
+          "count": 189,
+          "sameSide": 153,
+          "opposing": 36,
+          "under10m": 1,
+          "under20m": 4,
+          "under50m": 28,
+          "p10M": 39.5,
+          "p50M": 70.9
+        }
+      }
+    },
+    {
+      "scenario": "carrier-defense",
+      "seed": 74,
+      "fps": 60,
+      "status": "completed",
+      "hull": 2,
+      "durationSec": 74,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 24,
+          "rejoins": 31,
+          "longestChaseSec": 32,
+          "closestM": 6,
+          "pairsWithin20m": 8,
+          "pilotsWhoFired": 2
+        },
+        "chase": {
+          "runs": 59,
+          "p50Sec": 9.4,
+          "p90Sec": 15,
+          "maxSec": 32
+        },
+        "gun": {
+          "opportunities": 6,
+          "opportunitySec": 4.6,
+          "bursts": 2,
+          "roundsFired": 7,
+          "pilotsWithOpportunity": 6,
+          "pilotsWhoFired": 2,
+          "pilots": 16
+        },
+        "modes": {
+          "seconds": {
+            "engage": 576.6,
+            "extend": 34.2,
+            "formation": 38.6,
+            "rejoin": 125.2,
+            "search": 66.4,
+            "separate": 48.6,
+            "support": 27.6,
+            "withdraw": 90
+          },
+          "transitions": {
+            "engage>extend": 7,
+            "engage>rejoin": 26,
+            "engage>search": 2,
+            "engage>separate": 15,
+            "extend>search": 7,
+            "extend>separate": 2,
+            "formation>engage": 16,
+            "rejoin>engage": 24,
+            "rejoin>search": 1,
+            "rejoin>separate": 5,
+            "search>engage": 8,
+            "search>separate": 2,
+            "search>support": 4,
+            "separate>engage": 8,
+            "separate>extend": 2,
+            "separate>rejoin": 5,
+            "separate>search": 3,
+            "separate>withdraw": 2,
+            "support>engage": 3,
+            "support>search": 1
+          }
+        },
+        "separation": {
+          "episodes": 24,
+          "contactsAfterSeparation": 3
+        },
+        "contacts": {
+          "total": 3,
+          "sameSide": 2,
+          "list": [
+            {
+              "timeSec": 28.43,
+              "aircraft": [
+                "ENTERPRISE-SCRAMBLE 3",
+                "IJN-RAID-ESCORT 4"
+              ],
+              "sameSide": false,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 1
+            },
+            {
+              "timeSec": 28.87,
+              "aircraft": [
+                "IJN-RAID-ESCORT 1",
+                "IJN-RAID-ESCORT 3"
+              ],
+              "sameSide": true,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 0.93
+            },
+            {
+              "timeSec": 31.35,
+              "aircraft": [
+                "IJN-RAID-ESCORT 6",
+                "IJN-RAID-ESCORT 7"
+              ],
+              "sameSide": true,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 1
+            }
+          ]
+        },
+        "passes": {
+          "count": 197,
+          "sameSide": 159,
+          "opposing": 38,
+          "under10m": 1,
+          "under20m": 5,
+          "under50m": 29,
+          "p10M": 39.5,
+          "p50M": 70.9
+        }
+      }
+    },
+    {
+      "scenario": "carrier-defense",
+      "seed": 75,
+      "fps": 30,
+      "status": "completed",
+      "hull": 3,
+      "durationSec": 74,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 24,
+          "rejoins": 31,
+          "longestChaseSec": 32,
+          "closestM": 6,
+          "pairsWithin20m": 8,
+          "pilotsWhoFired": 2
+        },
+        "chase": {
+          "runs": 59,
+          "p50Sec": 9.4,
+          "p90Sec": 15,
+          "maxSec": 32
+        },
+        "gun": {
+          "opportunities": 6,
+          "opportunitySec": 4.6,
+          "bursts": 2,
+          "roundsFired": 7,
+          "pilotsWithOpportunity": 6,
+          "pilotsWhoFired": 2,
+          "pilots": 16
+        },
+        "modes": {
+          "seconds": {
+            "engage": 576.6,
+            "extend": 34.2,
+            "formation": 38.6,
+            "rejoin": 125.2,
+            "search": 66.4,
+            "separate": 48.6,
+            "support": 27.6,
+            "withdraw": 90
+          },
+          "transitions": {
+            "engage>extend": 7,
+            "engage>rejoin": 26,
+            "engage>search": 2,
+            "engage>separate": 15,
+            "extend>search": 7,
+            "extend>separate": 2,
+            "formation>engage": 16,
+            "rejoin>engage": 24,
+            "rejoin>search": 1,
+            "rejoin>separate": 5,
+            "search>engage": 8,
+            "search>separate": 2,
+            "search>support": 4,
+            "separate>engage": 8,
+            "separate>extend": 2,
+            "separate>rejoin": 5,
+            "separate>search": 3,
+            "separate>withdraw": 2,
+            "support>engage": 3,
+            "support>search": 1
+          }
+        },
+        "separation": {
+          "episodes": 24,
+          "contactsAfterSeparation": 3
+        },
+        "contacts": {
+          "total": 3,
+          "sameSide": 2,
+          "list": [
+            {
+              "timeSec": 28.43,
+              "aircraft": [
+                "ENTERPRISE-SCRAMBLE 3",
+                "IJN-RAID-ESCORT 4"
+              ],
+              "sameSide": false,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 1
+            },
+            {
+              "timeSec": 28.87,
+              "aircraft": [
+                "IJN-RAID-ESCORT 1",
+                "IJN-RAID-ESCORT 3"
+              ],
+              "sameSide": true,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 0.93
+            },
+            {
+              "timeSec": 31.37,
+              "aircraft": [
+                "IJN-RAID-ESCORT 6",
+                "IJN-RAID-ESCORT 7"
+              ],
+              "sameSide": true,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 1
+            }
+          ]
+        },
+        "passes": {
+          "count": 189,
+          "sameSide": 153,
+          "opposing": 36,
+          "under10m": 1,
+          "under20m": 4,
+          "under50m": 28,
+          "p10M": 39.5,
+          "p50M": 70.9
+        }
+      }
+    },
+    {
+      "scenario": "carrier-defense",
+      "seed": 75,
+      "fps": 60,
+      "status": "completed",
+      "hull": 3,
+      "durationSec": 74,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 24,
+          "rejoins": 31,
+          "longestChaseSec": 32,
+          "closestM": 6,
+          "pairsWithin20m": 8,
+          "pilotsWhoFired": 2
+        },
+        "chase": {
+          "runs": 59,
+          "p50Sec": 9.4,
+          "p90Sec": 15,
+          "maxSec": 32
+        },
+        "gun": {
+          "opportunities": 6,
+          "opportunitySec": 4.6,
+          "bursts": 2,
+          "roundsFired": 7,
+          "pilotsWithOpportunity": 6,
+          "pilotsWhoFired": 2,
+          "pilots": 16
+        },
+        "modes": {
+          "seconds": {
+            "engage": 576.6,
+            "extend": 34.2,
+            "formation": 38.6,
+            "rejoin": 125.2,
+            "search": 66.4,
+            "separate": 48.6,
+            "support": 27.6,
+            "withdraw": 90
+          },
+          "transitions": {
+            "engage>extend": 7,
+            "engage>rejoin": 26,
+            "engage>search": 2,
+            "engage>separate": 15,
+            "extend>search": 7,
+            "extend>separate": 2,
+            "formation>engage": 16,
+            "rejoin>engage": 24,
+            "rejoin>search": 1,
+            "rejoin>separate": 5,
+            "search>engage": 8,
+            "search>separate": 2,
+            "search>support": 4,
+            "separate>engage": 8,
+            "separate>extend": 2,
+            "separate>rejoin": 5,
+            "separate>search": 3,
+            "separate>withdraw": 2,
+            "support>engage": 3,
+            "support>search": 1
+          }
+        },
+        "separation": {
+          "episodes": 24,
+          "contactsAfterSeparation": 3
+        },
+        "contacts": {
+          "total": 3,
+          "sameSide": 2,
+          "list": [
+            {
+              "timeSec": 28.43,
+              "aircraft": [
+                "ENTERPRISE-SCRAMBLE 3",
+                "IJN-RAID-ESCORT 4"
+              ],
+              "sameSide": false,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 1
+            },
+            {
+              "timeSec": 28.87,
+              "aircraft": [
+                "IJN-RAID-ESCORT 1",
+                "IJN-RAID-ESCORT 3"
+              ],
+              "sameSide": true,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 0.93
+            },
+            {
+              "timeSec": 31.35,
+              "aircraft": [
+                "IJN-RAID-ESCORT 6",
+                "IJN-RAID-ESCORT 7"
+              ],
+              "sameSide": true,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 1
+            }
+          ]
+        },
+        "passes": {
+          "count": 197,
+          "sameSide": 159,
+          "opposing": 38,
+          "under10m": 1,
+          "under20m": 5,
+          "under50m": 29,
+          "p10M": 39.5,
+          "p50M": 70.9
+        }
+      }
+    },
+    {
+      "scenario": "carrier-defense",
+      "seed": 76,
+      "fps": 30,
+      "status": "completed",
+      "hull": 3,
+      "durationSec": 74,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 24,
+          "rejoins": 31,
+          "longestChaseSec": 32,
+          "closestM": 6,
+          "pairsWithin20m": 8,
+          "pilotsWhoFired": 2
+        },
+        "chase": {
+          "runs": 59,
+          "p50Sec": 9.4,
+          "p90Sec": 15,
+          "maxSec": 32
+        },
+        "gun": {
+          "opportunities": 6,
+          "opportunitySec": 4.6,
+          "bursts": 2,
+          "roundsFired": 7,
+          "pilotsWithOpportunity": 6,
+          "pilotsWhoFired": 2,
+          "pilots": 16
+        },
+        "modes": {
+          "seconds": {
+            "engage": 576.6,
+            "extend": 34.2,
+            "formation": 38.6,
+            "rejoin": 125.2,
+            "search": 66.4,
+            "separate": 48.6,
+            "support": 27.6,
+            "withdraw": 90
+          },
+          "transitions": {
+            "engage>extend": 7,
+            "engage>rejoin": 26,
+            "engage>search": 2,
+            "engage>separate": 15,
+            "extend>search": 7,
+            "extend>separate": 2,
+            "formation>engage": 16,
+            "rejoin>engage": 24,
+            "rejoin>search": 1,
+            "rejoin>separate": 5,
+            "search>engage": 8,
+            "search>separate": 2,
+            "search>support": 4,
+            "separate>engage": 8,
+            "separate>extend": 2,
+            "separate>rejoin": 5,
+            "separate>search": 3,
+            "separate>withdraw": 2,
+            "support>engage": 3,
+            "support>search": 1
+          }
+        },
+        "separation": {
+          "episodes": 24,
+          "contactsAfterSeparation": 3
+        },
+        "contacts": {
+          "total": 3,
+          "sameSide": 2,
+          "list": [
+            {
+              "timeSec": 28.43,
+              "aircraft": [
+                "ENTERPRISE-SCRAMBLE 3",
+                "IJN-RAID-ESCORT 4"
+              ],
+              "sameSide": false,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 1
+            },
+            {
+              "timeSec": 28.87,
+              "aircraft": [
+                "IJN-RAID-ESCORT 1",
+                "IJN-RAID-ESCORT 3"
+              ],
+              "sameSide": true,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 0.93
+            },
+            {
+              "timeSec": 31.37,
+              "aircraft": [
+                "IJN-RAID-ESCORT 6",
+                "IJN-RAID-ESCORT 7"
+              ],
+              "sameSide": true,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 1
+            }
+          ]
+        },
+        "passes": {
+          "count": 189,
+          "sameSide": 153,
+          "opposing": 36,
+          "under10m": 1,
+          "under20m": 4,
+          "under50m": 28,
+          "p10M": 39.5,
+          "p50M": 70.9
+        }
+      }
+    },
+    {
+      "scenario": "carrier-defense",
+      "seed": 76,
+      "fps": 60,
+      "status": "completed",
+      "hull": 3,
+      "durationSec": 74,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 24,
+          "rejoins": 31,
+          "longestChaseSec": 32,
+          "closestM": 6,
+          "pairsWithin20m": 8,
+          "pilotsWhoFired": 2
+        },
+        "chase": {
+          "runs": 59,
+          "p50Sec": 9.4,
+          "p90Sec": 15,
+          "maxSec": 32
+        },
+        "gun": {
+          "opportunities": 6,
+          "opportunitySec": 4.6,
+          "bursts": 2,
+          "roundsFired": 7,
+          "pilotsWithOpportunity": 6,
+          "pilotsWhoFired": 2,
+          "pilots": 16
+        },
+        "modes": {
+          "seconds": {
+            "engage": 576.6,
+            "extend": 34.2,
+            "formation": 38.6,
+            "rejoin": 125.2,
+            "search": 66.4,
+            "separate": 48.6,
+            "support": 27.6,
+            "withdraw": 90
+          },
+          "transitions": {
+            "engage>extend": 7,
+            "engage>rejoin": 26,
+            "engage>search": 2,
+            "engage>separate": 15,
+            "extend>search": 7,
+            "extend>separate": 2,
+            "formation>engage": 16,
+            "rejoin>engage": 24,
+            "rejoin>search": 1,
+            "rejoin>separate": 5,
+            "search>engage": 8,
+            "search>separate": 2,
+            "search>support": 4,
+            "separate>engage": 8,
+            "separate>extend": 2,
+            "separate>rejoin": 5,
+            "separate>search": 3,
+            "separate>withdraw": 2,
+            "support>engage": 3,
+            "support>search": 1
+          }
+        },
+        "separation": {
+          "episodes": 24,
+          "contactsAfterSeparation": 3
+        },
+        "contacts": {
+          "total": 3,
+          "sameSide": 2,
+          "list": [
+            {
+              "timeSec": 28.43,
+              "aircraft": [
+                "ENTERPRISE-SCRAMBLE 3",
+                "IJN-RAID-ESCORT 4"
+              ],
+              "sameSide": false,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 1
+            },
+            {
+              "timeSec": 28.87,
+              "aircraft": [
+                "IJN-RAID-ESCORT 1",
+                "IJN-RAID-ESCORT 3"
+              ],
+              "sameSide": true,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 0.93
+            },
+            {
+              "timeSec": 31.35,
+              "aircraft": [
+                "IJN-RAID-ESCORT 6",
+                "IJN-RAID-ESCORT 7"
+              ],
+              "sameSide": true,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 1
+            }
+          ]
+        },
+        "passes": {
+          "count": 197,
+          "sameSide": 159,
+          "opposing": 38,
+          "under10m": 1,
+          "under20m": 5,
+          "under50m": 29,
+          "p10M": 39.5,
+          "p50M": 70.9
+        }
+      }
+    },
+    {
+      "scenario": "carrier-defense",
+      "seed": 77,
+      "fps": 30,
+      "status": "completed",
+      "hull": 1,
+      "durationSec": 74,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 24,
+          "rejoins": 31,
+          "longestChaseSec": 32,
+          "closestM": 6,
+          "pairsWithin20m": 8,
+          "pilotsWhoFired": 2
+        },
+        "chase": {
+          "runs": 59,
+          "p50Sec": 9.4,
+          "p90Sec": 15,
+          "maxSec": 32
+        },
+        "gun": {
+          "opportunities": 6,
+          "opportunitySec": 4.6,
+          "bursts": 2,
+          "roundsFired": 7,
+          "pilotsWithOpportunity": 6,
+          "pilotsWhoFired": 2,
+          "pilots": 16
+        },
+        "modes": {
+          "seconds": {
+            "engage": 576.6,
+            "extend": 34.2,
+            "formation": 38.6,
+            "rejoin": 125.2,
+            "search": 66.4,
+            "separate": 48.6,
+            "support": 27.6,
+            "withdraw": 90
+          },
+          "transitions": {
+            "engage>extend": 7,
+            "engage>rejoin": 26,
+            "engage>search": 2,
+            "engage>separate": 15,
+            "extend>search": 7,
+            "extend>separate": 2,
+            "formation>engage": 16,
+            "rejoin>engage": 24,
+            "rejoin>search": 1,
+            "rejoin>separate": 5,
+            "search>engage": 8,
+            "search>separate": 2,
+            "search>support": 4,
+            "separate>engage": 8,
+            "separate>extend": 2,
+            "separate>rejoin": 5,
+            "separate>search": 3,
+            "separate>withdraw": 2,
+            "support>engage": 3,
+            "support>search": 1
+          }
+        },
+        "separation": {
+          "episodes": 24,
+          "contactsAfterSeparation": 3
+        },
+        "contacts": {
+          "total": 3,
+          "sameSide": 2,
+          "list": [
+            {
+              "timeSec": 28.43,
+              "aircraft": [
+                "ENTERPRISE-SCRAMBLE 3",
+                "IJN-RAID-ESCORT 4"
+              ],
+              "sameSide": false,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 1
+            },
+            {
+              "timeSec": 28.87,
+              "aircraft": [
+                "IJN-RAID-ESCORT 1",
+                "IJN-RAID-ESCORT 3"
+              ],
+              "sameSide": true,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 0.93
+            },
+            {
+              "timeSec": 31.37,
+              "aircraft": [
+                "IJN-RAID-ESCORT 6",
+                "IJN-RAID-ESCORT 7"
+              ],
+              "sameSide": true,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 1
+            }
+          ]
+        },
+        "passes": {
+          "count": 189,
+          "sameSide": 153,
+          "opposing": 36,
+          "under10m": 1,
+          "under20m": 4,
+          "under50m": 28,
+          "p10M": 39.5,
+          "p50M": 70.9
+        }
+      }
+    },
+    {
+      "scenario": "carrier-defense",
+      "seed": 77,
+      "fps": 60,
+      "status": "completed",
+      "hull": 1,
+      "durationSec": 74,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 24,
+          "rejoins": 31,
+          "longestChaseSec": 32,
+          "closestM": 6,
+          "pairsWithin20m": 8,
+          "pilotsWhoFired": 2
+        },
+        "chase": {
+          "runs": 59,
+          "p50Sec": 9.4,
+          "p90Sec": 15,
+          "maxSec": 32
+        },
+        "gun": {
+          "opportunities": 6,
+          "opportunitySec": 4.6,
+          "bursts": 2,
+          "roundsFired": 7,
+          "pilotsWithOpportunity": 6,
+          "pilotsWhoFired": 2,
+          "pilots": 16
+        },
+        "modes": {
+          "seconds": {
+            "engage": 576.6,
+            "extend": 34.2,
+            "formation": 38.6,
+            "rejoin": 125.2,
+            "search": 66.4,
+            "separate": 48.6,
+            "support": 27.6,
+            "withdraw": 90
+          },
+          "transitions": {
+            "engage>extend": 7,
+            "engage>rejoin": 26,
+            "engage>search": 2,
+            "engage>separate": 15,
+            "extend>search": 7,
+            "extend>separate": 2,
+            "formation>engage": 16,
+            "rejoin>engage": 24,
+            "rejoin>search": 1,
+            "rejoin>separate": 5,
+            "search>engage": 8,
+            "search>separate": 2,
+            "search>support": 4,
+            "separate>engage": 8,
+            "separate>extend": 2,
+            "separate>rejoin": 5,
+            "separate>search": 3,
+            "separate>withdraw": 2,
+            "support>engage": 3,
+            "support>search": 1
+          }
+        },
+        "separation": {
+          "episodes": 24,
+          "contactsAfterSeparation": 3
+        },
+        "contacts": {
+          "total": 3,
+          "sameSide": 2,
+          "list": [
+            {
+              "timeSec": 28.43,
+              "aircraft": [
+                "ENTERPRISE-SCRAMBLE 3",
+                "IJN-RAID-ESCORT 4"
+              ],
+              "sameSide": false,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 1
+            },
+            {
+              "timeSec": 28.87,
+              "aircraft": [
+                "IJN-RAID-ESCORT 1",
+                "IJN-RAID-ESCORT 3"
+              ],
+              "sameSide": true,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 0.93
+            },
+            {
+              "timeSec": 31.35,
+              "aircraft": [
+                "IJN-RAID-ESCORT 6",
+                "IJN-RAID-ESCORT 7"
+              ],
+              "sameSide": true,
+              "modes": [
+                "separate",
+                "separate"
+              ],
+              "afterSeparation": true,
+              "normalizedDamage": 1
+            }
+          ]
+        },
+        "passes": {
+          "count": 197,
+          "sameSide": 159,
+          "opposing": 38,
+          "under10m": 1,
+          "under20m": 5,
+          "under50m": 29,
+          "p10M": 39.5,
+          "p50M": 70.9
+        }
+      }
+    },
+    {
+      "scenario": "enterprise-deck-scramble",
+      "seed": 72,
+      "fps": 30,
+      "status": "completed",
+      "hull": 3,
+      "durationSec": 60,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 2,
+          "rejoins": 14,
+          "longestChaseSec": 19.8,
+          "closestM": 18,
+          "pairsWithin20m": 1,
+          "pilotsWhoFired": 0
+        },
+        "chase": {
+          "runs": 59,
+          "p50Sec": 0.2,
+          "p90Sec": 12,
+          "maxSec": 19.8
+        },
+        "gun": {
+          "opportunities": 0,
+          "opportunitySec": 0,
+          "bursts": 0,
+          "roundsFired": 0,
+          "pilotsWithOpportunity": 0,
+          "pilotsWhoFired": 0,
+          "pilots": 12
+        },
+        "modes": {
+          "seconds": {
+            "engage": 138.8,
+            "extend": 209.4,
+            "formation": 36,
+            "rejoin": 62.8,
+            "search": 61.2,
+            "separate": 4.4,
+            "support": 49
+          },
+          "transitions": {
+            "engage>extend": 48,
+            "engage>rejoin": 5,
+            "engage>search": 4,
+            "engage>separate": 1,
+            "extend>engage": 25,
+            "extend>rejoin": 8,
+            "extend>search": 4,
+            "extend>support": 3,
+            "formation>engage": 12,
+            "rejoin>engage": 10,
+            "rejoin>search": 1,
+            "rejoin>separate": 1,
+            "rejoin>support": 2,
+            "search>engage": 1,
+            "search>support": 5,
+            "separate>engage": 1,
+            "separate>rejoin": 1,
+            "support>engage": 10
+          }
+        },
+        "separation": {
+          "episodes": 2,
+          "contactsAfterSeparation": 0
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 32,
+          "sameSide": 32,
+          "opposing": 0,
+          "under10m": 0,
+          "under20m": 1,
+          "under50m": 6,
+          "p10M": 38.7,
+          "p50M": 82.5
+        }
+      }
+    },
+    {
+      "scenario": "enterprise-deck-scramble",
+      "seed": 72,
+      "fps": 60,
+      "status": "completed",
+      "hull": 3,
+      "durationSec": 60,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 2,
+          "rejoins": 14,
+          "longestChaseSec": 19.8,
+          "closestM": 18,
+          "pairsWithin20m": 1,
+          "pilotsWhoFired": 0
+        },
+        "chase": {
+          "runs": 59,
+          "p50Sec": 0.2,
+          "p90Sec": 12,
+          "maxSec": 19.8
+        },
+        "gun": {
+          "opportunities": 0,
+          "opportunitySec": 0,
+          "bursts": 0,
+          "roundsFired": 0,
+          "pilotsWithOpportunity": 0,
+          "pilotsWhoFired": 0,
+          "pilots": 12
+        },
+        "modes": {
+          "seconds": {
+            "engage": 138.8,
+            "extend": 209.4,
+            "formation": 36,
+            "rejoin": 62.8,
+            "search": 61.2,
+            "separate": 4.4,
+            "support": 49
+          },
+          "transitions": {
+            "engage>extend": 48,
+            "engage>rejoin": 5,
+            "engage>search": 4,
+            "engage>separate": 1,
+            "extend>engage": 25,
+            "extend>rejoin": 8,
+            "extend>search": 4,
+            "extend>support": 3,
+            "formation>engage": 12,
+            "rejoin>engage": 10,
+            "rejoin>search": 1,
+            "rejoin>separate": 1,
+            "rejoin>support": 2,
+            "search>engage": 1,
+            "search>support": 5,
+            "separate>engage": 1,
+            "separate>rejoin": 1,
+            "support>engage": 10
+          }
+        },
+        "separation": {
+          "episodes": 2,
+          "contactsAfterSeparation": 0
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 34,
+          "sameSide": 34,
+          "opposing": 0,
+          "under10m": 0,
+          "under20m": 1,
+          "under50m": 6,
+          "p10M": 38.6,
+          "p50M": 82.5
+        }
+      }
+    },
+    {
+      "scenario": "enterprise-deck-scramble",
+      "seed": 73,
+      "fps": 30,
+      "status": "failed",
+      "hull": 0,
+      "durationSec": 44,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 2,
+          "rejoins": 12,
+          "longestChaseSec": 18.2,
+          "closestM": 18,
+          "pairsWithin20m": 1,
+          "pilotsWhoFired": 0
+        },
+        "chase": {
+          "runs": 41,
+          "p50Sec": 0.2,
+          "p90Sec": 13,
+          "maxSec": 18.2
+        },
+        "gun": {
+          "opportunities": 0,
+          "opportunitySec": 0,
+          "bursts": 0,
+          "roundsFired": 0,
+          "pilotsWithOpportunity": 0,
+          "pilotsWhoFired": 0,
+          "pilots": 12
+        },
+        "modes": {
+          "seconds": {
+            "engage": 128.2,
+            "extend": 130.2,
+            "formation": 36.4,
+            "rejoin": 52.8,
+            "search": 0.2,
+            "separate": 4.4,
+            "support": 1.4
+          },
+          "transitions": {
+            "engage>extend": 31,
+            "engage>rejoin": 5,
+            "engage>separate": 1,
+            "extend>engage": 18,
+            "extend>rejoin": 6,
+            "extend>search": 1,
+            "formation>engage": 12,
+            "rejoin>engage": 10,
+            "rejoin>separate": 1,
+            "rejoin>support": 1,
+            "separate>engage": 1,
+            "separate>rejoin": 1
+          }
+        },
+        "separation": {
+          "episodes": 2,
+          "contactsAfterSeparation": 0
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 26,
+          "sameSide": 26,
+          "opposing": 0,
+          "under10m": 0,
+          "under20m": 1,
+          "under50m": 6,
+          "p10M": 35.4,
+          "p50M": 81.7
+        }
+      }
+    },
+    {
+      "scenario": "enterprise-deck-scramble",
+      "seed": 73,
+      "fps": 60,
+      "status": "failed",
+      "hull": 0,
+      "durationSec": 44,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 2,
+          "rejoins": 12,
+          "longestChaseSec": 18.2,
+          "closestM": 18,
+          "pairsWithin20m": 1,
+          "pilotsWhoFired": 0
+        },
+        "chase": {
+          "runs": 41,
+          "p50Sec": 0.2,
+          "p90Sec": 13,
+          "maxSec": 18.2
+        },
+        "gun": {
+          "opportunities": 0,
+          "opportunitySec": 0,
+          "bursts": 0,
+          "roundsFired": 0,
+          "pilotsWithOpportunity": 0,
+          "pilotsWhoFired": 0,
+          "pilots": 12
+        },
+        "modes": {
+          "seconds": {
+            "engage": 128.2,
+            "extend": 130.2,
+            "formation": 36.4,
+            "rejoin": 52.8,
+            "search": 0.2,
+            "separate": 4.4,
+            "support": 1.4
+          },
+          "transitions": {
+            "engage>extend": 31,
+            "engage>rejoin": 5,
+            "engage>separate": 1,
+            "extend>engage": 18,
+            "extend>rejoin": 6,
+            "extend>search": 1,
+            "formation>engage": 12,
+            "rejoin>engage": 10,
+            "rejoin>separate": 1,
+            "rejoin>support": 1,
+            "separate>engage": 1,
+            "separate>rejoin": 1
+          }
+        },
+        "separation": {
+          "episodes": 2,
+          "contactsAfterSeparation": 0
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 28,
+          "sameSide": 28,
+          "opposing": 0,
+          "under10m": 0,
+          "under20m": 1,
+          "under50m": 6,
+          "p10M": 35.4,
+          "p50M": 81.7
+        }
+      }
+    },
+    {
+      "scenario": "enterprise-deck-scramble",
+      "seed": 74,
+      "fps": 30,
+      "status": "completed",
+      "hull": 1,
+      "durationSec": 54,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 2,
+          "rejoins": 13,
+          "longestChaseSec": 20.4,
+          "closestM": 18,
+          "pairsWithin20m": 1,
+          "pilotsWhoFired": 0
+        },
+        "chase": {
+          "runs": 48,
+          "p50Sec": 0.2,
+          "p90Sec": 13,
+          "maxSec": 20.4
+        },
+        "gun": {
+          "opportunities": 0,
+          "opportunitySec": 0,
+          "bursts": 0,
+          "roundsFired": 0,
+          "pilotsWithOpportunity": 0,
+          "pilotsWhoFired": 0,
+          "pilots": 12
+        },
+        "modes": {
+          "seconds": {
+            "engage": 139.2,
+            "extend": 166,
+            "formation": 36.6,
+            "rejoin": 57.8,
+            "search": 32.6,
+            "separate": 4.4,
+            "support": 41
+          },
+          "transitions": {
+            "engage>extend": 38,
+            "engage>rejoin": 5,
+            "engage>search": 4,
+            "engage>separate": 1,
+            "extend>engage": 20,
+            "extend>rejoin": 7,
+            "extend>search": 2,
+            "extend>support": 4,
+            "formation>engage": 12,
+            "rejoin>engage": 10,
+            "rejoin>separate": 1,
+            "rejoin>support": 2,
+            "search>support": 2,
+            "separate>engage": 1,
+            "separate>rejoin": 1,
+            "support>engage": 5
+          }
+        },
+        "separation": {
+          "episodes": 2,
+          "contactsAfterSeparation": 0
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 31,
+          "sameSide": 31,
+          "opposing": 0,
+          "under10m": 0,
+          "under20m": 1,
+          "under50m": 6,
+          "p10M": 38.7,
+          "p50M": 82.5
+        }
+      }
+    },
+    {
+      "scenario": "enterprise-deck-scramble",
+      "seed": 74,
+      "fps": 60,
+      "status": "completed",
+      "hull": 1,
+      "durationSec": 54,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 2,
+          "rejoins": 13,
+          "longestChaseSec": 20.4,
+          "closestM": 18,
+          "pairsWithin20m": 1,
+          "pilotsWhoFired": 0
+        },
+        "chase": {
+          "runs": 48,
+          "p50Sec": 0.2,
+          "p90Sec": 13,
+          "maxSec": 20.4
+        },
+        "gun": {
+          "opportunities": 0,
+          "opportunitySec": 0,
+          "bursts": 0,
+          "roundsFired": 0,
+          "pilotsWithOpportunity": 0,
+          "pilotsWhoFired": 0,
+          "pilots": 12
+        },
+        "modes": {
+          "seconds": {
+            "engage": 139.2,
+            "extend": 166,
+            "formation": 36.6,
+            "rejoin": 57.8,
+            "search": 32.6,
+            "separate": 4.4,
+            "support": 41
+          },
+          "transitions": {
+            "engage>extend": 38,
+            "engage>rejoin": 5,
+            "engage>search": 4,
+            "engage>separate": 1,
+            "extend>engage": 20,
+            "extend>rejoin": 7,
+            "extend>search": 2,
+            "extend>support": 4,
+            "formation>engage": 12,
+            "rejoin>engage": 10,
+            "rejoin>separate": 1,
+            "rejoin>support": 2,
+            "search>support": 2,
+            "separate>engage": 1,
+            "separate>rejoin": 1,
+            "support>engage": 5
+          }
+        },
+        "separation": {
+          "episodes": 2,
+          "contactsAfterSeparation": 0
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 33,
+          "sameSide": 33,
+          "opposing": 0,
+          "under10m": 0,
+          "under20m": 1,
+          "under50m": 6,
+          "p10M": 38.6,
+          "p50M": 82.5
+        }
+      }
+    },
+    {
+      "scenario": "enterprise-deck-scramble",
+      "seed": 75,
+      "fps": 30,
+      "status": "failed",
+      "hull": 0,
+      "durationSec": 44,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 2,
+          "rejoins": 13,
+          "longestChaseSec": 18.2,
+          "closestM": 18,
+          "pairsWithin20m": 1,
+          "pilotsWhoFired": 0
+        },
+        "chase": {
+          "runs": 43,
+          "p50Sec": 0.2,
+          "p90Sec": 13,
+          "maxSec": 18.2
+        },
+        "gun": {
+          "opportunities": 0,
+          "opportunitySec": 0,
+          "bursts": 0,
+          "roundsFired": 0,
+          "pilotsWithOpportunity": 0,
+          "pilotsWhoFired": 0,
+          "pilots": 12
+        },
+        "modes": {
+          "seconds": {
+            "engage": 128.6,
+            "extend": 140.2,
+            "formation": 36,
+            "rejoin": 56.8,
+            "search": 0.2,
+            "separate": 4.4,
+            "support": 1.4
+          },
+          "transitions": {
+            "engage>extend": 33,
+            "engage>rejoin": 5,
+            "engage>separate": 1,
+            "extend>engage": 20,
+            "extend>rejoin": 7,
+            "extend>search": 1,
+            "formation>engage": 12,
+            "rejoin>engage": 10,
+            "rejoin>separate": 1,
+            "rejoin>support": 1,
+            "separate>engage": 1,
+            "separate>rejoin": 1
+          }
+        },
+        "separation": {
+          "episodes": 2,
+          "contactsAfterSeparation": 0
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 28,
+          "sameSide": 28,
+          "opposing": 0,
+          "under10m": 0,
+          "under20m": 1,
+          "under50m": 6,
+          "p10M": 35.4,
+          "p50M": 82.5
+        }
+      }
+    },
+    {
+      "scenario": "enterprise-deck-scramble",
+      "seed": 75,
+      "fps": 60,
+      "status": "failed",
+      "hull": 0,
+      "durationSec": 44,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 2,
+          "rejoins": 13,
+          "longestChaseSec": 18.2,
+          "closestM": 18,
+          "pairsWithin20m": 1,
+          "pilotsWhoFired": 0
+        },
+        "chase": {
+          "runs": 43,
+          "p50Sec": 0.2,
+          "p90Sec": 13,
+          "maxSec": 18.2
+        },
+        "gun": {
+          "opportunities": 0,
+          "opportunitySec": 0,
+          "bursts": 0,
+          "roundsFired": 0,
+          "pilotsWithOpportunity": 0,
+          "pilotsWhoFired": 0,
+          "pilots": 12
+        },
+        "modes": {
+          "seconds": {
+            "engage": 128.6,
+            "extend": 140.2,
+            "formation": 36,
+            "rejoin": 56.8,
+            "search": 0.2,
+            "separate": 4.4,
+            "support": 1.4
+          },
+          "transitions": {
+            "engage>extend": 33,
+            "engage>rejoin": 5,
+            "engage>separate": 1,
+            "extend>engage": 20,
+            "extend>rejoin": 7,
+            "extend>search": 1,
+            "formation>engage": 12,
+            "rejoin>engage": 10,
+            "rejoin>separate": 1,
+            "rejoin>support": 1,
+            "separate>engage": 1,
+            "separate>rejoin": 1
+          }
+        },
+        "separation": {
+          "episodes": 2,
+          "contactsAfterSeparation": 0
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 30,
+          "sameSide": 30,
+          "opposing": 0,
+          "under10m": 0,
+          "under20m": 1,
+          "under50m": 6,
+          "p10M": 35.4,
+          "p50M": 82.5
+        }
+      }
+    },
+    {
+      "scenario": "enterprise-deck-scramble",
+      "seed": 76,
+      "fps": 30,
+      "status": "completed",
+      "hull": 2,
+      "durationSec": 60,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 2,
+          "rejoins": 14,
+          "longestChaseSec": 20.2,
+          "closestM": 18,
+          "pairsWithin20m": 1,
+          "pilotsWhoFired": 0
+        },
+        "chase": {
+          "runs": 56,
+          "p50Sec": 0.2,
+          "p90Sec": 12,
+          "maxSec": 20.2
+        },
+        "gun": {
+          "opportunities": 0,
+          "opportunitySec": 0,
+          "bursts": 0,
+          "roundsFired": 0,
+          "pilotsWithOpportunity": 0,
+          "pilotsWhoFired": 0,
+          "pilots": 12
+        },
+        "modes": {
+          "seconds": {
+            "engage": 139.6,
+            "extend": 199.6,
+            "formation": 36,
+            "rejoin": 62.8,
+            "search": 62.8,
+            "separate": 4.4,
+            "support": 54.4
+          },
+          "transitions": {
+            "engage>extend": 46,
+            "engage>rejoin": 5,
+            "engage>search": 4,
+            "engage>separate": 1,
+            "extend>engage": 24,
+            "extend>rejoin": 8,
+            "extend>search": 4,
+            "extend>support": 3,
+            "formation>engage": 12,
+            "rejoin>engage": 10,
+            "rejoin>search": 1,
+            "rejoin>separate": 1,
+            "rejoin>support": 2,
+            "search>support": 5,
+            "separate>engage": 1,
+            "separate>rejoin": 1,
+            "support>engage": 9
+          }
+        },
+        "separation": {
+          "episodes": 2,
+          "contactsAfterSeparation": 0
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 31,
+          "sameSide": 31,
+          "opposing": 0,
+          "under10m": 0,
+          "under20m": 1,
+          "under50m": 6,
+          "p10M": 38.7,
+          "p50M": 82.5
+        }
+      }
+    },
+    {
+      "scenario": "enterprise-deck-scramble",
+      "seed": 76,
+      "fps": 60,
+      "status": "completed",
+      "hull": 2,
+      "durationSec": 60,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 2,
+          "rejoins": 14,
+          "longestChaseSec": 20.2,
+          "closestM": 18,
+          "pairsWithin20m": 1,
+          "pilotsWhoFired": 0
+        },
+        "chase": {
+          "runs": 56,
+          "p50Sec": 0.2,
+          "p90Sec": 12,
+          "maxSec": 20.2
+        },
+        "gun": {
+          "opportunities": 0,
+          "opportunitySec": 0,
+          "bursts": 0,
+          "roundsFired": 0,
+          "pilotsWithOpportunity": 0,
+          "pilotsWhoFired": 0,
+          "pilots": 12
+        },
+        "modes": {
+          "seconds": {
+            "engage": 139.6,
+            "extend": 199.6,
+            "formation": 36,
+            "rejoin": 62.8,
+            "search": 62.8,
+            "separate": 4.4,
+            "support": 54.4
+          },
+          "transitions": {
+            "engage>extend": 46,
+            "engage>rejoin": 5,
+            "engage>search": 4,
+            "engage>separate": 1,
+            "extend>engage": 24,
+            "extend>rejoin": 8,
+            "extend>search": 4,
+            "extend>support": 3,
+            "formation>engage": 12,
+            "rejoin>engage": 10,
+            "rejoin>search": 1,
+            "rejoin>separate": 1,
+            "rejoin>support": 2,
+            "search>support": 5,
+            "separate>engage": 1,
+            "separate>rejoin": 1,
+            "support>engage": 9
+          }
+        },
+        "separation": {
+          "episodes": 2,
+          "contactsAfterSeparation": 0
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 33,
+          "sameSide": 33,
+          "opposing": 0,
+          "under10m": 0,
+          "under20m": 1,
+          "under50m": 6,
+          "p10M": 38.6,
+          "p50M": 82.5
+        }
+      }
+    },
+    {
+      "scenario": "enterprise-deck-scramble",
+      "seed": 77,
+      "fps": 30,
+      "status": "failed",
+      "hull": 0,
+      "durationSec": 38,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 2,
+          "rejoins": 11,
+          "longestChaseSec": 15,
+          "closestM": 19,
+          "pairsWithin20m": 1,
+          "pilotsWhoFired": 0
+        },
+        "chase": {
+          "runs": 32,
+          "p50Sec": 0.2,
+          "p90Sec": 12.2,
+          "maxSec": 15
+        },
+        "gun": {
+          "opportunities": 0,
+          "opportunitySec": 0,
+          "bursts": 0,
+          "roundsFired": 0,
+          "pilotsWithOpportunity": 0,
+          "pilotsWhoFired": 0,
+          "pilots": 11
+        },
+        "modes": {
+          "seconds": {
+            "engage": 106.2,
+            "extend": 95.2,
+            "formation": 35.4,
+            "rejoin": 43.8,
+            "separate": 2.8
+          },
+          "transitions": {
+            "engage>extend": 24,
+            "engage>rejoin": 5,
+            "engage>separate": 1,
+            "extend>engage": 14,
+            "extend>rejoin": 6,
+            "formation>engage": 11,
+            "rejoin>engage": 7,
+            "rejoin>separate": 1
+          }
+        },
+        "separation": {
+          "episodes": 2,
+          "contactsAfterSeparation": 0
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 19,
+          "sameSide": 19,
+          "opposing": 0,
+          "under10m": 0,
+          "under20m": 0,
+          "under50m": 3,
+          "p10M": 41.3,
+          "p50M": 90
+        }
+      }
+    },
+    {
+      "scenario": "enterprise-deck-scramble",
+      "seed": 77,
+      "fps": 60,
+      "status": "failed",
+      "hull": 0,
+      "durationSec": 38,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 2,
+          "rejoins": 11,
+          "longestChaseSec": 15,
+          "closestM": 19,
+          "pairsWithin20m": 1,
+          "pilotsWhoFired": 0
+        },
+        "chase": {
+          "runs": 32,
+          "p50Sec": 0.2,
+          "p90Sec": 12.2,
+          "maxSec": 15
+        },
+        "gun": {
+          "opportunities": 0,
+          "opportunitySec": 0,
+          "bursts": 0,
+          "roundsFired": 0,
+          "pilotsWithOpportunity": 0,
+          "pilotsWhoFired": 0,
+          "pilots": 11
+        },
+        "modes": {
+          "seconds": {
+            "engage": 106.2,
+            "extend": 95.2,
+            "formation": 35.4,
+            "rejoin": 43.8,
+            "separate": 2.8
+          },
+          "transitions": {
+            "engage>extend": 24,
+            "engage>rejoin": 5,
+            "engage>separate": 1,
+            "extend>engage": 14,
+            "extend>rejoin": 6,
+            "formation>engage": 11,
+            "rejoin>engage": 7,
+            "rejoin>separate": 1
+          }
+        },
+        "separation": {
+          "episodes": 2,
+          "contactsAfterSeparation": 0
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 21,
+          "sameSide": 21,
+          "opposing": 0,
+          "under10m": 0,
+          "under20m": 0,
+          "under50m": 3,
+          "p10M": 43.3,
+          "p50M": 90
+        }
+      }
+    }
+  ]
+}
