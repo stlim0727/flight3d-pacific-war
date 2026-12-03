@@ -23,12 +23,20 @@ export function step(state, _tick, { raid, vessels }) {
   const fx = [];
   const now = raid.turn + raid.progress;
   desired.battery = { assetId: 'aa-battery', pose: pose(carrier, 0, 16.5, 0) };
-  if (raid.status === 'active') {
-    for (const a of raid.attackers) {
-      if (['inbound', 'committed', 'leaving'].includes(a.phase) || (a.pose && a.phase === 'waiting')) {
-        desired[a.id] = { assetId: 'd3a', pose: a.pose ?? planePose(carrier, a, now - a.entry) };
-      }
+  for (const attacker of raid.attackers) {
+    const egress = attacker.phase === 'leaving' || attacker.phase === 'returned';
+    const approaching = ['inbound', 'committed'].includes(attacker.phase)
+      || (attacker.pose && attacker.phase === 'waiting');
+    if (!egress && !(raid.status === 'active' && approaching)) continue;
+
+    const age = now - attacker.entry;
+    let aircraftPose = attacker.pose ?? planePose(carrier, attacker, age);
+    if (attacker.pose && attacker.phase === 'returned') {
+      // The board holds the returned marker. Extend its visual egress for spectators.
+      const extraTurns = Math.max(0, age - 11);
+      aircraftPose = pose(aircraftPose, 0, 80 * extraTurns, -185 * extraTurns);
     }
+    desired[attacker.id] = { assetId: 'd3a', pose: aircraftPose };
   }
   for (const token of raid.tokens) {
     if (token.kind === 'payload') {
