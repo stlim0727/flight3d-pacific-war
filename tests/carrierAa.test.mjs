@@ -174,3 +174,77 @@ test('Carrier Defense loads both fighter groups and runs the two-wave raid in Qu
   assert.deepEqual([...models.keys()], ['battery']);
   assert.ok(latest.panel.actions[0].disabled);
 });
+
+test('published Enterprise starts resolve the full raid with the real flight and vessel systems', async t => {
+  const [{ createAddonScenarioDriver }, { AirToAirMissileSystem }, { AddonVesselLayer },
+    { FLOW }, { registerAddonAircraft, unregisterAddonAircraft }] = await Promise.all([
+    fromCore('src/addons/addonScenarioDriver.js'), fromCore('src/weapons/AirToAirMissileSystem.js'),
+    fromCore('src/environment/AddonVessels.js'), fromCore('src/ui/GameFlowController.js'),
+    fromCore('src/config/aircraftConfigs.js'),
+  ]);
+  const pack = await resolveExclusivePackCatalog(catalog, { catalogUrl, fetchImpl, coreVersion: '1.3.0' });
+  registerAddonAircraft(pack.aircrafts);
+  t.after(() => pack.aircrafts.forEach(a => unregisterAddonAircraft(a.id)));
+
+  function fly(scenario, fps, seed) {
+    const combat = new AirToAirMissileSystem();
+    const sim = {
+      missileCombat: combat, addonVessels: new AddonVesselLayer(), pinnedAddonPack: pack.addonPack,
+      world: { origin: pack.backdropRegion.origin }, gameFlow: { state: FLOW.FLIGHT }, aircraft: { group: {} },
+      cameraSystem: { setMode() {} }, inputCoordinator: { updateInputBlocked() {} },
+      // The QuickJS integration above covers presentation separately.
+      rankedMode: true,
+    };
+    const driver = createAddonScenarioDriver(sim);
+    driver.start(null, { ...scenario, objectives: [{ ...scenario.objectives[0], seed }] });
+    const raid = combat.raid;
+    const world = { spectator: true, active: false, formationsActive: true,
+      raidVessel: sim.addonVessels.vessels[0], terrainHeight: () => 0 };
+    assert.equal(combat.targets.length + raid.queue, 16);
+    assert.equal(raid.attackers.length, 8);
+    let contacts = 0, separations = 0, rejoins = 0, longestChase = 0, closest = Infinity;
+    const history = new Map();
+    const closePairs = new Set();
+    for (let frame = 0; frame < 90 * fps && sim.addonScenarioRunner.active; frame++) {
+      contacts += combat.update(1 / fps, world).filter(e => e.type === 'aircraftContact').length;
+      driver.update(1 / fps);
+      sim.addonVessels.update(1 / fps);
+      if ((frame + 1) % (fps / 5) !== 0) continue;
+      const live = combat.targets.filter(target => target.alive);
+      for (const [i, a] of live.entries()) {
+        const prior = history.get(a.callsign);
+        const mode = a.dogfight.mode;
+        if (mode === 'separate' && prior?.mode !== mode) separations++;
+        if (mode === 'rejoin' && prior?.mode !== mode) rejoins++;
+        const chase = mode === 'engage' ? (prior?.chase ?? 0) + 1 : 0;
+        longestChase = Math.max(longestChase, chase);
+        history.set(a.callsign, { mode, chase });
+        for (const b of live.slice(i + 1)) {
+          const distance = a.position.distanceTo(b.position);
+          closest = Math.min(closest, distance);
+          if (distance < 20) closePairs.add(a.callsign + '/' + b.callsign);
+        }
+      }
+    }
+    assert.equal(raid.queue, 0);
+    assert.equal(combat.targets.length, 16);
+    assert.notEqual(raid.status, 'active');
+    assert.equal(sim.addonScenarioRunner.status, raid.status);
+    const result = { status: raid.status, hull: raid.integrity, contacts, log: raid.log,
+      metrics: { separations, rejoins, longestChaseSec: longestChase / 5, closestM: Math.round(closest),
+        pairsWithin20m: closePairs.size, pilotsWhoFired: combat.targets.filter(t => t.dogfightCannon.ammoRatio < 1).length } };
+    driver.stop();
+    return result;
+  }
+  for (const id of ['carrier-defense', 'enterprise-deck-scramble']) {
+    const scenario = pack.scenarios.find(s => s.id === id);
+    for (const seed of [72, 73]) {
+      const result = fly(scenario, 30, seed);
+      const repeat = fly(scenario, 60, seed);
+      assert.deepEqual(repeat.log, result.log);
+      assert.deepEqual([repeat.status, repeat.hull, repeat.contacts], [result.status, result.hull, result.contacts]);
+      t.diagnostic(JSON.stringify(result.metrics));
+      t.diagnostic(id + ' seed ' + seed + ' · ' + result.status + ' · hull ' + result.hull + ' · contacts ' + result.contacts);
+    }
+  }
+});
