@@ -664,7 +664,7 @@ const manifests = [
       schemaVersion: 1,
       id: 'pacific/scenario/carrier-defense',
       publisher: 'pacific',
-      version: '1.0.0',
+      version: '1.1.0',
       coreRange: { min: '1.3.0', maxExclusive: '2.0.0' },
       dependencies: carrierDefenseAddons,
       license: 'CC0-1.0',
@@ -685,7 +685,7 @@ const manifests = [
         objectives: [
           { id: 'defend-enterprise', type: 'defend-vessel', vesselId: 'enterprise-defense',
             defenderGroupId: 'enterprise-scramble', escortGroupId: 'ijn-raid-escort',
-            attackers: 8, integrity: 4, launchMode: 'airborne', seed: 72 },
+            attackers: 8, approachTurns: 25, integrity: 4, launchMode: 'airborne', seed: 72 },
         ],
         events: [
           { trigger: 'on-objective-complete', objectiveId: 'defend-enterprise', action: 'complete-scenario' },
@@ -709,7 +709,7 @@ const manifests = [
             count: 8,
             pattern: 'v-formation',
             role: 'escort',
-            start: { latitude: 28.190, longitude: -177.389, altitudeM: 1450, headingDeg: 90, speedKnots: 195 },
+            start: { latitude: 28.190, longitude: -177.389, altitudeM: 1080, headingDeg: 90, speedKnots: 195 },
           },
         ],
         vessels: [{
@@ -836,7 +836,10 @@ staged.data.id = 'pacific/scenario/enterprise-deck-scramble';
 staged.path = 'addons/' + staged.data.id + '/addon.json';
 staged.data.scenario.id = 'enterprise-deck-scramble';
 staged.data.scenario.title = staged.title;
+staged.data.version = '1.0.0';
+delete staged.data.scenario.objectives[0].approachTurns;
 staged.data.scenario.objectives[0].launchMode = 'staged';
+staged.data.scenario.formations.find(group => group.id === 'ijn-raid-escort').start.altitudeM = 1450;
 staged.data.scenario.briefing += ' Defenders launch one at a time when the deck is clear.';
 manifests.push(staged);
 

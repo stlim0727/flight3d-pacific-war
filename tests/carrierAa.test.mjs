@@ -103,7 +103,7 @@ test('Carrier Clash and Long Final load the pinned AA guest and mount', async t 
   }
 });
 
-test('Carrier Defense loads both fighter groups and runs the two-wave raid in QuickJS', async t => {
+test('Carrier Defense loads both fighter groups and shows all eight raiders during their approach in QuickJS', async t => {
   const pack = await resolveExclusivePackCatalog(catalog, { catalogUrl, fetchImpl, coreVersion: '1.3.0' });
   const scenario = pack.scenarios.find(item => item.id === 'carrier-defense');
   assert.ok(scenario?.spectator);
@@ -165,12 +165,14 @@ test('Carrier Defense loads both fighter groups and runs the two-wave raid in Qu
   assert.equal(objective.launchMode, 'airborne');
   const raid = new CarrierRaid(objective, 8);
   const vessel = { id: scenario.vessels[0].id, x: 42, y: 0, z: 100, headingDeg: 270 };
+  const { VesselInstance } = await fromCore('src/environment/AddonVessels.js');
+  const carrier = new VesselInstance({ ...vessel, descriptor: {} });
   const roster = { vessel, defenders: ['Hellcat'], escorts: ['Zero'], deckBusy: false };
   const models = new Map(), appeared = new Set();
   let payloadSeen = false;
   for (let turn = 0; turn < 50; turn++) {
     latest = null;
-    await host.step(turn * 240, { vessels: [vessel], raid: raid.observation() });
+    await host.step(turn * 240, { vessels: [vessel], raid: raid.observation(carrier) });
     assert.ifError(fault);
     assert.equal(latest.panel.actions[0].capability, 'raid.cover');
     for (const op of latest.entities ?? []) {
@@ -181,14 +183,16 @@ test('Carrier Defense loads both fighter groups and runs the two-wave raid in Qu
         if (op.assetId === 'payload') payloadSeen = true;
       }
     }
-    assert.ok(models.size <= 8);
+    assert.ok(models.size <= 12);
+    if (turn === 4) assert.equal([...models.values()].filter(asset => asset === 'd3a').length, 8);
     if (raid.status !== 'active') break;
     raid.advance(2, () => roster);
     vessel.x += 4;
+    carrier.position.x = vessel.x;
   }
   assert.notEqual(raid.status, 'active');
   assert.ok(payloadSeen);
-  for (const view of views.filter(v => v.kind === 'script-entity')) assert.ok(appeared.has(view.entityId));
+  for (const attacker of raid.attackers) assert.ok(appeared.has(attacker.id));
   assert.deepEqual([...models.keys()], ['battery']);
   assert.ok(latest.panel.actions[0].disabled);
 });
@@ -220,6 +224,23 @@ test('published Enterprise starts resolve the full raid with the real flight and
       raidVessel: sim.addonVessels.vessels[0], terrainHeight: () => 0 };
     assert.equal(combat.targets.length + raid.queue, 16);
     assert.equal(raid.attackers.length, 8);
+    const spectator = sim.squadronSpectator;
+    const startTargets = spectator.getFollowableTargets();
+    if (scenario.id === 'carrier-defense') {
+      assert.equal(startTargets.length, 25);
+      assert.equal(startTargets.at(-1).callsign, 'CV-6 Tower');
+      const raiders = startTargets.filter(target => /^D3A [1-8]$/.test(target.callsign));
+      assert.equal(raiders.length, 8);
+      const escort = combat.targets.find(target => target.groupId === raid.rules.escortGroupId);
+      for (const target of raiders) {
+        assert.ok(target.position.distanceTo(escort.position) < 500,
+          JSON.stringify({ raider: target.position, escort: escort.position, carrier: world.raidVessel.position }));
+        assert.ok(target.position.distanceTo(world.raidVessel.position) > 5000);
+      }
+      spectator.setFollowed(raiders[7]);
+      assert.equal(spectator.canTakeControl(), false);
+      assert.deepEqual(spectator.refresh(combat).position.toArray(), raiders[7].position.toArray());
+    }
     let contacts = 0, separations = 0, rejoins = 0, longestChase = 0, closest = Infinity;
     const history = new Map();
     const closePairs = new Set();
@@ -248,6 +269,11 @@ test('published Enterprise starts resolve the full raid with the real flight and
     assert.equal(combat.targets.length, 16);
     assert.notEqual(raid.status, 'active');
     assert.equal(sim.addonScenarioRunner.status, raid.status);
+    if (scenario.id === 'carrier-defense') {
+      assert.deepEqual(spectator.getFollowableTargets(), startTargets);
+      spectator.refresh(combat);
+      assert.equal(spectator.followed.callsign, 'D3A 8');
+    }
     const result = { status: raid.status, hull: raid.integrity, contacts, log: raid.log,
       metrics: { separations, rejoins, longestChaseSec: longestChase / 5, closestM: Math.round(closest),
         pairsWithin20m: closePairs.size, pilotsWhoFired: combat.targets.filter(t => t.dogfightCannon.ammoRatio < 1).length } };
