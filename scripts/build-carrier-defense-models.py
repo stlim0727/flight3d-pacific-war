@@ -55,8 +55,8 @@ def write_glb(filename, points, color):
 
 def main():
     # Keep the battery positions aligned with the script's muzzle origins.
-    metadata_size = struct.unpack_from("<I", (ASSETS / "carrier-aa.glb").read_bytes(), 12)[0]
     source = (ASSETS / "carrier-aa.glb").read_bytes()
+    metadata_size = struct.unpack_from("<I", source, 12)[0]
     doc = json.loads(source[20:20 + metadata_size])
     count = doc["accessors"][0]["count"]
     gun = list(struct.iter_unpack("<3f", source[28 + metadata_size:28 + metadata_size + 12 * count]))
