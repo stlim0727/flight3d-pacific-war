@@ -748,7 +748,7 @@ writeJson('catalog.json', {
     alias: 'pacific',
     title: 'Pacific War 1942',
     subtitle: 'Midway Carrier Operations',
-    pickerNotice: 'Explore Midway in free flight or select a Pacific War scenario.',
+    pickerNotice: 'This pack uses its own 1942 aircraft and scenarios. Base free flight is unavailable while the pack is active.',
     description: 'Fictionalized 1942 Midway carrier air clash featuring USN F6F Hellcat CAP with USS Enterprise (CV-6) against IJN A6M2 Zero formations and IJN Akagi.',
     mode: 'exclusive',
     lobby: {

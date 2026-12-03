@@ -2,18 +2,18 @@
   "schemaVersion": 1,
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
-    "ref": "feat/carrier-pilot-content",
-    "commit": "c8d721b46e0f3c53ce05628a5852e2d8b7a5cb2e",
-    "commitDate": "2026-12-03T15:42:54+09:00",
-    "revision": "c8d721b",
-    "builtAt": "2026-12-03T06:56:52.402Z"
+    "ref": "main",
+    "commit": "c4eea8b105067542eadce8c24ceef18f15830b1d",
+    "commitDate": "2026-12-03T06:56:57Z",
+    "revision": "c4eea8b",
+    "builtAt": "2026-12-03T06:57:53.818Z"
   },
   "pack": {
     "id": "pacific-war-1942",
     "alias": "pacific",
     "title": "Pacific War 1942",
     "subtitle": "Midway Carrier Operations",
-    "pickerNotice": "Explore Midway in free flight or select a Pacific War scenario.",
+    "pickerNotice": "This pack uses its own 1942 aircraft and scenarios. Base free flight is unavailable while the pack is active.",
     "description": "Fictionalized 1942 Midway carrier air clash featuring USN F6F Hellcat CAP with USS Enterprise (CV-6) against IJN A6M2 Zero formations and IJN Akagi.",
     "mode": "exclusive",
     "lobby": {
