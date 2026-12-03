@@ -32,13 +32,13 @@
     "title": "USS Enterprise Carrier Defense",
     "kind": "challenge",
     "spectator": true,
-    "briefing": "Eight Zeros escort two flights of D3A dive bombers toward Enterprise. Watch the airborne Hellcat scramble, follow either side, and take control when ready.",
+    "briefing": "Eight Zeros escort two flights of D3A dive bombers toward Enterprise. Watch the raid from either fighter squadron, a D3A wave, or the Enterprise tower. Take control of a fighter when ready.",
     "scripts": [
       {
         "id": "carrier-defense",
         "kind": "scenario-script",
         "abiVersion": 1,
-        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/e28c663f784a5aaca4fc791bb571cabcbc773c0c/src/carrierDefense.js",
+        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/19a04466a7fc8b0a0e4d86685fec7e49e92daa0a/src/carrierDefense.js",
         "sha256": "d4c9a7918f397e6ba6815095d34daf72ca16c3e5e0739f28e6fef6e3f1d5b09c",
         "capabilities": [
           "world.clock",
@@ -52,25 +52,50 @@
         "entityAssets": [
           {
             "id": "aa-battery",
-            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/e28c663f784a5aaca4fc791bb571cabcbc773c0c/assets/enterprise-aa-battery.glb",
+            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/19a04466a7fc8b0a0e4d86685fec7e49e92daa0a/assets/enterprise-aa-battery.glb",
             "sha256": "bbd63a85674b0acd12b1154f71aca064d38db9d0f8619e61e2a60759364606c7"
           },
           {
             "id": "d3a-level",
-            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/e28c663f784a5aaca4fc791bb571cabcbc773c0c/assets/d3a-level-flight.glb",
+            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/19a04466a7fc8b0a0e4d86685fec7e49e92daa0a/assets/d3a-level-flight.glb",
             "sha256": "6d13abd9fefc6e0d9287dd75debe6e379dd5ebca5697e6781babf00fc84e8f36"
           },
           {
             "id": "d3a-dive",
-            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/e28c663f784a5aaca4fc791bb571cabcbc773c0c/assets/d3a-dive-flight.glb",
+            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/19a04466a7fc8b0a0e4d86685fec7e49e92daa0a/assets/d3a-dive-flight.glb",
             "sha256": "9290f06473da8f0d52207ad0861cb730e3171d77c2a4f7a8e53138da5d8f7b7c"
           },
           {
             "id": "bomb-salvo",
-            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/e28c663f784a5aaca4fc791bb571cabcbc773c0c/assets/d3a-bomb-salvo.glb",
+            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/19a04466a7fc8b0a0e4d86685fec7e49e92daa0a/assets/d3a-bomb-salvo.glb",
             "sha256": "c92c751956b304b24c4f228d5ea2ecb9b904af2db748a4f9a133ebe32ac37076"
           }
         ]
+      }
+    ],
+    "spectatorViews": [
+      {
+        "kind": "script-entity",
+        "label": "D3A First Wave",
+        "scriptId": "carrier-defense",
+        "entityId": "first"
+      },
+      {
+        "kind": "script-entity",
+        "label": "D3A Second Wave",
+        "scriptId": "carrier-defense",
+        "entityId": "second"
+      },
+      {
+        "kind": "vessel",
+        "label": "CV-6 Tower",
+        "vesselId": "enterprise-defense",
+        "offset": [
+          12,
+          46,
+          -8
+        ],
+        "pitchDeg": -8
       }
     ],
     "start": {

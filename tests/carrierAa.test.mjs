@@ -108,6 +108,12 @@ test('Carrier Defense loads both fighter groups and runs the two-wave raid in Qu
   const scenario = pack.scenarios.find(item => item.id === 'carrier-defense');
   assert.ok(scenario?.spectator);
   assert.equal(scenario.uiController, null);
+  const { scenario: manifest } = JSON.parse(await readFile(new URL(
+    'addons/pacific/scenario/carrier-defense/addon.json', root,
+  )));
+  const views = scenario.spectatorViews ?? manifest.spectatorViews;
+  assert.deepEqual(views.map(view => view.label), ['D3A First Wave', 'D3A Second Wave', 'CV-6 Tower']);
+  assert.equal(views[2].vesselId, scenario.vessels[0].id);
   assert.deepEqual(scenario.formations.map(({ aircraftId, count, faction }) => [aircraftId, count, faction]), [
     ['f6f-hellcat', 8, 'friendly'],
     ['a6m2-zero', 8, 'hostile'],
@@ -144,6 +150,10 @@ test('Carrier Defense loads both fighter groups and runs the two-wave raid in Qu
 
   const start = await step(0);
   assert.deepEqual(start.entities.map(entity => entity.assetId), ['aa-battery', 'd3a-level', 'd3a-level']);
+  for (const view of views.filter(view => view.kind === 'script-entity')) {
+    assert.equal(view.scriptId, script.id);
+    assert.ok(start.entities.some(entity => entity.id === view.entityId));
+  }
   assert.equal(start.fx, undefined);
   const port = await step(29);
   const starboard = await step(30);

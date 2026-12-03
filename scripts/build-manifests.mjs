@@ -675,8 +675,13 @@ const manifests = [
         title: 'USS Enterprise Carrier Defense',
         kind: 'challenge',
         spectator: true,
-        briefing: 'Eight Zeros escort two flights of D3A dive bombers toward Enterprise. Watch the airborne Hellcat scramble, follow either side, and take control when ready.',
+        briefing: 'Eight Zeros escort two flights of D3A dive bombers toward Enterprise. Watch the raid from either fighter squadron, a D3A wave, or the Enterprise tower. Take control of a fighter when ready.',
         scripts: [carrierDefenseScript],
+        spectatorViews: [
+          { kind: 'script-entity', label: 'D3A First Wave', scriptId: 'carrier-defense', entityId: 'first' },
+          { kind: 'script-entity', label: 'D3A Second Wave', scriptId: 'carrier-defense', entityId: 'second' },
+          { kind: 'vessel', label: 'CV-6 Tower', vesselId: 'enterprise-defense', offset: [12, 46, -8], pitchDeg: -8 },
+        ],
         start: { frame: 'wgs84', latitude: 28.189, longitude: -177.332, altitudeM: 180, headingDeg: 270, speedKnots: 155 },
         objectives: [
           { id: 'survive-raid', type: 'survive', durationSec: 100 },
