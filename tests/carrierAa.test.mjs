@@ -121,14 +121,32 @@ test('Carrier Defense loads both fighter groups and runs the two-wave raid in Qu
   assert.ok(scenario.formations.every(formation => formation.pilotProfile));
 
   const [script] = scenario.scripts;
-  const meshes = [];
+  // GLTFLoader needs the browser image API for the D3A's embedded PNG.
+  globalThis.self = globalThis;
+  globalThis.createImageBitmap = async blob => {
+    assert.equal(blob.type, 'image/png');
+    const header = new DataView(await blob.slice(0, 24).arrayBuffer());
+    assert.equal(header.getUint32(0), 0x89504e47);
+    return { width: header.getUint32(16), height: header.getUint32(20) };
+  };
+  t.after(() => {
+    delete globalThis.self;
+    delete globalThis.createImageBitmap;
+  });
   for (const asset of script.entityAssets) {
     const model = await loadScenarioEntityModel(asset, { fetchImpl });
-    const geometry = model.getObjectByProperty('isMesh', true).geometry;
-    meshes.push(geometry.attributes.position.count);
-    geometry.dispose();
+    if (asset.id === 'd3a') {
+      const meshes = [];
+      model.traverse(node => { if (node.isMesh) meshes.push(node); });
+      assert.ok(meshes.some(mesh => mesh.material.map?.image?.width === 1024));
+      assert.equal(meshes.reduce((sum, mesh) => sum + mesh.geometry.index.count / 3, 0), 20127);
+      for (const mesh of meshes) mesh.geometry.dispose();
+    } else {
+      const geometry = model.getObjectByProperty('isMesh', true).geometry;
+      assert.equal(geometry.attributes.position.count, asset.id === 'aa-battery' ? 8 * 4 * 36 : 2 * 36);
+      geometry.dispose();
+    }
   }
-  assert.deepEqual(meshes, [8 * 4 * 36, 7 * 36, 2 * 36]);
 
   const guest = await loadScenarioScript(script, { createWorker: createNodeAddonWorker, fetchImpl });
   let latest;

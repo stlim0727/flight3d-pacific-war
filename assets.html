@@ -67,7 +67,7 @@
     <div class="top">
       <div>
         <h1>Pacific War 1942 — 3D Asset Gallery</h1>
-        <div class="subtitle">Renders every published GLB directly from the addon pack. Compare perspective, top-down, and front views to inspect centering, scale, and the scene convention: <code>+Y</code> up and <code>-Z</code> forward for aircraft and vessel bows.</div>
+        <div class="subtitle">Preview aircraft, pilots, and carriers from the addon pack. Compare perspective, top-down, and front views to inspect centering, scale, and the scene convention: <code>+Y</code> up and <code>-Z</code> forward for aircraft and vessel bows.</div>
         <div class="build-info" id="build-info">Build info loading…</div>
       </div>
       <nav class="links">
@@ -77,7 +77,7 @@
     </div>
   </header>
   <main>
-    <div class="notice">These previews use the same browser-facing GLB URLs that Flight3d downloads. The engine convention is <strong>+Y up</strong> and <strong>-Z forward</strong>; red/green/blue axis guides mark +X/+Y/+Z.</div>
+    <div class="notice">These previews load GLBs directly from the addon pack. The engine convention is <strong>+Y up</strong> and <strong>-Z forward</strong>; red/green/blue axis guides mark +X/+Y/+Z.</div>
     <div class="toolbar" id="toolbar" aria-label="Camera view controls"></div>
     <div class="grid" id="grid"></div>
   </main>
@@ -122,6 +122,22 @@
         pilotUrl: `${BASE}/pacific/aircraft/a6m2-zero/assets/a6m2-pilot.glb`,
         prop: { node: 'A6M2_Propeller', axis: 'z', rpm: 90 },
         note: 'Single centered airframe with seated IJN pilot mounted in cockpit and dedicated propeller node.',
+      },
+      {
+        id: 'd3a-single',
+        title: 'Aichi D3A',
+        meta: 'Aircraft · IJN · 20,127 tris',
+        url: new URL('assets/d3a-single.glb', window.location.href).href,
+        source: 'https://sketchfab.com/3d-models/d3a-7645bea900a44402814f70e3d317ef52',
+        note: 'Carrier Defense and Deck Scramble model. Adapted from manilov.ap (CC BY 4.0).',
+      },
+      {
+        id: 'sbd3-entity',
+        title: 'Douglas SBD-3 Dauntless',
+        meta: 'Aircraft · USN · 21,207 tris',
+        url: new URL('assets/sbd3-entity.glb', window.location.href).href,
+        source: 'https://sketchfab.com/3d-models/sbd-3-dauntless-war-thunder-6c950d0b5ff34bd1b43d713ec7237a59',
+        note: 'Optimized gallery model. Adapted from the Sketchfab upload by KojfDiscord.',
       },
       {
         id: 'f6f-pilot',
@@ -213,6 +229,8 @@
           ${model.prop ? '<div class="badge prop-status" hidden>Prop: spinning</div>' : ''}
         </div>
         <div class="info">${model.note}
+          ${model.source ? `<a class="link" href="${model.source}" target="_blank" rel="noopener">Source</a>
+            <a class="link" href="${model.url}" download>GLB</a>` : ''}
           <div class="axis-key">
             <span class="axis"><i class="swatch" style="background:#ff4d4d"></i>+X</span>
             <span class="axis"><i class="swatch" style="background:#4dff88"></i>+Y</span>

@@ -87,7 +87,7 @@ def main():
         ((-2.2, -1.05, -1.3), (0.45, 1.4, 0.9)),
         ((2.2, -1.05, -1.3), (0.45, 1.4, 0.9)),
     ])
-    write_glb("d3a-single.glb", plane, (0.30, 0.37, 0.28), normals=True)
+    # d3a-single.glb is the separately imported and credited D3A model.
     for name, pitch_deg in (("level", 0), ("dive", -47)):
         pitch = math.radians(pitch_deg)
         cos, sin = math.cos(pitch), math.sin(pitch)
