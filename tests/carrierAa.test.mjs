@@ -34,7 +34,7 @@ const fetchImpl = async url => {
 };
 
 test('Carrier Clash and Long Final load the pinned AA guest and mount', async t => {
-  const pack = await resolveExclusivePackCatalog(catalog, { catalogUrl, fetchImpl, coreVersion: '1.3.0' });
+  const pack = await resolveExclusivePackCatalog(catalog, { catalogUrl, fetchImpl, coreVersion: '1.4.0' });
   assert.deepEqual(pack.scenarios.filter(scenario => scenario.scripts.some(script => script.id === 'carrier-aa')).map(scenario => scenario.id).sort(),
     ['cv6-long-final', 'midway-dogfight']);
 
@@ -104,7 +104,7 @@ test('Carrier Clash and Long Final load the pinned AA guest and mount', async t 
 });
 
 test('Carrier Defense loads both fighter groups and shows all eight raiders during their approach in QuickJS', async t => {
-  const pack = await resolveExclusivePackCatalog(catalog, { catalogUrl, fetchImpl, coreVersion: '1.3.0' });
+  const pack = await resolveExclusivePackCatalog(catalog, { catalogUrl, fetchImpl, coreVersion: '1.4.0' });
   const scenario = pack.scenarios.find(item => item.id === 'carrier-defense');
   assert.ok(scenario?.spectator);
   assert.equal(scenario.uiController, null);
@@ -143,7 +143,7 @@ test('Carrier Defense loads both fighter groups and shows all eight raiders duri
       for (const mesh of meshes) mesh.geometry.dispose();
     } else {
       const geometry = model.getObjectByProperty('isMesh', true).geometry;
-      assert.equal(geometry.attributes.position.count, asset.id === 'aa-battery' ? 8 * 4 * 36 : 2 * 36);
+      assert.equal(geometry.attributes.position.count, { 'aa-battery': 8 * 4 * 36, payload: 2 * 36, f6f: 9 * 36 }[asset.id]);
       geometry.dispose();
     }
   }
@@ -204,6 +204,90 @@ test('Carrier Defense loads both fighter groups and shows all eight raiders duri
   assert.ok(latest.panel.actions[0].disabled);
 });
 
+test('the staged raid script keeps the deck run on the launch line and flies a 70 degree dive', async () => {
+  const { LAUNCH_LINE_X, DECK_SPOTS, BOW_EXIT_Z, DIVE, bomberFrame } = await import(new URL('src/carrierDefense.js', root));
+  const { vessel } = JSON.parse(await readFile(new URL('addons/pacific/vessel/usn-carrier/addon.json', root)));
+  const deck = vessel.flightDeck;
+  // The core hands the aircraft to flight 10 m past the bow on launchSlots[0]'s line.
+  assert.equal(LAUNCH_LINE_X, deck.launchSlots[0].x);
+  assert.equal(BOW_EXIT_Z, deck.offsetZ - deck.lengthM / 2 - 10);
+  assert.equal(DECK_SPOTS.length, 4);
+  for (const [x, z] of DECK_SPOTS) {
+    assert.ok(Math.abs(x) < deck.widthM / 2 - 8 && z > -deck.lengthM / 2 && z < deck.arrestorZone.minZ);
+  }
+  assert.equal(DECK_SPOTS[0][0], LAUNCH_LINE_X);
+  for (let age = 3.5; age <= 7; age += 0.25) assert.ok(bomberFrame(0, age).pitchDeg <= -60, String(age));
+  const release = bomberFrame(0, 7);
+  assert.ok(release.y >= 400 && release.y <= 600);
+  const start = bomberFrame(0, 3), end = bomberFrame(0, 6.99);
+  const slope = Math.atan2(start.y - end.y, start.z - end.z) * 180 / Math.PI;
+  assert.ok(Math.abs(slope - DIVE.diveDeg) < 1, String(slope));
+  assert.ok(bomberFrame(0, 7.99).y < 200 && bomberFrame(0, 11).y >= 100);
+  assert.ok(bomberFrame(0, 11).z < bomberFrame(0, 8).z);
+});
+
+test('Deck Scramble shows four Hellcats on deck, rolls each to the bow and keeps eight raiders in view', async t => {
+  const pack = await resolveExclusivePackCatalog(catalog, { catalogUrl, fetchImpl, coreVersion: '1.4.0' });
+  const scenario = pack.scenarios.find(item => item.id === 'enterprise-deck-scramble');
+  assert.deepEqual(scenario.formations.map(({ aircraftId, count }) => [aircraftId, count]),
+    [['f6f-hellcat', 8], ['a6m2-zero', 4]]);
+  const [script] = scenario.scripts;
+  assert.ok(script.entityAssets.some(asset => asset.id === 'f6f'));
+  const guest = await loadScenarioScript(script, { createWorker: createNodeAddonWorker, fetchImpl });
+  let latest, fault;
+  const host = createScenarioScriptHost(guest, script, {
+    onCommand: command => { latest = command; },
+    onDisabled: error => { fault = error; },
+    maxFaults: 1,
+  });
+  t.after(() => host.dispose());
+  const [{ CarrierRaid }, { VesselInstance }] = await Promise.all([
+    fromCore('src/addons/CarrierRaid.js'), fromCore('src/environment/AddonVessels.js')]);
+  const { vessel: carrierManifest } = JSON.parse(await readFile(new URL('addons/pacific/vessel/usn-carrier/addon.json', root)));
+  const raid = new CarrierRaid(scenario.objectives[0], 8);
+  const carrier = new VesselInstance({ id: scenario.vessels[0].id, x: 42, y: 0, z: 100, headingDeg: 270,
+    descriptor: { flightDeck: carrierManifest.flightDeck } });
+  const vessel = () => ({ id: carrier.id, x: carrier.position.x, y: carrier.position.y, z: carrier.position.z, headingDeg: carrier.headingDeg });
+  const roster = { vessel: carrier, defenders: ['Hellcat'], escorts: ['Zero'], deckBusy: false };
+  const models = new Map(), poses = new Map();
+  let tick = 0, handoffs = 0, maxDeck = 0, diveSeen = false;
+  const sync = async () => {
+    latest = null;
+    await host.step(tick++, { vessels: [vessel()], raid: raid.observation(carrier) });
+    assert.ifError(fault);
+    assert.ok((latest.entities ?? []).length <= 8);
+    for (const op of latest.entities ?? []) {
+      if (op.op === 'despawn') { models.delete(op.id); poses.delete(op.id); continue; }
+      if (op.op === 'spawn') models.set(op.id, op.assetId);
+      poses.set(op.id, op.pose);
+    }
+    assert.ok(models.size <= 16, String(models.size));
+    const deck = [...models.values()].filter(asset => asset === 'f6f').length;
+    maxDeck = Math.max(maxDeck, deck);
+    if ([...poses].some(([id, p]) => models.get(id) === 'd3a' && p.pitchDeg <= -60)) diveSeen = true;
+  };
+  for (let i = 0; i < 8; i++) await sync();
+  assert.equal([...models.values()].filter(asset => asset === 'f6f').length, 4);
+  assert.equal([...models.values()].filter(asset => asset === 'd3a').length, 8);
+  for (let frame = 0; frame < 400 && raid.status === 'active'; frame++) {
+    const rolling = raid.observation().launching, launched = raid.launched;
+    raid.advance(0.2, () => roster, () => true);
+    if (rolling && raid.launched > launched) {
+      // The last pose sent for the rolling aircraft is near the core's handoff point.
+      const last = poses.get('deck-' + rolling.index);
+      const exit = carrier.bowExitWorldPose(0, 10);
+      assert.ok(Math.hypot(last.x - exit.x, last.z - exit.z) < 25, JSON.stringify({ last, exit }));
+      handoffs++;
+    }
+    carrier.position.x += 2.2;
+    await sync();
+  }
+  assert.notEqual(raid.status, 'active');
+  assert.equal(maxDeck, 4);
+  assert.ok(handoffs >= 4, String(handoffs));
+  assert.ok(diveSeen);
+});
+
 test('published Enterprise starts resolve the full raid with the real flight and vessel systems', async t => {
   const [{ createAddonScenarioDriver }, { AirToAirMissileSystem }, { AddonVesselLayer },
     { FLOW }, { registerAddonAircraft, unregisterAddonAircraft }] = await Promise.all([
@@ -211,7 +295,7 @@ test('published Enterprise starts resolve the full raid with the real flight and
     fromCore('src/environment/AddonVessels.js'), fromCore('src/ui/GameFlowController.js'),
     fromCore('src/config/aircraftConfigs.js'),
   ]);
-  const pack = await resolveExclusivePackCatalog(catalog, { catalogUrl, fetchImpl, coreVersion: '1.3.0' });
+  const pack = await resolveExclusivePackCatalog(catalog, { catalogUrl, fetchImpl, coreVersion: '1.4.0' });
   registerAddonAircraft(pack.aircrafts);
   t.after(() => pack.aircrafts.forEach(a => unregisterAddonAircraft(a.id)));
 
@@ -229,7 +313,8 @@ test('published Enterprise starts resolve the full raid with the real flight and
     const raid = combat.raid;
     const world = { spectator: true, active: false, formationsActive: true,
       raidVessel: sim.addonVessels.vessels[0], terrainHeight: () => 0 };
-    assert.equal(combat.targets.length + raid.queue, 16);
+    const fighters = scenario.formations.reduce((sum, group) => sum + group.count, 0);
+    assert.equal(combat.targets.length + raid.queue, fighters);
     assert.equal(raid.attackers.length, 8);
     const spectator = sim.squadronSpectator;
     const startTargets = spectator.getFollowableTargets();
@@ -273,7 +358,8 @@ test('published Enterprise starts resolve the full raid with the real flight and
       }
     }
     assert.equal(raid.queue, 0);
-    assert.equal(combat.targets.length, 16);
+    assert.equal(raid.launching, null);
+    assert.equal(combat.targets.length, fighters);
     assert.notEqual(raid.status, 'active');
     assert.equal(sim.addonScenarioRunner.status, raid.status);
     if (scenario.id === 'carrier-defense') {
