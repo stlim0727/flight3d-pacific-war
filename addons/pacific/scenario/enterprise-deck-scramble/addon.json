@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "id": "pacific/scenario/enterprise-deck-scramble",
+  "publisher": "pacific",
+  "version": "1.0.0",
+  "coreRange": {
+    "min": "1.3.0",
+    "maxExclusive": "2.0.0"
+  },
+  "dependencies": [
+    {
+      "id": "pacific/region/midway-sea",
+      "version": "1.0.0"
+    },
+    {
+      "id": "pacific/aircraft/f6f-hellcat",
+      "version": "1.0.0"
+    },
+    {
+      "id": "pacific/aircraft/a6m2-zero",
+      "version": "1.0.0"
+    },
+    {
+      "id": "pacific/vessel/usn-carrier",
+      "version": "1.0.0"
+    }
+  ],
+  "license": "CC0-1.0",
+  "attribution": "Flight3d Pacific War Scenario Pack",
+  "scenario": {
+    "id": "enterprise-deck-scramble",
+    "title": "USS Enterprise Deck Scramble",
+    "kind": "challenge",
+    "spectator": true,
+    "briefing": "Keep Enterprise afloat through eight raiders. Fighters and deck stations draw defense cards. Spend a cover order to turn back the next raider challenged by a surviving defender. Defenders launch one at a time when the deck is clear.",
+    "scripts": [
+      {
+        "id": "carrier-defense",
+        "kind": "scenario-script",
+        "abiVersion": 1,
+        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/26bba8c78c36f29173f6f7ea598129c589aabb26/src/carrierDefense.js",
+        "sha256": "8280e811c74361206fb7491408cf57d062d4218e176e7cd4ee4b9f672141d42f",
+        "capabilities": [
+          "world.raid",
+          "world.vessels",
+          "raid.cover",
+          "flightUi.panel.set",
+          "entities.spawn",
+          "entities.setPose",
+          "entities.despawn",
+          "fx.emit"
+        ],
+        "entityAssets": [
+          {
+            "id": "aa-battery",
+            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/26bba8c78c36f29173f6f7ea598129c589aabb26/assets/enterprise-aa-battery.glb",
+            "sha256": "bbd63a85674b0acd12b1154f71aca064d38db9d0f8619e61e2a60759364606c7"
+          },
+          {
+            "id": "d3a",
+            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/26bba8c78c36f29173f6f7ea598129c589aabb26/assets/d3a-single.glb",
+            "sha256": "4ca56b84c340b403033f8488cb061f51076588f7c83fa75a423904bd6dba1ec6"
+          },
+          {
+            "id": "payload",
+            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/26bba8c78c36f29173f6f7ea598129c589aabb26/assets/raid-payload.glb",
+            "sha256": "6a5a21ab8fc6d8bad7715477d5dc1d6cdd5aad3e85bafef84e41a017adfbac79"
+          }
+        ]
+      }
+    ],
+    "spectatorViews": [
+      {
+        "kind": "script-entity",
+        "label": "D3A First Wave",
+        "scriptId": "carrier-defense",
+        "entityId": "d3a-1"
+      },
+      {
+        "kind": "script-entity",
+        "label": "D3A Second Wave",
+        "scriptId": "carrier-defense",
+        "entityId": "d3a-5"
+      },
+      {
+        "kind": "vessel",
+        "label": "CV-6 Tower",
+        "vesselId": "enterprise-defense",
+        "offset": [
+          12,
+          46,
+          -8
+        ],
+        "pitchDeg": -8
+      }
+    ],
+    "start": {
+      "frame": "wgs84",
+      "latitude": 28.189,
+      "longitude": -177.332,
+      "altitudeM": 180,
+      "headingDeg": 270,
+      "speedKnots": 155
+    },
+    "objectives": [
+      {
+        "id": "defend-enterprise",
+        "type": "defend-vessel",
+        "vesselId": "enterprise-defense",
+        "defenderGroupId": "enterprise-scramble",
+        "escortGroupId": "ijn-raid-escort",
+        "attackers": 8,
+        "integrity": 4,
+        "launchMode": "staged",
+        "seed": 72
+      }
+    ],
+    "events": [
+      {
+        "trigger": "on-objective-complete",
+        "objectiveId": "defend-enterprise",
+        "action": "complete-scenario"
+      }
+    ],
+    "formations": [
+      {
+        "id": "enterprise-scramble",
+        "faction": "friendly",
+        "aircraftId": "f6f-hellcat",
+        "pilotPersonaId": "f6f-dogfight",
+        "count": 8,
+        "pattern": "finger-four",
+        "role": "intercept",
+        "start": {
+          "latitude": 28.192,
+          "longitude": -177.334,
+          "altitudeM": 260,
+          "headingDeg": 270,
+          "speedKnots": 165
+        }
+      },
+      {
+        "id": "ijn-raid-escort",
+        "faction": "hostile",
+        "aircraftId": "a6m2-zero",
+        "pilotPersonaId": "a6m2-dogfight",
+        "count": 8,
+        "pattern": "v-formation",
+        "role": "escort",
+        "start": {
+          "latitude": 28.19,
+          "longitude": -177.389,
+          "altitudeM": 1450,
+          "headingDeg": 90,
+          "speedKnots": 195
+        }
+      }
+    ],
+    "vessels": [
+      {
+        "id": "enterprise-defense",
+        "vesselId": "usn-carrier",
+        "faction": "friendly",
+        "start": {
+          "latitude": 28.19,
+          "longitude": -177.33,
+          "headingDeg": 270,
+          "speedKnots": 22
+        }
+      }
+    ],
+    "requiredAddons": [
+      {
+        "id": "pacific/region/midway-sea",
+        "version": "1.0.0"
+      },
+      {
+        "id": "pacific/aircraft/f6f-hellcat",
+        "version": "1.0.0"
+      },
+      {
+        "id": "pacific/aircraft/a6m2-zero",
+        "version": "1.0.0"
+      },
+      {
+        "id": "pacific/vessel/usn-carrier",
+        "version": "1.0.0"
+      }
+    ]
+  }
+}

@@ -13,6 +13,7 @@ External distributed addon repository for [Flight3d](https://github.com/stlim072
 | `pacific/vessel/usn-carrier` | `vessel` | USS Aircraft Carrier *Enterprise* CV-6 (1942) — Yorktown-class straight-deck, 246.7m, `-Z` bow, waterline-aligned |
 | `pacific/scenario/midway-dogfight` | `scenario` | USN vs IJN carrier task forces + friendly F6F CAP & hostile A6M2 formations |
 | `pacific/scenario/carrier-defense` | `scenario` | Enterprise defends against a two-wave D3A raid escorted by eight Zeros |
+| `pacific/scenario/enterprise-deck-scramble` | `scenario` | The same raid with eight defenders queued for launch on Enterprise |
 | `pacific/scenario/cv6-long-final` | `scenario` | F6F recovery on Enterprise with a longer, higher start on final approach |
 
 ## Building and forking the catalog
@@ -33,15 +34,11 @@ track and fire visible bursts at opposing aircraft within 3 km. Long Final
 equips Enterprise with the same mount, which stays idle during normal recovery.
 The prototype uses visual effects for gunfire.
 
-Carrier Defense adds eight AA mounts on Enterprise, eight incoming Zeros, and
-eight AI Hellcats already airborne for the scramble. The scenario opens in
-spectator mode. Use **Next view** to cycle through the fighters, the two D3A
-waves, and the CV-6 tower. Use **Take control** while following a fighter.
-**Restart** returns to the AI-run opening. Two flights of four
-scripted D3As approach, dive, drop visible bombs, and pull away. The bombers,
-bombs, and AA bursts are visual scenario entities and effects. Fighter combat
-uses the existing simulator damage model. Regenerate the simple raid models
-with `python3 scripts/build-carrier-defense-models.py`.
+Carrier Defense starts eight Hellcats airborne. **USS Enterprise Deck Scramble** queues the same defenders at the moving carrier and launches one per available slot. A low aircraft over the deck or a recent deck hit holds the queue.
+
+Enterprise starts with four hull points. Eight D3As each carry one payload token. On successive board turns, surviving fighters can turn a raider back, a deck station can intercept it, or its payload can reach a deck or water square. A deck hit costs one hull point and disables a station. Use **Order cover** twice per sortie to guarantee the next challenge by an available defender. The carrier wins once the surviving raiders have left and all released tokens are resolved.
+
+**Next view** cycles between live fighters, available D3A viewpoints and the tower. **Take control** transfers a fighter and preserves the raid and its cover orders. **Restart** resets the seeded encounter. Regenerate the raid models with `python3 scripts/build-carrier-defense-models.py`.
 
 Flight3d loads a fork with `?pack=<owner>/<repo>` or a GitHub/raw catalog URL.
 The fork must publish its own regenerated `catalog.json` at that ref; otherwise
