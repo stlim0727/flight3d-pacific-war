@@ -30,6 +30,14 @@ The fork must publish its own regenerated `catalog.json` at that ref; otherwise
 the catalog still describes the upstream pack. This requires Flight3d core with
 relative addon URL resolution.
 
+## Midway formation pilots
+
+The Midway 4v4 scenario declares a `pilotProfile` for each formation. The
+profile sets visual perception, reaction time, flight limits, and pursuit or
+extension tuning. Update the profiles in `scripts/build-manifests.mjs` and
+regenerate the catalog to publish a tuning change. The persona IDs let older
+Flight3D releases keep using their built-in profiles.
+
 ## Carrier recovery
 
 The CV-6 scenario selects the built-in `carrier-landing-v1` recovery in Flight3d

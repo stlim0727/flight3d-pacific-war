@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "pacific/scenario/midway-4v4",
   "publisher": "pacific",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "coreRange": {
     "min": "1.0.0",
     "maxExclusive": "2.0.0"
@@ -62,6 +62,38 @@
         "faction": "friendly",
         "aircraftId": "f6f-hellcat",
         "pilotPersonaId": "f6f-dogfight",
+        "pilotProfile": {
+          "stallSpeedKnots": 84,
+          "reactionSec": {
+            "nominal": 0.5,
+            "startleMaximum": 1.2
+          },
+          "perception": {
+            "opticalRangeM": 5000,
+            "opticalBearingErrorDeg": 3,
+            "contactTtlSec": 1.2
+          },
+          "control": {
+            "bankLimitDeg": 60,
+            "loadLimitG": 7,
+            "pitchRateLimitDegS": 20,
+            "smoothSeconds": 0.2,
+            "vibrationRms": 0.04
+          },
+          "guidance": {
+            "pursuitSpeedOffsetMps": 12,
+            "searchSpeedOffsetMps": 0,
+            "cruiseStallFactor": 0,
+            "closingStallFactor": 1.8,
+            "extension": {
+              "stallFactor": 1.55,
+              "lostContactRangeM": 1000,
+              "durationSec": 5,
+              "speedOffsetMps": 18,
+              "bankLimitDeg": 25
+            }
+          }
+        },
         "count": 4,
         "pattern": "finger-four",
         "start": {
@@ -77,6 +109,31 @@
         "faction": "hostile",
         "aircraftId": "a6m2-zero",
         "pilotPersonaId": "a6m2-dogfight",
+        "pilotProfile": {
+          "stallSpeedKnots": 78,
+          "reactionSec": {
+            "nominal": 0.4,
+            "startleMaximum": 1
+          },
+          "perception": {
+            "opticalRangeM": 5500,
+            "opticalBearingErrorDeg": 2,
+            "contactTtlSec": 1.4
+          },
+          "control": {
+            "bankLimitDeg": 65,
+            "loadLimitG": 6.5,
+            "pitchRateLimitDegS": 19,
+            "smoothSeconds": 0.18,
+            "vibrationRms": 0.035
+          },
+          "guidance": {
+            "pursuitSpeedOffsetMps": -8,
+            "searchSpeedOffsetMps": -8,
+            "cruiseStallFactor": 1.65,
+            "closingStallFactor": 1.65
+          }
+        },
         "count": 4,
         "pattern": "v-formation",
         "start": {
