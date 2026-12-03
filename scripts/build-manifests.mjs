@@ -674,7 +674,8 @@ const manifests = [
         id: 'carrier-defense',
         title: 'USS Enterprise Carrier Defense',
         kind: 'challenge',
-        briefing: 'Eight Zeros are escorting two four-plane flights of D3A dive bombers toward Enterprise. Join the airborne Hellcat scramble and defend the ship.',
+        spectator: true,
+        briefing: 'Eight Zeros escort two flights of D3A dive bombers toward Enterprise. Watch the airborne Hellcat scramble, follow either side, and take control when ready.',
         scripts: [carrierDefenseScript],
         start: { frame: 'wgs84', latitude: 28.189, longitude: -177.332, altitudeM: 180, headingDeg: 270, speedKnots: 155 },
         objectives: [
