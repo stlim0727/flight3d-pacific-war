@@ -3,10 +3,10 @@
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
     "ref": "main",
-    "commit": "3a02ed04b77874b6103e06d7667c9eb47ff42da1",
-    "commitDate": "2026-12-03T13:47:20Z",
-    "revision": "3a02ed0",
-    "builtAt": "2026-12-03T13:47:27.281Z"
+    "commit": "26df44d7692c1baff9dbb004c93cff0ac7fa81a7",
+    "commitDate": "2026-12-03T13:56:14Z",
+    "revision": "26df44d",
+    "builtAt": "2026-12-03T13:56:15.241Z"
   },
   "pack": {
     "id": "pacific-war-1942",
@@ -103,7 +103,7 @@
       "title": "Midway Carrier Clash (USN vs IJN)",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/midway-dogfight/addon.json",
-      "sha256": "fe217c17a3d101b18d538e9ea0d7b183b1f9288e02daf622ee2516562fe7502f"
+      "sha256": "df47ace1471c102013436a1241054181ad1277a3812a11f1d94f665428d23f28"
     },
     {
       "id": "pacific/scenario/midway-4v4",
@@ -119,7 +119,7 @@
       "title": "USS Enterprise Carrier Defense",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/carrier-defense/addon.json",
-      "sha256": "d7f6098ab0356a46fb275e029358792951bed8e653f1b4a438a55f476c203572"
+      "sha256": "59498739ca1941536d6d4072b2a538daf007d33073488150dad8e573820756a3"
     },
     {
       "id": "pacific/scenario/cv6-long-final",
@@ -127,7 +127,7 @@
       "title": "CV-6 Long Final",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/cv6-long-final/addon.json",
-      "sha256": "6c01aadbd6a30efb6ca1794723b70258b2b72b8a850abb8bd7c9cbdd0298da8d"
+      "sha256": "c2dba1a82c4ec9f9440a46cebb9311f0ce755da5feece8772d4f29b0563f2d96"
     },
     {
       "id": "pacific/scenario/enterprise-deck-scramble",
@@ -135,7 +135,7 @@
       "title": "USS Enterprise Deck Scramble",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/enterprise-deck-scramble/addon.json",
-      "sha256": "981bdc142c291b242df4b15d4271a72ad24d43de6b40fc603eab95a36527109a"
+      "sha256": "b5c77a0cfd636c4598a2200c1614ba29957c8057b07874233a5dc183ad9eef14"
     }
   ]
 }
