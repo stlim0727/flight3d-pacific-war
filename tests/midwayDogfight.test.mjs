@@ -33,7 +33,8 @@ test('the published 4v4 demo resolves, acquires both squadrons, and exchanges da
   assert.equal(pack.defaultScenario.id, 'midway-dogfight');
   const scenario = pack.scenarios.find(item => item.id === 'midway-4v4');
   assert.ok(scenario?.spectator);
-  assert.equal(scenario.version, '1.1.0');
+  assert.equal(scenario.version, '1.2.0');
+  assert.ok(scenario.formations.every(formation => formation.pilotProfile && Object.isFrozen(formation.pilotProfile.guidance)));
   assert.equal(scenario.flightUi.length, 1);
   assert.equal(Object.isFrozen(scenario.flightUi[0]), true);
   assert.equal(scenario.flightUi[0].id, 'midway-4v4-brief');

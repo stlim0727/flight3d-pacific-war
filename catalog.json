@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
-    "ref": "main",
-    "commit": "1ac7c2110a3a75fed1cd43ead6972384ac4e3419",
-    "commitDate": "2026-12-02T16:05:41+09:00",
-    "revision": "1ac7c21",
-    "builtAt": "2026-12-02T09:50:58.541Z"
+    "ref": "feat/midway-pilot-profiles",
+    "commit": "eb2c5d761f75e059a638d34a5b582263958ed8c7",
+    "commitDate": "2026-12-03T13:56:47+09:00",
+    "revision": "eb2c5d7",
+    "builtAt": "2026-12-03T05:18:06.657Z"
   },
   "pack": {
     "id": "pacific-war-1942",
@@ -87,11 +87,11 @@
     },
     {
       "id": "pacific/scenario/midway-4v4",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "title": "Midway 4v4 Dogfight",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/midway-4v4/addon.json",
-      "sha256": "419ef5beb9bf4d992dbf8a0cdb08d7aa96e7a83a11aeaaed70adb16a1bc8d805"
+      "sha256": "78a0bb20a9e6d94469faf6896356b2528e16c786120d19ae3bae46e14afe97b9"
     },
     {
       "id": "pacific/scenario/cv6-long-final",
