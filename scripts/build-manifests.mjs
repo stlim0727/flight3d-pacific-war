@@ -105,6 +105,27 @@ const carrierAaScript = {
   }],
 };
 
+const carrierDefenseScript = {
+  id: 'carrier-defense',
+  kind: 'scenario-script',
+  abiVersion: 1,
+  ...pinnedResource('src/carrierDefense.js'),
+  capabilities: ['world.clock', 'world.vessels', 'world.aircraft', 'entities.spawn', 'entities.setPose', 'entities.despawn', 'fx.emit'],
+  entityAssets: [
+    { id: 'aa-battery', ...pinnedResource('assets/enterprise-aa-battery.glb') },
+    { id: 'd3a-level', ...pinnedResource('assets/d3a-level-flight.glb') },
+    { id: 'd3a-dive', ...pinnedResource('assets/d3a-dive-flight.glb') },
+    { id: 'bomb-salvo', ...pinnedResource('assets/d3a-bomb-salvo.glb') },
+  ],
+};
+
+const carrierDefenseAddons = [
+  { id: 'pacific/region/midway-sea', version: '1.0.0' },
+  { id: 'pacific/aircraft/f6f-hellcat', version: '1.0.0' },
+  { id: 'pacific/aircraft/a6m2-zero', version: '1.0.0' },
+  { id: 'pacific/vessel/usn-carrier', version: '1.0.0' },
+];
+
 const manifests = [
   {
     path: 'addons/pacific/region/midway-sea/addon.json',
@@ -634,6 +655,63 @@ const manifests = [
           { id: 'pacific/aircraft/f6f-hellcat', version: '1.0.0' },
           { id: 'pacific/aircraft/a6m2-zero', version: '1.0.0' },
         ],
+      },
+    },
+  },
+  {
+    path: 'addons/pacific/scenario/carrier-defense/addon.json',
+    title: 'USS Enterprise Carrier Defense',
+    data: {
+      schemaVersion: 1,
+      id: 'pacific/scenario/carrier-defense',
+      publisher: 'pacific',
+      version: '1.0.0',
+      coreRange: { min: '1.3.0', maxExclusive: '2.0.0' },
+      dependencies: carrierDefenseAddons,
+      license: 'CC0-1.0',
+      attribution: 'Flight3d Pacific War Scenario Pack',
+      scenario: {
+        id: 'carrier-defense',
+        title: 'USS Enterprise Carrier Defense',
+        kind: 'challenge',
+        briefing: 'Eight Zeros are escorting two four-plane flights of D3A dive bombers toward Enterprise. Join the airborne Hellcat scramble and defend the ship.',
+        scripts: [carrierDefenseScript],
+        start: { frame: 'wgs84', latitude: 28.189, longitude: -177.332, altitudeM: 180, headingDeg: 270, speedKnots: 155 },
+        objectives: [
+          { id: 'survive-raid', type: 'survive', durationSec: 100 },
+        ],
+        events: [
+          { trigger: 'on-objective-complete', objectiveId: 'survive-raid', action: 'complete-scenario' },
+        ],
+        formations: [
+          {
+            id: 'enterprise-scramble',
+            faction: 'friendly',
+            aircraftId: 'f6f-hellcat',
+            pilotPersonaId: 'f6f-dogfight',
+            count: 8,
+            pattern: 'finger-four',
+            role: 'intercept',
+            start: { latitude: 28.192, longitude: -177.334, altitudeM: 260, headingDeg: 270, speedKnots: 165 },
+          },
+          {
+            id: 'ijn-raid-escort',
+            faction: 'hostile',
+            aircraftId: 'a6m2-zero',
+            pilotPersonaId: 'a6m2-dogfight',
+            count: 8,
+            pattern: 'v-formation',
+            role: 'escort',
+            start: { latitude: 28.190, longitude: -177.389, altitudeM: 1450, headingDeg: 90, speedKnots: 195 },
+          },
+        ],
+        vessels: [{
+          id: 'enterprise-defense',
+          vesselId: 'usn-carrier',
+          faction: 'friendly',
+          start: { latitude: 28.190, longitude: -177.330, headingDeg: 270, speedKnots: 22 },
+        }],
+        requiredAddons: carrierDefenseAddons,
       },
     },
   },

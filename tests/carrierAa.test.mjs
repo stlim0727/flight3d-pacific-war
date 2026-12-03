@@ -33,12 +33,12 @@ const fetchImpl = async url => {
   }
 };
 
-test('all Pacific carrier scenarios load the pinned AA guest and mount in the Flight3d host', async t => {
+test('Carrier Clash and Long Final load the pinned AA guest and mount', async t => {
   const pack = await resolveExclusivePackCatalog(catalog, { catalogUrl, fetchImpl, coreVersion: '1.3.0' });
-  assert.deepEqual(pack.scenarios.filter(scenario => scenario.scripts.length > 0).map(scenario => scenario.id).sort(),
+  assert.deepEqual(pack.scenarios.filter(scenario => scenario.scripts.some(script => script.id === 'carrier-aa')).map(scenario => scenario.id).sort(),
     ['cv6-long-final', 'midway-dogfight']);
 
-  for (const scenario of pack.scenarios.filter(item => item.vessels?.length)) {
+  for (const scenario of pack.scenarios.filter(item => item.vessels?.length && item.id !== 'carrier-defense')) {
     await t.test(scenario.id, async t => {
       const script = scenario.scripts.find(item => item.id === 'carrier-aa');
       assert.ok(script);
@@ -101,4 +101,66 @@ test('all Pacific carrier scenarios load the pinned AA guest and mount in the Fl
       assert.equal((await step(2.2)).fx, undefined);
     });
   }
+});
+
+test('Carrier Defense loads both fighter groups and runs the two-wave raid in QuickJS', async t => {
+  const pack = await resolveExclusivePackCatalog(catalog, { catalogUrl, fetchImpl, coreVersion: '1.3.0' });
+  const scenario = pack.scenarios.find(item => item.id === 'carrier-defense');
+  assert.ok(scenario);
+  assert.deepEqual(scenario.formations.map(({ aircraftId, count, faction }) => [aircraftId, count, faction]), [
+    ['f6f-hellcat', 8, 'friendly'],
+    ['a6m2-zero', 8, 'hostile'],
+  ]);
+  assert.ok(scenario.formations.every(formation => formation.pilotProfile));
+
+  const [script] = scenario.scripts;
+  const meshes = [];
+  for (const asset of script.entityAssets) {
+    const model = await loadScenarioEntityModel(asset, { fetchImpl });
+    const geometry = model.getObjectByProperty('isMesh', true).geometry;
+    meshes.push(geometry.attributes.position.count);
+    geometry.dispose();
+  }
+  assert.deepEqual(meshes, [8 * 4 * 36, 4 * 7 * 36, 4 * 7 * 36, 4 * 2 * 36]);
+
+  const guest = await loadScenarioScript(script, { createWorker: createNodeAddonWorker, fetchImpl });
+  let latest;
+  let fault;
+  const host = createScenarioScriptHost(guest, script, {
+    onCommand: command => { latest = command; },
+    onDisabled: error => { fault = error; },
+    maxFaults: 1,
+  });
+  t.after(() => host.dispose());
+  const vessel = { id: scenario.vessels[0].id, x: 42, y: 0, z: 100, headingDeg: 270 };
+  const step = async elapsedSec => {
+    await host.step(elapsedSec * 120, {
+      clock: { elapsedSec, status: 'active' }, vessels: [vessel], aircraft: [],
+    });
+    assert.ifError(fault);
+    return latest;
+  };
+
+  const start = await step(0);
+  assert.deepEqual(start.entities.map(entity => entity.assetId), ['aa-battery', 'd3a-level', 'd3a-level']);
+  assert.equal(start.fx, undefined);
+  const port = await step(29);
+  const starboard = await step(30);
+  const muzzles = [...port.fx, ...starboard.fx].filter(cue => cue.kind === 'beam');
+  assert.equal(new Set(muzzles.map(cue => JSON.stringify(cue.position))).size, 8);
+  const dive = await step(42);
+  assert.ok(dive.entities.some(entity => entity.id === 'first' && entity.assetId === 'd3a-dive'));
+  const release = await step(48);
+  assert.ok(release.entities.some(entity => entity.id === 'first-bombs' && entity.op === 'spawn'));
+  const fall = await step(50);
+  assert.ok(fall.entities.find(entity => entity.id === 'first-bombs').pose.y < 400);
+  const impact = await step(52);
+  assert.ok(impact.entities.some(entity => entity.id === 'first-bombs' && entity.op === 'despawn'));
+  assert.ok(impact.fx.some(cue => cue.kind === 'puff' && cue.sizeM === 16));
+  const secondRelease = await step(57);
+  assert.ok(secondRelease.entities.some(entity => entity.id === 'second-bombs' && entity.op === 'spawn'));
+  const secondImpact = await step(61);
+  assert.ok(secondImpact.entities.some(entity => entity.id === 'second-bombs' && entity.op === 'despawn'));
+  const exit = await step(84);
+  assert.deepEqual(exit.entities.filter(entity => entity.op === 'despawn').map(entity => entity.id), ['first', 'second']);
 });

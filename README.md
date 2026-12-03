@@ -12,6 +12,7 @@ External distributed addon repository for [Flight3d](https://github.com/stlim072
 | `pacific/vessel/ijn-akagi-1942` | `vessel` | IJN Aircraft Carrier *Akagi* (1942) — 260.7m, `-Z` bow, waterline-aligned, 19.8 MB |
 | `pacific/vessel/usn-carrier` | `vessel` | USS Aircraft Carrier *Enterprise* CV-6 (1942) — Yorktown-class straight-deck, 246.7m, `-Z` bow, waterline-aligned |
 | `pacific/scenario/midway-dogfight` | `scenario` | USN vs IJN carrier task forces + friendly F6F CAP & hostile A6M2 formations |
+| `pacific/scenario/carrier-defense` | `scenario` | Enterprise defends against a two-wave D3A raid escorted by eight Zeros |
 | `pacific/scenario/cv6-long-final` | `scenario` | F6F recovery on Enterprise with a longer, higher start on final approach |
 
 ## Building and forking the catalog
@@ -31,6 +32,13 @@ Carrier Clash equips Enterprise and Akagi with one AA mount each. The mounts
 track and fire visible bursts at opposing aircraft within 3 km. Long Final
 equips Enterprise with the same mount, which stays idle during normal recovery.
 The prototype uses visual effects for gunfire.
+
+Carrier Defense adds eight AA mounts on Enterprise, eight incoming Zeros, and
+eight AI Hellcats already airborne for the scramble. Two flights of four
+scripted D3As approach, dive, drop visible bombs, and pull away. The bombers,
+bombs, and AA bursts are visual scenario entities and effects. Fighter combat
+uses the existing simulator damage model. Regenerate the simple raid models
+with `python3 scripts/build-carrier-defense-models.py`.
 
 Flight3d loads a fork with `?pack=<owner>/<repo>` or a GitHub/raw catalog URL.
 The fork must publish its own regenerated `catalog.json` at that ref; otherwise
