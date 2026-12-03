@@ -54,9 +54,10 @@ export function step(guns, _tick, { clock, vessels, aircraft, player }) {
 
     if (!target || clock.status !== 'active' || clock.elapsedSec < guns[id].nextBurstSec) continue;
     guns[id].nextBurstSec = clock.elapsedSec + burstIntervalSec;
-    const fraction = Math.min(1, 900 / nearest);
+    const streakTravelM = Math.min(900, nearest);
+    const fraction = streakTravelM / nearest;
     fx.push(
-      { kind: 'puff', position: muzzle, sizeM: 2, color: '#ffbb66', lifetimeSec: 0.22 },
+      { kind: 'puff', position: muzzle, sizeM: 1.2, color: '#ffbb66', lifetimeSec: 0.08 },
       {
         kind: 'beam',
         position: muzzle,
@@ -65,9 +66,10 @@ export function step(guns, _tick, { clock, vessels, aircraft, player }) {
           y: muzzle.y + (target.y - muzzle.y) * fraction,
           z: z + (target.z - z) * fraction,
         },
-        sizeM: 0.7,
+        sizeM: 0.34,
         color: '#ffd78a',
-        lifetimeSec: 0.16,
+        trailM: 22,
+        lifetimeSec: Math.max(0.05, streakTravelM / 1100),
       },
     );
   }
