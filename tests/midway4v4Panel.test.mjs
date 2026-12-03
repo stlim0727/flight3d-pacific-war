@@ -9,11 +9,13 @@ import { Worker as NodeWorker } from 'node:worker_threads';
 const coreDir = path.resolve(process.env.FLIGHT3D_CORE_DIR ?? '../flight3d');
 const fromCore = relative => import(pathToFileURL(path.join(coreDir, relative)));
 const [
+  { DEFAULT_EXCLUSIVE_PACKS },
   { createAddonBehaviorVm },
   { createScenarioFlightUiController, loadScenarioFlightUiController },
   { FlightUiPlanner },
   { getLanguage, setLanguage },
 ] = await Promise.all([
+  fromCore('src/addons/packRegistry.js'),
   fromCore('src/addons/runtime/addonBehaviorVm.js'),
   fromCore('src/addons/ScenarioFlightUiController.js'),
   fromCore('src/ui/FlightUiPlanner.js'),
@@ -23,6 +25,8 @@ const [
 const root = new URL('../', import.meta.url);
 const manifest = JSON.parse(await readFile(new URL('addons/pacific/scenario/midway-4v4/addon.json', root), 'utf8'));
 const panelSource = await readFile(new URL('src/midway4v4Panel.js', root), 'utf8');
+const behaviorApprovalsText = await readFile(new URL('behavior-approvals.json', root), 'utf8');
+const approvalUrls = new Set(DEFAULT_EXCLUSIVE_PACKS.map(pack => pack.behaviorApprovalsUrl).filter(Boolean));
 
 function createDomStub() {
   class StubClassList {
@@ -204,7 +208,7 @@ test('midway4v4Panel runs deterministically in QuickJS VM across locales and che
     assert.equal(vm.step(48, obsKo).command, null);
     assert.deepEqual(vm.step(72, obsEnFinished).command, next.command);
   } finally {
-    vm.dispose({ type: 'scenario-ended' });
+    vm.dispose();
   }
 });
 
@@ -226,7 +230,11 @@ test('midway4v4Panel drives one unified foldable FlightUiPlanner card and dispat
       url: 'https://pack.example/src/midway4v4Panel.js',
     };
     const module = await loadScenarioFlightUiController(descriptor, {
-      fetchImpl: async () => new Response(panelSource),
+      fetchImpl: async url => {
+        if (approvalUrls.has(url)) return new Response(behaviorApprovalsText, { status: 200 });
+        if (url === descriptor.url) return new Response(panelSource, { status: 200 });
+        return new Response('not found', { status: 404 });
+      },
       createWorker: createNodeWorker,
     });
     const actionsInvoked = [];
