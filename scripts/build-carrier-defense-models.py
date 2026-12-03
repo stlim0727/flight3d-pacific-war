@@ -29,7 +29,7 @@ def mesh(parts):
     return [point for center, size in parts for point in box(center, size)]
 
 
-def write_glb(filename, points, color):
+def write_glb(filename, points, color, normals=False):
     binary = b"".join(struct.pack("<3f", *point) for point in points)
     doc = {
         "asset": {"version": "2.0"},
@@ -46,6 +46,20 @@ def write_glb(filename, points, color):
             "min": list(map(min, zip(*points))), "max": list(map(max, zip(*points))),
         }],
     }
+    if normals:
+        offset = len(binary)
+        vectors = []
+        for start in range(0, len(points), 3):
+            a, b, c = points[start:start + 3]
+            u = [b[i] - a[i] for i in range(3)]
+            v = [c[i] - a[i] for i in range(3)]
+            n = [u[(i + 1) % 3] * v[(i + 2) % 3] - u[(i + 2) % 3] * v[(i + 1) % 3] for i in range(3)]
+            vectors.extend([struct.pack("<3f", *(x / math.hypot(*n) for x in n))] * 3)
+        binary += b"".join(vectors)
+        doc["buffers"][0]["byteLength"] = len(binary)
+        doc["bufferViews"].append({"buffer": 0, "byteOffset": offset, "byteLength": len(binary) - offset, "target": 34962})
+        doc["accessors"].append({"bufferView": 1, "componentType": 5126, "count": len(points), "type": "VEC3"})
+        doc["meshes"][0]["primitives"][0]["attributes"]["NORMAL"] = 1
     metadata = json.dumps(doc, separators=(",", ":")).encode()
     metadata += b" " * (-len(metadata) % 4)
     chunks = struct.pack("<I4s", len(metadata), b"JSON") + metadata
@@ -73,6 +87,7 @@ def main():
         ((-2.2, -1.05, -1.3), (0.45, 1.4, 0.9)),
         ((2.2, -1.05, -1.3), (0.45, 1.4, 0.9)),
     ])
+    write_glb("d3a-single.glb", plane, (0.30, 0.37, 0.28), normals=True)
     for name, pitch_deg in (("level", 0), ("dive", -47)):
         pitch = math.radians(pitch_deg)
         cos, sin = math.cos(pitch), math.sin(pitch)
@@ -82,6 +97,7 @@ def main():
 
     bomb = mesh([((0, 0, 0), (0.75, 2.8, 0.75)),
                  ((0, 1.0, 0), (1.05, 0.55, 1.05))])
+    write_glb("raid-payload.glb", bomb, (0.28, 0.25, 0.20), normals=True)
     bombs = [(dx + x, y, dz + z) for dx, dz in FLIGHT for x, y, z in bomb]
     write_glb("d3a-bomb-salvo.glb", bombs, (0.28, 0.25, 0.20))
 

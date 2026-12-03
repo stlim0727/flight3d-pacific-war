@@ -38,7 +38,7 @@ test('Carrier Clash and Long Final load the pinned AA guest and mount', async t 
   assert.deepEqual(pack.scenarios.filter(scenario => scenario.scripts.some(script => script.id === 'carrier-aa')).map(scenario => scenario.id).sort(),
     ['cv6-long-final', 'midway-dogfight']);
 
-  for (const scenario of pack.scenarios.filter(item => item.vessels?.length && item.id !== 'carrier-defense')) {
+  for (const scenario of pack.scenarios.filter(item => item.scripts.some(script => script.id === 'carrier-aa'))) {
     await t.test(scenario.id, async t => {
       const script = scenario.scripts.find(item => item.id === 'carrier-aa');
       assert.ok(script);
@@ -128,7 +128,7 @@ test('Carrier Defense loads both fighter groups and runs the two-wave raid in Qu
     meshes.push(geometry.attributes.position.count);
     geometry.dispose();
   }
-  assert.deepEqual(meshes, [8 * 4 * 36, 4 * 7 * 36, 4 * 7 * 36, 4 * 2 * 36]);
+  assert.deepEqual(meshes, [8 * 4 * 36, 7 * 36, 2 * 36]);
 
   const guest = await loadScenarioScript(script, { createWorker: createNodeAddonWorker, fetchImpl });
   let latest;
@@ -139,39 +139,38 @@ test('Carrier Defense loads both fighter groups and runs the two-wave raid in Qu
     maxFaults: 1,
   });
   t.after(() => host.dispose());
+  const { CarrierRaid } = await fromCore('src/addons/CarrierRaid.js');
+  const objective = scenario.objectives[0];
+  assert.equal(objective.type, 'defend-vessel');
+  const staged = pack.scenarios.find(s => s.id === 'enterprise-deck-scramble');
+  assert.equal(staged.objectives[0].launchMode, 'staged');
+  assert.equal(objective.launchMode, 'airborne');
+  const raid = new CarrierRaid(objective, 8);
   const vessel = { id: scenario.vessels[0].id, x: 42, y: 0, z: 100, headingDeg: 270 };
-  const step = async elapsedSec => {
-    await host.step(elapsedSec * 120, {
-      clock: { elapsedSec, status: 'active' }, vessels: [vessel], aircraft: [],
-    });
+  const roster = { vessel, defenders: ['Hellcat'], escorts: ['Zero'], deckBusy: false };
+  const models = new Map(), appeared = new Set();
+  let payloadSeen = false;
+  for (let turn = 0; turn < 50; turn++) {
+    latest = null;
+    await host.step(turn * 240, { vessels: [vessel], raid: raid.observation() });
     assert.ifError(fault);
-    return latest;
-  };
-
-  const start = await step(0);
-  assert.deepEqual(start.entities.map(entity => entity.assetId), ['aa-battery', 'd3a-level', 'd3a-level']);
-  for (const view of views.filter(view => view.kind === 'script-entity')) {
-    assert.equal(view.scriptId, script.id);
-    assert.ok(start.entities.some(entity => entity.id === view.entityId));
+    assert.equal(latest.panel.actions[0].capability, 'raid.cover');
+    for (const op of latest.entities ?? []) {
+      if (op.op === 'despawn') { models.delete(op.id); continue; }
+      if (op.op === 'spawn') {
+        models.set(op.id, op.assetId);
+        appeared.add(op.id);
+        if (op.assetId === 'payload') payloadSeen = true;
+      }
+    }
+    assert.ok(models.size <= 8);
+    if (raid.status !== 'active') break;
+    raid.advance(2, () => roster);
+    vessel.x += 4;
   }
-  assert.equal(start.fx, undefined);
-  const port = await step(29);
-  const starboard = await step(30);
-  const muzzles = [...port.fx, ...starboard.fx].filter(cue => cue.kind === 'beam');
-  assert.equal(new Set(muzzles.map(cue => JSON.stringify(cue.position))).size, 8);
-  const dive = await step(42);
-  assert.ok(dive.entities.some(entity => entity.id === 'first' && entity.assetId === 'd3a-dive'));
-  const release = await step(48);
-  assert.ok(release.entities.some(entity => entity.id === 'first-bombs' && entity.op === 'spawn'));
-  const fall = await step(50);
-  assert.ok(fall.entities.find(entity => entity.id === 'first-bombs').pose.y < 400);
-  const impact = await step(52);
-  assert.ok(impact.entities.some(entity => entity.id === 'first-bombs' && entity.op === 'despawn'));
-  assert.ok(impact.fx.some(cue => cue.kind === 'puff' && cue.sizeM === 16));
-  const secondRelease = await step(57);
-  assert.ok(secondRelease.entities.some(entity => entity.id === 'second-bombs' && entity.op === 'spawn'));
-  const secondImpact = await step(61);
-  assert.ok(secondImpact.entities.some(entity => entity.id === 'second-bombs' && entity.op === 'despawn'));
-  const exit = await step(84);
-  assert.deepEqual(exit.entities.filter(entity => entity.op === 'despawn').map(entity => entity.id), ['first', 'second']);
+  assert.notEqual(raid.status, 'active');
+  assert.ok(payloadSeen);
+  for (const view of views.filter(v => v.kind === 'script-entity')) assert.ok(appeared.has(view.entityId));
+  assert.deepEqual([...models.keys()], ['battery']);
+  assert.ok(latest.panel.actions[0].disabled);
 });

@@ -110,12 +110,11 @@ const carrierDefenseScript = {
   kind: 'scenario-script',
   abiVersion: 1,
   ...pinnedResource('src/carrierDefense.js'),
-  capabilities: ['world.clock', 'world.vessels', 'world.aircraft', 'entities.spawn', 'entities.setPose', 'entities.despawn', 'fx.emit'],
+  capabilities: ['world.raid', 'world.vessels', 'raid.cover', 'flightUi.panel.set', 'entities.spawn', 'entities.setPose', 'entities.despawn', 'fx.emit'],
   entityAssets: [
     { id: 'aa-battery', ...pinnedResource('assets/enterprise-aa-battery.glb') },
-    { id: 'd3a-level', ...pinnedResource('assets/d3a-level-flight.glb') },
-    { id: 'd3a-dive', ...pinnedResource('assets/d3a-dive-flight.glb') },
-    { id: 'bomb-salvo', ...pinnedResource('assets/d3a-bomb-salvo.glb') },
+    { id: 'd3a', ...pinnedResource('assets/d3a-single.glb') },
+    { id: 'payload', ...pinnedResource('assets/raid-payload.glb') },
   ],
 };
 
@@ -675,19 +674,21 @@ const manifests = [
         title: 'USS Enterprise Carrier Defense',
         kind: 'challenge',
         spectator: true,
-        briefing: 'Eight Zeros escort two flights of D3A dive bombers toward Enterprise. Watch the raid from either fighter squadron, a D3A wave, or the Enterprise tower. Take control of a fighter when ready.',
+        briefing: 'Keep Enterprise afloat through eight raiders. Fighters and deck stations draw defense cards. Spend a cover order to turn back the next raider challenged by a surviving defender.',
         scripts: [carrierDefenseScript],
         spectatorViews: [
-          { kind: 'script-entity', label: 'D3A First Wave', scriptId: 'carrier-defense', entityId: 'first' },
-          { kind: 'script-entity', label: 'D3A Second Wave', scriptId: 'carrier-defense', entityId: 'second' },
+          { kind: 'script-entity', label: 'D3A First Wave', scriptId: 'carrier-defense', entityId: 'd3a-1' },
+          { kind: 'script-entity', label: 'D3A Second Wave', scriptId: 'carrier-defense', entityId: 'd3a-5' },
           { kind: 'vessel', label: 'CV-6 Tower', vesselId: 'enterprise-defense', offset: [12, 46, -8], pitchDeg: -8 },
         ],
         start: { frame: 'wgs84', latitude: 28.189, longitude: -177.332, altitudeM: 180, headingDeg: 270, speedKnots: 155 },
         objectives: [
-          { id: 'survive-raid', type: 'survive', durationSec: 100 },
+          { id: 'defend-enterprise', type: 'defend-vessel', vesselId: 'enterprise-defense',
+            defenderGroupId: 'enterprise-scramble', escortGroupId: 'ijn-raid-escort',
+            attackers: 8, integrity: 4, launchMode: 'airborne', seed: 72 },
         ],
         events: [
-          { trigger: 'on-objective-complete', objectiveId: 'survive-raid', action: 'complete-scenario' },
+          { trigger: 'on-objective-complete', objectiveId: 'defend-enterprise', action: 'complete-scenario' },
         ],
         formations: [
           {
@@ -828,6 +829,16 @@ const manifests = [
     },
   },
 ];
+
+const staged = structuredClone(manifests.find(entry => entry.data.scenario?.id === 'carrier-defense'));
+staged.title = 'USS Enterprise Deck Scramble';
+staged.data.id = 'pacific/scenario/enterprise-deck-scramble';
+staged.path = 'addons/' + staged.data.id + '/addon.json';
+staged.data.scenario.id = 'enterprise-deck-scramble';
+staged.data.scenario.title = staged.title;
+staged.data.scenario.objectives[0].launchMode = 'staged';
+staged.data.scenario.briefing += ' Defenders launch one at a time when the deck is clear.';
+manifests.push(staged);
 
 const catalogEntries = manifests.map(entry => {
   const sha256 = writeJson(entry.path, entry.data);
