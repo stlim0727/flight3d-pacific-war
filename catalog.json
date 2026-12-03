@@ -3,10 +3,10 @@
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
     "ref": "main",
-    "commit": "26bba8c78c36f29173f6f7ea598129c589aabb26",
-    "commitDate": "2026-12-03T20:15:52+09:00",
-    "revision": "26bba8c",
-    "builtAt": "2026-12-03T11:15:52.986Z"
+    "commit": "bdf47482931ef5e01c32c40a09f1c03910cca047",
+    "commitDate": "2026-12-03T13:27:21Z",
+    "revision": "bdf4748",
+    "builtAt": "2026-12-03T13:27:36.851Z"
   },
   "pack": {
     "id": "pacific-war-1942",
@@ -86,7 +86,7 @@
       "title": "Midway Carrier Clash (USN vs IJN)",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/midway-dogfight/addon.json",
-      "sha256": "780f8ffe1849f108b495311eba4699a2dbf126422569c5e8ef20170d12f55c25"
+      "sha256": "e26347d1f4adc69f2b9012e35ec2220b7d26fb17c5240312ff882200bb23891a"
     },
     {
       "id": "pacific/scenario/midway-4v4",
@@ -102,7 +102,7 @@
       "title": "USS Enterprise Carrier Defense",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/carrier-defense/addon.json",
-      "sha256": "ce6f100a0be25cb8c85e5d17058a567ab9d4a19067a6893f283f1759bd082cb9"
+      "sha256": "2194be293f9b832f3b566797f36e81357151a4c4b8329948fcee841dfff20c13"
     },
     {
       "id": "pacific/scenario/cv6-long-final",
@@ -110,7 +110,7 @@
       "title": "CV-6 Long Final",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/cv6-long-final/addon.json",
-      "sha256": "5915708741545e25c08520dc3c6618d752da2d9ce73f030aa75f08587107a270"
+      "sha256": "a18a2e3818a8330861e675e4d3d8aa54ba571184327ba4f589b02dae35239d63"
     },
     {
       "id": "pacific/scenario/enterprise-deck-scramble",
@@ -118,7 +118,7 @@
       "title": "USS Enterprise Deck Scramble",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/enterprise-deck-scramble/addon.json",
-      "sha256": "15268bf089438612ea3f9611f252778d5d8bc1fae9e9298ecaa6f044a0f68423"
+      "sha256": "f918e64bf716e423d8377958723680a314ef9d25397b65562d3ea2f2cfb3df1e"
     }
   ]
 }

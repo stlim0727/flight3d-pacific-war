@@ -38,7 +38,7 @@
         "id": "carrier-aa",
         "kind": "scenario-script",
         "abiVersion": 1,
-        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/26bba8c78c36f29173f6f7ea598129c589aabb26/src/carrierAa.js",
+        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/bdf47482931ef5e01c32c40a09f1c03910cca047/src/carrierAa.js",
         "sha256": "5f17475eda87f77d85371c8c8da2a1472cf3c518bb55322d893879a9cf524d5c",
         "capabilities": [
           "world.clock",
@@ -52,7 +52,7 @@
         "entityAssets": [
           {
             "id": "aa-mount",
-            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/26bba8c78c36f29173f6f7ea598129c589aabb26/assets/carrier-aa.glb",
+            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/bdf47482931ef5e01c32c40a09f1c03910cca047/assets/carrier-aa.glb",
             "sha256": "65f02a167fe1f3b65706fb9a728acb34fc17818df7aea27bbb418753b27385ed"
           }
         ]
