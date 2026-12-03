@@ -889,6 +889,11 @@ writeJson('catalog.json', {
       showAutopilot: false,
       showObjectives: true,
       showVesselsOnCompass: true,
+      contactMarkers: {
+        friendly: { color: '#60a5fa', aircraft: 'corners', vessel: 'rectangle' },
+        hostile: { color: '#ff6b57', aircraft: 'diamond', vessel: 'rectangle' },
+        neutral: { color: '#ffaa44', aircraft: 'corners', vessel: 'rectangle' },
+      },
     },
   },
   addons: catalogEntries,
