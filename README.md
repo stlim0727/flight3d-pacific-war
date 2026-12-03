@@ -40,9 +40,10 @@ contact, arrestment, and trap scoring. Older pinned scenarios still use
 
 CV-6 Long Final publishes a longer, higher initial approach on the same carrier.
 Its manifest pins `src/deckStatusBoard.js`, which reads the trusted recovery
-phase and shows APPROACH, ON DECK, or WIRE CAUGHT. Flight3d reviews and
-allowlists the module digest before execution; a source change requires a
-regenerated manifest and an updated Flight3d allowlist. The module requires
+phase and shows APPROACH, ON DECK, or WIRE CAUGHT. Flight3d checks the module digest against the published
+`behavior-approvals.json` before execution. A source change requires a
+regenerated manifest and an approval entry reviewed in this repository.
+Keep entries for supported historical pins. The module requires
 Flight3d add-on API 1.2.0 and runs as checksum-pinned code in a bounded
 QuickJS Worker.
 
