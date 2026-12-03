@@ -20,6 +20,11 @@
       "kind": "carrier-effects",
       "abiVersion": 1,
       "sha256": "0af704d6a15b9716ea58e65190ecdf4e3d479c5268f8f69047cd8c0293e26b13"
+    },
+    {
+      "kind": "scenario-flight-ui",
+      "abiVersion": 1,
+      "sha256": "62f2431d8cd0b3f4077279dd080a5ae3b06debb3dc36675c214f0ced7569dd50"
     }
   ]
 }

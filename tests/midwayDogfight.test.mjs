@@ -29,32 +29,39 @@ const dt = 1 / 120;
 const world = { spectator: true, active: false, terrainHeight: () => 0 };
 
 test('the published 4v4 demo resolves, acquires both squadrons, and exchanges damage deterministically', async t => {
-  const pack = await resolveExclusivePackCatalog(catalog, { catalogUrl, fetchImpl });
+  const pack = await resolveExclusivePackCatalog(catalog, { catalogUrl, fetchImpl, coreVersion: '1.3.0' });
   assert.equal(pack.defaultScenario.id, 'midway-dogfight');
   const scenario = pack.scenarios.find(item => item.id === 'midway-4v4');
   assert.ok(scenario?.spectator);
   assert.equal(scenario.version, '1.2.0');
   assert.ok(scenario.formations.every(formation => formation.pilotProfile && Object.isFrozen(formation.pilotProfile.guidance)));
-  assert.equal(scenario.flightUi.length, 1);
-  assert.equal(Object.isFrozen(scenario.flightUi[0]), true);
-  assert.equal(scenario.flightUi[0].id, 'midway-4v4-brief');
-  assert.equal(scenario.flightUi[0].essential, false);
+  assert.equal(scenario.flightUi.length, 0);
+  assert.equal(scenario.uiController?.kind, 'scenario-flight-ui');
+  assert.equal(scenario.uiController?.replaceDefaultUi, true);
+  assert.deepEqual(scenario.uiController?.capabilities, [
+    'spectator.state.read',
+    'flightUi.panel.set',
+    'camera.follow.cycle',
+    'control.takeover.followed',
+    'scenario.restart',
+    'flow.returnToLobby',
+  ]);
 
-  const spectatorPanel = { id: 'spectator-controls', essential: true, priority: 100, minWidth: 300 };
-  assert.deepEqual(planFlightUi([scenario.flightUi[0], spectatorPanel], { width: 760, height: 180 }), {
-    visible: [spectatorPanel, scenario.flightUi[0]],
+  const unifiedPanel = { id: 'addon-ui-controller', essential: true, priority: 500, minWidth: 260 };
+  assert.deepEqual(planFlightUi([unifiedPanel], { width: 760, height: 180 }), {
+    visible: [unifiedPanel],
     collapsed: [],
     disclosureBeside: false,
   });
-  assert.deepEqual(planFlightUi([scenario.flightUi[0], spectatorPanel], { width: 374, height: 180 }), {
-    visible: [spectatorPanel],
-    collapsed: [scenario.flightUi[0]],
+  assert.deepEqual(planFlightUi([unifiedPanel], { width: 374, height: 180 }), {
+    visible: [unifiedPanel],
+    collapsed: [],
     disclosureBeside: false,
   });
-  assert.deepEqual(planFlightUi([scenario.flightUi[0], spectatorPanel], { width: 560, height: 90 }), {
-    visible: [spectatorPanel],
-    collapsed: [scenario.flightUi[0]],
-    disclosureBeside: true,
+  assert.deepEqual(planFlightUi([unifiedPanel], { width: 560, height: 90 }), {
+    visible: [unifiedPanel],
+    collapsed: [],
+    disclosureBeside: false,
   });
   registerAddonAircraft(pack.aircrafts);
   t.after(() => pack.aircrafts.forEach(aircraft => unregisterAddonAircraft(aircraft.id)));
