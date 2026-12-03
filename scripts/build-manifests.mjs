@@ -45,6 +45,10 @@ function sha256File(relPath) {
   return crypto.createHash('sha256').update(readSource(relPath)).digest('hex');
 }
 
+function sha256WorkingFile(relPath) {
+  return crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, relPath))).digest('hex');
+}
+
 function writeJson(relPath, data) {
   const full = path.join(ROOT, relPath);
   fs.mkdirSync(path.dirname(full), { recursive: true });
@@ -80,8 +84,24 @@ const akagiSha = sha256File(akagiGlb);
 const usnCarrierSha = sha256File(usnCarrierGlb);
 const boardSha = sha256File(boardJs);
 const steamSha = sha256File(steamJs);
-const carrierPilotSha = crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, carrierPilotJs))).digest('hex');
+const carrierPilotSha = sha256WorkingFile(carrierPilotJs);
 const midway4v4PanelSha = sha256File(midway4v4PanelJs);
+
+// Tier-0 scripts and entity assets require absolute HTTPS URLs.
+const rawPackUrl = `https://raw.githubusercontent.com/${REPO}/main/`;
+const carrierAaScript = {
+  id: 'carrier-aa',
+  kind: 'scenario-script',
+  abiVersion: 1,
+  url: rawPackUrl + 'src/carrierAa.js',
+  sha256: sha256WorkingFile('src/carrierAa.js'),
+  capabilities: ['world.clock', 'world.vessels', 'world.aircraft', 'world.player', 'entities.spawn', 'entities.setPose', 'fx.emit'],
+  entityAssets: [{
+    id: 'aa-mount',
+    url: rawPackUrl + 'assets/carrier-aa.glb',
+    sha256: sha256WorkingFile('assets/carrier-aa.glb'),
+  }],
+};
 
 const manifests = [
   {
@@ -448,6 +468,7 @@ const manifests = [
       attribution: 'Flight3d Pacific War Scenario Pack',
       scenario: {
         id: 'midway-dogfight',
+        scripts: [carrierAaScript],
         title: 'Midway Carrier Clash (USN vs IJN)',
         briefing: 'Fictionalized 1942 Midway carrier air clash: launch airborne on USN Task Force CAP in an F6F Hellcat alongside CV-6 Enterprise, intercept the incoming IJN A6M2 Zero formation, and hold air superiority over the fleet.',
         kind: 'challenge',
@@ -632,6 +653,7 @@ const manifests = [
       attribution: 'Flight3d Pacific War Scenario Pack',
       scenario: {
         id: 'cv6-long-final',
+        scripts: [carrierAaScript],
         title: 'CV-6 Long Final',
         briefing: 'Start farther astern of Enterprise. Establish a steady glide path and keep the deck in sight as you close to the arrestor zone.',
         pilotProfile: {
