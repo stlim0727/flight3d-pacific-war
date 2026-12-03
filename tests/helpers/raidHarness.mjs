@@ -26,16 +26,19 @@ export const fetchImpl = async url => {
 
 export async function loadRaidPack() {
   const [{ resolveExclusivePackCatalog }, { createAddonScenarioDriver }, { AirToAirMissileSystem },
-    { AddonVesselLayer }, { FLOW }, { registerAddonAircraft, unregisterAddonAircraft }] = await Promise.all([
+    { AddonVesselLayer }, { FLOW }, { registerAddonAircraft, unregisterAddonAircraft, resolveAircraftConfig },
+    { trafficShape }] = await Promise.all([
     fromCore('src/addons/addonCatalogBrowser.js'), fromCore('src/addons/addonScenarioDriver.js'),
     fromCore('src/weapons/AirToAirMissileSystem.js'), fromCore('src/environment/AddonVessels.js'),
     fromCore('src/ui/GameFlowController.js'), fromCore('src/config/aircraftConfigs.js'),
+    fromCore('src/physics/squadronTraffic.js'),
   ]);
   const pack = await resolveExclusivePackCatalog(catalog, { catalogUrl, fetchImpl, coreVersion: CORE_VERSION });
   registerAddonAircraft(pack.aircrafts);
   return {
     pack,
-    core: { createAddonScenarioDriver, AirToAirMissileSystem, AddonVesselLayer, FLOW },
+    core: { createAddonScenarioDriver, AirToAirMissileSystem, AddonVesselLayer, FLOW,
+      trafficRadius: target => trafficShape(resolveAircraftConfig(target.aircraftId)).boundingRadius },
     dispose: () => pack.aircrafts.forEach(a => unregisterAddonAircraft(a.id)),
   };
 }
@@ -62,7 +65,7 @@ export function flyRaid({ pack, core }, scenario, { fps, seed, durationSec = 90,
   const context = { combat, sim, driver, raid, world, spectator: sim.squadronSpectator };
   onStart?.(context);
 
-  const metrics = createRaidMetrics();
+  const metrics = createRaidMetrics({ radiusOf: core.trafficRadius });
   const sampleFrames = Math.round(SAMPLE_SEC * fps);
   let contacts = 0, frame = 0;
   for (; frame < durationSec * fps && sim.addonScenarioRunner.active; frame++) {
