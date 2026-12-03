@@ -170,6 +170,7 @@ test('Carrier Defense loads both fighter groups and shows all eight raiders duri
   const roster = { vessel, defenders: ['Hellcat'], escorts: ['Zero'], deckBusy: false };
   const models = new Map(), appeared = new Set();
   let payloadSeen = false;
+  let returnedSeen = false;
   for (let turn = 0; turn < 50; turn++) {
     latest = null;
     await host.step(turn * 240, { vessels: [vessel], raid: raid.observation(carrier) });
@@ -185,6 +186,10 @@ test('Carrier Defense loads both fighter groups and shows all eight raiders duri
     }
     assert.ok(models.size <= 12);
     if (turn === 4) assert.equal([...models.values()].filter(asset => asset === 'd3a').length, 8);
+    for (const attacker of raid.attackers) {
+      if (['leaving', 'returned'].includes(attacker.phase)) assert.equal(models.get(attacker.id), 'd3a');
+      if (attacker.phase === 'returned') returnedSeen = true;
+    }
     if (raid.status !== 'active') break;
     raid.advance(2, () => roster);
     vessel.x += 4;
@@ -193,7 +198,9 @@ test('Carrier Defense loads both fighter groups and shows all eight raiders duri
   assert.notEqual(raid.status, 'active');
   assert.ok(payloadSeen);
   for (const attacker of raid.attackers) assert.ok(appeared.has(attacker.id));
-  assert.deepEqual([...models.keys()], ['battery']);
+  assert.ok(returnedSeen);
+  const egressIds = raid.attackers.filter(a => ['leaving', 'returned'].includes(a.phase)).map(a => a.id);
+  assert.deepEqual([...models.keys()].sort(), ['battery', ...egressIds].sort());
   assert.ok(latest.panel.actions[0].disabled);
 });
 
