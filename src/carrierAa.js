@@ -66,9 +66,9 @@ export function step(guns, _tick, { clock, vessels, aircraft, player }) {
           y: muzzle.y + (target.y - muzzle.y) * fraction,
           z: z + (target.z - z) * fraction,
         },
-        sizeM: 0.34,
-        color: '#ffd78a',
-        trailM: 22,
+        sizeM: 1.1,
+        color: '#ffdfa0',
+        trailM: 52,
         lifetimeSec: Math.max(0.05, streakTravelM / 1100),
       },
     );

@@ -299,3 +299,26 @@ test('published Enterprise starts resolve the full raid with the real flight and
     }
   }
 });
+
+test('Enterprise emits one traveling AA streak when a guard token is created', async () => {
+  const { create, step } = await import('../src/carrierDefense.js');
+  const state = create();
+  const carrier = { id: 'enterprise', x: 100, y: 0, z: 50, headingDeg: 90 };
+  const raider = { id: 'd3a-1', index: 0, phase: 'committed', entry: 0,
+    pose: { x: 500, y: 300, z: 500, headingDeg: 0 } };
+  const raid = { vesselId: carrier.id, status: 'active', progress: 0, turn: 5,
+    attackers: [raider], tokens: [] };
+  const frame = () => step(state, 0, { raid, vessels: [carrier] });
+  assert.equal(frame().fx, undefined);
+
+  raid.turn++;
+  raid.tokens.push({ kind: 'guard', source: 'station-1', target: raider.id, created: raid.turn });
+  const [flash, streak] = frame().fx;
+  assert.equal(flash.kind, 'puff');
+  assert.equal(streak.kind, 'beam');
+  const { x, y, z } = streak.position;
+  assert.deepEqual({ x, y, z }, flash.position);
+  assert.deepEqual(streak.end, { x: 500, y: 300, z: 500 });
+  assert.equal(streak.trailM, 52);
+  assert.equal(frame().fx, undefined);
+});

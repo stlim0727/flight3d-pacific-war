@@ -3,10 +3,10 @@
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
     "ref": "main",
-    "commit": "26df44d7692c1baff9dbb004c93cff0ac7fa81a7",
-    "commitDate": "2026-12-03T13:56:14Z",
-    "revision": "26df44d",
-    "builtAt": "2026-12-03T13:56:15.241Z"
+    "commit": "a84dd87644aba3b037f46406dd009ed1052302dd",
+    "commitDate": "2026-12-03T13:58:11Z",
+    "revision": "a84dd87",
+    "builtAt": "2026-12-03T13:58:17.123Z"
   },
   "pack": {
     "id": "pacific-war-1942",
@@ -103,7 +103,7 @@
       "title": "Midway Carrier Clash (USN vs IJN)",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/midway-dogfight/addon.json",
-      "sha256": "df47ace1471c102013436a1241054181ad1277a3812a11f1d94f665428d23f28"
+      "sha256": "a92bce24ab8498626550a2f76267332c50e9f8ad660a6779eb9e98df671825f4"
     },
     {
       "id": "pacific/scenario/midway-4v4",
@@ -119,7 +119,7 @@
       "title": "USS Enterprise Carrier Defense",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/carrier-defense/addon.json",
-      "sha256": "59498739ca1941536d6d4072b2a538daf007d33073488150dad8e573820756a3"
+      "sha256": "64dfc153032f05bd1d87c32c081ca9760434eb3c98d0451a96970d6d1515a1f7"
     },
     {
       "id": "pacific/scenario/cv6-long-final",
@@ -127,7 +127,7 @@
       "title": "CV-6 Long Final",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/cv6-long-final/addon.json",
-      "sha256": "c2dba1a82c4ec9f9440a46cebb9311f0ce755da5feece8772d4f29b0563f2d96"
+      "sha256": "11ac2b4b557eff2c3b507bb8f7e7082d92b94f4d6404b04fc379b43026f65de6"
     },
     {
       "id": "pacific/scenario/enterprise-deck-scramble",
@@ -135,7 +135,7 @@
       "title": "USS Enterprise Deck Scramble",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/enterprise-deck-scramble/addon.json",
-      "sha256": "b5c77a0cfd636c4598a2200c1614ba29957c8057b07874233a5dc183ad9eef14"
+      "sha256": "82cad4bf2d9ed0ebe020e74f341eef886414823bbb43a6ee528b518628d95ec9"
     }
   ]
 }

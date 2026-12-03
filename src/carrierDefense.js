@@ -55,10 +55,25 @@ export function step(state, _tick, { raid, vessels }) {
         fx.push({ kind: 'puff', position: { x: end.x, y: end.y, z: end.z },
           color: token.deckSquare ? '#ff9955' : '#cadfea', sizeM: 10, lifetimeSec: 1 });
       }
-    } else if (token.created > state.lastTurn && state.lastTurn >= 0) {
+    } else if (token.kind === 'guard' && token.created > state.lastTurn && state.lastTurn >= 0) {
       const station = Number(token.source.split('-')[1]) - 1;
       const p = pose(carrier, station < 4 ? -14 : 14, 18, [-85, -48, 43, 82][station % 4]);
       fx.push({ kind: 'puff', position: { x: p.x, y: p.y, z: p.z }, color: '#ffbb66', sizeM: 3, lifetimeSec: 0.3 });
+      const target = desired[token.target]?.pose;
+      if (target) {
+        const dx = target.x - p.x;
+        const dy = target.y - p.y;
+        const dz = target.z - p.z;
+        const distance = Math.hypot(dx, dy, dz);
+        if (distance >= 0.05) {
+          const fraction = Math.min(1, 900 / distance);
+          fx.push({
+            kind: 'beam', position: p,
+            end: { x: p.x + dx * fraction, y: p.y + dy * fraction, z: p.z + dz * fraction },
+            color: '#ffdfa0', sizeM: 1.1, trailM: 52, lifetimeSec: 0.6,
+          });
+        }
+      }
     }
   }
   state.lastTurn = raid.turn;
