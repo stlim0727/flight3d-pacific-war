@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "id": "pacific/scenario/enterprise-deck-scramble",
   "publisher": "pacific",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "coreRange": {
-    "min": "1.3.0",
+    "min": "1.4.0",
     "maxExclusive": "2.0.0"
   },
   "dependencies": [
@@ -32,14 +32,14 @@
     "title": "USS Enterprise Deck Scramble",
     "kind": "challenge",
     "spectator": true,
-    "briefing": "Keep Enterprise afloat through eight raiders. Fighters and deck stations draw defense cards. Spend a cover order to turn back the next raider challenged by a surviving defender. Defenders launch one at a time when the deck is clear.",
+    "briefing": "Keep Enterprise afloat through eight D3A dive bombers and four escorting Zeros. Eight Hellcats start on deck: four wait in line and roll down the deck one at a time while the deck is clear. Fighters and deck stations draw defense cards. Spend a cover order to turn back the next raider challenged by a surviving defender.",
     "scripts": [
       {
         "id": "carrier-defense",
         "kind": "scenario-script",
         "abiVersion": 1,
-        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/3a02ed04b77874b6103e06d7667c9eb47ff42da1/src/carrierDefense.js",
-        "sha256": "1bde28c86febe2a78517de5965b7c90fcf948cf09cc853ec1a637a647ac121e6",
+        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/f299822d7074d383e9108bae8de0a9ebba7b2718/src/carrierDefense.js",
+        "sha256": "4c5674621308375a72a1e76dc3888c2aaa070d208e2d0e145211a46b0dc1b571",
         "capabilities": [
           "world.raid",
           "world.vessels",
@@ -53,18 +53,23 @@
         "entityAssets": [
           {
             "id": "aa-battery",
-            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/3a02ed04b77874b6103e06d7667c9eb47ff42da1/assets/enterprise-aa-battery.glb",
+            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/f299822d7074d383e9108bae8de0a9ebba7b2718/assets/enterprise-aa-battery.glb",
             "sha256": "bbd63a85674b0acd12b1154f71aca064d38db9d0f8619e61e2a60759364606c7"
           },
           {
             "id": "d3a",
-            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/3a02ed04b77874b6103e06d7667c9eb47ff42da1/assets/d3a-single.glb",
+            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/f299822d7074d383e9108bae8de0a9ebba7b2718/assets/d3a-single.glb",
             "sha256": "1df1ce21ec98bf14c5322abe06c374cb1198042a5b59ddc2e472276a6108a667"
           },
           {
             "id": "payload",
-            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/3a02ed04b77874b6103e06d7667c9eb47ff42da1/assets/raid-payload.glb",
+            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/f299822d7074d383e9108bae8de0a9ebba7b2718/assets/raid-payload.glb",
             "sha256": "6a5a21ab8fc6d8bad7715477d5dc1d6cdd5aad3e85bafef84e41a017adfbac79"
+          },
+          {
+            "id": "f6f",
+            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/f299822d7074d383e9108bae8de0a9ebba7b2718/assets/f6f-deck.glb",
+            "sha256": "2e6a6c0a15dc6df225302614d233ae1657630944791526be0a46065f13cdbcad"
           }
         ]
       }
@@ -144,7 +149,7 @@
         "faction": "hostile",
         "aircraftId": "a6m2-zero",
         "pilotPersonaId": "a6m2-dogfight",
-        "count": 8,
+        "count": 4,
         "pattern": "v-formation",
         "role": "escort",
         "start": {
