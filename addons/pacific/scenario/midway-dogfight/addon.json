@@ -33,6 +33,31 @@
   "attribution": "Flight3d Pacific War Scenario Pack",
   "scenario": {
     "id": "midway-dogfight",
+    "scripts": [
+      {
+        "id": "carrier-aa",
+        "kind": "scenario-script",
+        "abiVersion": 1,
+        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/9b6e5fd89a4debfd1d58e1487d14aa52bf6824d0/src/carrierAa.js",
+        "sha256": "5f17475eda87f77d85371c8c8da2a1472cf3c518bb55322d893879a9cf524d5c",
+        "capabilities": [
+          "world.clock",
+          "world.vessels",
+          "world.aircraft",
+          "world.player",
+          "entities.spawn",
+          "entities.setPose",
+          "fx.emit"
+        ],
+        "entityAssets": [
+          {
+            "id": "aa-mount",
+            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/9b6e5fd89a4debfd1d58e1487d14aa52bf6824d0/assets/carrier-aa.glb",
+            "sha256": "65f02a167fe1f3b65706fb9a728acb34fc17818df7aea27bbb418753b27385ed"
+          }
+        ]
+      }
+    ],
     "title": "Midway Carrier Clash (USN vs IJN)",
     "briefing": "Fictionalized 1942 Midway carrier air clash: launch airborne on USN Task Force CAP in an F6F Hellcat alongside CV-6 Enterprise, intercept the incoming IJN A6M2 Zero formation, and hold air superiority over the fleet.",
     "kind": "challenge",

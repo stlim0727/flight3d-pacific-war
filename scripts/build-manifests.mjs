@@ -45,6 +45,16 @@ function sha256File(relPath) {
   return crypto.createHash('sha256').update(readSource(relPath)).digest('hex');
 }
 
+// Tier-0 resources require HTTPS. Hash the same committed bytes the URL serves.
+function pinnedResource(relPath) {
+  if (!/^[a-f0-9]{40}$/.test(COMMIT)) throw new Error('Tier-0 resources require a Git commit SHA');
+  const bytes = execFileSync('git', ['show', `${COMMIT}:${relPath}`], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 });
+  return {
+    url: `https://raw.githubusercontent.com/${REPO}/${COMMIT}/${relPath}`,
+    sha256: crypto.createHash('sha256').update(bytes).digest('hex'),
+  };
+}
+
 function writeJson(relPath, data) {
   const full = path.join(ROOT, relPath);
   fs.mkdirSync(path.dirname(full), { recursive: true });
@@ -82,6 +92,18 @@ const boardSha = sha256File(boardJs);
 const steamSha = sha256File(steamJs);
 const carrierPilotSha = crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, carrierPilotJs))).digest('hex');
 const midway4v4PanelSha = sha256File(midway4v4PanelJs);
+
+const carrierAaScript = {
+  id: 'carrier-aa',
+  kind: 'scenario-script',
+  abiVersion: 1,
+  ...pinnedResource('src/carrierAa.js'),
+  capabilities: ['world.clock', 'world.vessels', 'world.aircraft', 'world.player', 'entities.spawn', 'entities.setPose', 'fx.emit'],
+  entityAssets: [{
+    id: 'aa-mount',
+    ...pinnedResource('assets/carrier-aa.glb'),
+  }],
+};
 
 const manifests = [
   {
@@ -448,6 +470,7 @@ const manifests = [
       attribution: 'Flight3d Pacific War Scenario Pack',
       scenario: {
         id: 'midway-dogfight',
+        scripts: [carrierAaScript],
         title: 'Midway Carrier Clash (USN vs IJN)',
         briefing: 'Fictionalized 1942 Midway carrier air clash: launch airborne on USN Task Force CAP in an F6F Hellcat alongside CV-6 Enterprise, intercept the incoming IJN A6M2 Zero formation, and hold air superiority over the fleet.',
         kind: 'challenge',
@@ -632,6 +655,7 @@ const manifests = [
       attribution: 'Flight3d Pacific War Scenario Pack',
       scenario: {
         id: 'cv6-long-final',
+        scripts: [carrierAaScript],
         title: 'CV-6 Long Final',
         briefing: 'Start farther astern of Enterprise. Establish a steady glide path and keep the deck in sight as you close to the arrestor zone.',
         pilotProfile: {

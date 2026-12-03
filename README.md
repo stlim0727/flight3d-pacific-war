@@ -18,12 +18,19 @@ External distributed addon repository for [Flight3d](https://github.com/stlim072
 
 `node scripts/build-manifests.mjs` regenerates the manifests and `catalog.json`.
 Catalog entries are relative to `catalog.json`, and manifest assets are relative
-to each `addon.json`; no owner, repo, host, or branch is baked into resource
-URLs. Flight3d resolves them against the catalog/manifest URL it loaded.
-`ADDON_PACK_REPO` and `GITHUB_REPOSITORY` only set `git.repository` metadata;
-`ADDON_PACK_REF` and `GITHUB_REF_NAME` set `git.ref`.
-Asset digests are read from committed blobs, so local uncommitted asset edits are
-not reflected in a generated catalog until they are committed.
+to each `addon.json` by default. Flight3d resolves these paths against the
+catalog or manifest URL it loaded.
+Tier-0 scenario scripts and their entity models use SHA-256-pinned HTTPS URLs
+for the catalog's Git commit. Commit changes to these resources before
+regenerating the catalog, and publish that commit so Flight3d can fetch them.
+`ADDON_PACK_REPO` and `GITHUB_REPOSITORY` select the repository for catalog
+metadata and Tier-0 URLs. `ADDON_PACK_REF` and `GITHUB_REF_NAME` set `git.ref`.
+The carrier pilot digest uses its working file.
+
+Carrier Clash equips Enterprise and Akagi with one AA mount each. The mounts
+track and fire visible bursts at opposing aircraft within 3 km. Long Final
+equips Enterprise with the same mount, which stays idle during normal recovery.
+The prototype uses visual effects for gunfire.
 
 Flight3d loads a fork with `?pack=<owner>/<repo>` or a GitHub/raw catalog URL.
 The fork must publish its own regenerated `catalog.json` at that ref; otherwise
