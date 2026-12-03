@@ -106,7 +106,8 @@ test('Carrier Clash and Long Final load the pinned AA guest and mount', async t 
 test('Carrier Defense loads both fighter groups and runs the two-wave raid in QuickJS', async t => {
   const pack = await resolveExclusivePackCatalog(catalog, { catalogUrl, fetchImpl, coreVersion: '1.3.0' });
   const scenario = pack.scenarios.find(item => item.id === 'carrier-defense');
-  assert.ok(scenario);
+  assert.ok(scenario?.spectator);
+  assert.equal(scenario.uiController, null);
   assert.deepEqual(scenario.formations.map(({ aircraftId, count, faction }) => [aircraftId, count, faction]), [
     ['f6f-hellcat', 8, 'friendly'],
     ['a6m2-zero', 8, 'hostile'],

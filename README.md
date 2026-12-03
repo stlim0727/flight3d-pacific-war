@@ -34,7 +34,10 @@ equips Enterprise with the same mount, which stays idle during normal recovery.
 The prototype uses visual effects for gunfire.
 
 Carrier Defense adds eight AA mounts on Enterprise, eight incoming Zeros, and
-eight AI Hellcats already airborne for the scramble. Two flights of four
+eight AI Hellcats already airborne for the scramble. The scenario opens in
+spectator mode. Use **Next aircraft** to follow another fighter and
+**Take control** to fly the one you are following. **Restart** returns to the
+AI-run opening. Two flights of four
 scripted D3As approach, dive, drop visible bombs, and pull away. The bombers,
 bombs, and AA bursts are visual scenario entities and effects. Fighter combat
 uses the existing simulator damage model. Regenerate the simple raid models
