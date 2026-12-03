@@ -25,6 +25,11 @@
       "kind": "scenario-flight-ui",
       "abiVersion": 1,
       "sha256": "62f2431d8cd0b3f4077279dd080a5ae3b06debb3dc36675c214f0ced7569dd50"
+    },
+    {
+      "kind": "carrier-recovery-pilot",
+      "abiVersion": 1,
+      "sha256": "906dcdc50a2011eaaab063f7d88109b4b5ad8aa91fa72b5f3be3ea244b0ca2b9"
     }
   ]
 }

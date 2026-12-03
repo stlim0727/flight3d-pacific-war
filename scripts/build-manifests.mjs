@@ -64,6 +64,7 @@ const akagiGlb = 'addons/pacific/vessel/ijn-akagi-1942/assets/ijn-akagi-1942.glb
 const usnCarrierGlb = 'addons/pacific/vessel/usn-carrier/assets/usn-carrier.glb';
 const boardJs = 'src/deckStatusBoard.js';
 const steamJs = 'src/carrierSteamTrail.js';
+const carrierPilotJs = 'src/carrierLandingPilot.js';
 const midway4v4PanelJs = 'src/midway4v4Panel.js';
 const midwayManifest = 'addons/pacific/region/midway-sea/addon.json';
 const f6fManifest = 'addons/pacific/aircraft/f6f-hellcat/addon.json';
@@ -79,6 +80,7 @@ const akagiSha = sha256File(akagiGlb);
 const usnCarrierSha = sha256File(usnCarrierGlb);
 const boardSha = sha256File(boardJs);
 const steamSha = sha256File(steamJs);
+const carrierPilotSha = crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, carrierPilotJs))).digest('hex');
 const midway4v4PanelSha = sha256File(midway4v4PanelJs);
 
 const manifests = [
@@ -619,7 +621,7 @@ const manifests = [
       schemaVersion: 1,
       id: 'pacific/scenario/cv6-long-final',
       publisher: 'pacific',
-      version: '1.1.0',
+      version: '1.2.0',
       coreRange: { min: '1.2.0', maxExclusive: '2.0.0' },
       dependencies: [
         { id: 'pacific/region/midway-sea', version: '1.0.0' },
@@ -649,6 +651,13 @@ const manifests = [
           recommendedSpeeds: { approachKnots: 135 },
         },
         recovery: 'carrier-landing-v1',
+        pilotProgram: {
+          kind: 'carrier-recovery-pilot',
+          abiVersion: 1,
+          url: relativeFrom(cv6Manifest, carrierPilotJs),
+          sha256: carrierPilotSha,
+          capabilities: ['pilot.observation.read', 'pilot.controls.propose'],
+        },
         behavior: {
           abiVersion: 1,
           kind: 'carrier-deck-status-board',
@@ -739,6 +748,7 @@ writeJson('catalog.json', {
     alias: 'pacific',
     title: 'Pacific War 1942',
     subtitle: 'Midway Carrier Operations',
+    pickerNotice: 'Explore Midway in free flight or select a Pacific War scenario.',
     description: 'Fictionalized 1942 Midway carrier air clash featuring USN F6F Hellcat CAP with USS Enterprise (CV-6) against IJN A6M2 Zero formations and IJN Akagi.',
     mode: 'exclusive',
     lobby: {
@@ -752,6 +762,8 @@ writeJson('catalog.json', {
     },
     hud: {
       preset: 'ww2-prop',
+      flightOverlay: 'reflector',
+      engineReadout: 'propeller',
       gunsight: 'reflector-mk8',
       showRwr: false,
       showMissiles: false,
