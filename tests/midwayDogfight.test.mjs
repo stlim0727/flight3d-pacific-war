@@ -29,7 +29,7 @@ const dt = 1 / 120;
 const world = { spectator: true, active: false, terrainHeight: () => 0 };
 
 test('the published 4v4 demo acquires both squadrons, fires and records damage or losses deterministically', async t => {
-  const pack = await resolveExclusivePackCatalog(catalog, { catalogUrl, fetchImpl, coreVersion: '1.3.0' });
+  const pack = await resolveExclusivePackCatalog(catalog, { catalogUrl, fetchImpl, coreVersion: '1.4.0' });
   assert.equal(pack.defaultScenario.id, 'midway-dogfight');
   const scenario = pack.scenarios.find(item => item.id === 'midway-4v4');
   assert.ok(scenario?.spectator);

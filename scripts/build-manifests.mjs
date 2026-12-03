@@ -115,6 +115,7 @@ const carrierDefenseScript = {
     { id: 'aa-battery', ...pinnedResource('assets/enterprise-aa-battery.glb') },
     { id: 'd3a', ...pinnedResource('assets/d3a-single.glb') },
     { id: 'payload', ...pinnedResource('assets/raid-payload.glb') },
+    { id: 'f6f', ...pinnedResource('assets/f6f-deck.glb') },
   ],
 };
 
@@ -664,8 +665,9 @@ const manifests = [
       schemaVersion: 1,
       id: 'pacific/scenario/carrier-defense',
       publisher: 'pacific',
-      version: '1.1.0',
-      coreRange: { min: '1.3.0', maxExclusive: '2.0.0' },
+      version: '1.2.0',
+      // Script entities use 1.4.0 attitude (pitchDeg/rollDeg) and the 16-model budget.
+      coreRange: { min: '1.4.0', maxExclusive: '2.0.0' },
       dependencies: carrierDefenseAddons,
       license: 'CC0-1.0',
       attribution: 'Flight3d Pacific War Scenario Pack',
@@ -836,11 +838,15 @@ staged.data.id = 'pacific/scenario/enterprise-deck-scramble';
 staged.path = 'addons/' + staged.data.id + '/addon.json';
 staged.data.scenario.id = 'enterprise-deck-scramble';
 staged.data.scenario.title = staged.title;
-staged.data.version = '1.0.0';
+staged.data.version = '1.1.0';
 delete staged.data.scenario.objectives[0].approachTurns;
 staged.data.scenario.objectives[0].launchMode = 'staged';
+// Four Zeros cover the eight dive bombers, so the bombers lead the raid.
+Object.assign(staged.data.scenario.formations.find(group => group.id === 'ijn-raid-escort'), { count: 4 });
 staged.data.scenario.formations.find(group => group.id === 'ijn-raid-escort').start.altitudeM = 1450;
-staged.data.scenario.briefing += ' Defenders launch one at a time when the deck is clear.';
+staged.data.scenario.briefing = 'Keep Enterprise afloat through eight D3A dive bombers and four escorting Zeros. '
+  + 'Eight Hellcats start on deck: four wait in line and roll down the deck one at a time while the deck is clear. '
+  + 'Fighters and deck stations draw defense cards. Spend a cover order to turn back the next raider challenged by a surviving defender.';
 manifests.push(staged);
 
 const catalogEntries = manifests.map(entry => {
