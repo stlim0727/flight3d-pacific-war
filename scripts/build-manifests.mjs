@@ -64,6 +64,7 @@ const akagiGlb = 'addons/pacific/vessel/ijn-akagi-1942/assets/ijn-akagi-1942.glb
 const usnCarrierGlb = 'addons/pacific/vessel/usn-carrier/assets/usn-carrier.glb';
 const boardJs = 'src/deckStatusBoard.js';
 const steamJs = 'src/carrierSteamTrail.js';
+const midway4v4PanelJs = 'src/midway4v4Panel.js';
 const midwayManifest = 'addons/pacific/region/midway-sea/addon.json';
 const f6fManifest = 'addons/pacific/aircraft/f6f-hellcat/addon.json';
 const a6m2Manifest = 'addons/pacific/aircraft/a6m2-zero/addon.json';
@@ -78,6 +79,7 @@ const akagiSha = sha256File(akagiGlb);
 const usnCarrierSha = sha256File(usnCarrierGlb);
 const boardSha = sha256File(boardJs);
 const steamSha = sha256File(steamJs);
+const midway4v4PanelSha = sha256File(midway4v4PanelJs);
 
 const manifests = [
   {
@@ -532,7 +534,7 @@ const manifests = [
       id: 'pacific/scenario/midway-4v4',
       publisher: 'pacific',
       version: '1.2.0',
-      coreRange: { min: '1.0.0', maxExclusive: '2.0.0' },
+      coreRange: { min: '1.3.0', maxExclusive: '2.0.0' },
       dependencies: [
         { id: 'pacific/region/midway-sea', version: '1.0.0' },
         { id: 'pacific/aircraft/f6f-hellcat', version: '1.0.0' },
@@ -547,16 +549,21 @@ const manifests = [
         spectator: true,
         timeOfDay: 11,
         briefing: 'Watch four Hellcats and four Zeros approach from opposite sides of the sea. Switch aircraft to follow either squadron as it spots and engages the other.',
-        flightUi: [
-          {
-            id: 'midway-4v4-brief',
-            title: 'Midway 4v4',
-            text: '4 F6F vs 4 A6M2 · 8 km, 1,850 m\nVisual spotting & calls · 3 min\nHellcat extends; Zero turns.',
-            essential: false,
-            priority: 10,
-            minWidth: 240,
-          },
-        ],
+        uiController: {
+          abiVersion: 1,
+          kind: 'scenario-flight-ui',
+          replaceDefaultUi: true,
+          capabilities: [
+            'spectator.state.read',
+            'flightUi.panel.set',
+            'camera.follow.cycle',
+            'control.takeover.followed',
+            'scenario.restart',
+            'flow.returnToLobby',
+          ],
+          url: relativeFrom('addons/pacific/scenario/midway-4v4/addon.json', midway4v4PanelJs),
+          sha256: midway4v4PanelSha,
+        },
         start: { frame: 'wgs84', latitude: 28.16, longitude: -177.42, altitudeM: 1850, headingDeg: 270, speedKnots: 195 },
         objectives: [{ id: 'watch-encounter', type: 'survive', durationSec: 180 }],
         events: [],

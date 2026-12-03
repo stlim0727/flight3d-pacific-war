@@ -4,7 +4,7 @@
   "publisher": "pacific",
   "version": "1.2.0",
   "coreRange": {
-    "min": "1.0.0",
+    "min": "1.3.0",
     "maxExclusive": "2.0.0"
   },
   "dependencies": [
@@ -30,16 +30,21 @@
     "spectator": true,
     "timeOfDay": 11,
     "briefing": "Watch four Hellcats and four Zeros approach from opposite sides of the sea. Switch aircraft to follow either squadron as it spots and engages the other.",
-    "flightUi": [
-      {
-        "id": "midway-4v4-brief",
-        "title": "Midway 4v4",
-        "text": "4 F6F vs 4 A6M2 · 8 km, 1,850 m\nVisual spotting & calls · 3 min\nHellcat extends; Zero turns.",
-        "essential": false,
-        "priority": 10,
-        "minWidth": 240
-      }
-    ],
+    "uiController": {
+      "abiVersion": 1,
+      "kind": "scenario-flight-ui",
+      "replaceDefaultUi": true,
+      "capabilities": [
+        "spectator.state.read",
+        "flightUi.panel.set",
+        "camera.follow.cycle",
+        "control.takeover.followed",
+        "scenario.restart",
+        "flow.returnToLobby"
+      ],
+      "url": "../../../../src/midway4v4Panel.js",
+      "sha256": "62f2431d8cd0b3f4077279dd080a5ae3b06debb3dc36675c214f0ced7569dd50"
+    },
     "start": {
       "frame": "wgs84",
       "latitude": 28.16,
