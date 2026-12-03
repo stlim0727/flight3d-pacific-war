@@ -90,7 +90,7 @@ const akagiSha = sha256File(akagiGlb);
 const usnCarrierSha = sha256File(usnCarrierGlb);
 const boardSha = sha256File(boardJs);
 const steamSha = sha256File(steamJs);
-const carrierPilotSha = crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, carrierPilotJs))).digest('hex');
+const carrierPilotSha = sha256File(carrierPilotJs);
 const midway4v4PanelSha = sha256File(midway4v4PanelJs);
 
 const carrierAaScript = {
