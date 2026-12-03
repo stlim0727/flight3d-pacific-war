@@ -170,6 +170,7 @@ test('Carrier Defense loads both fighter groups and shows all eight raiders duri
   const roster = { vessel, defenders: ['Hellcat'], escorts: ['Zero'], deckBusy: false };
   const models = new Map(), appeared = new Set();
   let payloadSeen = false;
+  let returnedSeen = false;
   for (let turn = 0; turn < 50; turn++) {
     latest = null;
     await host.step(turn * 240, { vessels: [vessel], raid: raid.observation(carrier) });
@@ -185,6 +186,10 @@ test('Carrier Defense loads both fighter groups and shows all eight raiders duri
     }
     assert.ok(models.size <= 12);
     if (turn === 4) assert.equal([...models.values()].filter(asset => asset === 'd3a').length, 8);
+    for (const attacker of raid.attackers) {
+      if (['leaving', 'returned'].includes(attacker.phase)) assert.equal(models.get(attacker.id), 'd3a');
+      if (attacker.phase === 'returned') returnedSeen = true;
+    }
     if (raid.status !== 'active') break;
     raid.advance(2, () => roster);
     vessel.x += 4;
@@ -193,7 +198,9 @@ test('Carrier Defense loads both fighter groups and shows all eight raiders duri
   assert.notEqual(raid.status, 'active');
   assert.ok(payloadSeen);
   for (const attacker of raid.attackers) assert.ok(appeared.has(attacker.id));
-  assert.deepEqual([...models.keys()], ['battery']);
+  assert.ok(returnedSeen);
+  const egressIds = raid.attackers.filter(a => ['leaving', 'returned'].includes(a.phase)).map(a => a.id);
+  assert.deepEqual([...models.keys()].sort(), ['battery', ...egressIds].sort());
   assert.ok(latest.panel.actions[0].disabled);
 });
 
@@ -377,4 +384,27 @@ test('published Enterprise starts resolve the full raid with the real flight and
       t.diagnostic(id + ' seed ' + seed + ' · ' + result.status + ' · hull ' + result.hull + ' · contacts ' + result.contacts);
     }
   }
+});
+
+test('Enterprise emits one traveling AA streak when a guard token is created', async () => {
+  const { create, step } = await import('../src/carrierDefense.js');
+  const state = create();
+  const carrier = { id: 'enterprise', x: 100, y: 0, z: 50, headingDeg: 90 };
+  const raider = { id: 'd3a-1', index: 0, phase: 'committed', entry: 0,
+    pose: { x: 500, y: 300, z: 500, headingDeg: 0 } };
+  const raid = { vesselId: carrier.id, status: 'active', progress: 0, turn: 5,
+    attackers: [raider], tokens: [] };
+  const frame = () => step(state, 0, { raid, vessels: [carrier] });
+  assert.equal(frame().fx, undefined);
+
+  raid.turn++;
+  raid.tokens.push({ kind: 'guard', source: 'station-1', target: raider.id, created: raid.turn });
+  const [flash, streak] = frame().fx;
+  assert.equal(flash.kind, 'puff');
+  assert.equal(streak.kind, 'beam');
+  const { x, y, z } = streak.position;
+  assert.deepEqual({ x, y, z }, flash.position);
+  assert.deepEqual(streak.end, { x: 500, y: 300, z: 500 });
+  assert.equal(streak.trailM, 52);
+  assert.equal(frame().fx, undefined);
 });

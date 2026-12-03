@@ -93,16 +93,22 @@ export function step(state, _tick, { raid, vessels }) {
   const fx = [];
   const now = raid.turn + raid.progress;
   desired.battery = { assetId: 'aa-battery', pose: pose(carrier, 0, DECK_M, 0) };
-  if (raid.status === 'active') {
-    deckTraffic(state, carrier, raid, now, desired);
-    for (const a of raid.attackers) {
-      // The airborne start receives host poses; staged raiders fly the dive here.
-      if (a.pose) {
-        if (['waiting', 'inbound', 'committed', 'leaving'].includes(a.phase)) desired[a.id] = { assetId: 'd3a', pose: a.pose };
-      } else if (['waiting', 'inbound', 'committed', 'leaving'].includes(a.phase)) {
-        desired[a.id] = { assetId: 'd3a', pose: bomberPose(carrier, a, now - a.entry) };
-      }
+  if (raid.status === 'active') deckTraffic(state, carrier, raid, now, desired);
+  for (const attacker of raid.attackers) {
+    const egress = attacker.phase === 'leaving' || attacker.phase === 'returned';
+    const approaching = ['waiting', 'inbound', 'committed'].includes(attacker.phase);
+    if (!egress && !(raid.status === 'active' && approaching)) continue;
+
+    // The airborne start receives host poses; staged raiders fly the dive here.
+    const age = now - attacker.entry;
+    let aircraftPose = attacker.pose ?? bomberPose(carrier, attacker, age);
+    if (attacker.pose && attacker.phase === 'returned') {
+      // The board holds the returned marker. Extend its visual egress for spectators.
+      const extraTurns = Math.max(0, age - 11);
+      aircraftPose = pose(aircraftPose, 0, 80 * extraTurns, -185 * extraTurns, 0,
+        aircraftPose.pitchDeg ?? 0, aircraftPose.rollDeg ?? 0);
     }
+    desired[attacker.id] = { assetId: 'd3a', pose: aircraftPose };
   }
   for (const token of raid.tokens) {
     if (token.kind === 'payload') {
@@ -121,10 +127,25 @@ export function step(state, _tick, { raid, vessels }) {
         fx.push({ kind: 'puff', position: { x: end.x, y: end.y, z: end.z },
           color: token.deckSquare ? '#ff9955' : '#cadfea', sizeM: 10, lifetimeSec: 1 });
       }
-    } else if (token.created > state.lastTurn && state.lastTurn >= 0) {
+    } else if (token.kind === 'guard' && token.created > state.lastTurn && state.lastTurn >= 0) {
       const station = Number(token.source.split('-')[1]) - 1;
       const p = pose(carrier, station < 4 ? -14 : 14, 18, [-85, -48, 43, 82][station % 4]);
       fx.push({ kind: 'puff', position: { x: p.x, y: p.y, z: p.z }, color: '#ffbb66', sizeM: 3, lifetimeSec: 0.3 });
+      const target = desired[token.target]?.pose;
+      if (target) {
+        const dx = target.x - p.x;
+        const dy = target.y - p.y;
+        const dz = target.z - p.z;
+        const distance = Math.hypot(dx, dy, dz);
+        if (distance >= 0.05) {
+          const fraction = Math.min(1, 900 / distance);
+          fx.push({
+            kind: 'beam', position: p,
+            end: { x: p.x + dx * fraction, y: p.y + dy * fraction, z: p.z + dz * fraction },
+            color: '#ffdfa0', sizeM: 1.1, trailM: 52, lifetimeSec: 0.6,
+          });
+        }
+      }
     }
   }
   state.lastTurn = raid.turn;

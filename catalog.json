@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
-    "ref": "feat/deck-scramble-dive",
-    "commit": "f299822d7074d383e9108bae8de0a9ebba7b2718",
-    "commitDate": "2026-12-03T22:55:07+09:00",
-    "revision": "f299822",
-    "builtAt": "2026-12-03T13:55:08.931Z"
+    "ref": "main",
+    "commit": "a84dd87644aba3b037f46406dd009ed1052302dd",
+    "commitDate": "2026-12-03T13:58:11Z",
+    "revision": "a84dd87",
+    "builtAt": "2026-12-03T13:58:17.123Z"
   },
   "pack": {
     "id": "pacific-war-1942",
@@ -103,7 +103,7 @@
       "title": "Midway Carrier Clash (USN vs IJN)",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/midway-dogfight/addon.json",
-      "sha256": "e1a5d5aaed0f64657dcc6c2fe1eca9fcd55a05a5a189e8a1f37ec8a96597bae4"
+      "sha256": "a92bce24ab8498626550a2f76267332c50e9f8ad660a6779eb9e98df671825f4"
     },
     {
       "id": "pacific/scenario/midway-4v4",
@@ -115,11 +115,11 @@
     },
     {
       "id": "pacific/scenario/carrier-defense",
-      "version": "1.2.0",
+      "version": "1.1.0",
       "title": "USS Enterprise Carrier Defense",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/carrier-defense/addon.json",
-      "sha256": "e648d379500b69e0a6c151ba46682d459b481c874644cb281b28b0742258a907"
+      "sha256": "64dfc153032f05bd1d87c32c081ca9760434eb3c98d0451a96970d6d1515a1f7"
     },
     {
       "id": "pacific/scenario/cv6-long-final",
@@ -127,15 +127,15 @@
       "title": "CV-6 Long Final",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/cv6-long-final/addon.json",
-      "sha256": "7b7444a7bd4db26499549342c7763a93b8f0892582bff5aad776834355f33561"
+      "sha256": "11ac2b4b557eff2c3b507bb8f7e7082d92b94f4d6404b04fc379b43026f65de6"
     },
     {
       "id": "pacific/scenario/enterprise-deck-scramble",
-      "version": "1.1.0",
+      "version": "1.0.0",
       "title": "USS Enterprise Deck Scramble",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/enterprise-deck-scramble/addon.json",
-      "sha256": "28b732e365843f9b7c954f98189e3b92b3aea7320ceea5332a0e81c3dfe51ce6"
+      "sha256": "82cad4bf2d9ed0ebe020e74f341eef886414823bbb43a6ee528b518628d95ec9"
     }
   ]
 }
