@@ -175,7 +175,7 @@ function pursuitDemo({ id = 'f6f-vs-d3a-pursuit', count = 8 } = {}) {
           pilotKind: 'bomber',
           count,
           pattern: 'line-abreast',
-          start: { ...start, longitude: start.longitude + 0.00085 },
+          start: { ...start, longitude: start.longitude + 500 / (111_320 * Math.cos(start.latitude * Math.PI / 180)) },
         }],
         requiredAddons: dependencies,
       },
