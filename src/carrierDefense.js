@@ -100,14 +100,11 @@ export function step(state, _tick, { raid, vessels }) {
     if (!egress && !(raid.status === 'active' && approaching)) continue;
 
     // The airborne start receives host poses; staged raiders fly the dive here.
+    // Host poses freeze after release, so visual egress keeps its own flight path.
     const age = now - attacker.entry;
-    let aircraftPose = attacker.pose ?? bomberPose(carrier, attacker, age);
-    if (attacker.pose && attacker.phase === 'returned') {
-      // The board holds the returned marker. Extend its visual egress for spectators.
-      const extraTurns = Math.max(0, age - 11);
-      aircraftPose = pose(aircraftPose, 0, 80 * extraTurns, -185 * extraTurns, 0,
-        aircraftPose.pitchDeg ?? 0, aircraftPose.rollDeg ?? 0);
-    }
+    const aircraftPose = attacker.pose && !egress
+      ? attacker.pose
+      : bomberPose(carrier, attacker, age);
     desired[attacker.id] = { assetId: 'd3a', pose: aircraftPose };
   }
   for (const token of raid.tokens) {
