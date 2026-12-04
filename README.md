@@ -33,11 +33,7 @@ track and fire visible bursts at opposing aircraft within 3 km. Long Final
 equips Enterprise with the same mount, which stays idle during normal recovery.
 The prototype uses visual effects for gunfire.
 
-Carrier Defense starts eight Hellcats airborne. **USS Enterprise Deck Scramble** queues the same defenders at the moving carrier and launches one per available slot. A low aircraft over the deck or a recent deck hit holds the queue.
-
-Enterprise starts with four hull points. Eight D3As each carry one payload token. On successive board turns, surviving fighters can turn a raider back, a deck station can intercept it, or its payload can reach a deck or water square. A deck hit costs one hull point and disables a station. Use **Order cover** twice per sortie to guarantee the next challenge by an available defender. The carrier wins once the surviving raiders have left and all released tokens are resolved.
-
-**Next view** cycles between live fighters, available D3A viewpoints and the tower. **Take control** transfers a fighter and preserves the raid and its cover orders. **Restart** resets the seeded encounter. Regenerate the procedural raid models with `python3 scripts/build-carrier-defense-models.py`. The D3A aircraft model is [D3a by manilov.ap](https://sketchfab.com/3d-models/d3a-7645bea900a44402814f70e3d317ef52), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The model was aligned to the simulator’s forward axis and origin, simplified, and repacked into one PNG texture atlas.
+Carrier Defense and USS Enterprise Deck Scramble are autonomous air-combat encounters around Enterprise. Every Hellcat, Zero, and D3A is a real independently piloted aircraft from the scenario formations: there is no board raid, payload token, guard token, cover order, or scripted bomb-release timer. Spectator view cycles through live aircraft and the tower; Take control transfers the followed aircraft to the player. The D3A uses the same `d3a1-strike` / `ijn-dive-bomber-pilot` persona data as the playable Val.
 
 Flight3d loads a fork with `?pack=<owner>/<repo>` or a GitHub/raw catalog URL.
 The fork must publish its own regenerated `catalog.json` at that ref; otherwise
