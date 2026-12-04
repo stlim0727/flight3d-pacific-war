@@ -82,6 +82,25 @@
         ]
       }
     ],
+    "antiAir": {
+      "faction": "friendly",
+      "mounts": [
+        {
+          "offset": [
+            -14,
+            16.5,
+            -45
+          ]
+        }
+      ],
+      "rangeM": 6000,
+      "burstIntervalSec": 0.6,
+      "roundsPerBurst": 3,
+      "hitChance": 0.06,
+      "damagePerHit": 0.035,
+      "minimumAltitudeM": 20,
+      "maximumAltitudeM": 4000
+    },
     "flightDeck": {
       "heightM": 16.5,
       "lengthM": 245,
