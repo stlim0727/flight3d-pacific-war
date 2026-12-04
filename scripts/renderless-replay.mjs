@@ -109,6 +109,9 @@ function diagnostics(combat) {
       decisions: decisions.length,
       roundsFired: decisions.reduce((sum, decision) => sum + (decision.roundsFired || 0), 0),
       hits: decisions.reduce((sum, decision) => sum + (decision.hits || 0), 0),
+      pipperMissM: decisions.filter(decision => Number.isFinite(decision.pipperMissM))
+        .reduce((sum, decision) => sum + decision.pipperMissM, 0)
+        / Math.max(1, decisions.filter(decision => Number.isFinite(decision.pipperMissM)).length),
       fireDecisions: [...new Set(decisions.map(decision => decision.fireDecision).filter(Boolean))],
       modes: [...new Set(decisions.map(decision => decision.mode).filter(Boolean))],
       aimRangesM: decisions.map(decision => decision.aimRangeM).filter(Number.isFinite),
@@ -192,10 +195,14 @@ function scoreHunt(events, bombers) {
 }
 
 export function compactReport(result) {
+  const gunDamage = result.counts.gunHits
+    ?? (result.events ?? []).filter(event => event.type === 'damage' && event.source === 'gun').length;
   return {
     seconds: result.seconds,
     counts: result.counts,
     roundsFired: result.roundsFired,
+    diagnosticHits: result.diagnosticHits,
+    gunDamage,
     gunDamageEvents: result.gunDamageEvents,
     gunKills: result.gunKills,
     aliveByFaction: result.aliveByFaction,
