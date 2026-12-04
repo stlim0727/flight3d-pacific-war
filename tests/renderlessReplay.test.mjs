@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { runPreset, compactReport, runPublishedScenario } from '../scripts/renderless-replay.mjs';
+import { runPreset, compactReport, runPublishedScenario, runReplay } from '../scripts/renderless-replay.mjs';
 
 const skip = !process.env.FLIGHT3D_CORE_DIR && !process.env.FLIGHT3D_MODELLED_AA;
 const sightLoop = existsSync(join(process.env.FLIGHT3D_CORE_DIR ?? 'flight3d', 'src/persona/SquadronDogfight.js'))
@@ -132,4 +132,23 @@ test('published 8v8 pursuit records aircraft losses by damage source', { skip },
   assert.deepEqual(duel.killsBySource, {});
   assert.equal(duel.lossesWithoutKillEvent, 1);
   assert.equal(duel.aliveByFaction.friendly, 1);
+});
+
+test('replay separates fuel-fire ignition sources from direct kills', () => {
+  const combat = {
+    targets: [],
+    dogfightDiagnostics: new Map(),
+    update: () => [
+      { type: 'kill', source: 'fuelFire', ignitionSource: 'gun' },
+      { type: 'kill', source: 'fuelFire', ignitionSource: 'antiAir' },
+      { type: 'kill', source: 'fuelFire' },
+      { type: 'kill', source: 'gun' },
+    ],
+  };
+  const replay = runReplay({ combat, world: {}, seconds: 1 / 120 });
+  const report = compactReport(replay);
+  assert.deepEqual(report.killsBySource, { fuelFire: 3, gun: 1 });
+  assert.deepEqual(report.fuelFireKillsByIgnitionSource, { gun: 1, antiAir: 1, unknown: 1 });
+  assert.equal(report.gunKills, 1);
+  assert.equal(replay.events[0].ignitionSource, 'gun');
 });

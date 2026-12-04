@@ -88,6 +88,7 @@ function serializeEvent(event, timeSec) {
     target: event.target?.callsign ?? event.target ?? null,
     amount: event.amount ?? event.normalizedDamage ?? null,
     sourceDamageType: event.source === 'antiAir' ? 'antiAir' : null,
+    ...(event.ignitionSource !== undefined && { ignitionSource: event.ignitionSource }),
     hitZone: event.hitZone ?? null,
     rounds: event.rounds ?? null,
     position: event.position ? [event.position.x, event.position.y, event.position.z].map(Math.round) : null,
@@ -150,11 +151,16 @@ export function runReplay({ combat, world, vessels = [], seconds = 180, dt = 1 /
   }));
   const counts = {};
   const killsBySource = {};
+  const fuelFireKillsByIgnitionSource = {};
   for (const event of events) {
     counts[event.type] = (counts[event.type] ?? 0) + 1;
     if (event.type === 'kill') {
       const source = event.source ?? 'unknown';
       killsBySource[source] = (killsBySource[source] ?? 0) + 1;
+      if (source === 'fuelFire') {
+        const ignition = event.ignitionSource ?? 'unknown';
+        fuelFireKillsByIgnitionSource[ignition] = (fuelFireKillsByIgnitionSource[ignition] ?? 0) + 1;
+      }
     }
   }
   const traces = diagnostics(combat);
@@ -166,6 +172,7 @@ export function runReplay({ combat, world, vessels = [], seconds = 180, dt = 1 /
     gunDamageEvents: events.filter(event => event.source === 'gun' && event.type === 'damage').length,
     gunKills: killsBySource.gun ?? 0,
     killsBySource,
+    fuelFireKillsByIgnitionSource,
     lossesWithoutKillEvent: combat.targets.filter(target => !target.alive && !targetsWithKillEvents.has(target)).length,
     shooters: targets.filter(target => target.roundsFired > 0).map(({ callsign, roundsFired }) => ({ callsign, roundsFired })),
     diagnosticHits: traces.reduce((sum, trace) => sum + trace.hits, 0),
@@ -216,6 +223,7 @@ export function compactReport(result) {
     gunDamageEvents: result.gunDamageEvents,
     gunKills: result.gunKills,
     killsBySource: result.killsBySource,
+    fuelFireKillsByIgnitionSource: result.fuelFireKillsByIgnitionSource,
     lossesWithoutKillEvent: result.lossesWithoutKillEvent,
     aliveByFaction: result.aliveByFaction,
     damagedCount: result.damaged.length,
