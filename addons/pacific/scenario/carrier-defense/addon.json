@@ -92,6 +92,7 @@
         "id": "ijn-d3a-strike",
         "faction": "hostile",
         "aircraftId": "d3a1-val",
+        "pilotPersonaId": "d3a1-val-bomber",
         "pilotKind": "bomber",
         "task": "strike",
         "pilotProgram": {

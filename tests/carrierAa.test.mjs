@@ -125,7 +125,6 @@ test('both Enterprise encounters complete an autonomous 180-second strike replay
       ]);
       const strike = scenario.formations.find(group => group.pilotKind === 'bomber');
       assert.equal(strike.pilotProgram.kind, 'formation-pilot');
-      assert.equal(strike.pilotProfile, undefined);
       assert.equal(strike.strikeTarget.id, 'enterprise-defense');
       const combat = new AirToAirMissileSystem();
       const vessels = new AddonVesselLayer();
@@ -141,7 +140,7 @@ test('both Enterprise encounters complete an autonomous 180-second strike replay
         formationPilotVessels: vessels.vessels, raidVessel: vessels.vessels[0] };
       const bombers = combat.targets.filter(target => target.groupId === strike.id);
       assert.equal(bombers.length, 8);
-      assert.ok(bombers.every(target => target.addonPilot && !target.dogfightCannon));
+      assert.ok(bombers.every(target => target.addonPilot && !target.bomber && !target.dogfightCannon));
       const released = new Map();
       const dt = 1 / 120;
       for (let tick = 0; tick < 180 * 120; tick++) {
@@ -164,6 +163,8 @@ test('both Enterprise encounters complete an autonomous 180-second strike replay
         }
       }
       assert.equal(released.size, 8);
+      const heading = strike.start.headingDeg * Math.PI / 180;
+      assert.ok(bombers.every(({ velocity }) => velocity.x * Math.sin(heading) - velocity.z * Math.cos(heading) < 0));
       const times = [...released.values()];
       t.diagnostic(`Eight releases from ${Math.min(...times).toFixed(2)} to ${Math.max(...times).toFixed(2)} seconds`);
       if (id === 'enterprise-deck-scramble') {

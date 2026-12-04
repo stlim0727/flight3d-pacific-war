@@ -141,6 +141,8 @@ function enterpriseScenario({ id, title, staged }) {
       id: 'ijn-d3a-strike',
       faction: 'hostile',
       aircraftId: 'd3a1-val',
+      // Older simulator builds still bind the legacy persona.
+      pilotPersonaId: 'd3a1-val-bomber',
       pilotKind: 'bomber',
       task: 'strike',
       pilotProgram: {
