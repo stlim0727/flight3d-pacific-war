@@ -1,7 +1,26 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { catalog, catalogUrl, CORE_VERSION, fetchImpl, flyRaid, fromCore, loadRaidPack } from './helpers/raidHarness.mjs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const coreDir = path.resolve(process.env.FLIGHT3D_CORE_DIR ?? '../flight3d');
+const fromCore = relative => import(pathToFileURL(path.join(coreDir, relative)).href);
+const CORE_VERSION = '1.4.0';
+const root = new URL('../', import.meta.url);
+const catalog = JSON.parse(await readFile(new URL('catalog.json', root)));
+const catalogUrl = 'https://pack.example/catalog.json';
+const fetchImpl = async url => {
+  const { hostname, pathname } = new URL(url);
+  const localPath = hostname === 'raw.githubusercontent.com'
+    ? pathname.split('/').slice(4).join('/')
+    : pathname.slice(1);
+  try {
+    return new Response(await readFile(new URL(localPath, root)));
+  } catch {
+    return new Response(null, { status: 404 });
+  }
+};
 
 const [
   { resolveExclusivePackCatalog },
@@ -14,8 +33,6 @@ const [
   fromCore('src/addons/loadScenarioEntityModel.js'),
   fromCore('tests/helpers/nodeAddonWorker.js'),
 ]);
-
-const root = new URL('../', import.meta.url);
 
 test('Carrier Clash and Long Final load the pinned AA guest and mount', async t => {
   const pack = await resolveExclusivePackCatalog(catalog, { catalogUrl, fetchImpl, coreVersion: CORE_VERSION });
@@ -87,280 +104,35 @@ test('Carrier Clash and Long Final load the pinned AA guest and mount', async t 
   }
 });
 
-test('Carrier Defense loads both fighter groups and shows all eight raiders during their approach in QuickJS', async t => {
+test('Enterprise encounters spawn only autonomous AI formations', async t => {
   const pack = await resolveExclusivePackCatalog(catalog, { catalogUrl, fetchImpl, coreVersion: CORE_VERSION });
-  const scenario = pack.scenarios.find(item => item.id === 'carrier-defense');
-  assert.ok(scenario?.spectator);
-  assert.equal(scenario.uiController, null);
-  const { scenario: manifest } = JSON.parse(await readFile(new URL(
-    'addons/pacific/scenario/carrier-defense/addon.json', root,
-  )));
-  const views = scenario.spectatorViews ?? manifest.spectatorViews;
-  assert.deepEqual(views.map(view => view.label), ['D3A First Wave', 'D3A Second Wave', 'CV-6 Tower']);
-  assert.equal(views[2].vesselId, scenario.vessels[0].id);
-  assert.deepEqual(scenario.formations.map(({ aircraftId, count, faction }) => [aircraftId, count, faction]), [
-    ['f6f-hellcat', 8, 'friendly'],
-    ['a6m2-zero', 8, 'hostile'],
-    ['d3a1-val', 8, 'hostile'],
-  ]);
-  assert.ok(scenario.formations.every(formation => formation.pilotProfile));
-
-  const [script] = scenario.scripts;
-  // GLTFLoader needs the browser image API for the D3A's embedded PNG.
-  globalThis.self = globalThis;
-  globalThis.createImageBitmap = async blob => {
-    assert.equal(blob.type, 'image/png');
-    const header = new DataView(await blob.slice(0, 24).arrayBuffer());
-    assert.equal(header.getUint32(0), 0x89504e47);
-    return { width: header.getUint32(16), height: header.getUint32(20) };
-  };
-  t.after(() => {
-    delete globalThis.self;
-    delete globalThis.createImageBitmap;
-  });
-  for (const asset of script.entityAssets) {
-    const model = await loadScenarioEntityModel(asset, { fetchImpl });
-    if (asset.id === 'd3a') {
-      const meshes = [];
-      model.traverse(node => { if (node.isMesh) meshes.push(node); });
-      assert.ok(meshes.some(mesh => mesh.material.map?.image?.width === 1024));
-      assert.equal(meshes.reduce((sum, mesh) => sum + mesh.geometry.index.count / 3, 0), 20127);
-      for (const mesh of meshes) mesh.geometry.dispose();
-    } else {
-      const geometry = model.getObjectByProperty('isMesh', true).geometry;
-      assert.equal(geometry.attributes.position.count, { 'aa-battery': 8 * 4 * 36, payload: 2 * 36, f6f: 9 * 36 }[asset.id]);
-      geometry.dispose();
-    }
-  }
-
-  const guest = await loadScenarioScript(script, { createWorker: createNodeAddonWorker, fetchImpl });
-  let latest;
-  let fault;
-  const host = createScenarioScriptHost(guest, script, {
-    onCommand: command => { latest = command; },
-    onDisabled: error => { fault = error; },
-    maxFaults: 1,
-  });
-  t.after(() => host.dispose());
-  const { CarrierRaid } = await fromCore('src/addons/CarrierRaid.js');
-  const objective = scenario.objectives[0];
-  assert.equal(objective.type, 'defend-vessel');
-  const staged = pack.scenarios.find(s => s.id === 'enterprise-deck-scramble');
-  assert.equal(staged.objectives[0].launchMode, 'staged');
-  assert.equal(objective.launchMode, 'airborne');
-  const raid = new CarrierRaid(objective, 8);
-  const vessel = { id: scenario.vessels[0].id, x: 42, y: 0, z: 100, headingDeg: 270 };
-  const { VesselInstance } = await fromCore('src/environment/AddonVessels.js');
-  const carrier = new VesselInstance({ ...vessel, descriptor: {} });
-  const roster = { vessel, defenders: ['Hellcat'], escorts: ['Zero'], deckBusy: false };
-  const models = new Map(), appeared = new Set();
-  const egressPositions = new Map();
-  let payloadSeen = false;
-  let returnedSeen = false;
-  for (let turn = 0; turn < 50; turn++) {
-    latest = null;
-    await host.step(turn * 240, { vessels: [vessel], raid: raid.observation(carrier) });
-    assert.ifError(fault);
-    assert.equal(latest.panel.actions[0].capability, 'raid.cover');
-    for (const op of latest.entities ?? []) {
-      if (op.op === 'despawn') { models.delete(op.id); continue; }
-      if (op.op === 'spawn') {
-        models.set(op.id, op.assetId);
-        appeared.add(op.id);
-        if (op.assetId === 'payload') payloadSeen = true;
-      }
-    }
-    assert.ok(models.size <= 12);
-    if (turn === 4) assert.equal([...models.values()].filter(asset => asset === 'd3a').length, 8);
-    for (const attacker of raid.attackers) {
-      if (['leaving', 'returned'].includes(attacker.phase)) assert.equal(models.get(attacker.id), 'd3a');
-      if (attacker.phase === 'returned') returnedSeen = true;
-    }
-    const egressPose = latest.entities?.find(op =>
-      op.op === 'setPose' && op.id === 'd3a-1' && raid.attackers[0].phase === 'leaving')?.pose;
-    if (egressPose) {
-      egressPositions.set('first', egressPositions.get('first') ?? egressPose);
-      egressPositions.set('last', egressPose);
-    }
-    if (raid.status !== 'active') break;
-    raid.advance(2, () => roster);
-    vessel.x += 4;
-    carrier.position.x = vessel.x;
-  }
-  assert.notEqual(raid.status, 'active');
-  assert.ok(payloadSeen);
-  for (const attacker of raid.attackers) assert.ok(appeared.has(attacker.id));
-  assert.ok(returnedSeen);
-  const firstEgress = egressPositions.get('first');
-  const lastEgress = egressPositions.get('last');
-  assert.ok(firstEgress && lastEgress && Math.hypot(
-    lastEgress.x - firstEgress.x, lastEgress.y - firstEgress.y, lastEgress.z - firstEgress.z,
-  ) > 100, 'D3A keeps flying after bomb release');
-  const egressIds = raid.attackers.filter(a => ['leaving', 'returned'].includes(a.phase)).map(a => a.id);
-  assert.deepEqual([...models.keys()].sort(), ['battery', ...egressIds].sort());
-  assert.ok(latest.panel.actions[0].disabled);
-});
-
-test('the staged raid script keeps the deck run on the launch line and flies a 70 degree dive', async () => {
-  const { LAUNCH_LINE_X, DECK_SPOTS, BOW_EXIT_Z, DIVE, bomberFrame } = await import(new URL('src/carrierDefense.js', root));
-  const { vessel } = JSON.parse(await readFile(new URL('addons/pacific/vessel/usn-carrier/addon.json', root)));
-  const deck = vessel.flightDeck;
-  // The core hands the aircraft to flight 10 m past the bow on launchSlots[0]'s line.
-  assert.equal(LAUNCH_LINE_X, deck.launchSlots[0].x);
-  assert.equal(BOW_EXIT_Z, deck.offsetZ - deck.lengthM / 2 - 10);
-  assert.equal(DECK_SPOTS.length, 4);
-  for (const [x, z] of DECK_SPOTS) {
-    assert.ok(Math.abs(x) < deck.widthM / 2 - 8 && z > -deck.lengthM / 2 && z < deck.arrestorZone.minZ);
-  }
-  assert.equal(DECK_SPOTS[0][0], LAUNCH_LINE_X);
-  for (let age = 3.5; age <= 7; age += 0.25) assert.ok(bomberFrame(0, age).pitchDeg <= -60, String(age));
-  const release = bomberFrame(0, 7);
-  assert.ok(release.y >= 400 && release.y <= 600);
-  const start = bomberFrame(0, 3), end = bomberFrame(0, 6.99);
-  const slope = Math.atan2(start.y - end.y, start.z - end.z) * 180 / Math.PI;
-  assert.ok(Math.abs(slope - DIVE.diveDeg) < 1, String(slope));
-  assert.ok(bomberFrame(0, 7.99).y < 200 && bomberFrame(0, 11).y >= 100);
-  assert.ok(bomberFrame(0, 11).z < bomberFrame(0, 8).z);
-});
-
-test('Deck Scramble shows four Hellcats on deck, rolls each to the bow and keeps eight raiders in view', async t => {
-  const pack = await resolveExclusivePackCatalog(catalog, { catalogUrl, fetchImpl, coreVersion: CORE_VERSION });
-  const scenario = pack.scenarios.find(item => item.id === 'enterprise-deck-scramble');
-  assert.deepEqual(scenario.formations.map(({ aircraftId, count }) => [aircraftId, count]),
-    [['f6f-hellcat', 8], ['a6m2-zero', 4], ['d3a1-val', 8]]);
-  const [script] = scenario.scripts;
-  assert.ok(script.entityAssets.some(asset => asset.id === 'f6f'));
-  const guest = await loadScenarioScript(script, { createWorker: createNodeAddonWorker, fetchImpl });
-  let latest, fault;
-  const host = createScenarioScriptHost(guest, script, {
-    onCommand: command => { latest = command; },
-    onDisabled: error => { fault = error; },
-    maxFaults: 1,
-  });
-  t.after(() => host.dispose());
-  const [{ CarrierRaid }, { VesselInstance }] = await Promise.all([
-    fromCore('src/addons/CarrierRaid.js'), fromCore('src/environment/AddonVessels.js')]);
-  const { vessel: carrierManifest } = JSON.parse(await readFile(new URL('addons/pacific/vessel/usn-carrier/addon.json', root)));
-  const raid = new CarrierRaid(scenario.objectives[0], 8);
-  const carrier = new VesselInstance({ id: scenario.vessels[0].id, x: 42, y: 0, z: 100, headingDeg: 270,
-    descriptor: { flightDeck: carrierManifest.flightDeck } });
-  const vessel = () => ({ id: carrier.id, x: carrier.position.x, y: carrier.position.y, z: carrier.position.z, headingDeg: carrier.headingDeg });
-  const roster = { vessel: carrier, defenders: ['Hellcat'], escorts: ['Zero'], deckBusy: false };
-  const models = new Map(), poses = new Map();
-  let tick = 0, handoffs = 0, maxDeck = 0, diveSeen = false;
-  const sync = async () => {
-    latest = null;
-    await host.step(tick++, { vessels: [vessel()], raid: raid.observation(carrier) });
-    assert.ifError(fault);
-    assert.ok((latest.entities ?? []).length <= 8);
-    for (const op of latest.entities ?? []) {
-      if (op.op === 'despawn') { models.delete(op.id); poses.delete(op.id); continue; }
-      if (op.op === 'spawn') models.set(op.id, op.assetId);
-      poses.set(op.id, op.pose);
-    }
-    assert.ok(models.size <= 16, String(models.size));
-    const deck = [...models.values()].filter(asset => asset === 'f6f').length;
-    maxDeck = Math.max(maxDeck, deck);
-    if ([...poses].some(([id, p]) => models.get(id) === 'd3a' && p.pitchDeg <= -60)) diveSeen = true;
-  };
-  for (let i = 0; i < 8; i++) await sync();
-  assert.equal([...models.values()].filter(asset => asset === 'f6f').length, 4);
-  assert.equal([...models.values()].filter(asset => asset === 'd3a').length, 8);
-  for (let frame = 0; frame < 400 && raid.status === 'active'; frame++) {
-    const rolling = raid.observation().launching, launched = raid.launched;
-    raid.advance(0.2, () => roster, () => true);
-    if (rolling && raid.launched > launched) {
-      // The last pose sent for the rolling aircraft is near the core's handoff point.
-      const last = poses.get('deck-' + rolling.index);
-      const exit = carrier.bowExitWorldPose(0, 10);
-      assert.ok(Math.hypot(last.x - exit.x, last.z - exit.z) < 25, JSON.stringify({ last, exit }));
-      handoffs++;
-    }
-    carrier.position.x += 2.2;
-    await sync();
-  }
-  assert.notEqual(raid.status, 'active');
-  assert.equal(maxDeck, 4);
-  assert.ok(handoffs >= 4, String(handoffs));
-  assert.ok(diveSeen);
-});
-
-test('published Enterprise starts resolve the full raid with the real flight and vessel systems', async t => {
-  const loaded = await loadRaidPack();
-  t.after(loaded.dispose);
-
-  function fly(scenario, fps, seed) {
-    const fighters = scenario.formations.reduce((sum, group) => sum + group.count, 0);
-    let startTargets;
-    const onStart = ({ combat, raid, world, spectator }) => {
-      assert.equal(combat.targets.length + raid.queue, fighters);
-      assert.equal(raid.attackers.length, 8);
-      startTargets = spectator.getFollowableTargets();
-      if (scenario.id !== 'carrier-defense') return;
-      assert.equal(startTargets.length, 33);
-      assert.equal(startTargets.at(-1).callsign, 'CV-6 Tower');
-      const raiders = startTargets.filter(target => /^D3A [1-8]$/.test(target.callsign));
-      assert.equal(raiders.length, 8);
-      const escort = combat.targets.find(target => target.groupId === raid.rules.escortGroupId);
-      for (const target of raiders) {
-        assert.ok(target.position.distanceTo(escort.position) < 500,
-          JSON.stringify({ raider: target.position, escort: escort.position, carrier: world.raidVessel.position }));
-        assert.ok(target.position.distanceTo(world.raidVessel.position) > 5000);
-      }
-      spectator.setFollowed(raiders[7]);
-      assert.equal(spectator.canTakeControl(), false);
-      assert.deepEqual(spectator.refresh(combat).position.toArray(), raiders[7].position.toArray());
-    };
-    const onFinish = ({ combat, raid, sim, spectator }) => {
-      assert.notEqual(raid.status, 'active');
-      // A raid lost while the last defender is still rolling (seed 77 deck
-      // scramble) keeps that run; every other defender is airborne.
-      assert.equal(combat.targets.length + raid.queue + (raid.launching ? 1 : 0), fighters);
-      if (raid.status === 'completed') assert.deepEqual([raid.queue, raid.launching], [0, null]);
-      assert.equal(sim.addonScenarioRunner.status, raid.status);
-      if (scenario.id !== 'carrier-defense') return;
-      assert.deepEqual(spectator.getFollowableTargets(), startTargets);
-      spectator.refresh(combat);
-      assert.equal(spectator.followed.callsign, 'D3A 8');
-    };
-    const result = flyRaid(loaded, scenario, { fps, seed, onStart, onFinish });
-    assert.equal(result.metrics.contacts.total, result.contacts);
-    return result;
-  }
+  const { registerAddonAircraft, unregisterAddonAircraft } = await fromCore('src/config/aircraftConfigs.js');
+  const { AirToAirMissileSystem } = await fromCore('src/weapons/AirToAirMissileSystem.js');
+  registerAddonAircraft(pack.aircrafts);
+  t.after(() => pack.aircrafts.forEach(aircraft => unregisterAddonAircraft(aircraft.id)));
   for (const id of ['carrier-defense', 'enterprise-deck-scramble']) {
-    const scenario = loaded.pack.scenarios.find(s => s.id === id);
-    for (const seed of [72, 73, 74, 75, 76, 77]) {
-      const result = fly(scenario, 30, seed);
-      const repeat = fly(scenario, 60, seed);
-      assert.deepEqual(repeat.log, result.log);
-      assert.deepEqual([repeat.status, repeat.hull, repeat.contacts], [result.status, result.hull, result.contacts]);
-      // Predictive separation (#85) keeps every fighter clear of every other aircraft.
-      assert.equal(result.contacts, 0, id + ' seed ' + seed + ' ' + JSON.stringify(result.metrics.contacts.list));
-      t.diagnostic(JSON.stringify(result.metrics.legacy));
-      t.diagnostic(id + ' seed ' + seed + ' · ' + result.status + ' · hull ' + result.hull + ' · contacts ' + result.contacts);
+    const scenario = pack.scenarios.find(item => item.id === id);
+    assert.ok(scenario?.spectator, id + ' is spectatable');
+    assert.deepEqual(scenario.events, [], id + ' has no auto-complete event');
+    assert.equal(scenario.scripts.length, 0, id + ' has no mission script');
+    if (id === 'carrier-defense') {
+      assert.deepEqual(scenario.objectives.map(objective => [objective.type, objective.durationSec]), [['survive', Number.MAX_SAFE_INTEGER]]);
+      assert.equal(scenario.raid, undefined);
+    } else {
+      assert.deepEqual(scenario.objectives.map(objective => [objective.type, objective.launchMode]), [['defend-vessel', 'staged']]);
     }
+    assert.ok(scenario.formations.every(formation => formation.pilotProfile && formation.pilotPersonaId));
+    assert.ok(scenario.formations.every(formation => !formation.approachTurns && !formation.payload));
+    assert.deepEqual(scenario.formations.map(formation => [formation.aircraftId, formation.faction]), [
+      ['f6f-hellcat', 'friendly'], ['a6m2-zero', 'hostile'], ['d3a1-val', 'hostile'],
+    ]);
+    const combat = new AirToAirMissileSystem();
+    for (const formation of scenario.formations) combat.spawnFormation(formation, { origin: pack.backdropRegion.origin });
+    assert.equal(combat.targets.length, scenario.formations.reduce((sum, formation) => sum + formation.count, 0));
+    assert.ok(combat.targets.every(target => target.dogfight && target.groupId));
+    const d3aTargets = combat.targets.filter(target => target.aircraftId === 'd3a1-val');
+    assert.equal(d3aTargets.length, 8);
+    assert.ok(d3aTargets.every(target => target.groupId === 'ijn-d3a-strike' && target.dogfight));
+    assert.equal(combat.raid, null);
   }
-});
-
-test('Enterprise emits one traveling AA streak when a guard token is created', async () => {
-  const { create, step } = await import('../src/carrierDefense.js');
-  const state = create();
-  const carrier = { id: 'enterprise', x: 100, y: 0, z: 50, headingDeg: 90 };
-  const raider = { id: 'd3a-1', index: 0, phase: 'committed', entry: 0,
-    pose: { x: 500, y: 300, z: 500, headingDeg: 0 } };
-  const raid = { vesselId: carrier.id, status: 'active', progress: 0, turn: 5,
-    attackers: [raider], tokens: [] };
-  const frame = () => step(state, 0, { raid, vessels: [carrier] });
-  assert.equal(frame().fx, undefined);
-
-  raid.turn++;
-  raid.tokens.push({ kind: 'guard', source: 'station-1', target: raider.id, created: raid.turn });
-  const [flash, streak] = frame().fx;
-  assert.equal(flash.kind, 'puff');
-  assert.equal(streak.kind, 'beam');
-  const { x, y, z } = streak.position;
-  assert.deepEqual({ x, y, z }, flash.position);
-  assert.deepEqual(streak.end, { x: 500, y: 300, z: 500 });
-  assert.equal(streak.trailM, 52);
-  assert.equal(frame().fx, undefined);
 });

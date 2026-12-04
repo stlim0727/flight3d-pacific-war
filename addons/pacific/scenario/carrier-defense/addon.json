@@ -4,7 +4,7 @@
   "publisher": "pacific",
   "version": "1.2.0",
   "coreRange": {
-    "min": "1.4.0",
+    "min": "1.0.0",
     "maxExclusive": "2.0.0"
   },
   "dependencies": [
@@ -36,73 +36,7 @@
     "title": "USS Enterprise Carrier Defense",
     "kind": "challenge",
     "spectator": true,
-    "briefing": "Keep Enterprise afloat through eight raiders. Fighters and deck stations draw defense cards. Spend a cover order to turn back the next raider challenged by a surviving defender.",
-    "scripts": [
-      {
-        "id": "carrier-defense",
-        "kind": "scenario-script",
-        "abiVersion": 1,
-        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/7f62a004c0739a712eee4e6ea963520cc1afa7d3/src/carrierDefense.js",
-        "sha256": "e3089609e8eddb4594dcb635c205d262b8aee669160d0b210cbccdef90ba9545",
-        "capabilities": [
-          "world.raid",
-          "world.vessels",
-          "raid.cover",
-          "flightUi.panel.set",
-          "entities.spawn",
-          "entities.setPose",
-          "entities.despawn",
-          "fx.emit"
-        ],
-        "entityAssets": [
-          {
-            "id": "aa-battery",
-            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/7f62a004c0739a712eee4e6ea963520cc1afa7d3/assets/enterprise-aa-battery.glb",
-            "sha256": "bbd63a85674b0acd12b1154f71aca064d38db9d0f8619e61e2a60759364606c7"
-          },
-          {
-            "id": "d3a",
-            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/7f62a004c0739a712eee4e6ea963520cc1afa7d3/assets/d3a-single.glb",
-            "sha256": "1df1ce21ec98bf14c5322abe06c374cb1198042a5b59ddc2e472276a6108a667"
-          },
-          {
-            "id": "payload",
-            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/7f62a004c0739a712eee4e6ea963520cc1afa7d3/assets/raid-payload.glb",
-            "sha256": "6a5a21ab8fc6d8bad7715477d5dc1d6cdd5aad3e85bafef84e41a017adfbac79"
-          },
-          {
-            "id": "f6f",
-            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/7f62a004c0739a712eee4e6ea963520cc1afa7d3/assets/f6f-deck.glb",
-            "sha256": "2e6a6c0a15dc6df225302614d233ae1657630944791526be0a46065f13cdbcad"
-          }
-        ]
-      }
-    ],
-    "spectatorViews": [
-      {
-        "kind": "script-entity",
-        "label": "D3A First Wave",
-        "scriptId": "carrier-defense",
-        "entityId": "d3a-1"
-      },
-      {
-        "kind": "script-entity",
-        "label": "D3A Second Wave",
-        "scriptId": "carrier-defense",
-        "entityId": "d3a-5"
-      },
-      {
-        "kind": "vessel",
-        "label": "CV-6 Tower",
-        "vesselId": "enterprise-defense",
-        "offset": [
-          12,
-          46,
-          -8
-        ],
-        "pitchDeg": -8
-      }
-    ],
+    "briefing": "Every Hellcat, Zero and D3A is an independently piloted aircraft. Watch the autonomous air battle around Enterprise, or take control of any live aircraft.",
     "start": {
       "frame": "wgs84",
       "latitude": 28.189,
@@ -113,25 +47,12 @@
     },
     "objectives": [
       {
-        "id": "defend-enterprise",
-        "type": "defend-vessel",
-        "vesselId": "enterprise-defense",
-        "defenderGroupId": "enterprise-scramble",
-        "escortGroupId": "ijn-raid-escort",
-        "attackers": 8,
-        "approachTurns": 25,
-        "integrity": 4,
-        "launchMode": "airborne",
-        "seed": 72
+        "id": "continue-until-quit",
+        "type": "survive",
+        "durationSec": 9007199254740991
       }
     ],
-    "events": [
-      {
-        "trigger": "on-objective-complete",
-        "objectiveId": "defend-enterprise",
-        "action": "complete-scenario"
-      }
-    ],
+    "events": [],
     "formations": [
       {
         "id": "enterprise-scramble",
@@ -147,7 +68,8 @@
           "altitudeM": 260,
           "headingDeg": 270,
           "speedKnots": 165
-        }
+        },
+        "orbitRadiusM": 1600
       },
       {
         "id": "ijn-raid-escort",
@@ -163,7 +85,8 @@
           "altitudeM": 1080,
           "headingDeg": 90,
           "speedKnots": 195
-        }
+        },
+        "orbitRadiusM": 1600
       },
       {
         "id": "ijn-d3a-strike",
@@ -204,7 +127,8 @@
           "altitudeM": 1500,
           "headingDeg": 90,
           "speedKnots": 145
-        }
+        },
+        "orbitRadiusM": 2000
       }
     ],
     "vessels": [
@@ -231,6 +155,10 @@
       },
       {
         "id": "pacific/aircraft/a6m2-zero",
+        "version": "1.0.0"
+      },
+      {
+        "id": "pacific/aircraft/d3a1-val",
         "version": "1.0.0"
       },
       {

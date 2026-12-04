@@ -4,17 +4,15 @@
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
     "ref": "codex/d3a-sbd3-aircraft",
     "commit": "32a6c3667ea17a9926436babd55e15d6458ef1df",
-    "commitDate": "2026-12-04T01:51:46Z",
+    "commitDate": "2026-12-04T03:29:17Z",
     "revision": "32a6c36",
-    "builtAt": "2026-12-04T01:51:28.133Z"
+    "builtAt": "2026-12-04T03:31:16.124Z"
   },
   "pack": {
     "id": "pacific-war-1942",
     "alias": "pacific",
     "title": "Pacific War 1942",
     "subtitle": "Midway Carrier Operations",
-    "pickerNotice": "This pack uses its own 1942 aircraft and scenarios. Base free flight is unavailable while the pack is active.",
-    "description": "Fictionalized 1942 Midway carrier air clash featuring USN F6F Hellcat CAP with USS Enterprise (CV-6) against IJN A6M2 Zero and D3A1 Val formations, supported by SBD-3 Dauntless dive bombers, over Midway and IJN Akagi.",
     "mode": "exclusive",
     "lobby": {
       "layout": "theater",
@@ -138,7 +136,15 @@
       "title": "USS Enterprise Carrier Defense",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/carrier-defense/addon.json",
-      "sha256": "f74a9f601baa36c6317597265c23822f6844e793d634ce7fc7b472a9a54738fc"
+      "sha256": "ce52e231a34c06d18d7322a38dd3becaa084ec47841c1797716b99526e08a935"
+    },
+    {
+      "id": "pacific/scenario/enterprise-deck-scramble",
+      "version": "1.2.0",
+      "title": "USS Enterprise Deck Scramble",
+      "publisher": "pacific",
+      "url": "addons/pacific/scenario/enterprise-deck-scramble/addon.json",
+      "sha256": "a4b79d43d3d2defd2f0795f00ccb4296b8262265efbf7cb16e991856c49c8f4e"
     },
     {
       "id": "pacific/scenario/cv6-long-final",
@@ -147,14 +153,6 @@
       "publisher": "pacific",
       "url": "addons/pacific/scenario/cv6-long-final/addon.json",
       "sha256": "42d9b9f0e257cc1f2a4c8832f86b94ac6979d2e853c48729d5535ae571a292d3"
-    },
-    {
-      "id": "pacific/scenario/enterprise-deck-scramble",
-      "version": "1.1.0",
-      "title": "USS Enterprise Deck Scramble",
-      "publisher": "pacific",
-      "url": "addons/pacific/scenario/enterprise-deck-scramble/addon.json",
-      "sha256": "70758d1aae7effbc0fb4fcf04caf26a2658632ebd4cbe1b80b6aa85df0554c93"
     }
   ]
 }

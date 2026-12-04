@@ -111,26 +111,107 @@ const carrierAaScript = {
   }],
 };
 
-const carrierDefenseScript = {
-  id: 'carrier-defense',
-  kind: 'scenario-script',
-  abiVersion: 1,
-  ...pinnedResource('src/carrierDefense.js'),
-  capabilities: ['world.raid', 'world.vessels', 'raid.cover', 'flightUi.panel.set', 'entities.spawn', 'entities.setPose', 'entities.despawn', 'fx.emit'],
-  entityAssets: [
-    { id: 'aa-battery', ...pinnedResource('assets/enterprise-aa-battery.glb') },
-    { id: 'd3a', ...pinnedResource('assets/d3a-single.glb') },
-    { id: 'payload', ...pinnedResource('assets/raid-payload.glb') },
-    { id: 'f6f', ...pinnedResource('assets/f6f-deck.glb') },
-  ],
-};
 
-const carrierDefenseAddons = [
-  { id: 'pacific/region/midway-sea', version: '1.0.0' },
-  { id: 'pacific/aircraft/f6f-hellcat', version: '1.0.0' },
-  { id: 'pacific/aircraft/a6m2-zero', version: '1.0.0' },
-  { id: 'pacific/vessel/usn-carrier', version: '1.0.0' },
-];
+
+function enterpriseScenario({ id, title, staged }) {
+  const d3aStrikePilot = {
+    stallSpeedKnots: 72,
+    reactionSec: { nominal: 0.55, startleMaximum: 1.3 },
+    perception: { opticalRangeM: 4500, opticalBearingErrorDeg: 3.5, contactTtlSec: 1.2 },
+    control: {
+      bankLimitDeg: 50, loadLimitG: 5.5, pitchRateLimitDegS: 15,
+      smoothSeconds: 0.3, vibrationRms: 0.045,
+    },
+    guidance: {
+      pursuitSpeedOffsetMps: -12,
+      searchSpeedOffsetMps: -10,
+      cruiseStallFactor: 2,
+      closingStallFactor: 1.8,
+    },
+  };
+  const formations = [
+    {
+      id: 'enterprise-scramble',
+      faction: 'friendly',
+      aircraftId: 'f6f-hellcat',
+      pilotPersonaId: 'f6f-dogfight',
+      count: 8,
+      pattern: 'finger-four',
+      role: 'intercept',
+      start: { latitude: 28.192, longitude: -177.334, altitudeM: 260, headingDeg: 270, speedKnots: 165 },
+      orbitRadiusM: 1600,
+    },
+    {
+      id: 'ijn-raid-escort',
+      faction: 'hostile',
+      aircraftId: 'a6m2-zero',
+      pilotPersonaId: 'a6m2-dogfight',
+      count: staged ? 4 : 8,
+      pattern: 'v-formation',
+      role: 'escort',
+      start: { latitude: 28.19, longitude: -177.389, altitudeM: staged ? 1450 : 1080, headingDeg: 90, speedKnots: 195 },
+      orbitRadiusM: 1600,
+    },
+    {
+      id: 'ijn-d3a-strike',
+      faction: 'hostile',
+      aircraftId: 'd3a1-val',
+      pilotPersonaId: 'd3a1-strike',
+      pilotProfile: d3aStrikePilot,
+      count: 8,
+      pattern: 'v-formation',
+      role: 'intercept',
+      start: { latitude: 28.19, longitude: -177.399, altitudeM: 1500, headingDeg: 90, speedKnots: 145 },
+      orbitRadiusM: 2000,
+    },
+  ];
+  return {
+    schemaVersion: 1,
+    id: 'pacific/scenario/' + id,
+    publisher: 'pacific',
+    version: '1.2.0',
+    coreRange: { min: staged ? '1.4.0' : '1.0.0', maxExclusive: '2.0.0' },
+    dependencies: [
+      { id: 'pacific/region/midway-sea', version: '1.0.0' },
+      { id: 'pacific/aircraft/f6f-hellcat', version: '1.0.0' },
+      { id: 'pacific/aircraft/a6m2-zero', version: '1.0.0' },
+      { id: 'pacific/aircraft/d3a1-val', version: '1.0.0' },
+      { id: 'pacific/vessel/usn-carrier', version: '1.0.0' },
+    ],
+    license: 'CC0-1.0',
+    attribution: 'Flight3d Pacific War Scenario Pack',
+    scenario: {
+      id,
+      title,
+      kind: 'challenge',
+      spectator: true,
+      briefing: staged
+        ? 'Hellcats launch one by one from Enterprise and their AI pilots immediately join the autonomous air battle.'
+        : 'Every Hellcat, Zero and D3A is an independently piloted aircraft. Watch the autonomous air battle around Enterprise, or take control of any live aircraft.',
+      start: { frame: 'wgs84', latitude: 28.189, longitude: -177.332, altitudeM: 180, headingDeg: 270, speedKnots: 155 },
+      objectives: staged
+        ? [{ id: 'launch-and-fight', type: 'defend-vessel', vesselId: 'enterprise-defense',
+            defenderGroupId: 'enterprise-scramble', escortGroupId: 'ijn-raid-escort',
+            attackers: 8, integrity: 8, launchMode: 'staged', seed: 72 }]
+        : [{ id: 'continue-until-quit', type: 'survive', durationSec: Number.MAX_SAFE_INTEGER }],
+      events: [],
+      formations,
+      vessels: [{
+        id: 'enterprise-defense',
+        vesselId: 'usn-carrier',
+        faction: 'friendly',
+        start: { latitude: 28.190, longitude: -177.330, headingDeg: 270, speedKnots: 22 },
+      }],
+      requiredAddons: [
+        { id: 'pacific/region/midway-sea', version: '1.0.0' },
+        { id: 'pacific/aircraft/f6f-hellcat', version: '1.0.0' },
+        { id: 'pacific/aircraft/a6m2-zero', version: '1.0.0' },
+        { id: 'pacific/aircraft/d3a1-val', version: '1.0.0' },
+        { id: 'pacific/vessel/usn-carrier', version: '1.0.0' },
+      ],
+    },
+  };
+}
 
 const manifests = [
   {
@@ -819,68 +900,12 @@ const manifests = [
   {
     path: 'addons/pacific/scenario/carrier-defense/addon.json',
     title: 'USS Enterprise Carrier Defense',
-    data: {
-      schemaVersion: 1,
-      id: 'pacific/scenario/carrier-defense',
-      publisher: 'pacific',
-      version: '1.2.0',
-      // Script entities use 1.4.0 attitude (pitchDeg/rollDeg) and the 16-model budget.
-      coreRange: { min: '1.4.0', maxExclusive: '2.0.0' },
-      dependencies: carrierDefenseAddons,
-      license: 'CC0-1.0',
-      attribution: 'Flight3d Pacific War Scenario Pack',
-      scenario: {
-        id: 'carrier-defense',
-        title: 'USS Enterprise Carrier Defense',
-        kind: 'challenge',
-        spectator: true,
-        briefing: 'Keep Enterprise afloat through eight raiders. Fighters and deck stations draw defense cards. Spend a cover order to turn back the next raider challenged by a surviving defender.',
-        scripts: [carrierDefenseScript],
-        spectatorViews: [
-          { kind: 'script-entity', label: 'D3A First Wave', scriptId: 'carrier-defense', entityId: 'd3a-1' },
-          { kind: 'script-entity', label: 'D3A Second Wave', scriptId: 'carrier-defense', entityId: 'd3a-5' },
-          { kind: 'vessel', label: 'CV-6 Tower', vesselId: 'enterprise-defense', offset: [12, 46, -8], pitchDeg: -8 },
-        ],
-        start: { frame: 'wgs84', latitude: 28.189, longitude: -177.332, altitudeM: 180, headingDeg: 270, speedKnots: 155 },
-        objectives: [
-          { id: 'defend-enterprise', type: 'defend-vessel', vesselId: 'enterprise-defense',
-            defenderGroupId: 'enterprise-scramble', escortGroupId: 'ijn-raid-escort',
-            attackers: 8, approachTurns: 25, integrity: 4, launchMode: 'airborne', seed: 72 },
-        ],
-        events: [
-          { trigger: 'on-objective-complete', objectiveId: 'defend-enterprise', action: 'complete-scenario' },
-        ],
-        formations: [
-          {
-            id: 'enterprise-scramble',
-            faction: 'friendly',
-            aircraftId: 'f6f-hellcat',
-            pilotPersonaId: 'f6f-dogfight',
-            count: 8,
-            pattern: 'finger-four',
-            role: 'intercept',
-            start: { latitude: 28.192, longitude: -177.334, altitudeM: 260, headingDeg: 270, speedKnots: 165 },
-          },
-          {
-            id: 'ijn-raid-escort',
-            faction: 'hostile',
-            aircraftId: 'a6m2-zero',
-            pilotPersonaId: 'a6m2-dogfight',
-            count: 8,
-            pattern: 'v-formation',
-            role: 'escort',
-            start: { latitude: 28.190, longitude: -177.389, altitudeM: 1080, headingDeg: 90, speedKnots: 195 },
-          },
-        ],
-        vessels: [{
-          id: 'enterprise-defense',
-          vesselId: 'usn-carrier',
-          faction: 'friendly',
-          start: { latitude: 28.190, longitude: -177.330, headingDeg: 270, speedKnots: 22 },
-        }],
-        requiredAddons: carrierDefenseAddons,
-      },
-    },
+    data: enterpriseScenario({ id: 'carrier-defense', title: 'USS Enterprise Carrier Defense', staged: false }),
+  },
+  {
+    path: 'addons/pacific/scenario/enterprise-deck-scramble/addon.json',
+    title: 'USS Enterprise Deck Scramble',
+    data: enterpriseScenario({ id: 'enterprise-deck-scramble', title: 'USS Enterprise Deck Scramble', staged: true }),
   },
   {
     path: cv6Manifest,
@@ -990,22 +1015,6 @@ const manifests = [
   },
 ];
 
-const staged = structuredClone(manifests.find(entry => entry.data.scenario?.id === 'carrier-defense'));
-staged.title = 'USS Enterprise Deck Scramble';
-staged.data.id = 'pacific/scenario/enterprise-deck-scramble';
-staged.path = 'addons/' + staged.data.id + '/addon.json';
-staged.data.scenario.id = 'enterprise-deck-scramble';
-staged.data.scenario.title = staged.title;
-staged.data.version = '1.1.0';
-delete staged.data.scenario.objectives[0].approachTurns;
-staged.data.scenario.objectives[0].launchMode = 'staged';
-// Four Zeros cover the eight dive bombers, so the bombers lead the raid.
-Object.assign(staged.data.scenario.formations.find(group => group.id === 'ijn-raid-escort'), { count: 4 });
-staged.data.scenario.formations.find(group => group.id === 'ijn-raid-escort').start.altitudeM = 1450;
-staged.data.scenario.briefing = 'Keep Enterprise afloat through eight D3A dive bombers and four escorting Zeros. '
-  + 'Eight Hellcats start on deck: four wait in line and roll down the deck one at a time while the deck is clear. '
-  + 'Fighters and deck stations draw defense cards. Spend a cover order to turn back the next raider challenged by a surviving defender.';
-manifests.push(staged);
 
 const catalogEntries = manifests.map(entry => {
   const sha256 = writeJson(entry.path, entry.data);

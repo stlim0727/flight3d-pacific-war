@@ -229,8 +229,7 @@ const DIVE_BOMB_IJN = freeze({
   },
   procedure: [
     'Hold the strike course through the escort fight instead of turning into a dogfight',
-    'Roll into the dive only within the attack lane and release before the pull-out altitude',
-    'Defend with the rear gunner only while keeping the formation and payload on target',
+    'Press the attack with the rear gunner while keeping the formation on target',
   ],
   limits: ['No fighter-style energy fighting or hidden fleet tracking'],
 });
