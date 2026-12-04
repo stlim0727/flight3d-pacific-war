@@ -138,7 +138,7 @@ test('both Enterprise encounters complete an autonomous 180-second strike replay
       // Run the published scenario through its normal driver without mounting the spectator UI.
       await driver.start(null, { ...scenario, spectator: false });
       const world = { active: false, spectator: true, terrainHeight: () => 0,
-        vessels: vessels.vessels, raidVessel: vessels.vessels[0] };
+        formationPilotVessels: vessels.vessels, raidVessel: vessels.vessels[0] };
       const bombers = combat.targets.filter(target => target.groupId === strike.id);
       assert.equal(bombers.length, 8);
       assert.ok(bombers.every(target => target.addonPilot && !target.dogfightCannon));
