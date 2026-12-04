@@ -36,15 +36,16 @@ renders the mount at its declared position. Gunfire effects are emitted by core.
 
 Carrier Defense and USS Enterprise Deck Scramble are autonomous air-combat encounters around Enterprise. Every Hellcat, Zero, and D3A is a real independently piloted aircraft from the scenario formations: there is no board raid, payload token, guard token, cover order, or scripted bomb-release timer. Spectator view cycles through live aircraft and the tower; Take control transfers the followed aircraft to the player. The pack supplies a pinned D3A formation pilot that establishes a lane, commits to a straight-in dive, proposes release from target geometry, and egresses. Flight3d validates the proposed controls and owns aircraft physics and release events.
 
-`node scripts/renderless-replay.mjs [carrier-defense|f6f-vs-d3a] [--seconds=180] [--seed=72] [--disarm=d3a1-val]`
-runs a renderless, deterministic Pack simulation and prints battle statistics.
-Set `FLIGHT3D_CORE_DIR` to point at the Flight3d core checkout; it defaults to
-`/home/stlim/flight3d-worktrees/modeled-carrier-aa`.
-
 Flight3d loads a fork with `?pack=<owner>/<repo>` or a GitHub/raw catalog URL.
 The fork must publish its own regenerated `catalog.json` at that ref; otherwise
 the catalog still describes the upstream pack. This requires Flight3d core with
 relative addon URL resolution.
+
+## Watch Hellcat Pursuit 8v8
+
+Open the [Pacific War lobby](https://stlim0727.github.io/flight3d/?pack=pacific)
+and launch **Hellcat Pursuit 8v8**. The demo begins in spectator mode. Use the
+aircraft list to choose a view, then select **Take Control** to fly the selected aircraft.
 
 ## Renderless combat replays
 
