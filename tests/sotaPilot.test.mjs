@@ -12,6 +12,9 @@ const expectedGunnery = {
   acceptanceDeg: 7,
   stableSec: 0.2,
   maxFireRangeM: 1200,
+  sightHeadingGain: 0.5,
+  sightAltitudeGain: 0.5,
+  sightFollowSecureSec: 0.4,
 };
 
 function resolveScenario(formation) {

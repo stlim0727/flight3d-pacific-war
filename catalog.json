@@ -128,7 +128,7 @@
       "title": "Hellcat Pursuit 8v8",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/f6f-vs-d3a-pursuit/addon.json",
-      "sha256": "142be328a291f8ef7e194b1102807e06f66c4cdb0d270396910614d32f04cbb6"
+      "sha256": "4b4e3abd150aa827aff7c411f1799bf93df6382d839b11b90b153313b94c81e9"
     },
     {
       "id": "pacific/scenario/f6f-vs-d3a-pursuit-1v1",
@@ -136,7 +136,7 @@
       "title": "Hellcat Pursuit 1v1",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/f6f-vs-d3a-pursuit-1v1/addon.json",
-      "sha256": "94855479b740a4b5e4e986d014514ffbe50661b276c4f21cc35d3626f43940a8"
+      "sha256": "3e39aeec80fa5be5cad72a6baece34e2f9fe28e493dd42ac63f36468209f6918"
     },
     {
       "id": "pacific/scenario/midway-4v4",
