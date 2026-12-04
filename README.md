@@ -33,7 +33,7 @@ track and fire visible bursts at opposing aircraft within 3 km. Long Final
 equips Enterprise with the same mount, which stays idle during normal recovery.
 The prototype uses visual effects for gunfire.
 
-Carrier Defense and USS Enterprise Deck Scramble are autonomous air-combat encounters around Enterprise. Every Hellcat, Zero, and D3A is a real independently piloted aircraft from the scenario formations: there is no board raid, payload token, guard token, cover order, or scripted bomb-release timer. Spectator view cycles through live aircraft and the tower; Take control transfers the followed aircraft to the player. The D3A uses the core `SquadronBomberPilot`: it flies an autonomous strike profile against Enterprise, releases by target geometry, then egresses without fighter pursuit or gun attacks.
+Carrier Defense and USS Enterprise Deck Scramble are autonomous air-combat encounters around Enterprise. Every Hellcat, Zero, and D3A is a real independently piloted aircraft from the scenario formations: there is no board raid, payload token, guard token, cover order, or scripted bomb-release timer. Spectator view cycles through live aircraft and the tower; Take control transfers the followed aircraft to the player. The pack supplies a pinned D3A formation pilot that establishes a lane, commits to a straight-in dive, proposes release from target geometry, and egresses. Flight3d validates the proposed controls and owns aircraft physics and release events.
 
 Flight3d loads a fork with `?pack=<owner>/<repo>` or a GitHub/raw catalog URL.
 The fork must publish its own regenerated `catalog.json` at that ref; otherwise

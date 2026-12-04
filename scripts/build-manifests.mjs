@@ -114,21 +114,6 @@ const carrierAaScript = {
 
 
 function enterpriseScenario({ id, title, staged }) {
-  const d3aStrikePilot = {
-    pilotKind: 'bomber',
-    aircraftId: 'd3a1-val',
-    stallSpeedKnots: 72,
-    cruiseStallFactor: 1.7,
-    control: {
-      bankLimitDeg: 50, loadLimitG: 5, pitchRateLimitDegS: 15,
-      smoothSeconds: 0.22, vibrationRms: 0.02,
-    },
-    dive: {
-      startRangeM: [700, 5200], releaseRangeM: [200, 900],
-      releaseAltitudeM: [100, 450], minimumAltitudeM: [80, 300],
-      diveAngleDeg: [15, 60], speedStallFactor: [1.2, 2.4],
-    },
-  };
   const formations = [
     {
       id: 'enterprise-scramble',
@@ -156,11 +141,15 @@ function enterpriseScenario({ id, title, staged }) {
       id: 'ijn-d3a-strike',
       faction: 'hostile',
       aircraftId: 'd3a1-val',
-      pilotPersonaId: 'd3a1-val-bomber',
       pilotKind: 'bomber',
       task: 'strike',
-      pilotProfile: d3aStrikePilot,
-      strikeTarget: { kind: 'vessel', id: 'enterprise-defense', offset: [0, 0, 0], leadSeconds: 6, egressSeconds: 60 },
+      pilotProgram: {
+        kind: 'formation-pilot',
+        abiVersion: 1,
+        ...pinnedResource('src/d3aFormationPilot.js'),
+        capabilities: ['pilot.observation.read', 'pilot.controls.propose'],
+      },
+      strikeTarget: { kind: 'vessel', id: 'enterprise-defense', offset: [0, 0, 0] },
       count: 8,
       pattern: 'v-formation',
       role: 'cap',
@@ -172,7 +161,7 @@ function enterpriseScenario({ id, title, staged }) {
     schemaVersion: 1,
     id: 'pacific/scenario/' + id,
     publisher: 'pacific',
-    version: '1.2.0',
+    version: '1.3.0',
     coreRange: { min: staged ? '1.4.0' : '1.0.0', maxExclusive: '2.0.0' },
     dependencies: [
       { id: 'pacific/region/midway-sea', version: '1.0.0' },
