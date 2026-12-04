@@ -113,7 +113,7 @@ const carrierAaScript = {
 
 
 
-function autonomousRaidScenario(id, title, defenders, escorts, version) {
+function enterpriseScenario({ id, title, staged }) {
   const d3aStrikePilot = {
     stallSpeedKnots: 72,
     reactionSec: { nominal: 0.55, startleMaximum: 1.3 },
@@ -129,12 +129,48 @@ function autonomousRaidScenario(id, title, defenders, escorts, version) {
       closingStallFactor: 1.8,
     },
   };
+  const formations = [
+    {
+      id: 'enterprise-scramble',
+      faction: 'friendly',
+      aircraftId: 'f6f-hellcat',
+      pilotPersonaId: 'f6f-dogfight',
+      count: 8,
+      pattern: 'finger-four',
+      role: 'intercept',
+      start: { latitude: 28.192, longitude: -177.334, altitudeM: 260, headingDeg: 270, speedKnots: 165 },
+      orbitRadiusM: 1600,
+    },
+    {
+      id: 'ijn-raid-escort',
+      faction: 'hostile',
+      aircraftId: 'a6m2-zero',
+      pilotPersonaId: 'a6m2-dogfight',
+      count: staged ? 4 : 8,
+      pattern: 'v-formation',
+      role: 'escort',
+      start: { latitude: 28.19, longitude: -177.389, altitudeM: staged ? 1450 : 1080, headingDeg: 90, speedKnots: 195 },
+      orbitRadiusM: 1600,
+    },
+    {
+      id: 'ijn-d3a-strike',
+      faction: 'hostile',
+      aircraftId: 'd3a1-val',
+      pilotPersonaId: 'd3a1-strike',
+      pilotProfile: d3aStrikePilot,
+      count: 8,
+      pattern: 'v-formation',
+      role: 'intercept',
+      start: { latitude: 28.19, longitude: -177.399, altitudeM: 1500, headingDeg: 90, speedKnots: 145 },
+      orbitRadiusM: 2000,
+    },
+  ];
   return {
     schemaVersion: 1,
     id: 'pacific/scenario/' + id,
     publisher: 'pacific',
-    version: String(version),
-    coreRange: { min: '1.0.0', maxExclusive: '2.0.0' },
+    version: '1.2.0',
+    coreRange: { min: staged ? '1.4.0' : '1.0.0', maxExclusive: '2.0.0' },
     dependencies: [
       { id: 'pacific/region/midway-sea', version: '1.0.0' },
       { id: 'pacific/aircraft/f6f-hellcat', version: '1.0.0' },
@@ -149,46 +185,17 @@ function autonomousRaidScenario(id, title, defenders, escorts, version) {
       title,
       kind: 'challenge',
       spectator: true,
-      briefing: title + ': every Hellcat, Zero and D3A is an independently piloted aircraft. Watch the autonomous air battle around Enterprise, or take control of any live aircraft.',
+      briefing: staged
+        ? 'Hellcats launch one by one from Enterprise and their AI pilots immediately join the autonomous air battle.'
+        : 'Every Hellcat, Zero and D3A is an independently piloted aircraft. Watch the autonomous air battle around Enterprise, or take control of any live aircraft.',
       start: { frame: 'wgs84', latitude: 28.189, longitude: -177.332, altitudeM: 180, headingDeg: 270, speedKnots: 155 },
-      objectives: [{ id: 'continue-until-quit', type: 'survive', durationSec: Number.MAX_SAFE_INTEGER }],
+      objectives: staged
+        ? [{ id: 'launch-and-fight', type: 'defend-vessel', vesselId: 'enterprise-defense',
+            defenderGroupId: 'enterprise-scramble', escortGroupId: 'ijn-raid-escort',
+            attackers: 8, integrity: 8, launchMode: 'staged', seed: 72 }]
+        : [{ id: 'continue-until-quit', type: 'survive', durationSec: Number.MAX_SAFE_INTEGER }],
       events: [],
-      formations: [
-        {
-          id: 'enterprise-scramble',
-          faction: 'friendly',
-          aircraftId: 'f6f-hellcat',
-          pilotPersonaId: 'f6f-dogfight',
-          count: defenders,
-          pattern: 'finger-four',
-          role: 'intercept',
-          start: { latitude: 28.192, longitude: -177.334, altitudeM: 260, headingDeg: 270, speedKnots: 165 },
-          orbitRadiusM: 1600,
-        },
-        {
-          id: 'ijn-raid-escort',
-          faction: 'hostile',
-          aircraftId: 'a6m2-zero',
-          pilotPersonaId: 'a6m2-dogfight',
-          count: escorts,
-          pattern: 'v-formation',
-          role: 'escort',
-          start: { latitude: 28.19, longitude: -177.389, altitudeM: 1080, headingDeg: 90, speedKnots: 195 },
-          orbitRadiusM: 1600,
-        },
-        {
-          id: 'ijn-d3a-strike',
-          faction: 'hostile',
-          aircraftId: 'd3a1-val',
-          pilotPersonaId: 'd3a1-strike',
-          pilotProfile: d3aStrikePilot,
-          count: 8,
-          pattern: 'v-formation',
-          role: 'intercept',
-          start: { latitude: 28.19, longitude: -177.399, altitudeM: 1500, headingDeg: 90, speedKnots: 145 },
-          orbitRadiusM: 2000,
-        },
-      ],
+      formations,
       vessels: [{
         id: 'enterprise-defense',
         vesselId: 'usn-carrier',
@@ -893,12 +900,12 @@ const manifests = [
   {
     path: 'addons/pacific/scenario/carrier-defense/addon.json',
     title: 'USS Enterprise Carrier Defense',
-    data: autonomousRaidScenario('carrier-defense', 'USS Enterprise Carrier Defense', 8, 8, '1.2.0'),
+    data: enterpriseScenario({ id: 'carrier-defense', title: 'USS Enterprise Carrier Defense', staged: false }),
   },
   {
     path: 'addons/pacific/scenario/enterprise-deck-scramble/addon.json',
     title: 'USS Enterprise Deck Scramble',
-    data: autonomousRaidScenario('enterprise-deck-scramble', 'USS Enterprise Deck Scramble', 8, 4, '1.2.0'),
+    data: enterpriseScenario({ id: 'enterprise-deck-scramble', title: 'USS Enterprise Deck Scramble', staged: true }),
   },
   {
     path: cv6Manifest,

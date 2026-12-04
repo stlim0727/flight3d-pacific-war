@@ -113,10 +113,14 @@ test('Enterprise encounters spawn only autonomous AI formations', async t => {
   for (const id of ['carrier-defense', 'enterprise-deck-scramble']) {
     const scenario = pack.scenarios.find(item => item.id === id);
     assert.ok(scenario?.spectator, id + ' is spectatable');
-    assert.deepEqual(scenario.objectives.map(objective => [objective.type, objective.durationSec]), [['survive', Number.MAX_SAFE_INTEGER]]);
     assert.deepEqual(scenario.events, [], id + ' has no auto-complete event');
     assert.equal(scenario.scripts.length, 0, id + ' has no mission script');
-    assert.equal(scenario.raid, undefined);
+    if (id === 'carrier-defense') {
+      assert.deepEqual(scenario.objectives.map(objective => [objective.type, objective.durationSec]), [['survive', Number.MAX_SAFE_INTEGER]]);
+      assert.equal(scenario.raid, undefined);
+    } else {
+      assert.deepEqual(scenario.objectives.map(objective => [objective.type, objective.launchMode]), [['defend-vessel', 'staged']]);
+    }
     assert.ok(scenario.formations.every(formation => formation.pilotProfile && formation.pilotPersonaId));
     assert.ok(scenario.formations.every(formation => !formation.approachTurns && !formation.payload));
     assert.deepEqual(scenario.formations.map(formation => [formation.aircraftId, formation.faction]), [

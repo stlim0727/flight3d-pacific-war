@@ -36,7 +36,7 @@
     "title": "USS Enterprise Carrier Defense",
     "kind": "challenge",
     "spectator": true,
-    "briefing": "USS Enterprise Carrier Defense: every Hellcat, Zero and D3A is an independently piloted aircraft. Watch the autonomous air battle around Enterprise, or take control of any live aircraft.",
+    "briefing": "Every Hellcat, Zero and D3A is an independently piloted aircraft. Watch the autonomous air battle around Enterprise, or take control of any live aircraft.",
     "start": {
       "frame": "wgs84",
       "latitude": 28.189,

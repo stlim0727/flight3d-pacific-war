@@ -4,7 +4,7 @@
   "publisher": "pacific",
   "version": "1.2.0",
   "coreRange": {
-    "min": "1.0.0",
+    "min": "1.4.0",
     "maxExclusive": "2.0.0"
   },
   "dependencies": [
@@ -36,7 +36,7 @@
     "title": "USS Enterprise Deck Scramble",
     "kind": "challenge",
     "spectator": true,
-    "briefing": "USS Enterprise Deck Scramble: every Hellcat, Zero and D3A is an independently piloted aircraft. Watch the autonomous air battle around Enterprise, or take control of any live aircraft.",
+    "briefing": "Hellcats launch one by one from Enterprise and their AI pilots immediately join the autonomous air battle.",
     "start": {
       "frame": "wgs84",
       "latitude": 28.189,
@@ -47,9 +47,15 @@
     },
     "objectives": [
       {
-        "id": "continue-until-quit",
-        "type": "survive",
-        "durationSec": 9007199254740991
+        "id": "launch-and-fight",
+        "type": "defend-vessel",
+        "vesselId": "enterprise-defense",
+        "defenderGroupId": "enterprise-scramble",
+        "escortGroupId": "ijn-raid-escort",
+        "attackers": 8,
+        "integrity": 8,
+        "launchMode": "staged",
+        "seed": 72
       }
     ],
     "events": [],
@@ -82,7 +88,7 @@
         "start": {
           "latitude": 28.19,
           "longitude": -177.389,
-          "altitudeM": 1080,
+          "altitudeM": 1450,
           "headingDeg": 90,
           "speedKnots": 195
         },
