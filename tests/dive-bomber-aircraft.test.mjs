@@ -89,7 +89,12 @@ test('D3A1 and SBD-3 manifests match rigged airframes', async () => {
     pose('aileron', 1);
     assert.ok(center(nodes, controls.aileronLeft.node)[1] - leftBefore < -0.02, 'left aileron deflects down');
     assert.ok(center(nodes, controls.aileronRight.node)[1] - rightBefore > 0.02, 'right aileron deflects up');
+    const flapsRightBefore = center(nodes, controls.flapsRight.node)[1];
     pose('flapsIndex', 1);
-    assert.ok(center(nodes, controls.flaps.node)[1] - flapsBefore < -0.05, 'flaps deflect down');
+    assert.ok(center(nodes, controls.flaps.node)[1] - flapsBefore < -0.05, 'left flap deflects down');
+    assert.ok(center(nodes, controls.flapsRight.node)[1] - flapsRightBefore < -0.05, 'right flap deflects down');
+    pose('flapsIndex', 0);
+    assert.ok(Math.abs(center(nodes, controls.flaps.node)[1] - flapsBefore) < 0.01, 'left flap returns neutral');
+    assert.ok(Math.abs(center(nodes, controls.flapsRight.node)[1] - flapsRightBefore) < 0.01, 'right flap returns neutral');
   }
 });

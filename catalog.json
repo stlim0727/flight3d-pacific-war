@@ -3,10 +3,10 @@
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
     "ref": "docs/cv6-post-trap-retro",
-    "commit": "ccf66ec288266fc680b21af831eabee2246d7423",
+    "commit": "6b40495db13375ca244eeb71a2e01ce20fc054be",
     "commitDate": "2026-12-02T06:07:54Z",
-    "revision": "ccf66ec",
-    "builtAt": "2026-12-04T01:08:53.553Z"
+    "revision": "6b40495",
+    "builtAt": "2026-12-04T01:15:30.612Z"
   },
   "pack": {
     "id": "pacific-war-1942",
@@ -90,7 +90,7 @@
       "title": "Aichi D3A1 Val (IJN)",
       "publisher": "pacific",
       "url": "addons/pacific/aircraft/d3a1-val/addon.json",
-      "sha256": "b07c61a68c576da49473688cccd811a8992a10c756601cd469c376e657a4b6dd"
+      "sha256": "511a366fd662491701467e92005e50fd8bc682078a74f93e83d6bcba642743fe"
     },
     {
       "id": "pacific/aircraft/sbd3-dauntless",
@@ -98,7 +98,7 @@
       "title": "Douglas SBD-3 Dauntless (USN)",
       "publisher": "pacific",
       "url": "addons/pacific/aircraft/sbd3-dauntless/addon.json",
-      "sha256": "7ea1390aff956d111f1f66cfd67ca8001d3b13a919a84a64e1be3f06d3f5e6b1"
+      "sha256": "a993eea34d5e317c467f2e05c1417c746a12ef7fdd0b8093a9f385d02bfe4c21"
     },
     {
       "id": "pacific/vessel/ijn-akagi-1942",
@@ -122,7 +122,7 @@
       "title": "Midway Carrier Clash (USN vs IJN)",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/midway-dogfight/addon.json",
-      "sha256": "bc62a178f1d9bcf6a0ad91caffee31776c6e9bf272fff09c5104925f3d037801"
+      "sha256": "f96ff53e487f1f96284798f0fb1b38791a7f699c8c4c6b817ba109ead71bb0f7"
     },
     {
       "id": "pacific/scenario/midway-4v4",
@@ -138,7 +138,7 @@
       "title": "USS Enterprise Carrier Defense",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/carrier-defense/addon.json",
-      "sha256": "7da2a2e6fb65e0b72bf58828d2465205c0bf3455697bb4e08fd6903cb3d593bd"
+      "sha256": "8a76407ad875bb3b279eef546d377b25a890b288d4773ff234c5a28776ab837b"
     },
     {
       "id": "pacific/scenario/cv6-long-final",
@@ -146,7 +146,7 @@
       "title": "CV-6 Long Final",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/cv6-long-final/addon.json",
-      "sha256": "87a6a39522c4c11d24e38d65a4693396e32536a0622e1ad522687f76f3ee9b38"
+      "sha256": "debd4a9e3ae231d61b037e5ab313e6007637eb7d5989f20dbf0066a1ac02b095"
     },
     {
       "id": "pacific/scenario/enterprise-deck-scramble",
@@ -154,7 +154,7 @@
       "title": "USS Enterprise Deck Scramble",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/enterprise-deck-scramble/addon.json",
-      "sha256": "b5c0d831d98eb4abdac8886d28f7c6902ba1b25b5d55ce26e92f4719c4296f28"
+      "sha256": "780fe6560cdb04a6b8af5e11946e04c45aa409086c872cacf2bce78ce39d963f"
     }
   ]
 }

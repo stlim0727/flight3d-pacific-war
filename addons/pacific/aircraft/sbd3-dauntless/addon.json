@@ -113,7 +113,7 @@
     },
     "model": {
       "url": "assets/sbd3-dauntless.glb",
-      "sha256": "91c9eb3e24b1350280c378cf3a012ed2836ecaa0dc3521b68a0e4514af9129c0"
+      "sha256": "af7e59396e86995f8c927af9cd385f099f25c971306bff0882d3df519e0310ae"
     },
     "controlBindings": {
       "azimuth": "SBD3_Propeller"
@@ -185,7 +185,7 @@
           "axis": "x",
           "input": "flapsIndex",
           "rangeDeg": [
-            -40,
+            0,
             40
           ],
           "invert": false
@@ -195,8 +195,8 @@
           "axis": "x",
           "input": "flapsIndex",
           "rangeDeg": [
-            40,
-            0
+            0,
+            40
           ],
           "invert": false
         },
@@ -257,7 +257,7 @@
   "assets": [
     {
       "url": "assets/sbd3-dauntless.glb",
-      "sha256": "91c9eb3e24b1350280c378cf3a012ed2836ecaa0dc3521b68a0e4514af9129c0"
+      "sha256": "af7e59396e86995f8c927af9cd385f099f25c971306bff0882d3df519e0310ae"
     }
   ]
 }

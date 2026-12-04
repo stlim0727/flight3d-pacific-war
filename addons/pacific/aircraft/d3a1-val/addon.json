@@ -113,7 +113,7 @@
     },
     "model": {
       "url": "assets/d3a1-val.glb",
-      "sha256": "c1a4a70c8b544990c2fed85eab8bf95ae4810dc3fc03b027802b11cd1f15b4dc"
+      "sha256": "678095b8cb5b0acca033107e4daf43508d22aef987a01c66f849f0d26efb1675"
     },
     "controlBindings": {
       "azimuth": "D3A_Propeller"
@@ -185,7 +185,7 @@
           "axis": "x",
           "input": "flapsIndex",
           "rangeDeg": [
-            -40,
+            0,
             40
           ],
           "invert": false
@@ -195,8 +195,8 @@
           "axis": "x",
           "input": "flapsIndex",
           "rangeDeg": [
-            40,
-            0
+            0,
+            40
           ],
           "invert": false
         },
@@ -262,7 +262,7 @@
   "assets": [
     {
       "url": "assets/d3a1-val.glb",
-      "sha256": "c1a4a70c8b544990c2fed85eab8bf95ae4810dc3fc03b027802b11cd1f15b4dc"
+      "sha256": "678095b8cb5b0acca033107e4daf43508d22aef987a01c66f849f0d26efb1675"
     }
   ]
 }

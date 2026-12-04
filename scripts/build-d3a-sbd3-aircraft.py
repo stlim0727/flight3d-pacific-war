@@ -130,17 +130,21 @@ def airfoil(name, root, tip, root_chord, tip_chord, thickness, mat, parent=None,
             upper.append((x, y + camber * 0.6, z))
             lower.append((x, y - camber * 0.4, z))
     ring = len(upper)
+    half = ring // 2
     vertices = upper + lower
     faces = []
-    for index in range(ring - 1):
+    for index in range(half - 1):
+        # Upper and lower skins connecting the root and tip sections.
         faces.extend([
-            (index, index + 1, ring + index + 1, ring + index),
-            (ring + index + 1, index + 1, index, ring + index),
+            (index, index + 1, half + index + 1, half + index),
+            (ring + index + 1, ring + index, ring + half + index, ring + half + index + 1),
         ])
-    faces.extend([
-        (0, ring, ring + 1, 1),
-        (ring - 1, ring - 2, 2 * ring - 2, 2 * ring - 1),
-    ])
+    for index in range(half):
+        # Leading-edge and trailing-edge closure along the span.
+        faces.extend([
+            (index, ring + index, ring + half + index, half + index),
+            (half + index - 1, ring + half + index - 1, ring + 2 * half + index - 1, 2 * half + index - 1),
+        ])
     return mesh(name, vertices, faces, mat, parent)
 
 
