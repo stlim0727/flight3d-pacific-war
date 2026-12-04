@@ -32,25 +32,39 @@ jobs:
       - run: npm ci
       - run: npm ci
         working-directory: flight3d
-      - run: FLIGHT3D_CORE_DIR=flight3d npm test
-
-  build:
-    if: github.event_name != 'pull_request'
-    needs: test
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Refresh generated catalog metadata
+      - name: Record pack and core revisions
+        run: |
+          printf 'Pacific War %s\n' "$(git rev-parse HEAD)"
+          printf 'Flight3d %s\n' "$(git -C flight3d rev-parse HEAD)"
+      - name: Generate the catalog and manifests
         run: node scripts/build-manifests.mjs
+      - run: FLIGHT3D_CORE_DIR=flight3d npm test
+      - name: Stage the tested Pages output
+        if: github.event_name != 'pull_request'
+        run: |
+          pages_dir="$RUNNER_TEMP/pacific-pages"
+          mkdir -p "$pages_dir"
+          git archive HEAD | tar -x -C "$pages_dir"
+          node --input-type=module - "$pages_dir" <<'JS'
+          import { copyFileSync, mkdirSync, readFileSync } from 'node:fs';
+          import { dirname, join } from 'node:path';
+
+          const output = process.argv[2];
+          const catalog = JSON.parse(readFileSync('catalog.json', 'utf8'));
+          for (const path of ['catalog.json', ...catalog.addons.map(addon => addon.url)]) {
+            const destination = join(output, path);
+            mkdirSync(dirname(destination), { recursive: true });
+            copyFileSync(path, destination);
+          }
+          JS
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
         with:
-          path: .
+          path: ${{ runner.temp }}/pacific-pages
 
   deploy:
-    needs: build
+    if: github.event_name != 'pull_request'
+    needs: test
     runs-on: ubuntu-latest
     permissions:
       pages: write

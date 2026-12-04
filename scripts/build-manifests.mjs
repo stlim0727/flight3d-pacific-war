@@ -29,29 +29,19 @@ function resolveRepo() {
 const REPO = resolveRepo();
 const REF = process.env.ADDON_PACK_REF
   ?? gitInfo(['symbolic-ref', '--quiet', '--short', 'HEAD'], process.env.GITHUB_REF_NAME || 'main');
-const COMMIT = process.env.GITHUB_SHA
-  ?? gitInfo(['rev-parse', 'HEAD'], 'unknown');
-const COMMIT_DATE = gitInfo(['log', '-1', '--format=%cI'], 'unknown');
-
-function readSource(relPath) {
-  try {
-    return execFileSync('git', ['show', `HEAD:${relPath}`], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 });
-  } catch {
-    return fs.readFileSync(path.join(ROOT, relPath));
-  }
-}
+const COMMIT = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim();
+const COMMIT_DATE = gitInfo(['log', '-1', '--format=%cI', COMMIT], 'unknown');
 
 function sha256File(relPath) {
-  return crypto.createHash('sha256').update(readSource(relPath)).digest('hex');
+  const bytes = execFileSync('git', ['show', `${COMMIT}:${relPath}`], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 });
+  return crypto.createHash('sha256').update(bytes).digest('hex');
 }
 
 // Tier-0 resources require HTTPS. Hash the same committed bytes the URL serves.
 function pinnedResource(relPath) {
-  if (!/^[a-f0-9]{40}$/.test(COMMIT)) throw new Error('Tier-0 resources require a Git commit SHA');
-  const bytes = execFileSync('git', ['show', `${COMMIT}:${relPath}`], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 });
   return {
     url: `https://raw.githubusercontent.com/${REPO}/${COMMIT}/${relPath}`,
-    sha256: crypto.createHash('sha256').update(bytes).digest('hex'),
+    sha256: sha256File(relPath),
   };
 }
 
@@ -1038,7 +1028,7 @@ writeJson('catalog.json', {
     ref: REF,
     commit: COMMIT,
     commitDate: COMMIT_DATE,
-    revision: COMMIT === 'unknown' ? COMMIT : COMMIT.slice(0, 7),
+    revision: COMMIT.slice(0, 7),
     builtAt: new Date().toISOString(),
   },
   pack: {
