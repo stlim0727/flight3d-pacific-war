@@ -53,18 +53,35 @@ Use a Flight3d checkout with its npm dependencies installed. The replay uses
 the sibling `../flight3d` checkout by default. Set `FLIGHT3D_CORE_DIR` to use
 another checkout.
 
+Use the same catalog ID in the player link and the renderless command.
+[Launch Hellcat Pursuit 8v8](https://stlim0727.github.io/flight3d/?pack=pacific&scenario=pacific%2Fscenario%2Ff6f-vs-d3a-pursuit).
+
 ```sh
-node scripts/renderless-replay.mjs carrier-defense --seconds=180
-node scripts/renderless-replay.mjs f6f-vs-d3a --disarm=d3a1-val --seed=72 --seconds=180
-node scripts/renderless-replay.mjs f6f-vs-d3a-pursuit --seed=72 --seconds=90
+node scripts/renderless-replay.mjs pacific/scenario/f6f-vs-d3a-pursuit
+node scripts/renderless-replay.mjs pacific/scenario/carrier-defense --seconds=180 --full
 ```
 
-The head-on hunt starts the formations about 1.2 km apart. The pursuit preset
-starts eight F6Fs behind eight unarmed D3As in parallel lanes. Both reports
-record the first time four distinct D3As reach 80% damage from gunfire or are
-destroyed by gunfire. Seed 72 reaches that goal in 83.32 seconds in the pursuit
-preset, with four gun kills by 85.33 seconds and no aircraft contacts. Add
-`--full` for individual events and recent pilot decisions.
+Short IDs such as `carrier-defense` also work. New scenarios published in the
+catalog are available automatically. The replay loads the same formation,
+vessel, pilot program, seed, and objective data as the player launch. Its
+report includes formation counts, damage, kills, objective state, and scenario
+events. Add `--full` for setup data, combat events, and pilot diagnostics.
+In the browser, inspect `window.sim.scenarioReplaySnapshot()` for the current
+objective state, formation counts, and aircraft damage.
+
+Renderless results cover the manifest's autonomous encounter and declarative
+objectives with no player input. The harness omits presentation scripts,
+rendered terrain, and player flight and landing physics. Objectives that
+require player actions, such as a carrier landing, remain pending in a
+hands-off replay.
+
+The head-on hunt is a synthetic tuning scenario with independently
+configurable starts and armament. Its four-D3A damage goal is a benchmark for
+that encounter.
+
+```sh
+node scripts/renderless-replay.mjs f6f-vs-d3a --disarm=d3a1-val --seed=72 --seconds=180
+```
 
 ## Midway formation pilots
 

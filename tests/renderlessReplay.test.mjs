@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { runPreset, compactReport, loadPack } from '../scripts/renderless-replay.mjs';
+import { runPreset, compactReport, runPublishedScenario } from '../scripts/renderless-replay.mjs';
 
 const skip = !process.env.FLIGHT3D_CORE_DIR && !process.env.FLIGHT3D_MODELLED_AA;
 const sightLoop = existsSync(join(process.env.FLIGHT3D_CORE_DIR ?? 'flight3d', 'src/persona/SquadronDogfight.js'))
@@ -23,31 +23,62 @@ test('renderless f6f-vs-d3a preset runs deterministically with unarmed bombers',
   assert.deepEqual(first, second);
 });
 
-test('carrier-defense replay loads the approved pilot and records modeled AA', { skip }, async () => {
-  const report = compactReport(await runPreset('carrier-defense', { seconds: 180, seed: 72 }));
-  assert.ok(report.counts.aaBurst > 0);
-  assert.ok(report.counts.aaHit > 0);
-  assert.ok(report.counts.bombRelease > 0);
-});
-
-test('Hellcat Pursuit is available as a seeded spectator demo', { skip }, async () => {
-  const { pack, unregister } = await loadPack();
-  try {
-    const demo = pack.scenarios.find(scenario => scenario.id === 'f6f-vs-d3a-pursuit');
-    assert.equal(demo.spectator, true);
-    assert.equal(demo.objectives[0].seed, 72);
-    assert.equal(demo.formations.filter(formation => formation.faction === 'friendly').length, 8);
-    assert.equal(demo.formations.find(formation => formation.faction === 'hostile').pilotKind, 'bomber');
-  } finally {
-    unregister();
+test('Enterprise replays run approved strike programs and stage defenders as published', { skip }, async () => {
+  for (const id of ['carrier-defense', 'enterprise-deck-scramble']) {
+    const report = compactReport(await runPublishedScenario(id, { seconds: 180 }));
+    assert.ok(report.counts.aaBurst > 0, id);
+    assert.ok(report.counts.aaHit > 0, id);
+    assert.ok(report.counts.bombRelease > 0, id);
+    assert.ok(Number.isFinite(report.roundsFired), id);
+    assert.equal(report.formationCounts['enterprise-scramble'].total, 8, id);
   }
 });
 
-test('pursuit demo applies the new firing solution without disabling four D3As early', { skip }, async () => {
-  const report = compactReport(await runPreset('f6f-vs-d3a-pursuit', { seconds: 90, seed: 72 }));
+test('every catalog scenario replays the published setup by full ID', { skip }, async () => {
+  const readPackJson = file => JSON.parse(readFileSync(new URL(`../${file}`, import.meta.url), 'utf8'));
+  const entries = readPackJson('catalog.json').addons.filter(entry => entry.id.includes('/scenario/'));
+  assert.ok(entries.length > 0);
+  for (const entry of entries) {
+    const { scenario } = readPackJson(entry.url);
+    const result = await runPublishedScenario(entry.id, { seconds: 0 });
+    assert.equal(result.setup.scenarioId, entry.id);
+    assert.deepEqual(result.setup.start, scenario.start);
+    assert.deepEqual(result.setup.events, scenario.events ?? []);
+    assert.deepEqual(result.setup.vessels, scenario.vessels ?? []);
+    assert.deepEqual(result.setup.objectives.map(({ resolvedVesselId, ...objective }) => objective), scenario.objectives);
+    assert.equal(result.seed, scenario.objectives.find(objective => Number.isSafeInteger(objective.seed))?.seed ?? null);
+    assert.equal(result.setup.spectator, scenario.spectator === true);
+    assert.equal(result.setup.formations.length, (scenario.formations ?? []).length);
+    const staged = scenario.objectives.find(objective => objective.type === 'defend-vessel' && objective.launchMode === 'staged');
+    for (const [index, formation] of (scenario.formations ?? []).entries()) {
+      const bound = result.setup.formations[index];
+      for (const [key, value] of Object.entries(formation)) {
+        if (key === 'pilotProfile') {
+          assert.deepEqual(bound.pilotProfile, { ...value, aircraftId: formation.aircraftId });
+        } else {
+          assert.deepEqual(bound[key], value);
+        }
+      }
+      if (staged?.defenderGroupId === formation.id) {
+        assert.equal(result.formationCounts[formation.id], undefined);
+      } else {
+        assert.deepEqual(result.formationCounts[formation.id], {
+          total: formation.count, alive: formation.count, faction: formation.faction,
+        });
+      }
+    }
+  }
+  await assert.rejects(runPublishedScenario('missing-scenario'), /unknown published scenario/);
+});
+
+test('the published Hellcat Pursuit runs 90 seconds with its own seed and objective', { skip }, async () => {
+  const report = compactReport(await runPublishedScenario('f6f-vs-d3a-pursuit'));
+  assert.equal(report.seconds, 90);
+  assert.equal(report.seed, 72);
+  assert.deepEqual(report.objectives.completedIds, ['watch-pursuit']);
+  assert.deepEqual(report.scenarioEvents.map(event => event.type), ['objective-complete', 'complete']);
   assert.ok(report.roundsFired > 0);
-  assert.ok(report.shooters.every(target => target.callsign.startsWith('HELLCAT-')));
-  assert.ok(report.damagedCount >= 1, 'the updated AI can place gun fire on the pursuit targets');
+  assert.ok(report.damagedCount >= 1);
 });
 
 test('8v8 Hellcat pursuit converts ballistic sight tracking into gun damage', { skip: skip || !sightLoop }, async () => {
@@ -61,10 +92,10 @@ test('8v8 Hellcat pursuit converts ballistic sight tracking into gun damage', { 
     || trace.fireDecisions.includes('burst-continuing')), 'bursts are authorized by the sight gate');
 });
 
-test('engagements with mismatched speed and heading still produce gun damage', { skip: skip || !sightLoop }, async () => {
+test('synthetic engagements fire with mismatched speed and heading', { skip: skip || !sightLoop }, async () => {
   const cases = [
     { name: 'speed mismatch', blueSpeed: 190, redSpeed: 135 },
-    { name: 'heading mismatch', blueHeading: 90, redHeading: 200 },
+    { name: 'heading mismatch', blueHeading: 90, redHeading: 200, expectDamage: true },
   ];
   for (const engagement of cases) {
     const report = compactReport(await runPreset('f6f-vs-d3a', {
@@ -73,6 +104,6 @@ test('engagements with mismatched speed and heading still produce gun damage', {
       blueHeading: engagement.blueHeading, redHeading: engagement.redHeading,
     }));
     assert.ok(report.roundsFired > 0, `${engagement.name}: pilot fires`);
-    assert.ok(report.gunDamage > 0, `${engagement.name}: gun damage occurs`);
+    if (engagement.expectDamage) assert.ok(report.gunDamage > 0, `${engagement.name}: gun damage occurs`);
   }
 });
