@@ -123,8 +123,27 @@ const carrierDefenseAddons = [
   { id: 'pacific/region/midway-sea', version: '1.0.0' },
   { id: 'pacific/aircraft/f6f-hellcat', version: '1.0.0' },
   { id: 'pacific/aircraft/a6m2-zero', version: '1.0.0' },
+  { id: 'pacific/aircraft/d3a1-val', version: '1.0.0' },
   { id: 'pacific/vessel/usn-carrier', version: '1.0.0' },
 ];
+
+// Keep bomber pilot limits in one place: the D3A formation below and the
+// pack's persona registry use the same bounded bomber profile.
+const d3aStrikePilot = {
+  stallSpeedKnots: 72,
+  reactionSec: { nominal: 0.55, startleMaximum: 1.3 },
+  perception: { opticalRangeM: 4500, opticalBearingErrorDeg: 3.5, contactTtlSec: 1.2 },
+  control: {
+    bankLimitDeg: 50, loadLimitG: 5.5, pitchRateLimitDegS: 15,
+    smoothSeconds: 0.3, vibrationRms: 0.045,
+  },
+  guidance: {
+    pursuitSpeedOffsetMps: -12,
+    searchSpeedOffsetMps: -10,
+    cruiseStallFactor: 2.0,
+    closingStallFactor: 1.8,
+  },
+};
 
 const manifests = [
   {
@@ -389,6 +408,16 @@ const manifests = [
       },
       assets: [{ url: relativeFrom(a6m2Manifest, a6m2Glb), sha256: a6m2Sha }],
     },
+  },
+  {
+    path: 'addons/pacific/aircraft/d3a1-val/addon.json',
+    title: 'Aichi D3A1 Val (IJN)',
+    data: JSON.parse(fs.readFileSync(path.join(ROOT, 'addons/pacific/aircraft/d3a1-val/addon.json'), 'utf8')),
+  },
+  {
+    path: 'addons/pacific/aircraft/sbd3-dauntless/addon.json',
+    title: 'Douglas SBD-3 Dauntless (USN)',
+    data: JSON.parse(fs.readFileSync(path.join(ROOT, 'addons/pacific/aircraft/sbd3-dauntless/addon.json'), 'utf8')),
   },
   {
     path: 'addons/pacific/vessel/ijn-akagi-1942/addon.json',
@@ -713,6 +742,17 @@ const manifests = [
             role: 'escort',
             start: { latitude: 28.190, longitude: -177.389, altitudeM: 1080, headingDeg: 90, speedKnots: 195 },
           },
+          {
+            id: 'ijn-d3a-strike',
+            faction: 'hostile',
+            aircraftId: 'd3a1-val',
+            pilotPersonaId: 'd3a1-strike',
+            pilotProfile: d3aStrikePilot,
+            count: 8,
+            pattern: 'v-formation',
+            role: 'strike',
+            start: { latitude: 28.190, longitude: -177.399, altitudeM: 1500, headingDeg: 90, speedKnots: 145 },
+          },
         ],
         vessels: [{
           id: 'enterprise-defense',
@@ -884,7 +924,7 @@ writeJson('catalog.json', {
       theme: 'pacific-1942',
       defaultScenarioId: 'pacific/scenario/midway-dogfight',
       defaultAircraftId: 'pacific/aircraft/f6f-hellcat',
-      playableAircraftIds: ['pacific/aircraft/f6f-hellcat'],
+      playableAircraftIds: ['pacific/aircraft/f6f-hellcat', 'pacific/aircraft/a6m2-zero', 'pacific/aircraft/d3a1-val', 'pacific/aircraft/sbd3-dauntless'],
       backdropRegionId: 'pacific/region/midway-sea',
       hideBuiltin: true,
     },

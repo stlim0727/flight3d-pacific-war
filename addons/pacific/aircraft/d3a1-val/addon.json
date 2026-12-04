@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "id": "pacific/aircraft/d3a1-val",
+  "publisher": "pacific",
+  "version": "1.0.0",
+  "coreRange": {
+    "min": "1.0.0",
+    "maxExclusive": "2.0.0"
+  },
+  "dependencies": [],
+  "license": "CC0-1.0",
+  "attribution": "Flight3d Pacific War Pack — procedural D3A1 Val airframe",
+  "aircraft": {
+    "id": "d3a1-val",
+    "faction": "IJN",
+    "role": "Carrier Dive Bomber",
+    "description": "Midway 1942 IJN carrier dive bomber with fixed 7.7mm cowling and rear carrier guns.",
+    "gunsight": "ww2-ring",
+    "physics": {
+      "profile": "flight-model-v1",
+      "name": "Aichi D3A1 Val",
+      "massKg": 3800,
+      "wingAreaM2": 25.5,
+      "wingspanM": 11.44,
+      "lengthM": 10.3,
+      "propulsion": {
+        "numEngines": 1,
+        "maxStaticThrustPerEngineN": 13000,
+        "fuelCapacityKg": 540
+      },
+      "propulsionNote": "D3A1 Model 11 Kinsei 43 calibration: published 210 kt at 3,000 m; thrust/drag are simulator tuning values fitted to the measured envelope.",
+      "cockpit": {
+        "hasPhotoCockpit": false,
+        "captainEyePos": {
+          "x": 0,
+          "y": 1.25,
+          "z": -1.6
+        },
+        "defaultLookPitchRad": 0,
+        "defaultFov": 68,
+        "exteriorFov": 55,
+        "chaseDistance": 16,
+        "chaseHeight": 4
+      },
+      "specs": {
+        "id": "d3a1-val",
+        "name": "Aichi D3A1 Val",
+        "type": "dive-bomber",
+        "performanceEnvelope": {
+          "cruiseAltitudeM": 3000,
+          "startTasKnots": 140,
+          "vneKnots": 210,
+          "minSpecFraction": 0.8,
+          "maxSpecFraction": 1.25
+        }
+      },
+      "aerodynamics": {
+        "cd0Clean": 0.019,
+        "claPerRad": 5.2,
+        "oswaldEfficiency": 0.78,
+        "alphaStallDeg": 15,
+        "flapAngles": [
+          0,
+          20,
+          40
+        ]
+      },
+      "landingGear": {
+        "isFixed": false,
+        "cgGroundHeightM": 1.83,
+        "gearTransitTimeSec": 4,
+        "contacts": [
+          {
+            "id": "mainLeft",
+            "localPos": {
+              "x": 0.6,
+              "y": -1.17,
+              "z": 2.3
+            },
+            "wheelRadius": 0.36,
+            "restLength": 0.22,
+            "kSpring": 145000,
+            "cDamper": 15000
+          },
+          {
+            "id": "mainRight",
+            "localPos": {
+              "x": -0.6,
+              "y": -1.17,
+              "z": 2.3
+            },
+            "wheelRadius": 0.36,
+            "restLength": 0.22,
+            "kSpring": 145000,
+            "cDamper": 15000
+          },
+          {
+            "id": "tail",
+            "localPos": {
+              "x": 0,
+              "y": -0.72,
+              "z": 4.31
+            },
+            "wheelRadius": 0.15,
+            "restLength": 0.14,
+            "kSpring": 60000,
+            "cDamper": 6000,
+            "isSteerable": true,
+            "maxSteeringDeg": 25
+          }
+        ]
+      }
+    },
+    "model": {
+      "url": "assets/d3a1-val.glb",
+      "sha256": "4bf1eb8edfa7e57eb7f2c8587f58a2c9ec2c31fd844d4a49abceae549cf6ddaf"
+    },
+    "controlBindings": {
+      "azimuth": "D3A_Propeller"
+    },
+    "animation": {
+      "schema": "transform-v1",
+      "controls": {
+        "azimuth": {
+          "node": "D3A_Propeller",
+          "axis": "z",
+          "input": "rpm",
+          "continuous": true,
+          "rpmRange": [
+            25,
+            100
+          ]
+        },
+        "elevator": {
+          "node": "D3A_elevatorL",
+          "axis": "x",
+          "input": "elevator",
+          "rangeDeg": [
+            -20,
+            20
+          ],
+          "invert": true
+        },
+        "elevatorRight": {
+          "node": "D3A_elevatorR",
+          "axis": "x",
+          "input": "elevator",
+          "rangeDeg": [
+            -20,
+            20
+          ],
+          "invert": true
+        },
+        "rudder": {
+          "node": "D3A_rudder",
+          "axis": "y",
+          "input": "rudder",
+          "rangeDeg": [
+            -25,
+            25
+          ]
+        },
+        "aileronLeft": {
+          "node": "D3A_aileronL",
+          "axis": "x",
+          "input": "aileron",
+          "rangeDeg": [
+            20,
+            -20
+          ],
+          "invert": false
+        },
+        "aileronRight": {
+          "node": "D3A_aileronR",
+          "axis": "x",
+          "input": "aileron",
+          "rangeDeg": [
+            -20,
+            20
+          ],
+          "invert": false
+        },
+        "flaps": {
+          "node": "D3A_flapsL",
+          "axis": "x",
+          "input": "flapsIndex",
+          "rangeDeg": [
+            20,
+            -20
+          ],
+          "invert": false
+        },
+        "flapsRight": {
+          "node": "D3A_flapsR",
+          "axis": "x",
+          "input": "flapsIndex",
+          "rangeDeg": [
+            20,
+            -20
+          ],
+          "invert": false
+        },
+        "gear": {
+          "node": "D3A_gearL",
+          "axis": "z",
+          "input": "gearState",
+          "rangeDeg": [
+            -90,
+            0
+          ],
+          "invert": true
+        },
+        "gearRight": {
+          "node": "D3A_gearR",
+          "axis": "z",
+          "input": "gearState",
+          "rangeDeg": [
+            0,
+            90
+          ]
+        }
+      }
+    },
+    "weapons": {
+      "missiles": false,
+      "rwr": false,
+      "guns": [
+        {
+          "id": "type-97-7-7mm-3x",
+          "caliberMm": 7.7,
+          "capacity": 1800,
+          "roundsPerSecond": 22,
+          "muzzleVelocityMps": 735,
+          "projectileMassKg": 0.0075,
+          "damagePerHit": 8,
+          "targetRadiusM": 2,
+          "damageRangeM": 3,
+          "integrity": 900,
+          "gunRangeM": 700,
+          "muzzleOffsets": [
+            [
+              0,
+              0.78,
+              -3.5
+            ],
+            [
+              -0.46,
+              0.78,
+              -3.05
+            ],
+            [
+              0.46,
+              0.78,
+              -3.05
+            ]
+          ],
+          "tracerColor": "#ffbb44"
+        }
+      ]
+    }
+  },
+  "assets": [
+    {
+      "url": "assets/d3a1-val.glb",
+      "sha256": "4bf1eb8edfa7e57eb7f2c8587f58a2c9ec2c31fd844d4a49abceae549cf6ddaf"
+    }
+  ]
+}
