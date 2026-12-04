@@ -338,6 +338,8 @@
         }
       }
     },
+    "damageMultiplier": 0.7,
+    "fuelFireChance": 0.05,
     "weapons": {
       "missiles": false,
       "rwr": false,
@@ -347,7 +349,8 @@
           "caliberMm": 12.7,
           "capacity": 2400,
           "roundsPerSecond": 75,
-          "muzzleVelocityMps": 890,
+          "muzzleVelocityMps": 880,
+          "gravityScale": 1,
           "projectileMassKg": 0.045,
           "damagePerHit": 25,
           "targetRadiusM": 2.2,

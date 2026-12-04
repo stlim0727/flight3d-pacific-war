@@ -28,14 +28,21 @@ used (`enterprise-aa-battery`, `f6f-deck`, `raid-payload`, `d3a-bomb-salvo`,
 `d3a-level-flight`, `d3a-dive-flight`). Catalogs published before #97 pin
 those files at their own commits and keep working.
 
-## Decision: physical AA through the shared damage path
+## Carrier batteries
 
-Carrier AA is modelled physically instead of revived as a board token. Flight3d
-core (stlim0727/flight3d#1304) adds vessel `antiAir` batteries. They resolve
-seeded, range-limited bursts and apply hits through the same damage path as
-guns and collisions. Pack PR #108 declares those batteries on Enterprise and
-Akagi and enables them in the Enterprise encounters. `src/carrierAa.js` then
-only renders the mount.
+Flight3D resolves each battery burst as seeded hit rolls against eligible
+opposing AI aircraft. Each battery fires three rounds per burst. A hit adds
+3.5% base aircraft damage and resolves shrapnel against the fuselage (50%),
+left wing (15%), right wing (15%) or tail (20%). Batteries skip aircraft at
+80% global damage. The carrier scene script draws the visual mount.
 
-Until #108 merges, the Carrier Clash and Long Final mounts (`src/carrierAa.js`)
-emit gunfire effects only and do not damage aircraft.
+| Carrier | Range | Burst interval | Hit chance per round |
+| --- | ---: | ---: | ---: |
+| Enterprise | 6,000 m | 0.5 s | 7.5% |
+| Akagi | 4,800 m | 0.75 s | 4% |
+
+Aircraft manifests define incoming damage with `aircraft.damageMultiplier`
+and per-fuselage-hit ignition probability with `aircraft.fuelFireChance`.
+Weapon mounts define projectile speed in m/s with `muzzleVelocityMps`, and
+use the dimensionless `gravityScale` in projectile flight and the gunsight.
+The Zero's cannon and nose machine guns have separate ammunition counts.

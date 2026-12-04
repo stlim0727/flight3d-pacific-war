@@ -214,6 +214,8 @@
         }
       }
     },
+    "damageMultiplier": 1.4,
+    "fuelFireChance": 0.35,
     "weapons": {
       "missiles": false,
       "rwr": false,
@@ -221,9 +223,10 @@
         {
           "id": "type99-20mm-2x",
           "caliberMm": 20,
-          "capacity": 200,
+          "capacity": 120,
           "roundsPerSecond": 18,
           "muzzleVelocityMps": 600,
+          "gravityScale": 1.35,
           "projectileMassKg": 0.128,
           "damagePerHit": 90,
           "targetRadiusM": 1.6,
@@ -243,6 +246,32 @@
             ]
           ],
           "tracerColor": "#ff5522"
+        },
+        {
+          "id": "type97-77mm-2x",
+          "caliberMm": 7.7,
+          "capacity": 1000,
+          "roundsPerSecond": 25,
+          "muzzleVelocityMps": 750,
+          "gravityScale": 1,
+          "projectileMassKg": 0.0075,
+          "damagePerHit": 8.9,
+          "integrity": 1000,
+          "targetRadiusM": 1.6,
+          "damageRangeM": 3.4,
+          "gunRangeM": 750,
+          "muzzleOffsets": [
+            [
+              -0.32,
+              0.25,
+              -1.8
+            ],
+            [
+              0.32,
+              0.25,
+              -1.8
+            ]
+          ]
         }
       ]
     }
