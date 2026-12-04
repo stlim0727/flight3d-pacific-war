@@ -8,10 +8,8 @@ const GUN_CONE_RAD = 4 * Math.PI / 180;
 const PASS_RANGE_M = 150;
 // A contact this soon after a separation advisory counts as a failed separation.
 const SEPARATION_WINDOW_SEC = 2;
-// Flight3d separationGuidance: straight-line closest approach within 4 s,
-// clearance of both traffic radii plus 8 m.
-const ADVISORY_HORIZON_SEC = 4;
-const ADVISORY_MARGIN_M = 8;
+// Flight3d splits a near-level pair by key instead of by altitude difference.
+const LEVEL_M = 3;
 const DEG = 180 / Math.PI;
 
 const sub = (a, b) => ({ x: a.x - b.x, y: a.y - b.y, z: a.z - b.z });
@@ -30,45 +28,36 @@ const headingOf = q => {
 const bankOf = q => Math.asin(Math.max(-1, Math.min(1, -2 * (q.x * q.y + q.w * q.z)))) * DEG;
 const wrapDeg = a => ((a * DEG + 540) % 360) - 180;
 
-// Recompute the separation advisory from true state at its onset: every
-// aircraft whose predicted miss violates the clearance, the soonest of them,
-// and the side Flight3d's rule turns away to. Flight3d picks the side from the
-// predicted miss vector at closest approach (it reuses `delta` after adding the
-// relative travel), not from where the other aircraft is now.
-function advisoryThreats(self, others, radiusOf) {
-  const threats = [];
-  for (const other of others) {
-    if (other === self) continue;
-    const delta = sub(other.position, self.position);
-    const relative = sub(other.velocity, self.velocity);
-    const closing = -dot(delta, relative);
-    if (closing <= 0) continue;
-    const tcaSec = closing / dot(relative, relative);
-    if (tcaSec > ADVISORY_HORIZON_SEC) continue;
-    const clearanceM = radiusOf(self) + radiusOf(other) + ADVISORY_MARGIN_M;
-    const miss = { x: delta.x + relative.x * tcaSec, y: delta.y + relative.y * tcaSec,
-      z: delta.z + relative.z * tcaSec };
-    const missM = len(miss);
-    if (missM >= clearanceM) continue;
-    const heading = headingOf(self.quaternion);
-    const side = delta.x * Math.cos(heading) + delta.z * Math.sin(heading);
-    const ahead = delta.x * Math.sin(heading) - delta.z * Math.cos(heading);
-    const missSide = miss.x * Math.cos(heading) + miss.z * Math.sin(heading);
-    const opposing = dot(self.velocity, other.velocity) < 0;
-    const direction = Math.abs(missSide) > 1 ? -Math.sign(missSide)
-      : opposing || (self.dogfightKey ?? 0) > (other.dogfightKey ?? 0) ? 1 : -1;
-    const cos = dot(self.velocity, other.velocity) / Math.max(1e-6, len(self.velocity) * len(other.velocity));
-    threats.push({ other, tcaSec, missM, clearanceM, closingMps: len(relative), dyM: delta.y,
-      sideM: side, aheadM: ahead, missSideM: missSide,
-      turn: direction > 0 ? 'right' : 'left',
-      geometry: cos < -0.5 ? 'head-on' : cos > 0.5 ? 'same-way' : 'crossing' });
+// Flight3d keys its traffic by `dogfightKey` for pilots and by target id for
+// other formation aircraft; the advisory names its threat by that key.
+function trafficByKey(targets) {
+  const byKey = new Map();
+  for (const t of targets) {
+    if (!t.alive) continue;
+    if (t.dogfight) byKey.set(t.dogfightKey, t);
+    else if (t.groupId && !byKey.has(t.id)) byKey.set(t.id, t);
   }
-  return threats.sort((a, b) => a.tcaSec - b.tcaSec);
+  return byKey;
 }
 
-const towardTraffic = episode => Boolean(episode.primary && episode.commandedTurn
-  && Math.abs(episode.primary.sideM) > 1
-  && (episode.commandedTurn === 'right') === (episode.primary.sideM > 0));
+// Where the threat is now, from true state, relative to the pilot's heading.
+function threatGeometry(self, other) {
+  const delta = sub(other.position, self.position);
+  const heading = headingOf(self.quaternion);
+  const cos = dot(self.velocity, other.velocity) / Math.max(1e-6, len(self.velocity) * len(other.velocity));
+  return {
+    id: other.id, relation: other.groupId === self.groupId && other.faction === self.faction ? 'sameGroup'
+      : other.faction === self.faction ? 'sameSide' : 'opposing',
+    rangeM: len(delta), closingMps: -dot(delta, sub(other.velocity, self.velocity)) / Math.max(1e-6, len(delta)),
+    sideM: delta.x * Math.cos(heading) + delta.z * Math.sin(heading),
+    aheadM: delta.x * Math.sin(heading) - delta.z * Math.cos(heading), dyM: delta.y,
+    geometry: cos < -0.5 ? 'head-on' : cos > 0.5 ? 'same-way' : 'crossing',
+  };
+}
+
+// The advisory turns or climbs toward the side the threat is on now.
+const turnsToward = e => Boolean(e.threat && Math.abs(e.threat.sideM) > 1 && e.direction === Math.sign(e.threat.sideM));
+const climbsToward = e => Boolean(e.threat && Math.abs(e.threat.dyM) > LEVEL_M && e.vertical === Math.sign(e.threat.dyM));
 
 function percentile(values, p) {
   if (!values.length) return null;
@@ -94,22 +83,7 @@ function inGunEnvelope(self, other) {
   return Math.acos(Math.min(1, Math.max(-1, cos))) <= GUN_CONE_RAD;
 }
 
-// The heading each pilot's flight model was last commanded to, recorded by a
-// pass-through wrapper so the separation turn the simulation actually chose is
-// visible. The wrapper returns the original result unchanged.
-const commandedHeading = new WeakMap();
-function watchGuidance(target) {
-  const flight = target.flight;
-  if (!flight || commandedHeading.has(flight)) return;
-  const compute = flight.computeGuidance;
-  commandedHeading.set(flight, null);
-  flight.computeGuidance = function (heading, ...rest) {
-    commandedHeading.set(flight, heading);
-    return compute.call(this, heading, ...rest);
-  };
-}
-
-export function createRaidMetrics({ radiusOf = () => 6 } = {}) {
+export function createRaidMetrics() {
   const pilots = new Map();
   const pairs = new Map();
   const previous = new Map();
@@ -169,33 +143,29 @@ export function createRaidMetrics({ radiusOf = () => 6 } = {}) {
   function sample(targets, timeSec) {
     const airborne = targets.filter(t => t.alive);
     const live = airborne.filter(t => t.dogfight);
+    const byKey = trafficByKey(airborne);
     for (const [i, target] of live.entries()) {
       const p = pilot(target);
       const mode = target.dogfight.mode;
-      watchGuidance(target);
-      if (mode === 'separate' && p.mode !== 'separate') {
-        const threats = advisoryThreats(target, airborne, radiusOf);
-        const primary = threats[0];
-        const commanded = commandedHeading.get(target.flight);
-        const commandedDeg = commanded === null || commanded === undefined ? null
-          : wrapDeg(commanded - headingOf(target.quaternion));
+      // Flight3d keeps the advisory it flew this sample as { otherKey, direction, vertical }.
+      const advisory = mode === 'separate' ? target.dogfight.separationTurn : null;
+      if (advisory && p.mode !== 'separate') {
+        const other = byKey.get(advisory.otherKey);
         p.episode = {
-          turnFlips: 0, lastTurn: null,
-          commandedDeg, commandedTurn: commandedDeg === null ? null : commandedDeg >= 0 ? 'right' : 'left',
-          startSec: timeSec, priorMode: p.mode, threats: threats.length,
-          primaryId: primary?.other.id ?? null, primary,
+          startSec: timeSec, priorMode: p.mode, samples: 0, turnFlips: 0, threatSwitches: 0,
+          otherKey: advisory.otherKey, direction: advisory.direction, vertical: advisory.vertical,
+          threat: other ? threatGeometry(target, other) : null,
           headingRad: headingOf(target.quaternion), bankDeg: bankOf(target.quaternion), altitudeM: target.position.y,
         };
         episodes.push(p.episode);
+      } else if (advisory && p.episode) {
+        if (advisory.direction !== p.episode.lastDirection) p.episode.turnFlips++;
+        if (advisory.otherKey !== p.episode.lastKey) p.episode.threatSwitches++;
       }
-      if (mode === 'separate' && p.episode) {
-        // Count reversals of the commanded turn while the advisory lasts.
-        const commanded = commandedHeading.get(target.flight);
-        if (commanded !== null && commanded !== undefined) {
-          const turn = Math.sign(wrapDeg(commanded - headingOf(target.quaternion)));
-          if (p.episode.lastTurn !== null && turn !== p.episode.lastTurn) p.episode.turnFlips++;
-          p.episode.lastTurn = turn;
-        }
+      if (advisory && p.episode) {
+        p.episode.samples++;
+        p.episode.lastDirection = advisory.direction;
+        p.episode.lastKey = advisory.otherKey;
       }
       if (p.mode !== null && p.mode !== mode) {
         transitions[p.mode + '>' + mode] = (transitions[p.mode + '>' + mode] ?? 0) + 1;
@@ -240,18 +210,16 @@ export function createRaidMetrics({ radiusOf = () => 6 } = {}) {
       const diagnosis = states.map((s, i) => {
         const episode = s?.episode, body = bodies[i], partner = bodies[1 - i];
         if (!episode || !body || timeSec - s.separateAt > SEPARATION_WINDOW_SEC) return null;
-        const primary = episode.primary;
+        const threat = episode.threat;
         return {
           priorMode: episode.priorMode, leadSec: round(timeSec - episode.startSec, 2),
-          threats: episode.threats, primaryIsPartner: episode.primaryId === partner?.id,
-          tcaSec: primary ? round(primary.tcaSec, 2) : null, missM: primary ? round(primary.missM) : null,
-          clearanceM: primary ? round(primary.clearanceM) : null, dyM: primary ? round(primary.dyM) : null,
-          closingMps: primary ? round(primary.closingMps) : null, geometry: primary?.geometry ?? null,
-          sideM: primary ? round(primary.sideM) : null, aheadM: primary ? round(primary.aheadM) : null,
-          missSideM: primary ? round(primary.missSideM) : null,
-          turn: primary?.turn ?? null, commandedTurn: episode.commandedTurn, towardTraffic: towardTraffic(episode),
-          turnFlips: episode.turnFlips,
-          commandedDeg: episode.commandedDeg === null ? null : round(episode.commandedDeg),
+          threatIsPartner: Boolean(threat && threat.id === partner?.id), relation: threat?.relation ?? null,
+          rangeM: threat ? round(threat.rangeM) : null, closingMps: threat ? round(threat.closingMps) : null,
+          geometry: threat?.geometry ?? null, sideM: threat ? round(threat.sideM) : null,
+          aheadM: threat ? round(threat.aheadM) : null, dyM: threat ? round(threat.dyM) : null,
+          turn: episode.direction > 0 ? 'right' : 'left', vertical: episode.vertical > 0 ? 'climb' : 'descend',
+          turnsToward: turnsToward(episode), climbsToward: climbsToward(episode),
+          turnFlips: episode.turnFlips, threatSwitches: episode.threatSwitches,
           turnedDeg: round(wrapDeg(headingOf(body.quaternion) - episode.headingRad)),
           bankDeg: [round(episode.bankDeg), round(bankOf(body.quaternion))],
           climbM: round(body.position.y - episode.altitudeM),
@@ -301,17 +269,21 @@ export function createRaidMetrics({ radiusOf = () => 6 } = {}) {
       separation: {
         episodes: separations, contactsAfterSeparation: contacts.filter(c => c.afterSeparation).length,
         onsets: episodes.length,
-        // Onsets where true state shows no violating aircraft: the advisory came
-        // from perceived heading or a stale sample.
-        withoutThreat: episodes.filter(e => e.threats === 0).length,
-        // Onsets that turn toward the side the primary threat is on now.
-        turnsTowardTraffic: episodes.filter(towardTraffic).length,
-        // Onsets whose commanded turn differs from the true-state rule above.
-        ruleMismatch: episodes.filter(e => e.primary && e.commandedTurn && e.commandedTurn !== e.primary.turn).length,
+        // Onsets that turn, or climb or descend, toward where the threat is now.
+        turnsTowardTraffic: episodes.filter(turnsToward).length,
+        climbsTowardTraffic: episodes.filter(climbsToward).length,
         withTurnFlips: episodes.filter(e => e.turnFlips > 0).length,
-        multiThreat: episodes.filter(e => e.threats > 1).length,
-        tcaP50Sec: round(percentile(episodes.filter(e => e.primary).map(e => e.primary.tcaSec), 0.5), 2),
-        tcaP10Sec: round(percentile(episodes.filter(e => e.primary).map(e => e.primary.tcaSec), 0.1), 2),
+        withThreatSwitches: episodes.filter(e => e.threatSwitches > 0).length,
+        rangeP50M: round(percentile(episodes.filter(e => e.threat).map(e => e.threat.rangeM), 0.5)),
+        // Advisories and their pilot-seconds by the mode they interrupted and
+        // the threat's relation to the pilot (sameGroup, sameSide, opposing).
+        byCause: Object.fromEntries(Object.entries(episodes.reduce((groups, e) => {
+          const key = e.priorMode + '/' + (e.threat?.relation ?? 'unknown');
+          const group = groups[key] ??= { onsets: 0, seconds: 0 };
+          group.onsets++;
+          group.seconds = round(group.seconds + e.samples * SAMPLE_SEC);
+          return groups;
+        }, {})).sort()),
       },
       contacts: { total: contacts.length, sameSide: contacts.filter(c => c.sameSide).length, list: contacts },
       passes: {

@@ -1,5 +1,6 @@
 // Fly the published Enterprise raid starts across a seed matrix and record the
-// P0 fighter metrics before any tuning.
+// P0 fighter metrics (#83). The committed baseline follows stage 2, predictive
+// separation (#85); the pre-tuning values are in git history (144bff4).
 //
 //   node scripts/raid-baseline.mjs [--out docs/baselines/p0-combat-baseline.json]
 //                                  [--seeds 72,73,74,75,76,77] [--fps 30,60]

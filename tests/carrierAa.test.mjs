@@ -299,10 +299,11 @@ test('published Enterprise starts resolve the full raid with the real flight and
       assert.deepEqual(spectator.refresh(combat).position.toArray(), raiders[7].position.toArray());
     };
     const onFinish = ({ combat, raid, sim, spectator }) => {
-      assert.equal(raid.queue, 0);
-      assert.equal(raid.launching, null);
-      assert.equal(combat.targets.length, fighters);
       assert.notEqual(raid.status, 'active');
+      // A raid lost while the last defender is still rolling (seed 77 deck
+      // scramble) keeps that run; every other defender is airborne.
+      assert.equal(combat.targets.length + raid.queue + (raid.launching ? 1 : 0), fighters);
+      if (raid.status === 'completed') assert.deepEqual([raid.queue, raid.launching], [0, null]);
       assert.equal(sim.addonScenarioRunner.status, raid.status);
       if (scenario.id !== 'carrier-defense') return;
       assert.deepEqual(spectator.getFollowableTargets(), startTargets);
@@ -315,11 +316,13 @@ test('published Enterprise starts resolve the full raid with the real flight and
   }
   for (const id of ['carrier-defense', 'enterprise-deck-scramble']) {
     const scenario = loaded.pack.scenarios.find(s => s.id === id);
-    for (const seed of [72, 73]) {
+    for (const seed of [72, 73, 74, 75, 76, 77]) {
       const result = fly(scenario, 30, seed);
       const repeat = fly(scenario, 60, seed);
       assert.deepEqual(repeat.log, result.log);
       assert.deepEqual([repeat.status, repeat.hull, repeat.contacts], [result.status, result.hull, result.contacts]);
+      // Predictive separation (#85) keeps every fighter clear of every other aircraft.
+      assert.equal(result.contacts, 0, id + ' seed ' + seed + ' ' + JSON.stringify(result.metrics.contacts.list));
       t.diagnostic(JSON.stringify(result.metrics.legacy));
       t.diagnostic(id + ' seed ' + seed + ' · ' + result.status + ' · hull ' + result.hull + ' · contacts ' + result.contacts);
     }
