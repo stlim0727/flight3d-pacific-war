@@ -3,9 +3,9 @@
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
     "ref": "codex/d3a-sbd3-aircraft",
-    "commit": "fcea7677df8b8aa9259c743ccf9bc35b0dd9913e",
-    "commitDate": "2026-12-04T01:51:28.133Z",
-    "revision": "fcea767",
+    "commit": "32a6c3667ea17a9926436babd55e15d6458ef1df",
+    "commitDate": "2026-12-04T01:51:46Z",
+    "revision": "32a6c36",
     "builtAt": "2026-12-04T01:51:28.133Z"
   },
   "pack": {
@@ -122,7 +122,7 @@
       "title": "Midway Carrier Clash (USN vs IJN)",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/midway-dogfight/addon.json",
-      "sha256": "3d2fd34cc6640c8226a9278d650417caebc4c9f608aa2969ca4862435d6d094b"
+      "sha256": "0a3ba3891cdd101655b397cfe0c185b3ac5bc7f948beda743c32d371b37ed693"
     },
     {
       "id": "pacific/scenario/midway-4v4",
@@ -146,7 +146,7 @@
       "title": "CV-6 Long Final",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/cv6-long-final/addon.json",
-      "sha256": "d98ab471561f931b465525bf5a8ba6df9b101156e4052672fe7fffa5e3239e29"
+      "sha256": "42d9b9f0e257cc1f2a4c8832f86b94ac6979d2e853c48729d5535ae571a292d3"
     },
     {
       "id": "pacific/scenario/enterprise-deck-scramble",
