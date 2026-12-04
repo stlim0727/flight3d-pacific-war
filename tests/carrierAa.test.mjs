@@ -154,6 +154,7 @@ test('Carrier Defense loads both fighter groups and shows all eight raiders duri
   const carrier = new VesselInstance({ ...vessel, descriptor: {} });
   const roster = { vessel, defenders: ['Hellcat'], escorts: ['Zero'], deckBusy: false };
   const models = new Map(), appeared = new Set();
+  const egressPositions = new Map();
   let payloadSeen = false;
   let returnedSeen = false;
   for (let turn = 0; turn < 50; turn++) {
@@ -175,6 +176,12 @@ test('Carrier Defense loads both fighter groups and shows all eight raiders duri
       if (['leaving', 'returned'].includes(attacker.phase)) assert.equal(models.get(attacker.id), 'd3a');
       if (attacker.phase === 'returned') returnedSeen = true;
     }
+    const egressPose = latest.entities?.find(op =>
+      op.op === 'setPose' && op.id === 'd3a-1' && raid.attackers[0].phase === 'leaving')?.pose;
+    if (egressPose) {
+      egressPositions.set('first', egressPositions.get('first') ?? egressPose);
+      egressPositions.set('last', egressPose);
+    }
     if (raid.status !== 'active') break;
     raid.advance(2, () => roster);
     vessel.x += 4;
@@ -184,6 +191,11 @@ test('Carrier Defense loads both fighter groups and shows all eight raiders duri
   assert.ok(payloadSeen);
   for (const attacker of raid.attackers) assert.ok(appeared.has(attacker.id));
   assert.ok(returnedSeen);
+  const firstEgress = egressPositions.get('first');
+  const lastEgress = egressPositions.get('last');
+  assert.ok(firstEgress && lastEgress && Math.hypot(
+    lastEgress.x - firstEgress.x, lastEgress.y - firstEgress.y, lastEgress.z - firstEgress.z,
+  ) > 100, 'D3A keeps flying after bomb release');
   const egressIds = raid.attackers.filter(a => ['leaving', 'returned'].includes(a.phase)).map(a => a.id);
   assert.deepEqual([...models.keys()].sort(), ['battery', ...egressIds].sort());
   assert.ok(latest.panel.actions[0].disabled);
