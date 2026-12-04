@@ -2,12 +2,19 @@
   "schemaVersion": 1,
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
+    "ref": "feat/deck-scramble-dive",
+    "commit": "0186f0f8cecb628b6729a521e2a49f2446442465",
+    "commitDate": "2026-12-04T04:16:15+09:00",
+    "revision": "0186f0f",
+    "builtAt": "2026-12-03T19:16:23.398Z"
   },
   "pack": {
     "id": "pacific-war-1942",
     "alias": "pacific",
     "title": "Pacific War 1942",
     "subtitle": "Midway Carrier Operations",
+    "pickerNotice": "This pack uses its own 1942 aircraft and scenarios. Base free flight is unavailable while the pack is active.",
+    "description": "Fictionalized 1942 Midway carrier air clash featuring USN F6F Hellcat CAP with USS Enterprise (CV-6) against IJN A6M2 Zero and D3A1 Val formations, supported by SBD-3 Dauntless dive bombers, over Midway and IJN Akagi.",
     "mode": "exclusive",
     "lobby": {
       "layout": "theater",
@@ -115,6 +122,23 @@
       "title": "Midway Carrier Clash (USN vs IJN)",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/midway-dogfight/addon.json",
+      "sha256": "7fa90cc1f773386c19089be1b7abf9296efd9eb24e201c76ff6888fc33418878"
+    },
+    {
+      "id": "pacific/scenario/midway-4v4",
+      "version": "1.2.0",
+      "title": "Midway 4v4 Dogfight",
+      "publisher": "pacific",
+      "url": "addons/pacific/scenario/midway-4v4/addon.json",
+      "sha256": "93a622c67ef4b062f81fc0ea3b93b6f666216eed04f1be78755d1ab11b0e8ca9"
+    },
+    {
+      "id": "pacific/scenario/carrier-defense",
+      "version": "1.2.0",
+      "title": "USS Enterprise Carrier Defense",
+      "publisher": "pacific",
+      "url": "addons/pacific/scenario/carrier-defense/addon.json",
+      "sha256": "f9725c703188c9477317927742c9c3b32c4c6e3ec7726841f001fd1b3cfbbaf3"
     },
     {
       "id": "pacific/scenario/cv6-long-final",
