@@ -21,6 +21,10 @@
       "version": "1.0.0"
     },
     {
+      "id": "pacific/aircraft/d3a1-val",
+      "version": "1.0.0"
+    },
+    {
       "id": "pacific/vessel/usn-carrier",
       "version": "1.0.0"
     }
@@ -158,6 +162,47 @@
           "altitudeM": 1450,
           "headingDeg": 90,
           "speedKnots": 195
+        }
+      },
+      {
+        "id": "ijn-d3a-strike",
+        "faction": "hostile",
+        "aircraftId": "d3a1-val",
+        "pilotPersonaId": "d3a1-strike",
+        "pilotProfile": {
+          "stallSpeedKnots": 72,
+          "reactionSec": {
+            "nominal": 0.55,
+            "startleMaximum": 1.3
+          },
+          "perception": {
+            "opticalRangeM": 4500,
+            "opticalBearingErrorDeg": 3.5,
+            "contactTtlSec": 1.2
+          },
+          "control": {
+            "bankLimitDeg": 50,
+            "loadLimitG": 5.5,
+            "pitchRateLimitDegS": 15,
+            "smoothSeconds": 0.3,
+            "vibrationRms": 0.045
+          },
+          "guidance": {
+            "pursuitSpeedOffsetMps": -12,
+            "searchSpeedOffsetMps": -10,
+            "cruiseStallFactor": 2,
+            "closingStallFactor": 1.8
+          }
+        },
+        "count": 8,
+        "pattern": "v-formation",
+        "role": "intercept",
+        "start": {
+          "latitude": 28.19,
+          "longitude": -177.399,
+          "altitudeM": 1500,
+          "headingDeg": 90,
+          "speedKnots": 145
         }
       }
     ],
