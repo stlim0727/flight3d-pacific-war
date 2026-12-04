@@ -7,6 +7,10 @@ const coreDir = path.resolve(process.env.FLIGHT3D_CORE_DIR ?? path.join(root, '.
 const fromCore = relative => import(pathToFileURL(path.join(coreDir, relative)).href);
 const catalogUrl = 'https://pack.example/catalog.json';
 const rawPackPrefix = '/stlim0727/flight3d-pacific-war/';
+const DEMO_ALIASES = new Map([
+  ['pursuit-8v8', 'pacific/scenario/f6f-vs-d3a-pursuit'],
+  ['pursuit-1v1', 'pacific/scenario/f6f-vs-d3a-pursuit-1v1'],
+]);
 
 async function fetchPackFile(url) {
   const { origin, pathname } = new URL(url);
@@ -310,10 +314,11 @@ export async function runPublishedScenario(id, { seconds, dt } = {}) {
 }
 
 export async function runPreset(name, options = {}) {
-  if (name !== 'f6f-vs-d3a') {
+  const resolved = DEMO_ALIASES.get(name) ?? name;
+  if (resolved !== 'f6f-vs-d3a') {
     const tuning = Object.keys(options).filter(key => options[key] !== undefined && !['seconds', 'dt'].includes(key));
     if (tuning.length) throw new Error(`published scenarios accept only replay duration and step size (received ${tuning.join(', ')})`);
-    return runPublishedScenario(name, options);
+    return runPublishedScenario(resolved, options);
   }
   const { pack, unregister } = await loadPack({ disarm: options.disarm });
   try {
@@ -330,7 +335,7 @@ export async function runPreset(name, options = {}) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const [preset = 'carrier-defense', ...args] = process.argv.slice(2);
+  const [preset = 'pursuit-8v8', ...args] = process.argv.slice(2);
   const numberOptions = new Set([
     'seconds', 'altitudeM', 'latitude', 'longitude', 'blueHeading', 'redHeading',
     'redLongitudeOffset', 'blueSpeed', 'redSpeed', 'seed', 'dt',

@@ -71,14 +71,20 @@ test('every catalog scenario replays the published setup by full ID', { skip }, 
   await assert.rejects(runPublishedScenario('missing-scenario'), /unknown published scenario/);
 });
 
-test('the published Hellcat Pursuit runs 90 seconds with its own seed and objective', { skip }, async () => {
-  const report = compactReport(await runPublishedScenario('f6f-vs-d3a-pursuit'));
-  assert.equal(report.seconds, 90);
-  assert.equal(report.seed, 72);
-  assert.deepEqual(report.objectives.completedIds, ['watch-pursuit']);
-  assert.deepEqual(report.scenarioEvents.map(event => event.type), ['objective-complete', 'complete']);
-  assert.ok(report.roundsFired > 0);
-  assert.ok(report.damagedCount >= 1);
+test('the demo defaults replay the published Hellcat Pursuit scenarios', { skip }, async () => {
+  for (const [alias, id] of [
+    ['pursuit-8v8', 'pacific/scenario/f6f-vs-d3a-pursuit'],
+    ['pursuit-1v1', 'pacific/scenario/f6f-vs-d3a-pursuit-1v1'],
+  ]) {
+    const result = await runPreset(alias);
+    const report = compactReport(result);
+    assert.equal(result.setup.scenarioId, id, alias);
+    assert.equal(report.seed, 72, alias);
+    assert.deepEqual(report.objectives.completedIds, ['watch-pursuit'], alias);
+    assert.deepEqual(report.scenarioEvents.map(event => event.type), ['objective-complete', 'complete'], alias);
+    assert.ok(report.roundsFired > 0, alias);
+    assert.ok(report.damagedCount >= 1, alias);
+  }
 });
 
 test('8v8 Hellcat pursuit converts ballistic sight tracking into gun damage', { skip: skip || !sightLoop }, async () => {

@@ -58,7 +58,8 @@ Use the same catalog ID in the player link and the renderless command.
 [Launch Hellcat Pursuit 8v8](https://stlim0727.github.io/flight3d/?pack=pacific&scenario=pacific%2Fscenario%2Ff6f-vs-d3a-pursuit).
 
 ```sh
-node scripts/renderless-replay.mjs pacific/scenario/f6f-vs-d3a-pursuit-1v1
+node scripts/renderless-replay.mjs                         # pursuit-8v8 demo default
+node scripts/renderless-replay.mjs pursuit-1v1             # pursuit-1v1 demo default
 node scripts/renderless-replay.mjs pacific/scenario/carrier-defense --seconds=180 --full
 ```
 
