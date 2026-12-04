@@ -46,6 +46,21 @@ The fork must publish its own regenerated `catalog.json` at that ref; otherwise
 the catalog still describes the upstream pack. This requires Flight3d core with
 relative addon URL resolution.
 
+## Renderless combat replays
+
+Use a Flight3d checkout with its npm dependencies installed. The replay uses
+the sibling `../flight3d` checkout by default. Set `FLIGHT3D_CORE_DIR` to use
+another checkout.
+
+```sh
+node scripts/renderless-replay.mjs carrier-defense --seconds=180
+node scripts/renderless-replay.mjs f6f-vs-d3a --disarm=d3a1-val --seed=72 --seconds=180
+```
+
+The hunt starts the formations about 1.2 km apart. Its report counts rounds,
+gun damage, kills and aircraft contacts over the replay. Add `--full` for
+individual events and recent pilot decisions.
+
 ## Midway formation pilots
 
 The Midway 4v4 scenario declares a `pilotProfile` for each formation. The
