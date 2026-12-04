@@ -126,9 +126,13 @@ export function runReplay({ combat, world, vessels = [], seconds = 180, dt = 1 /
   combat.setAntiAirVessels?.(vesselArray);
   const initialRounds = new Map(combat.targets.map(target => [target, target.dogfightCannon?.rounds ?? 0]));
   const events = [];
+  const targetsWithKillEvents = new Set();
   for (let tick = 0; tick < Math.round(seconds / dt); tick++) {
     vesselLayer.update?.(dt);
-    for (const event of combat.update(dt, world)) events.push(serializeEvent(event, tick * dt));
+    for (const event of combat.update(dt, world)) {
+      if (event.type === 'kill') targetsWithKillEvents.add(event.target);
+      events.push(serializeEvent(event, tick * dt));
+    }
     stepScenario?.(dt);
   }
   const targets = combat.targets.map(target => ({
@@ -144,7 +148,15 @@ export function runReplay({ combat, world, vessels = [], seconds = 180, dt = 1 /
     bomberMode: target.bomber?.mode ?? null,
     releasedAt: target.bomber?.releasedAt ?? null,
   }));
-  const counts = events.reduce((acc, event) => ((acc[event.type] = (acc[event.type] ?? 0) + 1), acc), {});
+  const counts = {};
+  const killsBySource = {};
+  for (const event of events) {
+    counts[event.type] = (counts[event.type] ?? 0) + 1;
+    if (event.type === 'kill') {
+      const source = event.source ?? 'unknown';
+      killsBySource[source] = (killsBySource[source] ?? 0) + 1;
+    }
+  }
   const traces = diagnostics(combat);
   return {
     seconds,
@@ -152,7 +164,9 @@ export function runReplay({ combat, world, vessels = [], seconds = 180, dt = 1 /
     counts,
     roundsFired: targets.reduce((sum, target) => sum + target.roundsFired, 0),
     gunDamageEvents: events.filter(event => event.source === 'gun' && event.type === 'damage').length,
-    gunKills: events.filter(event => event.source === 'gun' && event.type === 'kill').length,
+    gunKills: killsBySource.gun ?? 0,
+    killsBySource,
+    lossesWithoutKillEvent: combat.targets.filter(target => !target.alive && !targetsWithKillEvents.has(target)).length,
     shooters: targets.filter(target => target.roundsFired > 0).map(({ callsign, roundsFired }) => ({ callsign, roundsFired })),
     diagnosticHits: traces.reduce((sum, trace) => sum + trace.hits, 0),
     aliveByFaction: targets.filter(target => target.alive).reduce((acc, target) =>
@@ -201,6 +215,8 @@ export function compactReport(result) {
     gunDamage,
     gunDamageEvents: result.gunDamageEvents,
     gunKills: result.gunKills,
+    killsBySource: result.killsBySource,
+    lossesWithoutKillEvent: result.lossesWithoutKillEvent,
     aliveByFaction: result.aliveByFaction,
     damagedCount: result.damaged.length,
     crashed: result.crashed.map(target => ({

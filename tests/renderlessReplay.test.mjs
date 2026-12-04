@@ -113,3 +113,23 @@ test('synthetic engagements fire with mismatched speed and heading', { skip: ski
     if (engagement.expectDamage) assert.ok(report.gunDamage > 0, `${engagement.name}: gun damage occurs`);
   }
 });
+
+test('published 8v8 pursuit records aircraft losses by damage source', { skip }, async () => {
+  const report = compactReport(await runPreset('pursuit-8v8', { seconds: 300 }));
+  assert.equal(report.seed, 72);
+  assert.equal(report.counts.aircraftContact ?? 0, 0);
+  assert.ok(report.gunDamageEvents > 0);
+  assert.ok(report.killsBySource.fuelFire > 0);
+  assert.equal(report.gunKills, report.killsBySource.gun ?? 0);
+  const totalKills = Object.values(report.killsBySource).reduce((sum, count) => sum + count, 0);
+  assert.equal(totalKills, report.counts.kill);
+  assert.equal(report.aliveByFaction.friendly, 8);
+  assert.equal(report.aliveByFaction.hostile, 8 - totalKills);
+  assert.equal(report.lossesWithoutKillEvent, 0);
+
+  const duel = compactReport(await runPreset('pursuit-1v1', { seconds: 300 }));
+  assert.ok(duel.gunDamageEvents > 0);
+  assert.deepEqual(duel.killsBySource, {});
+  assert.equal(duel.lossesWithoutKillEvent, 1);
+  assert.equal(duel.aliveByFaction.friendly, 1);
+});
