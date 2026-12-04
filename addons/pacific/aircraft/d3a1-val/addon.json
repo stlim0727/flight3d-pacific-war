@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "id": "pacific/aircraft/d3a1-val",
+  "publisher": "pacific",
+  "version": "1.0.0",
+  "coreRange": {
+    "min": "1.0.0",
+    "maxExclusive": "2.0.0"
+  },
+  "dependencies": [],
+  "license": "CC-BY-4.0",
+  "attribution": "D3A by manilov.ap (Sketchfab, CC-BY-4.0); adapted for Flight3d Pacific War Pack",
+  "aircraft": {
+    "id": "d3a1-val",
+    "faction": "IJN",
+    "role": "Carrier Dive Bomber",
+    "description": "Midway 1942 IJN carrier dive bomber with fixed 7.7mm cowling and rear carrier guns.",
+    "gunsight": "ww2-ring",
+    "physics": {
+      "profile": "flight-model-v1",
+      "name": "Aichi D3A1 Val",
+      "massKg": 3800,
+      "wingAreaM2": 25.5,
+      "wingspanM": 11.44,
+      "lengthM": 10.3,
+      "propulsion": {
+        "numEngines": 1,
+        "maxStaticThrustPerEngineN": 13000,
+        "fuelCapacityKg": 540
+      },
+      "propulsionNote": "D3A1 Model 11 Kinsei 43 calibration: published 210 kt at 3,000 m; thrust/drag are simulator tuning values fitted to the measured envelope.",
+      "cockpit": {
+        "hasPhotoCockpit": false,
+        "captainEyePos": {
+          "x": 0,
+          "y": 1.25,
+          "z": -1.6
+        },
+        "defaultLookPitchRad": 0,
+        "defaultFov": 68,
+        "exteriorFov": 55,
+        "chaseDistance": 16,
+        "chaseHeight": 4
+      },
+      "specs": {
+        "id": "d3a1-val",
+        "name": "Aichi D3A1 Val",
+        "type": "dive-bomber",
+        "performanceEnvelope": {
+          "cruiseAltitudeM": 3000,
+          "startTasKnots": 140,
+          "vneKnots": 210,
+          "minSpecFraction": 0.8,
+          "maxSpecFraction": 1.25
+        }
+      },
+      "aerodynamics": {
+        "cd0Clean": 0.019,
+        "claPerRad": 5.2,
+        "oswaldEfficiency": 0.78,
+        "alphaStallDeg": 15,
+        "flapAngles": [
+          0,
+          20,
+          40
+        ]
+      },
+      "landingGear": {
+        "isFixed": false,
+        "cgGroundHeightM": 1.83,
+        "gearTransitTimeSec": 4,
+        "contacts": [
+          {
+            "id": "mainLeft",
+            "localPos": {
+              "x": 0.6,
+              "y": -1.17,
+              "z": 2.3
+            },
+            "wheelRadius": 0.36,
+            "restLength": 0.22,
+            "kSpring": 145000,
+            "cDamper": 15000
+          },
+          {
+            "id": "mainRight",
+            "localPos": {
+              "x": -0.6,
+              "y": -1.17,
+              "z": 2.3
+            },
+            "wheelRadius": 0.36,
+            "restLength": 0.22,
+            "kSpring": 145000,
+            "cDamper": 15000
+          },
+          {
+            "id": "tail",
+            "localPos": {
+              "x": 0,
+              "y": -0.72,
+              "z": 4.31
+            },
+            "wheelRadius": 0.15,
+            "restLength": 0.14,
+            "kSpring": 60000,
+            "cDamper": 6000,
+            "isSteerable": true,
+            "maxSteeringDeg": 25
+          }
+        ]
+      }
+    },
+    "model": {
+      "url": "../../../../assets/d3a-single.glb",
+      "sha256": "1df1ce21ec98bf14c5322abe06c374cb1198042a5b59ddc2e472276a6108a667"
+    },
+    "controlBindings": {},
+    "weapons": {
+      "missiles": false,
+      "rwr": false,
+      "guns": [
+        {
+          "id": "type-97-7-7mm-3x",
+          "caliberMm": 7.7,
+          "capacity": 1800,
+          "roundsPerSecond": 22,
+          "muzzleVelocityMps": 735,
+          "projectileMassKg": 0.0075,
+          "damagePerHit": 8,
+          "targetRadiusM": 2,
+          "damageRangeM": 3,
+          "integrity": 900,
+          "gunRangeM": 700,
+          "muzzleOffsets": [
+            [
+              0,
+              0.78,
+              -3.5
+            ],
+            [
+              -0.46,
+              0.78,
+              -3.05
+            ],
+            [
+              0.46,
+              0.78,
+              -3.05
+            ]
+          ],
+          "tracerColor": "#ffbb44"
+        }
+      ]
+    }
+  },
+  "assets": [
+    {
+      "url": "../../../../assets/d3a-single.glb",
+      "sha256": "1df1ce21ec98bf14c5322abe06c374cb1198042a5b59ddc2e472276a6108a667"
+    }
+  ]
+}

@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
-    "ref": "main",
-    "commit": "2adafb74516b71c31b91b133cb5fcd979efde2cf",
-    "commitDate": "2026-12-04T01:25:05Z",
-    "revision": "2adafb7",
-    "builtAt": "2026-12-04T01:25:06.738Z"
+    "ref": "codex/d3a-sbd3-aircraft",
+    "commit": "32a6c3667ea17a9926436babd55e15d6458ef1df",
+    "commitDate": "2026-12-04T01:51:46Z",
+    "revision": "32a6c36",
+    "builtAt": "2026-12-04T01:51:28.133Z"
   },
   "pack": {
     "id": "pacific-war-1942",
@@ -14,7 +14,7 @@
     "title": "Pacific War 1942",
     "subtitle": "Midway Carrier Operations",
     "pickerNotice": "This pack uses its own 1942 aircraft and scenarios. Base free flight is unavailable while the pack is active.",
-    "description": "Fictionalized 1942 Midway carrier air clash featuring USN F6F Hellcat CAP with USS Enterprise (CV-6) against IJN A6M2 Zero formations and IJN Akagi.",
+    "description": "Fictionalized 1942 Midway carrier air clash featuring USN F6F Hellcat CAP with USS Enterprise (CV-6) against IJN A6M2 Zero and D3A1 Val formations, supported by SBD-3 Dauntless dive bombers, over Midway and IJN Akagi.",
     "mode": "exclusive",
     "lobby": {
       "layout": "theater",
@@ -22,7 +22,10 @@
       "defaultScenarioId": "pacific/scenario/midway-dogfight",
       "defaultAircraftId": "pacific/aircraft/f6f-hellcat",
       "playableAircraftIds": [
-        "pacific/aircraft/f6f-hellcat"
+        "pacific/aircraft/f6f-hellcat",
+        "pacific/aircraft/a6m2-zero",
+        "pacific/aircraft/d3a1-val",
+        "pacific/aircraft/sbd3-dauntless"
       ],
       "backdropRegionId": "pacific/region/midway-sea",
       "hideBuiltin": true
@@ -82,6 +85,22 @@
       "sha256": "f596b5d7d330611b5289a30e56f322b63ea38a33adf1a5bf39b63db557d75e6f"
     },
     {
+      "id": "pacific/aircraft/d3a1-val",
+      "version": "1.0.0",
+      "title": "Aichi D3A1 Val (IJN)",
+      "publisher": "pacific",
+      "url": "addons/pacific/aircraft/d3a1-val/addon.json",
+      "sha256": "f801937b1ea10d6d2e5d25d6f04dbe55d7db351e5cd1a72c3b74da3193bfcd8e"
+    },
+    {
+      "id": "pacific/aircraft/sbd3-dauntless",
+      "version": "1.0.0",
+      "title": "Douglas SBD-3 Dauntless (USN)",
+      "publisher": "pacific",
+      "url": "addons/pacific/aircraft/sbd3-dauntless/addon.json",
+      "sha256": "da0da4c87ac7083c156ec8e61c3c4feeea9d723ea79e255450d50ac941c3c1d1"
+    },
+    {
       "id": "pacific/vessel/ijn-akagi-1942",
       "version": "1.0.0",
       "title": "IJN Aircraft Carrier Akagi (1942)",
@@ -103,7 +122,7 @@
       "title": "Midway Carrier Clash (USN vs IJN)",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/midway-dogfight/addon.json",
-      "sha256": "d6ab787de94cbf1137b705258ef0e2b6f44422174f4d682f07132434aba2ada6"
+      "sha256": "0a3ba3891cdd101655b397cfe0c185b3ac5bc7f948beda743c32d371b37ed693"
     },
     {
       "id": "pacific/scenario/midway-4v4",
@@ -127,7 +146,7 @@
       "title": "CV-6 Long Final",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/cv6-long-final/addon.json",
-      "sha256": "d98ab471561f931b465525bf5a8ba6df9b101156e4052672fe7fffa5e3239e29"
+      "sha256": "42d9b9f0e257cc1f2a4c8832f86b94ac6979d2e853c48729d5535ae571a292d3"
     },
     {
       "id": "pacific/scenario/enterprise-deck-scramble",
