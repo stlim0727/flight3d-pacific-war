@@ -165,6 +165,32 @@ export function runReplay({ combat, world, vessels = [], vesselPrograms = null, 
   };
 }
 
+// Flight3d withdraws combatants at 80% damage. Score each bomber once.
+const HUNT_DAMAGE_THRESHOLD = 0.8;
+const HUNT_TARGET_COUNT = 4;
+
+function scoreHunt(events, bombers) {
+  const damageByBomber = new Map(bombers.map(target => [target.callsign, 0]));
+  const disabled = [];
+  for (const event of events) {
+    if (event.source !== 'gun' || !damageByBomber.has(event.target)) continue;
+    if (event.type !== 'damage' && event.type !== 'kill') continue;
+    const previous = damageByBomber.get(event.target);
+    if (previous >= HUNT_DAMAGE_THRESHOLD) continue;
+    const damage = event.type === 'kill' ? 1 : previous + event.amount;
+    damageByBomber.set(event.target, damage);
+    if (damage >= HUNT_DAMAGE_THRESHOLD) {
+      disabled.push({ callsign: event.target, timeSec: event.timeSec });
+    }
+  }
+  return {
+    targetCount: HUNT_TARGET_COUNT,
+    damageThreshold: HUNT_DAMAGE_THRESHOLD,
+    timeToGoalSec: disabled[HUNT_TARGET_COUNT - 1]?.timeSec ?? null,
+    disabled,
+  };
+}
+
 export function compactReport(result) {
   return {
     seconds: result.seconds,
@@ -178,11 +204,68 @@ export function compactReport(result) {
       callsign: target.callsign, faction: target.faction, aircraftId: target.aircraftId,
     })),
     shooters: result.shooters,
+    ...(result.huntObjective && { huntObjective: result.huntObjective }),
   };
 }
 
+const PURSUIT_PRESET = 'f6f-vs-d3a-pursuit';
+const METRES_PER_LATITUDE_DEG = 111_195;
+
+async function spawnHunt(combat, pack, options, pursuit) {
+  const { formations } = scenarioByName(pack, 'carrier-defense');
+  const hellcats = formations.find(item => item.id === 'enterprise-scramble');
+  // The built-in bomber can fly this encounter without a scripted vessel strike.
+  const { pilotProgram, ...vals } = formations.find(item => item.id === 'ijn-d3a-strike');
+  const origin = pack.backdropRegion.origin;
+  const start = {
+    ...hellcats.start,
+    longitude: options.longitude ?? -177.375,
+    latitude: options.latitude ?? 28.19,
+    altitudeM: options.altitudeM ?? 900,
+    headingDeg: options.blueHeading ?? 90,
+    speedKnots: options.blueSpeed ?? (pursuit ? 145 : 165),
+  };
+  const profile = options.blueProfile ?? hellcats.pilotProfile;
+  if (pursuit) {
+    const { computeFormationOffsets } = await fromCore('src/weapons/formationLayout.js');
+    const lanes = computeFormationOffsets(hellcats.count, 'line-abreast');
+    const pursuitSpeedOffsetMps = options.pursuitSpeedOffsetMps
+      ?? options.blueProfile?.guidance?.pursuitSpeedOffsetMps
+      ?? -3.5;
+    const pilotProfile = { ...profile, guidance: { ...profile.guidance, pursuitSpeedOffsetMps } };
+    for (const [index, { rightM }] of lanes.entries()) {
+      combat.spawnFormation({
+        ...hellcats,
+        count: 1,
+        id: `hellcat-${index + 1}`,
+        pilotProfile,
+        start: {
+          ...start,
+          latitude: start.latitude - rightM / METRES_PER_LATITUDE_DEG,
+        },
+      }, { origin });
+    }
+  } else {
+    combat.spawnFormation({ ...hellcats, pilotProfile: profile, start }, { origin });
+  }
+  combat.spawnFormation({
+    ...vals,
+    ...(pursuit && { pattern: 'line-abreast' }),
+    strikeTarget: null,
+    start: {
+      ...start,
+      longitude: start.longitude + (options.redLongitudeOffset ?? (pursuit ? 0.00085 : 0.012)),
+      headingDeg: options.redHeading ?? (pursuit ? 90 : 270),
+      speedKnots: options.redSpeed ?? 145,
+    },
+  }, { origin });
+}
+
 export async function runPreset(name, options = {}) {
-  const { pack, unregister } = await loadPack({ disarm: options.disarm ?? [] });
+  const pursuit = name === PURSUIT_PRESET;
+  const hunt = name === 'f6f-vs-d3a' || pursuit;
+  const disarm = pursuit ? [...(options.disarm ?? []), 'd3a1-val'] : options.disarm;
+  const { pack, unregister } = await loadPack({ disarm });
   try {
     const { AirToAirMissileSystem, AddonVesselLayer } = await createCombat();
     const combat = new AirToAirMissileSystem({ banditCount: 0 });
@@ -200,36 +283,19 @@ export async function runPreset(name, options = {}) {
       for (const formation of scenario.formations) {
         combat.spawnFormation(formation, { origin: pack.backdropRegion.origin });
       }
-    } else if (name === 'f6f-vs-d3a') {
-      const scenario = scenarioByName(pack, 'carrier-defense');
-      const hellcats = scenario.formations.find(item => item.id === 'enterprise-scramble');
-      // The built-in bomber can fly this encounter without a scripted vessel strike.
-      const { pilotProgram, ...vals } = scenario.formations.find(item => item.id === 'ijn-d3a-strike');
-      const start = {
-        ...hellcats.start,
-        longitude: options.longitude ?? -177.375,
-        latitude: options.latitude ?? 28.19,
-        altitudeM: options.altitudeM ?? 900,
-      };
-      combat.spawnFormation({
-        ...hellcats,
-        ...(options.blueProfile ? { pilotProfile: options.blueProfile } : {}),
-        start: { ...start, headingDeg: options.blueHeading ?? 90, speedKnots: options.blueSpeed ?? 165 },
-      }, { origin: pack.backdropRegion.origin });
-      combat.spawnFormation({
-        ...vals,
-        strikeTarget: null,
-        start: {
-          ...start,
-          longitude: start.longitude + (options.redLongitudeOffset ?? 0.012),
-          headingDeg: options.redHeading ?? 270,
-          speedKnots: options.redSpeed ?? 145,
-        },
-      }, { origin: pack.backdropRegion.origin });
+    } else if (hunt) {
+      await spawnHunt(combat, pack, options, pursuit);
     } else {
       throw new Error(`unknown preset: ${name}`);
     }
-    return runReplay({ combat, world, vessels: vesselLayer, vesselPrograms: programMap, ...options });
+    const result = runReplay({
+      combat, world, vessels: vesselLayer, vesselPrograms: programMap, ...options,
+      seconds: options.seconds ?? (pursuit ? 90 : 180),
+    });
+    if (hunt) {
+      result.huntObjective = scoreHunt(result.events, combat.targets.filter(target => target.aircraftId === 'd3a1-val'));
+    }
+    return result;
   } finally {
     unregister();
   }
@@ -237,10 +303,14 @@ export async function runPreset(name, options = {}) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [preset = 'carrier-defense', ...args] = process.argv.slice(2);
+  const numberOptions = new Set([
+    'seconds', 'altitudeM', 'latitude', 'longitude', 'blueHeading', 'redHeading',
+    'redLongitudeOffset', 'pursuitSpeedOffsetMps', 'blueSpeed', 'redSpeed', 'seed',
+  ]);
   const options = Object.fromEntries(args.map(arg => {
     const [key, value] = arg.replace(/^--/, '').split('=');
     return [key.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase()),
-      ['seconds', 'altitudeM', 'latitude', 'longitude', 'blueHeading', 'redHeading', 'redLongitudeOffset', 'blueSpeed', 'redSpeed', 'seed'].includes(key) ? Number(value) : value];
+      numberOptions.has(key) ? Number(value) : value];
   }));
   if (options.blueProfileFile) {
     const { readFile } = await import('node:fs/promises');
