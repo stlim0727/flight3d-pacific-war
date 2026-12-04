@@ -114,15 +114,16 @@ const f6fDogfightProfile = {
   },
 };
 
-function pursuitDemo() {
+function pursuitDemo({ id = 'f6f-vs-d3a-pursuit', count = 8 } = {}) {
+  const solo = count === 1;
   const start = { latitude: 28.19, longitude: -177.375, altitudeM: 900, headingDeg: 90, speedKnots: 145 };
   const dependencies = [
     { id: 'pacific/region/midway-sea', version: '1.0.0' },
     { id: 'pacific/aircraft/f6f-hellcat', version: '1.0.0' },
     { id: 'pacific/aircraft/d3a1-val', version: '1.0.0' },
   ];
-  const title = 'Hellcat Pursuit 8v8';
-  const fighters = Array.from({ length: 8 }, (_, index) => {
+  const title = solo ? 'Hellcat Pursuit 1v1' : 'Hellcat Pursuit 8v8';
+  const fighters = Array.from({ length: count }, (_, index) => {
     const lane = Math.ceil(index / 2) * (index % 2 === 1 ? 1 : -1);
     return {
       id: `hellcat-${index + 1}`,
@@ -138,11 +139,11 @@ function pursuitDemo() {
     };
   });
   return {
-    path: 'addons/pacific/scenario/f6f-vs-d3a-pursuit/addon.json',
+    path: `addons/pacific/scenario/${id}/addon.json`,
     title,
     data: {
       schemaVersion: 1,
-      id: 'pacific/scenario/f6f-vs-d3a-pursuit',
+      id: `pacific/scenario/${id}`,
       publisher: 'pacific',
       version: '1.0.0',
       coreRange: { min: '1.3.0', maxExclusive: '2.0.0' },
@@ -150,15 +151,17 @@ function pursuitDemo() {
       license: 'CC0-1.0',
       attribution: 'Pacific War Theatre Pack',
       scenario: {
-        id: 'f6f-vs-d3a-pursuit',
+        id,
         title,
         kind: 'preset',
         spectator: true,
         aircraftId: 'f6f-hellcat',
         timeOfDay: 11,
-        briefing: 'Watch eight Hellcats pursue eight unarmed Vals. Choose an aircraft to follow, or select Take Control to fly it.',
+        briefing: solo
+          ? 'Watch one Hellcat pursue one unarmed Val. Select Take Control to fly the followed aircraft.'
+          : 'Watch eight Hellcats pursue eight unarmed Vals. Choose an aircraft to follow, or select Take Control to fly it.',
         start: { frame: 'wgs84', ...start },
-        objectives: [{ id: 'watch-pursuit', type: 'survive', durationSec: 90, seed: 72 }],
+        objectives: [{ id: 'watch-pursuit', type: 'survive', durationSec: solo ? 180 : 90, seed: 72 }],
         events: [],
         formations: [...fighters, {
           id: 'ijn-d3a-strike',
@@ -166,7 +169,7 @@ function pursuitDemo() {
           aircraftId: 'd3a1-val',
           pilotPersonaId: 'd3a1-val-bomber',
           pilotKind: 'bomber',
-          count: 8,
+          count,
           pattern: 'line-abreast',
           start: { ...start, longitude: start.longitude + 0.00085 },
         }],
@@ -892,6 +895,7 @@ const manifests = [
     },
   },
   pursuitDemo(),
+  pursuitDemo({ id: 'f6f-vs-d3a-pursuit-1v1', count: 1 }),
   {
     path: 'addons/pacific/scenario/midway-4v4/addon.json',
     title: 'Midway 4v4 Dogfight',

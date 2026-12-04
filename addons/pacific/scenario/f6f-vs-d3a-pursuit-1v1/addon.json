@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "pacific/scenario/f6f-vs-d3a-pursuit-1v1",
+  "publisher": "pacific",
+  "version": "1.0.0",
+  "coreRange": {
+    "min": "1.3.0",
+    "maxExclusive": "2.0.0"
+  },
+  "dependencies": [
+    {
+      "id": "pacific/region/midway-sea",
+      "version": "1.0.0"
+    },
+    {
+      "id": "pacific/aircraft/f6f-hellcat",
+      "version": "1.0.0"
+    },
+    {
+      "id": "pacific/aircraft/d3a1-val",
+      "version": "1.0.0"
+    }
+  ],
+  "license": "CC0-1.0",
+  "attribution": "Pacific War Theatre Pack",
+  "scenario": {
+    "id": "f6f-vs-d3a-pursuit-1v1",
+    "title": "Hellcat Pursuit 1v1",
+    "kind": "preset",
+    "spectator": true,
+    "aircraftId": "f6f-hellcat",
+    "timeOfDay": 11,
+    "briefing": "Watch one Hellcat pursue one unarmed Val. Select Take Control to fly the followed aircraft.",
+    "start": {
+      "frame": "wgs84",
+      "latitude": 28.19,
+      "longitude": -177.375,
+      "altitudeM": 900,
+      "headingDeg": 90,
+      "speedKnots": 145
+    },
+    "objectives": [
+      {
+        "id": "watch-pursuit",
+        "type": "survive",
+        "durationSec": 180,
+        "seed": 72
+      }
+    ],
+    "events": [],
+    "formations": [
+      {
+        "id": "hellcat-1",
+        "faction": "friendly",
+        "aircraftId": "f6f-hellcat",
+        "pilotPersonaId": "f6f-dogfight",
+        "pilotProfile": {
+          "stallSpeedKnots": 84,
+          "reactionSec": {
+            "nominal": 0.5,
+            "startleMaximum": 1.2
+          },
+          "perception": {
+            "opticalRangeM": 5000,
+            "opticalBearingErrorDeg": 3,
+            "contactTtlSec": 1.2
+          },
+          "control": {
+            "bankLimitDeg": 60,
+            "loadLimitG": 7,
+            "pitchRateLimitDegS": 20,
+            "smoothSeconds": 0.2,
+            "vibrationRms": 0.04
+          },
+          "guidance": {
+            "pursuitSpeedOffsetMps": -3.5,
+            "searchSpeedOffsetMps": 0,
+            "cruiseStallFactor": 0,
+            "closingStallFactor": 1.8,
+            "extension": {
+              "stallFactor": 1.55,
+              "lostContactRangeM": 1000,
+              "durationSec": 5,
+              "speedOffsetMps": 18,
+              "bankLimitDeg": 25
+            }
+          }
+        },
+        "count": 1,
+        "start": {
+          "latitude": 28.19,
+          "longitude": -177.375,
+          "altitudeM": 900,
+          "headingDeg": 90,
+          "speedKnots": 145
+        }
+      },
+      {
+        "id": "ijn-d3a-strike",
+        "faction": "hostile",
+        "aircraftId": "d3a1-val",
+        "pilotPersonaId": "d3a1-val-bomber",
+        "pilotKind": "bomber",
+        "count": 1,
+        "pattern": "line-abreast",
+        "start": {
+          "latitude": 28.19,
+          "longitude": -177.37415,
+          "altitudeM": 900,
+          "headingDeg": 90,
+          "speedKnots": 145
+        }
+      }
+    ],
+    "requiredAddons": [
+      {
+        "id": "pacific/region/midway-sea",
+        "version": "1.0.0"
+      },
+      {
+        "id": "pacific/aircraft/f6f-hellcat",
+        "version": "1.0.0"
+      },
+      {
+        "id": "pacific/aircraft/d3a1-val",
+        "version": "1.0.0"
+      }
+    ]
+  }
+}
