@@ -151,7 +151,7 @@ function autonomousRaidScenario(id, title, defenders, escorts, version) {
       spectator: true,
       briefing: title + ': every Hellcat, Zero and D3A is an independently piloted aircraft. Watch the autonomous air battle around Enterprise, or take control of any live aircraft.',
       start: { frame: 'wgs84', latitude: 28.189, longitude: -177.332, altitudeM: 180, headingDeg: 270, speedKnots: 155 },
-      objectives: [{ id: 'watch-encounter', type: 'survive', durationSec: 180 }],
+      objectives: [{ id: 'continue-until-quit', type: 'survive', durationSec: Number.MAX_SAFE_INTEGER }],
       events: [],
       formations: [
         {

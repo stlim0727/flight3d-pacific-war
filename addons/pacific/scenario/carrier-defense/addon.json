@@ -47,9 +47,9 @@
     },
     "objectives": [
       {
-        "id": "watch-encounter",
+        "id": "continue-until-quit",
         "type": "survive",
-        "durationSec": 180
+        "durationSec": 9007199254740991
       }
     ],
     "events": [],

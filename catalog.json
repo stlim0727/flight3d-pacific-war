@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
-    "ref": "codex/d3a-sbd3-aircraft",
-    "commit": "32a6c3667ea17a9926436babd55e15d6458ef1df",
-    "commitDate": "2026-12-04T11:16:26+09:00",
-    "revision": "32a6c36",
-    "builtAt": "2026-12-04T03:20:39.101Z"
+    "ref": "feat/autonomous-d3a-raid",
+    "commit": "440b96a653d89288f8e39fe551289d9aa867ca68",
+    "commitDate": "2026-12-04T03:24:08Z",
+    "revision": "440b96a",
+    "builtAt": "2026-12-04T03:29:10.028Z"
   },
   "pack": {
     "id": "pacific-war-1942",
@@ -136,7 +136,7 @@
       "title": "USS Enterprise Carrier Defense",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/carrier-defense/addon.json",
-      "sha256": "de651418c7b514a03d6b82970a981348e7e7639a14930991b23d6b9a15f2b9f5"
+      "sha256": "5576a46664ac5cb5c31a083232dab1813d641cfd092747e9f2e179d53a4e2e52"
     },
     {
       "id": "pacific/scenario/enterprise-deck-scramble",
@@ -144,7 +144,7 @@
       "title": "USS Enterprise Deck Scramble",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/enterprise-deck-scramble/addon.json",
-      "sha256": "5d1683d18b24f9f7bd98c43190f0ddd2259184c2a1e5f7c8eaeedf2913efeed2"
+      "sha256": "ef650db9b600fed38771b24e2b33654b9899a5420c332099f6a1e5adccff7386"
     },
     {
       "id": "pacific/scenario/cv6-long-final",
