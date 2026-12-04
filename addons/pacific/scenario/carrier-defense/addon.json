@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "pacific/scenario/carrier-defense",
   "publisher": "pacific",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "coreRange": {
     "min": "1.0.0",
     "maxExclusive": "2.0.0"
@@ -95,44 +95,15 @@
         "pilotPersonaId": "d3a1-val-bomber",
         "pilotKind": "bomber",
         "task": "strike",
-        "pilotProfile": {
-          "pilotKind": "bomber",
-          "aircraftId": "d3a1-val",
-          "stallSpeedKnots": 72,
-          "cruiseStallFactor": 1.7,
-          "control": {
-            "bankLimitDeg": 50,
-            "loadLimitG": 5,
-            "pitchRateLimitDegS": 15,
-            "smoothSeconds": 0.22,
-            "vibrationRms": 0.02
-          },
-          "dive": {
-            "startRangeM": [
-              700,
-              5200
-            ],
-            "releaseRangeM": [
-              200,
-              900
-            ],
-            "releaseAltitudeM": [
-              100,
-              450
-            ],
-            "minimumAltitudeM": [
-              80,
-              300
-            ],
-            "diveAngleDeg": [
-              15,
-              60
-            ],
-            "speedStallFactor": [
-              1.2,
-              2.4
-            ]
-          }
+        "pilotProgram": {
+          "kind": "formation-pilot",
+          "abiVersion": 1,
+          "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/3aff2e95376883617fb925495b249541f71c6002/src/d3aFormationPilot.js",
+          "sha256": "551b338c486e4077d0bd0d734462ef34dada1f23e7d3b2e3e1bdfbe1f375a245",
+          "capabilities": [
+            "pilot.observation.read",
+            "pilot.controls.propose"
+          ]
         },
         "strikeTarget": {
           "kind": "vessel",
@@ -141,9 +112,7 @@
             0,
             0,
             0
-          ],
-          "leadSeconds": 6,
-          "egressSeconds": 60
+          ]
         },
         "count": 8,
         "pattern": "v-formation",

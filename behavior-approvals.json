@@ -30,6 +30,11 @@
       "kind": "carrier-recovery-pilot",
       "abiVersion": 1,
       "sha256": "906dcdc50a2011eaaab063f7d88109b4b5ad8aa91fa72b5f3be3ea244b0ca2b9"
+    },
+    {
+      "kind": "formation-pilot",
+      "abiVersion": 1,
+      "sha256": "551b338c486e4077d0bd0d734462ef34dada1f23e7d3b2e3e1bdfbe1f375a245"
     }
   ]
 }
