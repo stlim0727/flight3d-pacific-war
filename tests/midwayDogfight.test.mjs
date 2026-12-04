@@ -26,9 +26,13 @@ const fetchImpl = async url => {
   }
 };
 const dt = 1 / 120;
+// The merge is head-on from 7.9 km. Since separation stopped pilots flying
+// into each other (#85), the first gun hit lands about 70 s in, so the
+// encounter runs 90 s.
+const ENCOUNTER_SEC = 90;
 const world = { spectator: true, active: false, terrainHeight: () => 0 };
 
-test('the published 4v4 demo acquires both squadrons, fires and records damage or losses deterministically', async t => {
+test('the published 4v4 demo acquires both squadrons, fires, scores a gun hit without collisions, deterministically', async t => {
   const pack = await resolveExclusivePackCatalog(catalog, { catalogUrl, fetchImpl, coreVersion: '1.4.0' });
   assert.equal(pack.defaultScenario.id, 'midway-dogfight');
   const scenario = pack.scenarios.find(item => item.id === 'midway-4v4');
@@ -82,27 +86,30 @@ test('the published 4v4 demo acquires both squadrons, fires and records damage o
 
   const encounter = () => {
     const firstContact = new Map();
-    let firstShot = null;
-    const hitFactions = new Set();
-    for (let tick = 0; tick < 45 * 120; tick++) {
+    let firstShot = null, collisions = 0;
+    const gunHits = new Set();
+    for (let tick = 0; tick < ENCOUNTER_SEC * 120; tick++) {
       const events = combat.update(dt, world);
       for (const side of combat.dogfightSightings) {
         if (!firstContact.has(side)) firstContact.set(side, tick);
       }
       if (firstShot === null && combat.targets.some(target => target.dogfightCannon.ammoRatio < 1)) firstShot = tick;
       for (const event of events) {
-        // A fatal aircraft contact emits a kill directly, without intermediate damage.
-        if (event.type === 'damage' || event.type === 'kill') hitFactions.add(event.target.faction);
+        if (event.type === 'aircraftContact') collisions++;
+        // Collision damage and kills carry source 'collision'; only gunfire counts here.
+        if ((event.type === 'damage' || event.type === 'kill') && event.source === 'gun') gunHits.add(event.target.faction);
       }
     }
-    return { firstContact, firstShot, hitFactions };
+    return { firstContact, firstShot, collisions, gunHits };
   };
 
   start();
   const result = encounter();
   assert.equal(result.firstContact.size, 2);
+  assert.ok(result.firstShot !== null);
   assert.ok([...result.firstContact.values()].every(tick => tick > 10 * 120 && tick < result.firstShot));
-  assert.deepEqual(result.hitFactions, new Set(['friendly', 'hostile']));
+  assert.equal(result.collisions, 0);
+  assert.ok(result.gunHits.size > 0);
   const frozenTick = combat.dogfightTick;
   combat.update(30, { ...world, spectatorFinished: true });
   assert.equal(combat.dogfightTick, frozenTick);
