@@ -21,6 +21,14 @@
       "version": "1.0.0"
     },
     {
+      "id": "pacific/aircraft/d3a1-val",
+      "version": "1.0.0"
+    },
+    {
+      "id": "pacific/aircraft/sbd3-dauntless",
+      "version": "1.0.0"
+    },
+    {
       "id": "pacific/vessel/usn-carrier",
       "version": "1.0.0"
     },
@@ -169,6 +177,14 @@
       },
       {
         "id": "pacific/aircraft/a6m2-zero",
+        "version": "1.0.0"
+      },
+      {
+        "id": "pacific/aircraft/d3a1-val",
+        "version": "1.0.0"
+      },
+      {
+        "id": "pacific/aircraft/sbd3-dauntless",
         "version": "1.0.0"
       },
       {

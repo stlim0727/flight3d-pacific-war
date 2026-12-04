@@ -70,6 +70,8 @@ function relativeFrom(manifestPath, target) {
 const f6fGlb = 'addons/pacific/aircraft/f6f-hellcat/assets/f6f-hellcat.glb';
 const f6fCockpitGlb = 'addons/pacific/aircraft/f6f-hellcat/assets/f6f-cockpit.glb';
 const a6m2Glb = 'addons/pacific/aircraft/a6m2-zero/assets/a6m2-zero.glb';
+const d3aGlb = 'assets/d3a-single.glb';
+const sbd3Glb = 'assets/sbd3-entity.glb';
 const akagiGlb = 'addons/pacific/vessel/ijn-akagi-1942/assets/ijn-akagi-1942.glb';
 const usnCarrierGlb = 'addons/pacific/vessel/usn-carrier/assets/usn-carrier.glb';
 const boardJs = 'src/deckStatusBoard.js';
@@ -79,6 +81,8 @@ const midway4v4PanelJs = 'src/midway4v4Panel.js';
 const midwayManifest = 'addons/pacific/region/midway-sea/addon.json';
 const f6fManifest = 'addons/pacific/aircraft/f6f-hellcat/addon.json';
 const a6m2Manifest = 'addons/pacific/aircraft/a6m2-zero/addon.json';
+const d3aManifest = 'addons/pacific/aircraft/d3a1-val/addon.json';
+const sbd3Manifest = 'addons/pacific/aircraft/sbd3-dauntless/addon.json';
 const akagiManifest = 'addons/pacific/vessel/ijn-akagi-1942/addon.json';
 const usnCarrierManifest = 'addons/pacific/vessel/usn-carrier/addon.json';
 const cv6Manifest = 'addons/pacific/scenario/cv6-long-final/addon.json';
@@ -86,6 +90,8 @@ const cv6Manifest = 'addons/pacific/scenario/cv6-long-final/addon.json';
 const f6fSha = sha256File(f6fGlb);
 const f6fCockpitSha = sha256File(f6fCockpitGlb);
 const a6m2Sha = sha256File(a6m2Glb);
+const d3aSha = sha256File(d3aGlb);
+const sbd3Sha = sha256File(sbd3Glb);
 const akagiSha = sha256File(akagiGlb);
 const usnCarrierSha = sha256File(usnCarrierGlb);
 const boardSha = sha256File(boardJs);
@@ -391,6 +397,154 @@ const manifests = [
     },
   },
   {
+    path: d3aManifest,
+    title: 'Aichi D3A1 Val (IJN)',
+    data: {
+      schemaVersion: 1,
+      id: 'pacific/aircraft/d3a1-val',
+      publisher: 'pacific',
+      version: '1.0.0',
+      coreRange: { min: '1.0.0', maxExclusive: '2.0.0' },
+      dependencies: [],
+      license: 'CC-BY-4.0',
+      attribution: 'D3A by manilov.ap (Sketchfab, CC-BY-4.0); adapted for Flight3d Pacific War Pack',
+      aircraft: {
+        id: 'd3a1-val',
+        faction: 'IJN',
+        role: 'Carrier Dive Bomber',
+        description: 'Midway 1942 IJN carrier dive bomber with fixed 7.7mm cowling and rear carrier guns.',
+        gunsight: 'ww2-ring',
+        physics: {
+          profile: 'flight-model-v1',
+          name: 'Aichi D3A1 Val',
+          massKg: 3800,
+          wingAreaM2: 25.5,
+          wingspanM: 11.44,
+          lengthM: 10.3,
+          propulsion: { numEngines: 1, maxStaticThrustPerEngineN: 13000, fuelCapacityKg: 540 },
+          propulsionNote: 'D3A1 Model 11 Kinsei 43 calibration: published 210 kt at 3,000 m; thrust/drag are simulator tuning values fitted to the measured envelope.',
+          cockpit: {
+            hasPhotoCockpit: false,
+            captainEyePos: { x: 0, y: 1.25, z: -1.6 },
+            defaultLookPitchRad: 0,
+            defaultFov: 68,
+            exteriorFov: 55,
+            chaseDistance: 16,
+            chaseHeight: 4,
+          },
+          specs: {
+            id: 'd3a1-val',
+            name: 'Aichi D3A1 Val',
+            type: 'dive-bomber',
+            performanceEnvelope: { cruiseAltitudeM: 3000, startTasKnots: 140, vneKnots: 210, minSpecFraction: 0.8, maxSpecFraction: 1.25 },
+          },
+          aerodynamics: {
+            cd0Clean: 0.019, claPerRad: 5.2, oswaldEfficiency: 0.78, alphaStallDeg: 15,
+            flapAngles: [0, 20, 40],
+          },
+          landingGear: {
+            isFixed: false,
+            cgGroundHeightM: 1.83,
+            gearTransitTimeSec: 4,
+            contacts: [
+              { id: 'mainLeft', localPos: { x: 0.6, y: -1.17, z: 2.3 }, wheelRadius: 0.36, restLength: 0.22, kSpring: 145000, cDamper: 15000 },
+              { id: 'mainRight', localPos: { x: -0.6, y: -1.17, z: 2.3 }, wheelRadius: 0.36, restLength: 0.22, kSpring: 145000, cDamper: 15000 },
+              { id: 'tail', localPos: { x: 0, y: -0.72, z: 4.31 }, wheelRadius: 0.15, restLength: 0.14, kSpring: 60000, cDamper: 6000, isSteerable: true, maxSteeringDeg: 25 },
+            ],
+          },
+        },
+        model: { url: relativeFrom(d3aManifest, d3aGlb), sha256: d3aSha },
+        controlBindings: {},
+        weapons: {
+          missiles: false,
+          rwr: false,
+          guns: [{
+            id: 'type-97-7-7mm-3x', caliberMm: 7.7, capacity: 1800, roundsPerSecond: 22,
+            muzzleVelocityMps: 735, projectileMassKg: 0.0075, damagePerHit: 8,
+            targetRadiusM: 2, damageRangeM: 3, integrity: 900, gunRangeM: 700,
+            muzzleOffsets: [[0, 0.78, -3.5], [-0.46, 0.78, -3.05], [0.46, 0.78, -3.05]],
+            tracerColor: '#ffbb44',
+          }],
+        },
+      },
+      assets: [{ url: relativeFrom(d3aManifest, d3aGlb), sha256: d3aSha }],
+    },
+  },
+  {
+    path: sbd3Manifest,
+    title: 'Douglas SBD-3 Dauntless (USN)',
+    data: {
+      schemaVersion: 1,
+      id: 'pacific/aircraft/sbd3-dauntless',
+      publisher: 'pacific',
+      version: '1.0.0',
+      coreRange: { min: '1.0.0', maxExclusive: '2.0.0' },
+      dependencies: [],
+      license: 'CC-BY-4.0',
+      attribution: 'SBD-3 Dauntless (War Thunder) by KojfDiscord (Sketchfab, CC-BY-4.0); adapted for Flight3d Pacific War Pack',
+      aircraft: {
+        id: 'sbd3-dauntless',
+        faction: 'USN',
+        role: 'Carrier Dive Bomber',
+        description: 'Midway 1942 USN carrier dive bomber with forward 12.7mm guns and twin rear 7.7mm guns.',
+        gunsight: 'reflector-mk8',
+        physics: {
+          profile: 'flight-model-v1',
+          name: 'Douglas SBD-3 Dauntless',
+          massKg: 4300,
+          wingAreaM2: 30.2,
+          wingspanM: 12.5,
+          lengthM: 10.09,
+          propulsion: { numEngines: 1, maxStaticThrustPerEngineN: 14500, fuelCapacityKg: 610 },
+          propulsionNote: 'SBD-3 R-1820-52 calibration: published 200 kt at 4,265 m; thrust/drag are simulator tuning values fitted to the measured envelope.',
+          cockpit: {
+            hasPhotoCockpit: false,
+            captainEyePos: { x: 0, y: 1.3, z: -1.72 },
+            defaultLookPitchRad: 0,
+            defaultFov: 68,
+            exteriorFov: 55,
+            chaseDistance: 16,
+            chaseHeight: 4,
+          },
+          specs: {
+            id: 'sbd3-dauntless',
+            name: 'Douglas SBD-3 Dauntless',
+            type: 'dive-bomber',
+            performanceEnvelope: { cruiseAltitudeM: 3000, startTasKnots: 145, vneKnots: 200, minSpecFraction: 0.8, maxSpecFraction: 1.25 },
+          },
+          aerodynamics: {
+            cd0Clean: 0.018, claPerRad: 5.3, oswaldEfficiency: 0.78, alphaStallDeg: 15,
+            flapAngles: [0, 20, 40],
+          },
+          landingGear: {
+            isFixed: false,
+            cgGroundHeightM: 1.91,
+            gearTransitTimeSec: 4,
+            contacts: [
+              { id: 'mainLeft', localPos: { x: 0.65, y: -1.21, z: 2.59 }, wheelRadius: 0.4, restLength: 0.22, kSpring: 155000, cDamper: 16000 },
+              { id: 'mainRight', localPos: { x: -0.65, y: -1.21, z: 2.59 }, wheelRadius: 0.4, restLength: 0.22, kSpring: 155000, cDamper: 16000 },
+              { id: 'tail', localPos: { x: 0, y: -0.72, z: 4.21 }, wheelRadius: 0.15, restLength: 0.14, kSpring: 60000, cDamper: 6000, isSteerable: true, maxSteeringDeg: 25 },
+            ],
+          },
+        },
+        model: { url: relativeFrom(sbd3Manifest, sbd3Glb), sha256: sbd3Sha },
+        controlBindings: {},
+        weapons: {
+          missiles: false,
+          rwr: false,
+          guns: [{
+            id: 'm2-browning-2x', caliberMm: 12.7, capacity: 660, roundsPerSecond: 18,
+            muzzleVelocityMps: 860, projectileMassKg: 0.045, damagePerHit: 25,
+            targetRadiusM: 2.1, damageRangeM: 3.2, integrity: 1000, gunRangeM: 850,
+            muzzleOffsets: [[-0.46, 0.84, -3.6], [0.46, 0.84, -3.6]],
+            tracerColor: '#ffaa33',
+          }],
+        },
+      },
+      assets: [{ url: relativeFrom(sbd3Manifest, sbd3Glb), sha256: sbd3Sha }],
+    },
+  },
+  {
     path: 'addons/pacific/vessel/ijn-akagi-1942/addon.json',
     title: 'IJN Aircraft Carrier Akagi (1942)',
     data: {
@@ -484,6 +638,8 @@ const manifests = [
         { id: 'pacific/region/midway-sea', version: '1.0.0' },
         { id: 'pacific/aircraft/f6f-hellcat', version: '1.0.0' },
         { id: 'pacific/aircraft/a6m2-zero', version: '1.0.0' },
+        { id: 'pacific/aircraft/d3a1-val', version: '1.0.0' },
+        { id: 'pacific/aircraft/sbd3-dauntless', version: '1.0.0' },
         { id: 'pacific/vessel/usn-carrier', version: '1.0.0' },
         { id: 'pacific/vessel/ijn-akagi-1942', version: '1.0.0' },
       ],
@@ -566,6 +722,8 @@ const manifests = [
           { id: 'pacific/region/midway-sea', version: '1.0.0' },
           { id: 'pacific/aircraft/f6f-hellcat', version: '1.0.0' },
           { id: 'pacific/aircraft/a6m2-zero', version: '1.0.0' },
+          { id: 'pacific/aircraft/d3a1-val', version: '1.0.0' },
+          { id: 'pacific/aircraft/sbd3-dauntless', version: '1.0.0' },
           { id: 'pacific/vessel/usn-carrier', version: '1.0.0' },
           { id: 'pacific/vessel/ijn-akagi-1942', version: '1.0.0' },
         ],
@@ -876,15 +1034,13 @@ writeJson('catalog.json', {
     alias: 'pacific',
     title: 'Pacific War 1942',
     subtitle: 'Midway Carrier Operations',
-    pickerNotice: 'This pack uses its own 1942 aircraft and scenarios. Base free flight is unavailable while the pack is active.',
-    description: 'Fictionalized 1942 Midway carrier air clash featuring USN F6F Hellcat CAP with USS Enterprise (CV-6) against IJN A6M2 Zero formations and IJN Akagi.',
     mode: 'exclusive',
     lobby: {
       layout: 'theater',
       theme: 'pacific-1942',
       defaultScenarioId: 'pacific/scenario/midway-dogfight',
       defaultAircraftId: 'pacific/aircraft/f6f-hellcat',
-      playableAircraftIds: ['pacific/aircraft/f6f-hellcat'],
+      playableAircraftIds: ['pacific/aircraft/f6f-hellcat', 'pacific/aircraft/a6m2-zero', 'pacific/aircraft/d3a1-val', 'pacific/aircraft/sbd3-dauntless'],
       backdropRegionId: 'pacific/region/midway-sea',
       hideBuiltin: true,
     },
