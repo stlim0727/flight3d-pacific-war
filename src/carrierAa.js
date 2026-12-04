@@ -8,6 +8,7 @@ export function create() {
 
 export function step(guns, _tick, { vessels }) {
   const entities = [];
+  const fx = [];
   for (const vessel of vessels) {
     const batteryId = `${vessel.id}-aa-1`;
     const battery = vessel.antiAir?.find(item => item.id === batteryId);
@@ -33,11 +34,11 @@ export function step(guns, _tick, { vessels }) {
     if (lastBurst && Number.isFinite(lastBurst.timeSec)
       && guns[batteryId].lastBurstSec !== lastBurst.timeSec) {
       guns[batteryId].lastBurstSec = lastBurst.timeSec;
-      return { entities, fx: [{ kind: 'puff', position: pose, sizeM: 1.2,
-        color: '#ffbb66', lifetimeSec: 0.08 }] };
+      fx.push({ kind: 'puff', position: pose, sizeM: 1.2, color: '#ffbb66', lifetimeSec: 0.08 });
     }
   }
-  return entities.length ? { entities } : null;
+  if (!entities.length) return null;
+  return fx.length ? { entities, fx } : { entities };
 }
 
 export function snapshot(guns) {

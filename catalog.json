@@ -3,10 +3,10 @@
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
     "ref": "rebase-modeled-carrier-aa-pack",
-    "commit": "433bbab6ca7086a4087cb3124b75cad31362550d",
-    "commitDate": "2026-12-04T06:59:19Z",
-    "revision": "433bbab",
-    "builtAt": "2026-12-04T06:59:34.506Z"
+    "commit": "a5ba24dd173218ed016e3e31cd84554397859b8c",
+    "commitDate": "2026-12-04T07:01:35Z",
+    "revision": "a5ba24d",
+    "builtAt": "2026-12-04T07:22:52.569Z"
   },
   "pack": {
     "id": "pacific-war-1942",
@@ -120,7 +120,7 @@
       "title": "Midway Carrier Clash (USN vs IJN)",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/midway-dogfight/addon.json",
-      "sha256": "fd4a32be305b17c1c233ff5776ac0168edd5ada9bb90d7b82b9e513cfa543bf4"
+      "sha256": "58d4aa32c7438bbc0b8c7be1fb1bf868961619f62c6bc431a0b3a5939112addc"
     },
     {
       "id": "pacific/scenario/midway-4v4",
@@ -136,7 +136,7 @@
       "title": "USS Enterprise Carrier Defense",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/carrier-defense/addon.json",
-      "sha256": "d1ff42bdaa761e561e50d71bd6a6f0011c3abf2cb383232dde8de96ab9af2570"
+      "sha256": "d0b86500369552d6363b8a54f1b2c264deba6576d72d8853ba5b206b18e797e8"
     },
     {
       "id": "pacific/scenario/enterprise-deck-scramble",
@@ -144,7 +144,7 @@
       "title": "USS Enterprise Deck Scramble",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/enterprise-deck-scramble/addon.json",
-      "sha256": "a0c530dae9cc8503bcf67e2c58c7a61f46ada6ab41faaa427510e42ab993688e"
+      "sha256": "595542003b7f294607ed20f5a416a4dd1804690f5c2c98199c511d9297803d61"
     },
     {
       "id": "pacific/scenario/cv6-long-final",
@@ -152,7 +152,7 @@
       "title": "CV-6 Long Final",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/cv6-long-final/addon.json",
-      "sha256": "68770f2e7e2512ced2724e4a0d807a4a4ceac88d9ecaa00366ae818921b3c396"
+      "sha256": "b9cc25aca9ee97afe4151654355be167295b722090d3552433b0ca1e76832881"
     }
   ]
 }

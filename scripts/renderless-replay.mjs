@@ -112,12 +112,14 @@ function diagnostics(combat) {
   });
 }
 
-export function runReplay({ combat, world, vessels = [], seconds = 180, dt = 1 / 120, seed = 72 }) {
+export function runReplay({ combat, world, vessels = [], vesselPrograms = null, seconds = 180, dt = 1 / 120, seed = 72 }) {
+  const vesselArray = vessels.vessels ?? vessels;
+  if (vesselPrograms) combat.formationPilotPrograms = vesselPrograms;
   combat.pilotSeed = seed;
   combat.world = world;
   combat.vessels = world.vessels;
   combat.raidVessel = world.raidVessel;
-  combat.setAntiAirVessels?.(vessels);
+  combat.setAntiAirVessels?.(vesselArray);
   const events = [];
   for (let tick = 0; tick < Math.round(seconds / dt); tick++) {
     vessels.update?.(dt);
@@ -172,13 +174,21 @@ export async function runPreset(name, options = {}) {
   const { pack, unregister } = await loadPack({ disarm: options.disarm ?? [] });
   try {
     const { AirToAirMissileSystem, AddonVesselLayer } = await createCombat();
+    const fromCore = relative => import(pathToFileURL(path.join(process.env.FLIGHT3D_CORE_DIR ?? '/home/stlim/flight3d-worktrees/modeled-carrier-aa', relative)).href);
     const combat = new AirToAirMissileSystem({ banditCount: 0 });
-    let vessels = [];
+    let vesselLayer = null;
+    let programMap = null;
     let world = makeWorld();
     if (name === 'carrier-defense') {
       const scenario = scenarioByName(pack, 'carrier-defense');
-      vessels = spawnScenarioVessels(pack, scenario, AddonVesselLayer);
-      world = makeWorld(vessels.vessels);
+      vesselLayer = spawnScenarioVessels(pack, scenario, AddonVesselLayer);
+      world = makeWorld(vesselLayer.vessels);
+      const { prepareFormationPilotPrograms } = await fromCore('src/addons/runtime/formationPilotProgram.js');
+      programMap = await prepareFormationPilotPrograms(scenario.formations, null, { fetchImpl: async url => {
+        const { pathname } = new URL(url);
+        return new Response(await readFile(path.join(root, pathname.slice(1))));
+      } });
+      combat.formationPilotPrograms = programMap;
       for (const formation of scenario.formations) {
         combat.spawnFormation(formation, { origin: pack.backdropRegion.origin });
       }
@@ -205,7 +215,7 @@ export async function runPreset(name, options = {}) {
     } else {
       throw new Error(`unknown preset: ${name}`);
     }
-    return runReplay({ combat, world, vessels: vessels.vessels ?? [], ...options });
+    return runReplay({ combat, world, vessels: vesselLayer, vesselPrograms: programMap, ...options });
   } finally {
     unregister();
   }

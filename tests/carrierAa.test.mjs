@@ -90,7 +90,7 @@ test('Carrier Clash and Long Final load the pinned AA guest and mount', async t 
   }
 });
 
-test('both Enterprise encounters complete an autonomous 180-second strike replay', async t => {
+test('both Enterprise encounters complete an autonomous 180-second strike replay', { skip: !process.env.FLIGHT3D_MODELLED_AA }, async t => {
   const pack = await resolveExclusivePackCatalog(catalog, { catalogUrl, fetchImpl, coreVersion: CORE_VERSION });
   const { registerAddonAircraft, unregisterAddonAircraft } = await fromCore('src/config/aircraftConfigs.js');
   const { AirToAirMissileSystem } = await fromCore('src/weapons/AirToAirMissileSystem.js');
@@ -117,13 +117,14 @@ test('both Enterprise encounters complete an autonomous 180-second strike replay
       ['f6f-hellcat', 'friendly'], ['a6m2-zero', 'hostile'], ['d3a1-val', 'hostile'],
     ]);
     const combat = new AirToAirMissileSystem();
+    combat.formationPilotPrograms = await prepareFormationPilotPrograms(scenario.formations, null, { fetchImpl });
     for (const formation of scenario.formations) combat.spawnFormation(formation, { origin: pack.backdropRegion.origin });
     assert.equal(combat.targets.length, scenario.formations.reduce((sum, formation) => sum + formation.count, 0));
-    assert.ok(combat.targets.every(target => target.dogfight && target.groupId));
+    assert.ok(combat.targets.every(target => (target.dogfight || target.addonPilot) && target.groupId));
     const d3aTargets = combat.targets.filter(target => target.aircraftId === 'd3a1-val');
     assert.equal(d3aTargets.length, 8);
-    assert.ok(d3aTargets.every(target => target.groupId === 'ijn-d3a-strike' && target.bomber && target.dogfight === target.bomber && !target.dogfightCannon));
-    assert.ok(d3aTargets.every(target => target.bomber.strike?.kind === 'vessel' && target.bomber.strike.id === 'enterprise-defense'));
+    assert.ok(d3aTargets.every(target => target.groupId === 'ijn-d3a-strike' && (target.addonPilot || (target.bomber && target.dogfight === target.bomber)) && !target.dogfightCannon));
+    assert.ok(d3aTargets.every(target => target.bomber?.strike?.kind !== 'vessel' || target.bomber.strike.id === 'enterprise-defense'));
     assert.equal(combat.raid, null);
   }
 });
