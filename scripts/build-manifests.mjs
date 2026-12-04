@@ -103,6 +103,79 @@ const carrierAaScript = {
 
 
 
+const f6fDogfightProfile = {
+  stallSpeedKnots: 84,
+  reactionSec: { nominal: 0.5, startleMaximum: 1.2 },
+  perception: { opticalRangeM: 5000, opticalBearingErrorDeg: 3, contactTtlSec: 1.2 },
+  control: { bankLimitDeg: 60, loadLimitG: 7, pitchRateLimitDegS: 20, smoothSeconds: 0.2, vibrationRms: 0.04 },
+  guidance: {
+    pursuitSpeedOffsetMps: 12, searchSpeedOffsetMps: 0, cruiseStallFactor: 0, closingStallFactor: 1.8,
+    extension: { stallFactor: 1.55, lostContactRangeM: 1000, durationSec: 5, speedOffsetMps: 18, bankLimitDeg: 25 },
+  },
+};
+
+function pursuitDemo() {
+  const start = { latitude: 28.19, longitude: -177.375, altitudeM: 900, headingDeg: 90, speedKnots: 145 };
+  const dependencies = [
+    { id: 'pacific/region/midway-sea', version: '1.0.0' },
+    { id: 'pacific/aircraft/f6f-hellcat', version: '1.0.0' },
+    { id: 'pacific/aircraft/d3a1-val', version: '1.0.0' },
+  ];
+  const title = 'Hellcat Pursuit 8v8';
+  const fighters = Array.from({ length: 8 }, (_, index) => {
+    const lane = Math.ceil(index / 2) * (index % 2 === 1 ? 1 : -1);
+    return {
+      id: `hellcat-${index + 1}`,
+      faction: 'friendly',
+      aircraftId: 'f6f-hellcat',
+      pilotPersonaId: 'f6f-dogfight',
+      pilotProfile: {
+        ...f6fDogfightProfile,
+        guidance: { ...f6fDogfightProfile.guidance, pursuitSpeedOffsetMps: -3.5 },
+      },
+      count: 1,
+      start: { ...start, latitude: start.latitude - lane * 45 / 111_195 },
+    };
+  });
+  return {
+    path: 'addons/pacific/scenario/f6f-vs-d3a-pursuit/addon.json',
+    title,
+    data: {
+      schemaVersion: 1,
+      id: 'pacific/scenario/f6f-vs-d3a-pursuit',
+      publisher: 'pacific',
+      version: '1.0.0',
+      coreRange: { min: '1.3.0', maxExclusive: '2.0.0' },
+      dependencies,
+      license: 'CC0-1.0',
+      attribution: 'Pacific War Theatre Pack',
+      scenario: {
+        id: 'f6f-vs-d3a-pursuit',
+        title,
+        kind: 'preset',
+        spectator: true,
+        aircraftId: 'f6f-hellcat',
+        timeOfDay: 11,
+        briefing: 'Watch eight Hellcats pursue eight unarmed Vals. Choose an aircraft to follow, or select Take Control to fly it.',
+        start: { frame: 'wgs84', ...start },
+        objectives: [{ id: 'watch-pursuit', type: 'survive', durationSec: 90, seed: 72 }],
+        events: [],
+        formations: [...fighters, {
+          id: 'ijn-d3a-strike',
+          faction: 'hostile',
+          aircraftId: 'd3a1-val',
+          pilotPersonaId: 'd3a1-val-bomber',
+          pilotKind: 'bomber',
+          count: 8,
+          pattern: 'line-abreast',
+          start: { ...start, longitude: start.longitude + 0.00085 },
+        }],
+        requiredAddons: dependencies,
+      },
+    },
+  };
+}
+
 function enterpriseScenario({ id, title, staged }) {
   const formations = [
     {
@@ -818,6 +891,7 @@ const manifests = [
       },
     },
   },
+  pursuitDemo(),
   {
     path: 'addons/pacific/scenario/midway-4v4/addon.json',
     title: 'Midway 4v4 Dogfight',
@@ -865,16 +939,7 @@ const manifests = [
             faction: 'friendly',
             aircraftId: 'f6f-hellcat',
             pilotPersonaId: 'f6f-dogfight',
-            pilotProfile: {
-              stallSpeedKnots: 84,
-              reactionSec: { nominal: 0.5, startleMaximum: 1.2 },
-              perception: { opticalRangeM: 5000, opticalBearingErrorDeg: 3, contactTtlSec: 1.2 },
-              control: { bankLimitDeg: 60, loadLimitG: 7, pitchRateLimitDegS: 20, smoothSeconds: 0.2, vibrationRms: 0.04 },
-              guidance: {
-                pursuitSpeedOffsetMps: 12, searchSpeedOffsetMps: 0, cruiseStallFactor: 0, closingStallFactor: 1.8,
-                extension: { stallFactor: 1.55, lostContactRangeM: 1000, durationSec: 5, speedOffsetMps: 18, bankLimitDeg: 25 },
-              },
-            },
+            pilotProfile: f6fDogfightProfile,
             count: 4,
             pattern: 'finger-four',
             start: { latitude: 28.16, longitude: -177.42, altitudeM: 1850, headingDeg: 270, speedKnots: 195 },

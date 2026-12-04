@@ -123,6 +123,14 @@
       "sha256": "05de56d6f652f0cce84911ee7c0cef0c6dee3031ee4506a7921594d5719d7d02"
     },
     {
+      "id": "pacific/scenario/f6f-vs-d3a-pursuit",
+      "version": "1.0.0",
+      "title": "Hellcat Pursuit 8v8",
+      "publisher": "pacific",
+      "url": "addons/pacific/scenario/f6f-vs-d3a-pursuit/addon.json",
+      "sha256": "f00b44696af286cbd4ea6d980d8861dcf25458e0f7384c2add3aa5a868314bdb"
+    },
+    {
       "id": "pacific/scenario/midway-4v4",
       "version": "1.2.0",
       "title": "Midway 4v4 Dogfight",

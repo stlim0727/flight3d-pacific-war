@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { runPreset, compactReport } from '../scripts/renderless-replay.mjs';
+import { runPreset, compactReport, loadPack } from '../scripts/renderless-replay.mjs';
 
 const skip = !process.env.FLIGHT3D_CORE_DIR && !process.env.FLIGHT3D_MODELLED_AA;
 
@@ -24,6 +24,19 @@ test('carrier-defense replay loads the approved pilot and records modeled AA', {
   assert.ok(report.counts.aaBurst > 0);
   assert.ok(report.counts.aaHit > 0);
   assert.ok(report.counts.bombRelease > 0);
+});
+
+test('Hellcat Pursuit is available as a seeded spectator demo', { skip }, async () => {
+  const { pack, unregister } = await loadPack();
+  try {
+    const demo = pack.scenarios.find(scenario => scenario.id === 'f6f-vs-d3a-pursuit');
+    assert.equal(demo.spectator, true);
+    assert.equal(demo.objectives[0].seed, 72);
+    assert.equal(demo.formations.filter(formation => formation.faction === 'friendly').length, 8);
+    assert.equal(demo.formations.find(formation => formation.faction === 'hostile').pilotKind, 'bomber');
+  } finally {
+    unregister();
+  }
 });
 
 test('pursuit disables four unarmed D3As within 90 seconds with no contacts', { skip }, async () => {
