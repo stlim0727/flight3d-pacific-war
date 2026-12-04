@@ -28,12 +28,18 @@ regenerating the catalog, and publish that commit so Flight3d can fetch them.
 metadata and Tier-0 URLs. `ADDON_PACK_REF` and `GITHUB_REF_NAME` set `git.ref`.
 The carrier pilot digest uses its working file.
 
-Carrier Clash equips Enterprise and Akagi with one AA mount each. The mounts
-track and fire visible bursts at opposing aircraft within 3 km. Long Final
-equips Enterprise with the same mount, which stays idle during normal recovery.
-The prototype uses visual effects for gunfire.
+Carrier Clash equips Enterprise and Akagi with one AA mount each. Long Final and
+the autonomous Enterprise encounters equip Enterprise with the same mount. The
+core applies seeded, deterministic range-limited AA bursts and damage using the
+vessel `antiAir` declaration; this pack supplies the mount model and script that
+renders the mount at its declared position. Gunfire effects are emitted by core.
 
 Carrier Defense and USS Enterprise Deck Scramble are autonomous air-combat encounters around Enterprise. Every Hellcat, Zero, and D3A is a real independently piloted aircraft from the scenario formations: there is no board raid, payload token, guard token, cover order, or scripted bomb-release timer. Spectator view cycles through live aircraft and the tower; Take control transfers the followed aircraft to the player. The D3A uses the core `SquadronBomberPilot`: it flies an autonomous strike profile against Enterprise, releases by target geometry, then egresses without fighter pursuit or gun attacks.
+
+`node scripts/renderless-replay.mjs [carrier-defense|f6f-vs-d3a] [--seconds=180] [--seed=72] [--disarm=d3a1-val]`
+runs a renderless, deterministic Pack simulation and prints battle statistics.
+Set `FLIGHT3D_CORE_DIR` to point at the Flight3d core checkout; it defaults to
+`/home/stlim/flight3d-worktrees/modeled-carrier-aa`.
 
 Flight3d loads a fork with `?pack=<owner>/<repo>` or a GitHub/raw catalog URL.
 The fork must publish its own regenerated `catalog.json` at that ref; otherwise

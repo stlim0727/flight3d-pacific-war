@@ -37,7 +37,7 @@ const [
 test('Carrier Clash and Long Final load the pinned AA guest and mount', async t => {
   const pack = await resolveExclusivePackCatalog(catalog, { catalogUrl, fetchImpl, coreVersion: CORE_VERSION });
   assert.deepEqual(pack.scenarios.filter(scenario => scenario.scripts.some(script => script.id === 'carrier-aa')).map(scenario => scenario.id).sort(),
-    ['cv6-long-final', 'midway-dogfight']);
+    ['carrier-defense', 'cv6-long-final', 'enterprise-deck-scramble', 'midway-dogfight']);
 
   for (const scenario of pack.scenarios.filter(item => item.scripts.some(script => script.id === 'carrier-aa'))) {
     await t.test(scenario.id, async t => {
@@ -63,13 +63,9 @@ test('Carrier Clash and Long Final load the pinned AA guest and mount', async t 
       t.after(() => host.dispose());
       const vessels = scenario.vessels.map((vessel, index) => ({
         id: vessel.id, x: index * 10_000, y: 0, z: 0, headingDeg: 90,
+        antiAir: [{ id: `${vessel.id}-aa-1`, mount: { x: index === 0 ? -14 : 13, y: 16.5, z: -45 }, lastBurst: null }],
       }));
-      const observation = {
-        clock: { elapsedSec: 0, status: 'active' },
-        player: { x: 9000, y: 500, z: 0 },
-        aircraft: [{ hostile: false, x: 800, y: 200, z: 0 }, { hostile: true, x: 0, y: 4000, z: 0 }],
-        vessels,
-      };
+      const observation = { clock: { elapsedSec: 0, status: 'active' }, vessels };
       const step = async elapsedSec => {
         observation.clock.elapsedSec = elapsedSec;
         await host.step(Math.round(elapsedSec * 120), observation);
@@ -78,28 +74,18 @@ test('Carrier Clash and Long Final load the pinned AA guest and mount', async t 
       };
 
       const initial = await step(0);
-      assert.deepEqual(initial.entities.map(entity => [entity.op, entity.id]), vessels.map(vessel => ['spawn', `aa-${vessel.id}`]));
-      const { x, y, z, headingDeg } = initial.entities[0].pose;
-      assert.deepEqual([Math.round(x), y, Math.round(z), headingDeg], [45, 16.5, -14, 90]);
-      assert.equal(initial.fx?.length ?? 0, vessels.length === 2 ? 2 : 0);
-      if (initial.fx) assert.ok(initial.fx[1].end.x < initial.fx[1].position.x);
+      assert.deepEqual(initial.entities.map(entity => [entity.op, entity.id]), vessels.map(vessel => ['spawn', `${vessel.id}-aa-1`]));
+      assert.equal(initial.fx, undefined);
 
       vessels[0].x += 10;
-      observation.aircraft.push({ hostile: true, x: 500, y: 200, z: 400 });
+      vessels[0].antiAir[0].lastBurst = { timeSec: 0.1, target: 'BANDIT' };
       const engagement = await step(0.1);
       assert.equal(engagement.entities[0].op, 'setPose');
       assert.equal(engagement.entities[0].pose.x, 55);
-      assert.equal(engagement.fx.length, 2);
-      assert.ok(engagement.fx[1].end.z > 0);
+      assert.equal(engagement.fx.length, 1);
+      assert.equal(engagement.fx[0].kind, 'puff');
       assert.equal((await step(0.2)).fx, undefined);
-      assert.equal((await step(0.8)).fx.length, vessels.length * 2);
-
-      observation.aircraft.pop();
-      observation.player.x = 5000;
-      assert.equal((await step(1.5)).fx, undefined);
-      observation.clock.status = 'completed';
-      observation.aircraft.push({ hostile: true, x: 500, y: 200, z: 400 });
-      assert.equal((await step(2.2)).fx, undefined);
+      assert.equal((await step(0.8)).fx, undefined);
     });
   }
 });
@@ -114,7 +100,7 @@ test('Enterprise encounters spawn only autonomous AI formations', async t => {
     const scenario = pack.scenarios.find(item => item.id === id);
     assert.ok(scenario?.spectator, id + ' is spectatable');
     assert.deepEqual(scenario.events, [], id + ' has no auto-complete event');
-    assert.equal(scenario.scripts.length, 0, id + ' has no mission script');
+    assert.ok(scenario.scripts.some(script => script.id === 'carrier-aa'), id + ' has the AA mount script');
     if (id === 'carrier-defense') {
       assert.deepEqual(scenario.objectives.map(objective => [objective.type, objective.durationSec]), [['survive', Number.MAX_SAFE_INTEGER]]);
       assert.equal(scenario.raid, undefined);

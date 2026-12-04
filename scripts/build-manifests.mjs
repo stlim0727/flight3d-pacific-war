@@ -188,6 +188,7 @@ function enterpriseScenario({ id, title, staged }) {
       title,
       kind: 'challenge',
       spectator: true,
+      scripts: [carrierAaScript],
       briefing: staged
         ? 'Hellcats launch one by one from Enterprise and their AI pilots immediately join the autonomous air battle.'
         : 'Every Hellcat, Zero and D3A is an independently piloted aircraft. Watch the autonomous air battle around Enterprise, or take control of any live aircraft.',
@@ -651,6 +652,17 @@ const manifests = [
           { min: [-18.5, 18.5, 2.5], max: [-11.4, 24, 3] },
           { min: [-15.2, 18.5, 2.5], max: [-14.7, 27.8, 5.1] },
         ],
+        antiAir: {
+          faction: 'hostile',
+          mounts: [{ offset: [13, 18.5, -45] }],
+          rangeM: 6000,
+          burstIntervalSec: 0.6,
+          roundsPerBurst: 3,
+          hitChance: 0.06,
+          damagePerHit: 0.035,
+          minimumAltitudeM: 20,
+          maximumAltitudeM: 4000,
+        },
         flightDeck: {
           heightM: 18.5,
           lengthM: 249.2,
@@ -693,6 +705,17 @@ const manifests = [
           { min: [8.3, 37.6, -22], max: [16.4, 42.2, 9.5] },
           { min: [10.5, 37.6, 2.5], max: [12.2, 50.8, 9.5] },
         ],
+        antiAir: {
+          faction: 'friendly',
+          mounts: [{ offset: [-14, 16.5, -45] }],
+          rangeM: 6000,
+          burstIntervalSec: 0.6,
+          roundsPerBurst: 3,
+          hitChance: 0.06,
+          damagePerHit: 0.035,
+          minimumAltitudeM: 20,
+          maximumAltitudeM: 4000,
+        },
         flightDeck: {
           heightM: 16.5,
           lengthM: 245.0,
