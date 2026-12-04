@@ -116,6 +116,8 @@
       "sha256": "2b7653dc2949703f04cdcd7aaf8a8b076dd3a31ac582fee1368eb8261fadf3ca"
     },
     "controlBindings": {},
+    "damageMultiplier": 1,
+    "fuelFireChance": 0.15,
     "weapons": {
       "missiles": false,
       "rwr": false,
@@ -125,7 +127,8 @@
           "caliberMm": 12.7,
           "capacity": 660,
           "roundsPerSecond": 18,
-          "muzzleVelocityMps": 860,
+          "muzzleVelocityMps": 880,
+          "gravityScale": 1,
           "projectileMassKg": 0.045,
           "damagePerHit": 25,
           "targetRadiusM": 2.1,

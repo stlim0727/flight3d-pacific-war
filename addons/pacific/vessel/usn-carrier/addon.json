@@ -94,9 +94,9 @@
         }
       ],
       "rangeM": 6000,
-      "burstIntervalSec": 0.6,
+      "burstIntervalSec": 0.5,
       "roundsPerBurst": 3,
-      "hitChance": 0.06,
+      "hitChance": 0.075,
       "damagePerHit": 0.035,
       "minimumAltitudeM": 20,
       "maximumAltitudeM": 4000
