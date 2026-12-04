@@ -113,7 +113,7 @@
     },
     "model": {
       "url": "../../../../assets/sbd3-entity.glb",
-      "sha256": "a615f1af0d61c9c30b5859e99bdb1286e304245f3993478a6032d8ba967ce38a"
+      "sha256": "2b7653dc2949703f04cdcd7aaf8a8b076dd3a31ac582fee1368eb8261fadf3ca"
     },
     "controlBindings": {},
     "weapons": {
@@ -152,7 +152,7 @@
   "assets": [
     {
       "url": "../../../../assets/sbd3-entity.glb",
-      "sha256": "a615f1af0d61c9c30b5859e99bdb1286e304245f3993478a6032d8ba967ce38a"
+      "sha256": "2b7653dc2949703f04cdcd7aaf8a8b076dd3a31ac582fee1368eb8261fadf3ca"
     }
   ]
 }

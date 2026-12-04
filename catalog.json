@@ -1,7 +1,12 @@
 {
   "schemaVersion": 1,
   "git": {
-    "repository": "https://github.com/stlim0727/flight3d-pacific-war"
+    "repository": "https://github.com/stlim0727/flight3d-pacific-war",
+    "ref": "codex/d3a-sbd3-aircraft",
+    "commit": "PLACEHOLDER",
+    "commitDate": "2026-12-04T01:51:28.133Z",
+    "revision": "PLACEHO",
+    "builtAt": "2026-12-04T01:51:28.133Z"
   },
   "pack": {
     "id": "pacific-war-1942",
@@ -93,7 +98,7 @@
       "title": "Douglas SBD-3 Dauntless (USN)",
       "publisher": "pacific",
       "url": "addons/pacific/aircraft/sbd3-dauntless/addon.json",
-      "sha256": "9e438b2260a1457a60c972e22a04b246d7751de97aedd8dcc9eb63bb5832cb42"
+      "sha256": "da0da4c87ac7083c156ec8e61c3c4feeea9d723ea79e255450d50ac941c3c1d1"
     },
     {
       "id": "pacific/vessel/ijn-akagi-1942",
