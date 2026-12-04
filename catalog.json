@@ -3,10 +3,10 @@
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
     "ref": "docs/cv6-post-trap-retro",
-    "commit": "04e25e206b46a3fcec67b1c1e67ba5c90dc99c08",
+    "commit": "832a276cd70feae85da99dabda93b538fbe62e3f",
     "commitDate": "2026-12-02T06:07:54Z",
-    "revision": "04e25e2",
-    "builtAt": "2026-12-04T01:23:38.741Z"
+    "revision": "832a276",
+    "builtAt": "2026-12-04T01:28:06.319Z"
   },
   "pack": {
     "id": "pacific-war-1942",
@@ -122,7 +122,7 @@
       "title": "Midway Carrier Clash (USN vs IJN)",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/midway-dogfight/addon.json",
-      "sha256": "17da49cf97dde67c45e29cb652d4744add0a06415f11b9409881245bbbb70c94"
+      "sha256": "07fc977c52fd1c6bd1820c1b681f85e2badd7ab078046f4d988aa7b3369bfb02"
     },
     {
       "id": "pacific/scenario/midway-4v4",
@@ -138,7 +138,7 @@
       "title": "USS Enterprise Carrier Defense",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/carrier-defense/addon.json",
-      "sha256": "1b21a60623c2b78a2c00b39b96d31e64fa9f9d06dbd674e64944f6232f9989f4"
+      "sha256": "d07063f58e7857846242758eab34560ba2679bd0e0f4b5eaeffdc9bb6be077fd"
     },
     {
       "id": "pacific/scenario/cv6-long-final",
@@ -146,7 +146,7 @@
       "title": "CV-6 Long Final",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/cv6-long-final/addon.json",
-      "sha256": "4aabf8a0aef28bbb9986bbd9bee0084ba0a1fc8fb79a44a94e7cc6db0fb28152"
+      "sha256": "7b51f5c6a1b11f4c636b592d2f6df8bbb6f4f115769a2b10b76771bded9a5236"
     },
     {
       "id": "pacific/scenario/enterprise-deck-scramble",
@@ -154,7 +154,7 @@
       "title": "USS Enterprise Deck Scramble",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/enterprise-deck-scramble/addon.json",
-      "sha256": "9cc320147be3b2352eba1bf871e7896e59ad360a07e669b478d675971ee59832"
+      "sha256": "3368ec7d23626255ad29c865c65c5bc8d123687cf11dcfa49ac4a888a2ab4eb0"
     }
   ]
 }
