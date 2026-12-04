@@ -96,5 +96,22 @@ test('D3A1 and SBD-3 manifests match rigged airframes', async () => {
     pose('flapsIndex', 0);
     assert.ok(Math.abs(center(nodes, controls.flaps.node)[1] - flapsBefore) < 0.01, 'left flap returns neutral');
     assert.ok(Math.abs(center(nodes, controls.flapsRight.node)[1] - flapsRightBefore) < 0.01, 'right flap returns neutral');
+
+    const tail = center(nodes, `${spec.id === 'd3a1-val' ? 'D3A' : 'SBD3'}_gearTail_wheel`);
+    const tailContact = gear.find(contact => contact.id === 'tail').localPos;
+    assert.ok(Math.hypot(...tail.map((value, axis) => value - ['x', 'y', 'z'].map(key => tailContact[key])[axis])) < 0.1,
+      `${spec.id} tail wheel matches the landing contact`);
+
+    for (const [control, side] of [[controls.gear, 'left'], [controls.gearRight, 'right']]) {
+      const node = nodes.get(control.node);
+      const wheel = node.listChildren().find(child => /wheel/i.test(child.getName()));
+      const wheelName = wheel.getName();
+      node.setRotation([0, 0, 0, 1]);
+      const deployed = center(nodes, wheelName);
+      pose('gearState', 1);
+      const retracted = center(nodes, wheelName);
+      assert.ok(Math.hypot(...retracted.map((value, axis) => value - deployed[axis])) > 0.2,
+        `${spec.id} ${side} gear retracts from the deployed position`);
+    }
   }
 });

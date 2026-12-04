@@ -141,9 +141,10 @@ def airfoil(name, root, tip, root_chord, tip_chord, thickness, mat, parent=None,
         ])
     for index in range(half):
         # Leading-edge and trailing-edge closure along the span.
+        next_index = (index + 1) % half
         faces.extend([
             (index, ring + index, ring + half + index, half + index),
-            (half + index - 1, ring + half + index - 1, ring + 2 * half + index - 1, 2 * half + index - 1),
+            (half + next_index, ring + half + next_index, ring + 2 * half + next_index, 2 * half + next_index),
         ])
     return mesh(name, vertices, faces, mat, parent)
 
@@ -336,9 +337,10 @@ def build_variant(variant):
     build_tail(variant, pal)
     for side in ("L", "R"):
         build_gear(variant, side, pal)
-    tail_gear = hinge(f"{variant}_gearTail", (0, -0.22, length / 2 - 1.46), (1, 0, 0), None, pal)
-    cylinder(f"{variant}_gearTail_strut", (0, -0.48, length / 2 - 1.40), 0.05, 0.53, pal["metal"], tail_gear, axis="y")
-    cylinder(f"{variant}_gearTail_wheel", (0, -0.72, length / 2 - 1.36), 0.15, 0.09, pal["tire"], tail_gear, axis="x")
+    tail_pivot_z = length / 2 - 1.46
+    tail_gear = hinge(f"{variant}_gearTail", (0, -0.22, tail_pivot_z), (1, 0, 0), None, pal)
+    cylinder(f"{variant}_gearTail_strut", (0, -0.26, 0.06), 0.05, 0.53, pal["metal"], tail_gear, axis="y")
+    cylinder(f"{variant}_gearTail_wheel", (-0.10, -0.50, 0.10), 0.15, 0.09, pal["tire"], tail_gear, axis="x")
 
     build_propeller(variant, pal)
 

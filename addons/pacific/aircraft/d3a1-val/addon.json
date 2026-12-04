@@ -97,9 +97,9 @@
           {
             "id": "tail",
             "localPos": {
-              "x": 0,
+              "x": 0.1,
               "y": -0.72,
-              "z": 4.31
+              "z": 3.79
             },
             "wheelRadius": 0.15,
             "restLength": 0.14,
@@ -113,7 +113,7 @@
     },
     "model": {
       "url": "assets/d3a1-val.glb",
-      "sha256": "678095b8cb5b0acca033107e4daf43508d22aef987a01c66f849f0d26efb1675"
+      "sha256": "0073be44d797a421e79bc6d0e2eadda8d9abce630b36df9f199a756df71e26c8"
     },
     "controlBindings": {
       "azimuth": "D3A_Propeller"
@@ -205,10 +205,10 @@
           "axis": "z",
           "input": "gearState",
           "rangeDeg": [
-            -90,
-            0
+            0,
+            90
           ],
-          "invert": true
+          "invert": false
         },
         "gearRight": {
           "node": "D3A_gearR",
@@ -216,8 +216,9 @@
           "input": "gearState",
           "rangeDeg": [
             0,
-            90
-          ]
+            -90
+          ],
+          "invert": false
         }
       }
     },
@@ -262,7 +263,7 @@
   "assets": [
     {
       "url": "assets/d3a1-val.glb",
-      "sha256": "678095b8cb5b0acca033107e4daf43508d22aef987a01c66f849f0d26efb1675"
+      "sha256": "0073be44d797a421e79bc6d0e2eadda8d9abce630b36df9f199a756df71e26c8"
     }
   ]
 }

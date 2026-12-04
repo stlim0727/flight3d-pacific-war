@@ -97,9 +97,9 @@
           {
             "id": "tail",
             "localPos": {
-              "x": 0,
+              "x": 0.1,
               "y": -0.72,
-              "z": 4.21
+              "z": 3.685
             },
             "wheelRadius": 0.15,
             "restLength": 0.14,
@@ -113,7 +113,7 @@
     },
     "model": {
       "url": "assets/sbd3-dauntless.glb",
-      "sha256": "af7e59396e86995f8c927af9cd385f099f25c971306bff0882d3df519e0310ae"
+      "sha256": "63eda41ec6a68084c2dc840dd3da44aea7c665fe3f2262460f5962f64b16104c"
     },
     "controlBindings": {
       "azimuth": "SBD3_Propeller"
@@ -205,10 +205,10 @@
           "axis": "z",
           "input": "gearState",
           "rangeDeg": [
-            -90,
-            0
+            0,
+            90
           ],
-          "invert": true
+          "invert": false
         },
         "gearRight": {
           "node": "SBD3_gearR",
@@ -216,8 +216,9 @@
           "input": "gearState",
           "rangeDeg": [
             0,
-            90
-          ]
+            -90
+          ],
+          "invert": false
         }
       }
     },
@@ -257,7 +258,7 @@
   "assets": [
     {
       "url": "assets/sbd3-dauntless.glb",
-      "sha256": "af7e59396e86995f8c927af9cd385f099f25c971306bff0882d3df519e0310ae"
+      "sha256": "63eda41ec6a68084c2dc840dd3da44aea7c665fe3f2262460f5962f64b16104c"
     }
   ]
 }

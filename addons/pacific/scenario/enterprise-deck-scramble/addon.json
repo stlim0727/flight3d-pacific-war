@@ -42,7 +42,7 @@
         "id": "carrier-defense",
         "kind": "scenario-script",
         "abiVersion": 1,
-        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/6b40495db13375ca244eeb71a2e01ce20fc054be/src/carrierDefense.js",
+        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/04e25e206b46a3fcec67b1c1e67ba5c90dc99c08/src/carrierDefense.js",
         "sha256": "5c58122b3695e7efa03120e384c38ed438dab81112a5d3f89e87c1b4718e6ee5",
         "capabilities": [
           "world.raid",
@@ -57,22 +57,22 @@
         "entityAssets": [
           {
             "id": "aa-battery",
-            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/6b40495db13375ca244eeb71a2e01ce20fc054be/assets/enterprise-aa-battery.glb",
+            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/04e25e206b46a3fcec67b1c1e67ba5c90dc99c08/assets/enterprise-aa-battery.glb",
             "sha256": "bbd63a85674b0acd12b1154f71aca064d38db9d0f8619e61e2a60759364606c7"
           },
           {
             "id": "d3a",
-            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/6b40495db13375ca244eeb71a2e01ce20fc054be/assets/d3a-single.glb",
+            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/04e25e206b46a3fcec67b1c1e67ba5c90dc99c08/assets/d3a-single.glb",
             "sha256": "c1a4a70c8b544990c2fed85eab8bf95ae4810dc3fc03b027802b11cd1f15b4dc"
           },
           {
             "id": "payload",
-            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/6b40495db13375ca244eeb71a2e01ce20fc054be/assets/raid-payload.glb",
+            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/04e25e206b46a3fcec67b1c1e67ba5c90dc99c08/assets/raid-payload.glb",
             "sha256": "6a5a21ab8fc6d8bad7715477d5dc1d6cdd5aad3e85bafef84e41a017adfbac79"
           },
           {
             "id": "f6f",
-            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/6b40495db13375ca244eeb71a2e01ce20fc054be/assets/f6f-deck.glb",
+            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/04e25e206b46a3fcec67b1c1e67ba5c90dc99c08/assets/f6f-deck.glb",
             "sha256": "2e6a6c0a15dc6df225302614d233ae1657630944791526be0a46065f13cdbcad"
           }
         ]

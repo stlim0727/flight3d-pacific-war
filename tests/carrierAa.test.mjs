@@ -117,6 +117,7 @@ test('Carrier Defense loads both fighter groups and shows all eight raiders duri
   assert.deepEqual(scenario.formations.map(({ aircraftId, count, faction }) => [aircraftId, count, faction]), [
     ['f6f-hellcat', 8, 'friendly'],
     ['a6m2-zero', 8, 'hostile'],
+    ['d3a1-val', 8, 'hostile'],
   ]);
   assert.ok(scenario.formations.every(formation => formation.pilotProfile));
 
