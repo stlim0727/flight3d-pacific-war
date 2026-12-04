@@ -55,11 +55,15 @@ another checkout.
 ```sh
 node scripts/renderless-replay.mjs carrier-defense --seconds=180
 node scripts/renderless-replay.mjs f6f-vs-d3a --disarm=d3a1-val --seed=72 --seconds=180
+node scripts/renderless-replay.mjs f6f-vs-d3a-pursuit --seed=72 --seconds=90
 ```
 
-The hunt starts the formations about 1.2 km apart. Its report counts rounds,
-gun damage, kills and aircraft contacts over the replay. Add `--full` for
-individual events and recent pilot decisions.
+The head-on hunt starts the formations about 1.2 km apart. The pursuit preset
+starts eight F6Fs behind eight unarmed D3As in parallel lanes. Both reports
+record the first time four distinct D3As reach 80% damage from gunfire or are
+destroyed by gunfire. Seed 72 reaches that goal in 83.32 seconds in the pursuit
+preset, with four gun kills by 85.33 seconds and no aircraft contacts. Add
+`--full` for individual events and recent pilot decisions.
 
 ## Midway formation pilots
 
