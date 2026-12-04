@@ -215,7 +215,7 @@ test('Deck Scramble shows four Hellcats on deck, rolls each to the bow and keeps
   const pack = await resolveExclusivePackCatalog(catalog, { catalogUrl, fetchImpl, coreVersion: CORE_VERSION });
   const scenario = pack.scenarios.find(item => item.id === 'enterprise-deck-scramble');
   assert.deepEqual(scenario.formations.map(({ aircraftId, count }) => [aircraftId, count]),
-    [['f6f-hellcat', 8], ['a6m2-zero', 4]]);
+    [['f6f-hellcat', 8], ['a6m2-zero', 4], ['d3a1-val', 8]]);
   const [script] = scenario.scripts;
   assert.ok(script.entityAssets.some(asset => asset.id === 'f6f'));
   const guest = await loadScenarioScript(script, { createWorker: createNodeAddonWorker, fetchImpl });
