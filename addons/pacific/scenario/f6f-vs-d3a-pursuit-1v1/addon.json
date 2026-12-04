@@ -84,6 +84,12 @@
               "speedOffsetMps": 18,
               "bankLimitDeg": 25
             }
+          },
+          "gunnery": {
+            "acceptanceM": 10,
+            "acceptanceDeg": 7,
+            "stableSec": 0.2,
+            "maxFireRangeM": 1200
           }
         },
         "count": 1,
