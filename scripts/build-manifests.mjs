@@ -133,6 +133,7 @@ function pursuitDemo({ id = 'f6f-vs-d3a-pursuit', count = 8 } = {}) {
       pilotProfile: {
         ...f6fDogfightProfile,
         guidance: { ...f6fDogfightProfile.guidance, pursuitSpeedOffsetMps: -3.5 },
+        gunnery: { acceptanceM: 10, acceptanceDeg: 7, stableSec: 0.2, maxFireRangeM: 1200 },
       },
       count: 1,
       start: { ...start, latitude: start.latitude - lane * 45 / 111_195 },
