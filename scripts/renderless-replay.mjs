@@ -62,15 +62,6 @@ export function scenarioByName(pack, id) {
   return scenario;
 }
 
-export function spawnScenarioVessels(pack, scenario, AddonVesselLayer) {
-  const vessels = new AddonVesselLayer();
-  for (const placement of scenario.vessels ?? []) {
-    const descriptor = pack.addonPack.vessels.find(item => item.id === placement.vesselId || item.packId === placement.vesselId);
-    vessels.spawnVessel(placement, descriptor, { origin: pack.backdropRegion.origin });
-  }
-  return vessels;
-}
-
 export function makeWorld(vessels = []) {
   return {
     spectator: true,
@@ -121,10 +112,9 @@ function diagnostics(combat) {
   });
 }
 
-export function runReplay({ combat, world, vessels = [], vesselPrograms = null, seconds = 180, dt = 1 / 120, seed = 72 }) {
+export function runReplay({ combat, world, vessels = [], seconds = 180, dt = 1 / 120, seed = 72, stepScenario }) {
   const vesselLayer = vessels ?? [];
   const vesselArray = vesselLayer.vessels ?? vesselLayer;
-  if (vesselPrograms) combat.formationPilotPrograms = vesselPrograms;
   combat.pilotSeed = seed;
   combat.world = world;
   combat.vessels = world.vessels;
@@ -135,6 +125,7 @@ export function runReplay({ combat, world, vessels = [], vesselPrograms = null, 
   for (let tick = 0; tick < Math.round(seconds / dt); tick++) {
     vesselLayer.update?.(dt);
     for (const event of combat.update(dt, world)) events.push(serializeEvent(event, tick * dt));
+    stepScenario?.(dt);
   }
   const targets = combat.targets.map(target => ({
     callsign: target.callsign,
@@ -144,7 +135,8 @@ export function runReplay({ combat, world, vessels = [], vesselPrograms = null, 
     damage: Number((target.damage ?? 0).toFixed(4)),
     damageState: target.damageState,
     roundsRemaining: target.dogfightCannon?.rounds ?? null,
-    roundsFired: initialRounds.get(target) - (target.dogfightCannon?.rounds ?? 0),
+    roundsFired: (initialRounds.get(target) ?? target.dogfightCannon?.capacity ?? 0)
+      - (target.dogfightCannon?.rounds ?? 0),
     bomberMode: target.bomber?.mode ?? null,
     releasedAt: target.bomber?.releasedAt ?? null,
   }));
@@ -212,34 +204,15 @@ export function compactReport(result) {
     })),
     shooters: result.shooters,
     ...(result.huntObjective && { huntObjective: result.huntObjective }),
+    ...(result.setup && {
+      scenarioId: result.setup.scenarioId,
+      seed: result.seed,
+      objectives: result.objectives,
+      formationCounts: result.formationCounts,
+      scenarioEvents: result.scenarioEvents,
+      spectatorFinished: result.spectatorFinished,
+    }),
   };
-}
-
-const PURSUIT_PRESET = 'f6f-vs-d3a-pursuit';
-
-function spawnPursuitDemo(combat, pack, scenario, options) {
-  const latitudeShift = (options.latitude ?? scenario.start.latitude) - scenario.start.latitude;
-  const longitudeShift = (options.longitude ?? scenario.start.longitude) - scenario.start.longitude;
-  for (const formation of scenario.formations) {
-    const friendly = formation.faction === 'friendly';
-    const { start } = formation;
-    const profile = (friendly && options.blueProfile) || formation.pilotProfile;
-    const pursuitSpeedOffsetMps = options.pursuitSpeedOffsetMps ?? profile.guidance?.pursuitSpeedOffsetMps;
-    combat.spawnFormation({
-      ...formation,
-      pilotProfile: friendly ? { ...profile, guidance: { ...profile.guidance, pursuitSpeedOffsetMps } } : profile,
-      start: {
-        ...start,
-        latitude: start.latitude + latitudeShift,
-        longitude: !friendly && options.redLongitudeOffset !== undefined
-          ? scenario.start.longitude + longitudeShift + options.redLongitudeOffset
-          : start.longitude + longitudeShift,
-        altitudeM: options.altitudeM ?? start.altitudeM,
-        headingDeg: (friendly ? options.blueHeading : options.redHeading) ?? start.headingDeg,
-        speedKnots: (friendly ? options.blueSpeed : options.redSpeed) ?? start.speedKnots,
-      },
-    }, { origin: pack.backdropRegion.origin });
-  }
 }
 
 function spawnHeadOnHunt(combat, pack, options) {
@@ -271,45 +244,85 @@ function spawnHeadOnHunt(combat, pack, options) {
   }, { origin });
 }
 
-export async function runPreset(name, options = {}) {
-  const pursuit = name === PURSUIT_PRESET;
-  const hunt = name === 'f6f-vs-d3a' || pursuit;
-  const disarm = pursuit ? [...(options.disarm ?? []), 'd3a1-val'] : options.disarm;
-  const { pack, unregister } = await loadPack({ disarm });
+export async function runPublishedScenario(id, { seconds, dt } = {}) {
+  if (seconds !== undefined && (!Number.isFinite(seconds) || seconds < 0)) {
+    throw new Error('replay duration must be a finite, nonnegative number');
+  }
+  if (dt !== undefined && (!Number.isFinite(dt) || dt <= 0)) {
+    throw new Error('replay step size must be a finite, positive number');
+  }
+  const { pack, unregister } = await loadPack();
+  let combat;
   try {
-    const { AirToAirMissileSystem, AddonVesselLayer } = await createCombat();
-    const combat = new AirToAirMissileSystem({ banditCount: 0 });
-    const demo = pursuit ? scenarioByName(pack, PURSUIT_PRESET) : null;
-    const seed = options.seed ?? demo?.objectives[0].seed ?? 72;
-    combat.pilotSeed = seed;
-    let vesselLayer = null;
-    let programMap = null;
-    let world = makeWorld();
-    if (name === 'carrier-defense') {
-      const scenario = scenarioByName(pack, 'carrier-defense');
-      vesselLayer = spawnScenarioVessels(pack, scenario, AddonVesselLayer);
-      world = makeWorld(vesselLayer.vessels);
-      const { prepareFormationPilotPrograms } = await fromCore('src/addons/runtime/formationPilotProgram.js');
-      programMap = await prepareFormationPilotPrograms(scenario.formations, null, { fetchImpl: fetchPackFile });
-      combat.formationPilotPrograms = programMap;
-      for (const formation of scenario.formations) {
-        combat.spawnFormation(formation, { origin: pack.backdropRegion.origin });
-      }
-    } else if (demo) {
-      spawnPursuitDemo(combat, pack, demo, options);
-    } else if (hunt) {
-      spawnHeadOnHunt(combat, pack, options);
-    } else {
-      throw new Error(`unknown preset: ${name}`);
-    }
-    const result = runReplay({
-      combat, world, vessels: vesselLayer, vesselPrograms: programMap, ...options,
-      seed,
-      seconds: options.seconds ?? demo?.objectives[0].durationSec ?? 180,
+    const [
+      { AirToAirMissileSystem, AddonVesselLayer },
+      { publishedScenarioById },
+      { AddonScenarioRunner },
+      { installScenarioEncounter, scenarioSeed, scenarioCombatObservation, scenarioEncounterSnapshot, spectatorCombatState },
+      { prepareFormationPilotPrograms },
+    ] = await Promise.all([
+      createCombat(),
+      fromCore('src/addons/scenarioPackBinding.js'),
+      fromCore('src/addons/ScenarioRunner.js'),
+      fromCore('src/addons/scenarioEncounter.js'),
+      fromCore('src/addons/runtime/formationPilotProgram.js'),
+    ]);
+    const scenario = publishedScenarioById(pack, id);
+    if (!scenario) throw new Error(`unknown published scenario: ${id}`);
+    const { formations, start, objectives, events, vessels, spectator } = scenario;
+    const seed = scenarioSeed(scenario);
+    const origin = pack.backdropRegion?.origin ?? (start.frame === 'wgs84' ? start : null);
+    const programs = await prepareFormationPilotPrograms(formations, null, { fetchImpl: fetchPackFile });
+    combat = new AirToAirMissileSystem({ banditCount: 0 });
+    const vesselLayer = new AddonVesselLayer();
+    installScenarioEncounter(scenario, {
+      combat, vessels: vesselLayer, vesselDescriptors: pack.addonPack.vessels, programs, origin,
     });
-    if (hunt) {
-      result.huntObjective = scoreHunt(result.events, combat.targets.filter(target => target.aircraftId === 'd3a1-val'));
-    }
+    const runner = new AddonScenarioRunner();
+    runner.start(scenario);
+    const world = {
+      ...makeWorld(vesselLayer.vessels),
+      spectator,
+      formationsActive: formations.length > 0,
+      formationPilotVessels: vesselLayer.vessels,
+      raidVessel: vesselLayer.vessels.find(vessel => vessel.id === combat.raid?.rules.vesselId),
+    };
+    const duration = objectives.find(objective => objective.type === 'survive')?.durationSec;
+    const result = runReplay({
+      combat, world, vessels: vesselLayer, dt, seed,
+      seconds: seconds ?? (Number.isFinite(duration) && duration < Number.MAX_SAFE_INTEGER ? duration : 180),
+      stepScenario(step) {
+        runner.update(step, { raid: combat.raid, combat: scenarioCombatObservation(combat) });
+        if (spectator && !world.spectatorFinished) world.spectatorFinished = spectatorCombatState(combat).finished;
+        world.formationsActive = runner.active && formations.length > 0;
+      },
+    });
+    return {
+      ...result,
+      ...scenarioEncounterSnapshot(runner, combat),
+      setup: { scenarioId: scenario.packId, start, formations, vessels, objectives, events, spectator, seed },
+      spectatorFinished: Boolean(world.spectatorFinished),
+    };
+  } finally {
+    combat?.reset();
+    unregister();
+  }
+}
+
+export async function runPreset(name, options = {}) {
+  if (name !== 'f6f-vs-d3a') {
+    const tuning = Object.keys(options).filter(key => options[key] !== undefined && !['seconds', 'dt'].includes(key));
+    if (tuning.length) throw new Error(`published scenarios accept only replay duration and step size (received ${tuning.join(', ')})`);
+    return runPublishedScenario(name, options);
+  }
+  const { pack, unregister } = await loadPack({ disarm: options.disarm });
+  try {
+    const { AirToAirMissileSystem } = await createCombat();
+    const combat = new AirToAirMissileSystem({ banditCount: 0 });
+    combat.pilotSeed = options.seed ?? 72;
+    spawnHeadOnHunt(combat, pack, options);
+    const result = runReplay({ combat, world: makeWorld(), ...options });
+    result.huntObjective = scoreHunt(result.events, combat.targets.filter(target => target.aircraftId === 'd3a1-val'));
     return result;
   } finally {
     unregister();
@@ -320,17 +333,17 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const [preset = 'carrier-defense', ...args] = process.argv.slice(2);
   const numberOptions = new Set([
     'seconds', 'altitudeM', 'latitude', 'longitude', 'blueHeading', 'redHeading',
-    'redLongitudeOffset', 'pursuitSpeedOffsetMps', 'blueSpeed', 'redSpeed', 'seed',
+    'redLongitudeOffset', 'blueSpeed', 'redSpeed', 'seed', 'dt',
   ]);
   const options = Object.fromEntries(args.map(arg => {
     const [key, value] = arg.replace(/^--/, '').split('=');
-    return [key.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase()),
-      numberOptions.has(key) ? Number(value) : value];
+    const option = key.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
+    return [option, numberOptions.has(option) ? Number(value) : value ?? true];
   }));
   if (options.blueProfileFile) {
-    const { readFile } = await import('node:fs/promises');
     options.blueProfile = JSON.parse(await readFile(options.blueProfileFile, 'utf8'));
   }
-  const result = await runPreset(preset, { ...options, disarm: options.disarm?.split(',') });
-  console.log(JSON.stringify(options.full ? result : compactReport(result), null, 2));
+  const { full, disarm, ...replayOptions } = options;
+  const result = await runPreset(preset, { ...replayOptions, disarm: disarm?.split(',') });
+  console.log(JSON.stringify(full ? result : compactReport(result), null, 2));
 }

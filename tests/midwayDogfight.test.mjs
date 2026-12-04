@@ -6,12 +6,13 @@ import { pathToFileURL } from 'node:url';
 
 const coreDir = path.resolve(process.env.FLIGHT3D_CORE_DIR ?? '../flight3d');
 const fromCore = relative => import(pathToFileURL(path.join(coreDir, relative)));
-const [{ resolveExclusivePackCatalog }, { registerAddonAircraft, unregisterAddonAircraft }, { AirToAirMissileSystem }, { planFlightUi }] =
+const [{ resolveExclusivePackCatalog }, { registerAddonAircraft, unregisterAddonAircraft }, { AirToAirMissileSystem }, { planFlightUi }, { installScenarioEncounter }] =
   await Promise.all([
     fromCore('src/addons/addonCatalogBrowser.js'),
     fromCore('src/config/aircraftConfigs.js'),
     fromCore('src/weapons/AirToAirMissileSystem.js'),
     fromCore('src/ui/FlightUiPlanner.js'),
+    fromCore('src/addons/scenarioEncounter.js'),
   ]);
 
 const root = new URL('../', import.meta.url);
@@ -72,10 +73,7 @@ test('the published 4v4 demo acquires both squadrons, fires, scores a gun hit wi
   const combat = new AirToAirMissileSystem();
 
   const start = () => {
-    combat.reset();
-    for (const formation of scenario.formations) {
-      combat.spawnFormation(formation, { origin: pack.backdropRegion.origin });
-    }
+    installScenarioEncounter(scenario, { combat, origin: pack.backdropRegion.origin });
     assert.equal(combat.targets.length, 8);
     assert.equal(combat.targets[0].aircraftId, 'f6f-hellcat');
     assert.equal(combat.targets[4].aircraftId, 'a6m2-zero');
