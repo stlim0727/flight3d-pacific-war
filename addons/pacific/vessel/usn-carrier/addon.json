@@ -18,7 +18,7 @@
     "heightM": 50.8,
     "model": {
       "url": "assets/usn-carrier.glb",
-      "sha256": "29575c5f2531b18971bf01aed6c2c57b749151725d3ef573a2396fa387a2c74d"
+      "sha256": "7fac0316e3af31e166b41044c55ba3309263d83275d63dca6765ccaab2239478"
     },
     "collisionBoxes": [
       {
@@ -112,7 +112,7 @@
   "assets": [
     {
       "url": "assets/usn-carrier.glb",
-      "sha256": "29575c5f2531b18971bf01aed6c2c57b749151725d3ef573a2396fa387a2c74d"
+      "sha256": "7fac0316e3af31e166b41044c55ba3309263d83275d63dca6765ccaab2239478"
     }
   ]
 }
