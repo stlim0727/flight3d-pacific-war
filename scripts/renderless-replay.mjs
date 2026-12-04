@@ -119,7 +119,8 @@ function diagnostics(combat) {
 }
 
 export function runReplay({ combat, world, vessels = [], vesselPrograms = null, seconds = 180, dt = 1 / 120, seed = 72 }) {
-  const vesselArray = vessels?.vessels ?? vessels ?? [];
+  const vesselLayer = vessels ?? [];
+  const vesselArray = vesselLayer.vessels ?? vesselLayer;
   if (vesselPrograms) combat.formationPilotPrograms = vesselPrograms;
   combat.pilotSeed = seed;
   combat.world = world;
@@ -129,7 +130,7 @@ export function runReplay({ combat, world, vessels = [], vesselPrograms = null, 
   const initialRounds = new Map(combat.targets.map(target => [target, target.dogfightCannon?.rounds ?? 0]));
   const events = [];
   for (let tick = 0; tick < Math.round(seconds / dt); tick++) {
-    vessels?.update?.(dt);
+    vesselLayer.update?.(dt);
     for (const event of combat.update(dt, world)) events.push(serializeEvent(event, tick * dt));
   }
   const targets = combat.targets.map(target => ({
@@ -202,6 +203,7 @@ export async function runPreset(name, options = {}) {
     } else if (name === 'f6f-vs-d3a') {
       const scenario = scenarioByName(pack, 'carrier-defense');
       const hellcats = scenario.formations.find(item => item.id === 'enterprise-scramble');
+      // The built-in bomber can fly this encounter without a scripted vessel strike.
       const { pilotProgram, ...vals } = scenario.formations.find(item => item.id === 'ijn-d3a-strike');
       const start = {
         ...hellcats.start,

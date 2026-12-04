@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
-    "ref": "main",
+    "ref": "fix/post-merge-arc-108",
     "commit": "f79bf25e194b7f37daa78a1a8fa0c29e0342721b",
     "commitDate": "2026-12-04T16:24:58+09:00",
     "revision": "f79bf25",
-    "builtAt": "2026-12-04T07:30:02.817Z"
+    "builtAt": "2026-12-04T07:32:02.182Z"
   },
   "pack": {
     "id": "pacific-war-1942",
