@@ -3,9 +3,9 @@
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
     "ref": "codex/d3a-sbd3-aircraft",
-    "commit": "PLACEHOLDER",
+    "commit": "fcea7677df8b8aa9259c743ccf9bc35b0dd9913e",
     "commitDate": "2026-12-04T01:51:28.133Z",
-    "revision": "PLACEHO",
+    "revision": "fcea767",
     "builtAt": "2026-12-04T01:51:28.133Z"
   },
   "pack": {
