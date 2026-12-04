@@ -125,6 +125,5 @@ test('both Enterprise encounters complete an autonomous 180-second strike replay
     assert.ok(d3aTargets.every(target => target.groupId === 'ijn-d3a-strike' && target.bomber && target.dogfight === target.bomber && !target.dogfightCannon));
     assert.ok(d3aTargets.every(target => target.bomber.strike?.kind === 'vessel' && target.bomber.strike.id === 'enterprise-defense'));
     assert.equal(combat.raid, null);
- (feat(scenarios): model carrier AA and add renderless replay harness)
   }
 });
