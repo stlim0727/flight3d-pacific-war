@@ -16,8 +16,8 @@ from mathutils import Matrix, Vector
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUTPUTS = {
-    "D3A": os.path.join(ROOT, "assets/d3a-single.glb"),
-    "SBD3": os.path.join(ROOT, "assets/sbd3-entity.glb"),
+    "D3A": os.path.join(ROOT, "addons/pacific/aircraft/d3a1-val/assets/d3a1-val.glb"),
+    "SBD3": os.path.join(ROOT, "addons/pacific/aircraft/sbd3-dauntless/assets/sbd3-dauntless.glb"),
 }
 
 MATERIALS = {}
@@ -218,20 +218,18 @@ def build_wing(variant, side, pal):
 def build_gear(variant, side, pal):
     sign = -1 if side == "L" else 1
     if variant == "D3A":
-        wheel_x, wheel_y, wheel_z = sign * 3.50, -1.77, -1.25
-        strut_top = (sign * 1.45, -0.30, -1.05)
+        wheel_x, wheel_y, wheel_z = sign * 2.05, -1.47, -1.25
+        strut_top = (sign * 1.45, -0.30, 1.05)
         radius = 0.36
         axis = "x"
     else:
-        wheel_x, wheel_y, wheel_z = sign * 3.60, -1.86, -1.40
-        strut_top = (sign * 1.50, -0.35, -1.19)
+        wheel_x, wheel_y, wheel_z = sign * 2.15, -1.56, -1.40
+        strut_top = (sign * 1.50, -0.35, 1.19)
         radius = 0.40
         axis = "x"
     gear = bpy.data.objects.new(f"{variant}_gear{side}", None)
     bpy.context.collection.objects.link(gear)
-    gear.matrix_world = matrix_180_x @ Matrix.Translation(Vector(strut_top))
-    for child in [gear, *gear.children_recursive]:
-        child.matrix_world = matrix_180_x @ child.matrix_world
+    gear.location = strut_top
     cylinder(f"{variant}_gear{side}_strut", (wheel_x / 2 + strut_top[0] / 2, (wheel_y + strut_top[1]) / 2, (wheel_z + strut_top[2]) / 2),
              0.07, math.dist(strut_top, (wheel_x, wheel_y, wheel_z)), pal["metal"], gear, axis="y")
     wheel = cylinder(f"{variant}_wheel{side}", (wheel_x, wheel_y, wheel_z), radius, 0.20, pal["tire"], gear, axis=axis)
@@ -347,15 +345,6 @@ def build_variant(variant):
             gun_z, gun_y = -3.15, 0.84
         cylinder(f"{variant}_gun{side}", (sign * 0.46, gun_y, gun_z), 0.055, 0.90, pal["metal"], None, axis="z")
 
-    bpy.context.view_layer.update()
-    frame = Matrix.Rotation(math.pi, 4, "X")
-    for obj in bpy.context.scene.objects:
-        obj.matrix_world = frame @ obj.matrix_world
-        if obj.parent is None and obj.name.startswith(f"{variant}_gear"):
-            bpy.context.view_layer.update()
-            pivot = obj.matrix_world.copy()
-            for child in obj.children:
-                child.matrix_world = frame.inverted() @ child.matrix_world
     bpy.context.view_layer.update()
     os.makedirs(os.path.dirname(OUTPUTS[variant]), exist_ok=True)
     bpy.ops.export_scene.gltf(filepath=OUTPUTS[variant], export_format="GLB", export_apply=True,

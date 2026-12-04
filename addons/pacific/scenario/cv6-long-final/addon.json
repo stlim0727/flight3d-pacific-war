@@ -30,7 +30,7 @@
         "id": "carrier-aa",
         "kind": "scenario-script",
         "abiVersion": 1,
-        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/0186f0f8cecb628b6729a521e2a49f2446442465/src/carrierAa.js",
+        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/ccf66ec288266fc680b21af831eabee2246d7423/src/carrierAa.js",
         "sha256": "37540ecc59a6181d2c52b6abb2087d27f123451c05932bf84d12c4bc49898bfa",
         "capabilities": [
           "world.clock",
@@ -44,7 +44,7 @@
         "entityAssets": [
           {
             "id": "aa-mount",
-            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/0186f0f8cecb628b6729a521e2a49f2446442465/assets/carrier-aa.glb",
+            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/ccf66ec288266fc680b21af831eabee2246d7423/assets/carrier-aa.glb",
             "sha256": "65f02a167fe1f3b65706fb9a728acb34fc17818df7aea27bbb418753b27385ed"
           }
         ]
@@ -101,7 +101,7 @@
         "effects.emitPuff"
       ],
       "url": "../../../../src/carrierSteamTrail.js",
-      "sha256": "0af704d6a15b9716ea58e65190ecdf4e3d479c5268f8f69047cd8c0293e26b13"
+      "sha256": "533821bc0b2fe2ba05643357a6e3b96afc592d50a42f1bbceb89cd6ae0b54ce8"
     },
     "kind": "challenge",
     "start": {

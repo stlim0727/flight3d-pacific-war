@@ -61,7 +61,7 @@ test('D3A1 and SBD-3 manifests match rigged airframes', async () => {
     const controls = manifest.aircraft.animation.controls;
     assert.ok(Object.values(controls).every(binding => nodes.has(binding.node)));
     const prop = nodes.get(controls.azimuth.node).getWorldTranslation();
-    assert.ok(prop[2] > 4.8 && Math.abs(prop[0]) < 0.1, 'propeller at the nose');
+    assert.ok(prop[2] < -4.8 && Math.abs(prop[0]) < 0.1, 'propeller at the nose');
     const gear = manifest.aircraft.physics.landingGear.contacts;
     for (const [key, index] of [['gear', 0], ['gearRight', 1]]) {
       const wheelNode = nodes.get(controls[key].node).listChildren()

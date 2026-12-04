@@ -73,9 +73,9 @@
           {
             "id": "mainLeft",
             "localPos": {
-              "x": 0.65,
-              "y": -1.21,
-              "z": 2.59
+              "x": -3.65,
+              "y": -1.91,
+              "z": -0.21
             },
             "wheelRadius": 0.4,
             "restLength": 0.22,
@@ -85,9 +85,9 @@
           {
             "id": "mainRight",
             "localPos": {
-              "x": -0.65,
-              "y": -1.21,
-              "z": 2.59
+              "x": 3.65,
+              "y": -1.91,
+              "z": -0.21
             },
             "wheelRadius": 0.4,
             "restLength": 0.22,
@@ -113,7 +113,7 @@
     },
     "model": {
       "url": "assets/sbd3-dauntless.glb",
-      "sha256": "bbc6a584a1423219d67fae3c290abbe4ee02fdb960bd9f05da90a46fd2ed74fb"
+      "sha256": "91c9eb3e24b1350280c378cf3a012ed2836ecaa0dc3521b68a0e4514af9129c0"
     },
     "controlBindings": {
       "azimuth": "SBD3_Propeller"
@@ -165,8 +165,8 @@
           "axis": "x",
           "input": "aileron",
           "rangeDeg": [
-            20,
-            -20
+            -20,
+            20
           ],
           "invert": false
         },
@@ -178,15 +178,15 @@
             -20,
             20
           ],
-          "invert": false
+          "invert": true
         },
         "flaps": {
           "node": "SBD3_flapsL",
           "axis": "x",
           "input": "flapsIndex",
           "rangeDeg": [
-            20,
-            -20
+            -40,
+            40
           ],
           "invert": false
         },
@@ -195,8 +195,8 @@
           "axis": "x",
           "input": "flapsIndex",
           "rangeDeg": [
-            20,
-            -20
+            40,
+            0
           ],
           "invert": false
         },
@@ -257,7 +257,7 @@
   "assets": [
     {
       "url": "assets/sbd3-dauntless.glb",
-      "sha256": "bbc6a584a1423219d67fae3c290abbe4ee02fdb960bd9f05da90a46fd2ed74fb"
+      "sha256": "91c9eb3e24b1350280c378cf3a012ed2836ecaa0dc3521b68a0e4514af9129c0"
     }
   ]
 }

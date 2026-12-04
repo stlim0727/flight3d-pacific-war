@@ -73,9 +73,9 @@
           {
             "id": "mainLeft",
             "localPos": {
-              "x": 0.6,
-              "y": -1.17,
-              "z": 2.3
+              "x": -3.5,
+              "y": -1.77,
+              "z": -0.2
             },
             "wheelRadius": 0.36,
             "restLength": 0.22,
@@ -85,9 +85,9 @@
           {
             "id": "mainRight",
             "localPos": {
-              "x": -0.6,
-              "y": -1.17,
-              "z": 2.3
+              "x": 3.5,
+              "y": -1.77,
+              "z": -0.2
             },
             "wheelRadius": 0.36,
             "restLength": 0.22,
@@ -113,7 +113,7 @@
     },
     "model": {
       "url": "assets/d3a1-val.glb",
-      "sha256": "4bf1eb8edfa7e57eb7f2c8587f58a2c9ec2c31fd844d4a49abceae549cf6ddaf"
+      "sha256": "c1a4a70c8b544990c2fed85eab8bf95ae4810dc3fc03b027802b11cd1f15b4dc"
     },
     "controlBindings": {
       "azimuth": "D3A_Propeller"
@@ -165,8 +165,8 @@
           "axis": "x",
           "input": "aileron",
           "rangeDeg": [
-            20,
-            -20
+            -20,
+            20
           ],
           "invert": false
         },
@@ -178,15 +178,15 @@
             -20,
             20
           ],
-          "invert": false
+          "invert": true
         },
         "flaps": {
           "node": "D3A_flapsL",
           "axis": "x",
           "input": "flapsIndex",
           "rangeDeg": [
-            20,
-            -20
+            -40,
+            40
           ],
           "invert": false
         },
@@ -195,8 +195,8 @@
           "axis": "x",
           "input": "flapsIndex",
           "rangeDeg": [
-            20,
-            -20
+            40,
+            0
           ],
           "invert": false
         },
@@ -262,7 +262,7 @@
   "assets": [
     {
       "url": "assets/d3a1-val.glb",
-      "sha256": "4bf1eb8edfa7e57eb7f2c8587f58a2c9ec2c31fd844d4a49abceae549cf6ddaf"
+      "sha256": "c1a4a70c8b544990c2fed85eab8bf95ae4810dc3fc03b027802b11cd1f15b4dc"
     }
   ]
 }
