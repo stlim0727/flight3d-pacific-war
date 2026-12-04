@@ -36,6 +36,31 @@
     "title": "USS Enterprise Deck Scramble",
     "kind": "challenge",
     "spectator": true,
+    "scripts": [
+      {
+        "id": "carrier-aa",
+        "kind": "scenario-script",
+        "abiVersion": 1,
+        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/a5ba24dd173218ed016e3e31cd84554397859b8c/src/carrierAa.js",
+        "sha256": "84d91b886307e6290a1aed23a79e91f900154ba5b5f35702a2c8e151d9afe81e",
+        "capabilities": [
+          "world.clock",
+          "world.vessels",
+          "world.aircraft",
+          "world.player",
+          "entities.spawn",
+          "entities.setPose",
+          "fx.emit"
+        ],
+        "entityAssets": [
+          {
+            "id": "aa-mount",
+            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/a5ba24dd173218ed016e3e31cd84554397859b8c/assets/carrier-aa.glb",
+            "sha256": "65f02a167fe1f3b65706fb9a728acb34fc17818df7aea27bbb418753b27385ed"
+          }
+        ]
+      }
+    ],
     "briefing": "Hellcats launch one by one from Enterprise and their AI pilots immediately join the autonomous air battle.",
     "start": {
       "frame": "wgs84",
@@ -104,7 +129,7 @@
         "pilotProgram": {
           "kind": "formation-pilot",
           "abiVersion": 1,
-          "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/3aff2e95376883617fb925495b249541f71c6002/src/d3aFormationPilot.js",
+          "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/a5ba24dd173218ed016e3e31cd84554397859b8c/src/d3aFormationPilot.js",
           "sha256": "551b338c486e4077d0bd0d734462ef34dada1f23e7d3b2e3e1bdfbe1f375a245",
           "capabilities": [
             "pilot.observation.read",

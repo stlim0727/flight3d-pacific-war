@@ -1,79 +1,43 @@
-// Carrier placement IDs and deck-edge mounts in vessel-local metres.
-const mounts = {
-  'tf16-carrier': { x: -14, y: 16.5, z: -45, hostile: false },
-  'tf16-carrier-recovery': { x: -14, y: 16.5, z: -45, hostile: false },
-  'kidobutai-akagi': { x: 13, y: 18.5, z: -45, hostile: true },
-};
-
-const rangeM = 3000;
-const burstIntervalSec = 0.6;
+// AA lethality is owned by Flight3d core from the vessel antiAir declaration.
+// This script only renders the mount at the declaration's world offset.
 const validPosition = point => point && [point.x, point.y, point.z].every(Number.isFinite);
 
 export function create() {
   return {};
 }
 
-export function step(guns, _tick, { clock, vessels, aircraft, player }) {
+export function step(guns, _tick, { vessels }) {
   const entities = [];
   const fx = [];
   for (const vessel of vessels) {
-    const mount = mounts[vessel.id];
-    if (!mount || !validPosition(vessel) || !Number.isFinite(vessel.headingDeg)) continue;
-
-    const heading = vessel.headingDeg * Math.PI / 180;
-    const x = vessel.x + mount.x * Math.cos(heading) - mount.z * Math.sin(heading);
-    const y = vessel.y + mount.y;
-    const z = vessel.z + mount.x * Math.sin(heading) + mount.z * Math.cos(heading);
-    const muzzle = { x, y: y + 2, z };
-    const id = `aa-${vessel.id}`;
-
-    // Both carrier scenarios have a USN player. Aircraft tracks omit the player.
-    const candidates = aircraft.filter(track => track.hostile !== mount.hostile);
-    if (mount.hostile) candidates.push(player);
-    let target;
-    let nearest = rangeM;
-    for (const candidate of candidates) {
-      if (!validPosition(candidate) || candidate.y <= muzzle.y) continue;
-      const distance = Math.hypot(candidate.x - x, candidate.y - muzzle.y, candidate.z - z);
-      if (distance >= 0.05 && distance <= nearest) {
-        target = candidate;
-        nearest = distance;
-      }
-    }
-
-    const headingDeg = target
-      ? Math.atan2(target.x - x, z - target.z) * 180 / Math.PI
-      : vessel.headingDeg;
-    const pose = { x, y, z, headingDeg };
-    if (guns[id]) {
-      entities.push({ op: 'setPose', id, pose, lerpSec: 0.1 });
+    const batteryId = `${vessel.id}-aa-1`;
+    const battery = vessel.antiAir?.find(item => item.id === batteryId);
+    if (!battery || !validPosition(vessel) || !Number.isFinite(vessel.headingDeg)) continue;
+    const rad = vessel.headingDeg * Math.PI / 180;
+    const cos = Math.cos(rad);
+    const sin = Math.sin(rad);
+    const { x: lx, y: ly, z: lz } = battery.mount;
+    const pose = {
+      x: vessel.x + lx * cos - lz * sin,
+      y: vessel.y + ly,
+      z: vessel.z + lx * sin + lz * cos,
+      headingDeg: vessel.headingDeg,
+    };
+    const wasSpawned = !guns[batteryId];
+    if (wasSpawned) {
+      entities.push({ op: 'spawn', id: batteryId, assetId: 'aa-mount', pose });
+      guns[batteryId] = { lastBurstSec: null };
     } else {
-      entities.push({ op: 'spawn', id, assetId: 'aa-mount', pose });
-      guns[id] = { nextBurstSec: 0 };
+      entities.push({ op: 'setPose', id: batteryId, pose, lerpSec: 0.1 });
     }
-
-    if (!target || clock.status !== 'active' || clock.elapsedSec < guns[id].nextBurstSec) continue;
-    guns[id].nextBurstSec = clock.elapsedSec + burstIntervalSec;
-    const streakTravelM = Math.min(900, nearest);
-    const fraction = streakTravelM / nearest;
-    fx.push(
-      { kind: 'puff', position: muzzle, sizeM: 1.2, color: '#ffbb66', lifetimeSec: 0.08 },
-      {
-        kind: 'beam',
-        position: muzzle,
-        end: {
-          x: x + (target.x - x) * fraction,
-          y: muzzle.y + (target.y - muzzle.y) * fraction,
-          z: z + (target.z - z) * fraction,
-        },
-        sizeM: 1.1,
-        color: '#ffdfa0',
-        trailM: 52,
-        lifetimeSec: Math.max(0.05, streakTravelM / 1100),
-      },
-    );
+    const lastBurst = battery.lastBurst;
+    if (lastBurst && Number.isFinite(lastBurst.timeSec)
+      && guns[batteryId].lastBurstSec !== lastBurst.timeSec) {
+      guns[batteryId].lastBurstSec = lastBurst.timeSec;
+      fx.push({ kind: 'puff', position: pose, sizeM: 1.2, color: '#ffbb66', lifetimeSec: 0.08 });
+    }
   }
-  if (entities.length === 0) return null;
+  if (!entities.length) return null;
   return fx.length ? { entities, fx } : { entities };
 }
 

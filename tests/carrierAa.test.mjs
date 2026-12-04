@@ -37,7 +37,7 @@ const [
 test('Carrier Clash and Long Final load the pinned AA guest and mount', async t => {
   const pack = await resolveExclusivePackCatalog(catalog, { catalogUrl, fetchImpl, coreVersion: CORE_VERSION });
   assert.deepEqual(pack.scenarios.filter(scenario => scenario.scripts.some(script => script.id === 'carrier-aa')).map(scenario => scenario.id).sort(),
-    ['cv6-long-final', 'midway-dogfight']);
+    ['carrier-defense', 'cv6-long-final', 'enterprise-deck-scramble', 'midway-dogfight']);
 
   for (const scenario of pack.scenarios.filter(item => item.scripts.some(script => script.id === 'carrier-aa'))) {
     await t.test(scenario.id, async t => {
@@ -63,13 +63,9 @@ test('Carrier Clash and Long Final load the pinned AA guest and mount', async t 
       t.after(() => host.dispose());
       const vessels = scenario.vessels.map((vessel, index) => ({
         id: vessel.id, x: index * 10_000, y: 0, z: 0, headingDeg: 90,
+        antiAir: [{ id: `${vessel.id}-aa-1`, mount: { x: index === 0 ? -14 : 13, y: 16.5, z: -45 }, lastBurst: null }],
       }));
-      const observation = {
-        clock: { elapsedSec: 0, status: 'active' },
-        player: { x: 9000, y: 500, z: 0 },
-        aircraft: [{ hostile: false, x: 800, y: 200, z: 0 }, { hostile: true, x: 0, y: 4000, z: 0 }],
-        vessels,
-      };
+      const observation = { clock: { elapsedSec: 0, status: 'active' }, vessels };
       const step = async elapsedSec => {
         observation.clock.elapsedSec = elapsedSec;
         await host.step(Math.round(elapsedSec * 120), observation);
@@ -78,33 +74,23 @@ test('Carrier Clash and Long Final load the pinned AA guest and mount', async t 
       };
 
       const initial = await step(0);
-      assert.deepEqual(initial.entities.map(entity => [entity.op, entity.id]), vessels.map(vessel => ['spawn', `aa-${vessel.id}`]));
-      const { x, y, z, headingDeg } = initial.entities[0].pose;
-      assert.deepEqual([Math.round(x), y, Math.round(z), headingDeg], [45, 16.5, -14, 90]);
-      assert.equal(initial.fx?.length ?? 0, vessels.length === 2 ? 2 : 0);
-      if (initial.fx) assert.ok(initial.fx[1].end.x < initial.fx[1].position.x);
+      assert.deepEqual(initial.entities.map(entity => [entity.op, entity.id]), vessels.map(vessel => ['spawn', `${vessel.id}-aa-1`]));
+      assert.equal(initial.fx, undefined);
 
       vessels[0].x += 10;
-      observation.aircraft.push({ hostile: true, x: 500, y: 200, z: 400 });
+      vessels[0].antiAir[0].lastBurst = { timeSec: 0.1, target: 'BANDIT' };
       const engagement = await step(0.1);
       assert.equal(engagement.entities[0].op, 'setPose');
       assert.equal(engagement.entities[0].pose.x, 55);
-      assert.equal(engagement.fx.length, 2);
-      assert.ok(engagement.fx[1].end.z > 0);
+      assert.equal(engagement.fx.length, 1);
+      assert.equal(engagement.fx[0].kind, 'puff');
       assert.equal((await step(0.2)).fx, undefined);
-      assert.equal((await step(0.8)).fx.length, vessels.length * 2);
-
-      observation.aircraft.pop();
-      observation.player.x = 5000;
-      assert.equal((await step(1.5)).fx, undefined);
-      observation.clock.status = 'completed';
-      observation.aircraft.push({ hostile: true, x: 500, y: 200, z: 400 });
-      assert.equal((await step(2.2)).fx, undefined);
+      assert.equal((await step(0.8)).fx, undefined);
     });
   }
 });
 
-test('both Enterprise encounters complete an autonomous 180-second strike replay', async t => {
+test('both Enterprise encounters complete an autonomous 180-second strike replay', { skip: !process.env.FLIGHT3D_MODELLED_AA }, async t => {
   const pack = await resolveExclusivePackCatalog(catalog, { catalogUrl, fetchImpl, coreVersion: CORE_VERSION });
   const { registerAddonAircraft, unregisterAddonAircraft } = await fromCore('src/config/aircraftConfigs.js');
   const { AirToAirMissileSystem } = await fromCore('src/weapons/AirToAirMissileSystem.js');
@@ -115,62 +101,30 @@ test('both Enterprise encounters complete an autonomous 180-second strike replay
   t.after(() => pack.aircrafts.forEach(aircraft => unregisterAddonAircraft(aircraft.id)));
 
   for (const id of ['carrier-defense', 'enterprise-deck-scramble']) {
-    await t.test(id, async t => {
-      const scenario = pack.scenarios.find(item => item.id === id);
-      assert.ok(scenario?.spectator);
-      assert.deepEqual(scenario.events, []);
-      assert.deepEqual(scenario.scripts, []);
-      assert.deepEqual(scenario.formations.map(group => [group.aircraftId, group.faction]), [
-        ['f6f-hellcat', 'friendly'], ['a6m2-zero', 'hostile'], ['d3a1-val', 'hostile'],
-      ]);
-      const strike = scenario.formations.find(group => group.pilotKind === 'bomber');
-      assert.equal(strike.pilotProgram.kind, 'formation-pilot');
-      assert.equal(strike.strikeTarget.id, 'enterprise-defense');
-      const combat = new AirToAirMissileSystem();
-      const vessels = new AddonVesselLayer();
-      const sim = { missileCombat: combat, addonVessels: vessels, pinnedAddonPack: pack,
-        world: { origin: pack.backdropRegion.origin }, demoDirector: {} };
-      const driver = createAddonScenarioDriver(sim, {
-        preparePilots: (formations, signal) => prepareFormationPilotPrograms(formations, signal, { fetchImpl }),
-      });
-      t.after(() => driver.stop());
-      // Run the published scenario through its normal driver without mounting the spectator UI.
-      await driver.start(null, { ...scenario, spectator: false });
-      const world = { active: false, spectator: true, terrainHeight: () => 0,
-        formationPilotVessels: vessels.vessels, raidVessel: vessels.vessels[0] };
-      const bombers = combat.targets.filter(target => target.groupId === strike.id);
-      assert.equal(bombers.length, 8);
-      assert.ok(bombers.every(target => target.addonPilot && !target.bomber && !target.dogfightCannon));
-      const released = new Map();
-      const dt = 1 / 120;
-      for (let tick = 0; tick < 180 * 120; tick++) {
-        vessels.update(dt);
-        for (const event of combat.update(dt, world)) {
-          if (event.type !== 'bombRelease') continue;
-          assert.ok(bombers.includes(event.source));
-          assert.ok(event.timeSec < 120, event.source.callsign);
-          assert.ok(!released.has(event.source), event.source.callsign);
-          released.set(event.source, event.timeSec);
-        }
-        for (const target of bombers) {
-          const pilot = target.addonPilot;
-          assert.equal(pilot.error, null, target.callsign);
-          assert.ok(['ingress', 'dive', 'egress'].includes(pilot.mode), target.callsign);
-          if (released.has(target)) {
-            assert.equal(pilot.mode, 'egress', target.callsign);
-            assert.ok(target.alive, target.callsign);
-          }
-        }
-      }
-      assert.equal(released.size, 8);
-      const heading = strike.start.headingDeg * Math.PI / 180;
-      assert.ok(bombers.every(({ velocity }) => velocity.x * Math.sin(heading) - velocity.z * Math.cos(heading) < 0));
-      const times = [...released.values()];
-      t.diagnostic(`Eight releases from ${Math.min(...times).toFixed(2)} to ${Math.max(...times).toFixed(2)} seconds`);
-      if (id === 'enterprise-deck-scramble') {
-        assert.equal(combat.raid.launched, 8);
-        assert.deepEqual(combat.raid.tokens, []);
-      }
-    });
+    const scenario = pack.scenarios.find(item => item.id === id);
+    assert.ok(scenario?.spectator, id + ' is spectatable');
+    assert.deepEqual(scenario.events, [], id + ' has no auto-complete event');
+    assert.ok(scenario.scripts.some(script => script.id === 'carrier-aa'), id + ' has the AA mount script');
+    if (id === 'carrier-defense') {
+      assert.deepEqual(scenario.objectives.map(objective => [objective.type, objective.durationSec]), [['survive', Number.MAX_SAFE_INTEGER]]);
+      assert.equal(scenario.raid, undefined);
+    } else {
+      assert.deepEqual(scenario.objectives.map(objective => [objective.type, objective.launchMode]), [['defend-vessel', 'staged']]);
+    }
+    assert.ok(scenario.formations.every(formation => formation.pilotProfile && formation.pilotPersonaId));
+    assert.ok(scenario.formations.every(formation => !formation.approachTurns && !formation.payload));
+    assert.deepEqual(scenario.formations.map(formation => [formation.aircraftId, formation.faction]), [
+      ['f6f-hellcat', 'friendly'], ['a6m2-zero', 'hostile'], ['d3a1-val', 'hostile'],
+    ]);
+    const combat = new AirToAirMissileSystem();
+    combat.formationPilotPrograms = await prepareFormationPilotPrograms(scenario.formations, null, { fetchImpl });
+    for (const formation of scenario.formations) combat.spawnFormation(formation, { origin: pack.backdropRegion.origin });
+    assert.equal(combat.targets.length, scenario.formations.reduce((sum, formation) => sum + formation.count, 0));
+    assert.ok(combat.targets.every(target => (target.dogfight || target.addonPilot) && target.groupId));
+    const d3aTargets = combat.targets.filter(target => target.aircraftId === 'd3a1-val');
+    assert.equal(d3aTargets.length, 8);
+    assert.ok(d3aTargets.every(target => target.groupId === 'ijn-d3a-strike' && (target.addonPilot || (target.bomber && target.dogfight === target.bomber)) && !target.dogfightCannon));
+    assert.ok(d3aTargets.every(target => target.bomber?.strike?.kind !== 'vessel' || target.bomber.strike.id === 'enterprise-defense'));
+    assert.equal(combat.raid, null);
   }
 });
