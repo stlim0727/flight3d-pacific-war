@@ -101,6 +101,7 @@ test('Carrier Defense loads both fighter groups and shows all eight raiders duri
   assert.deepEqual(scenario.formations.map(({ aircraftId, count, faction }) => [aircraftId, count, faction]), [
     ['f6f-hellcat', 8, 'friendly'],
     ['a6m2-zero', 8, 'hostile'],
+    ['d3a1-val', 8, 'hostile'],
   ]);
   assert.ok(scenario.formations.every(formation => formation.pilotProfile));
 
@@ -284,7 +285,7 @@ test('published Enterprise starts resolve the full raid with the real flight and
       assert.equal(raid.attackers.length, 8);
       startTargets = spectator.getFollowableTargets();
       if (scenario.id !== 'carrier-defense') return;
-      assert.equal(startTargets.length, 25);
+      assert.equal(startTargets.length, 33);
       assert.equal(startTargets.at(-1).callsign, 'CV-6 Tower');
       const raiders = startTargets.filter(target => /^D3A [1-8]$/.test(target.callsign));
       assert.equal(raiders.length, 8);
