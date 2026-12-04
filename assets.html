@@ -155,10 +155,10 @@
       {
         id: 'sbd3-entity',
         title: 'Douglas SBD-3 Dauntless',
-        meta: 'Aircraft · USN · 21,207 tris',
+        meta: 'Aircraft · USN · 147,374 tris',
         url: new URL('assets/sbd3-entity.glb', window.location.href).href,
         source: 'https://sketchfab.com/3d-models/sbd-3-dauntless-war-thunder-6c950d0b5ff34bd1b43d713ec7237a59',
-        note: 'Optimized gallery model. Adapted from the Sketchfab upload by KojfDiscord.',
+        note: 'Gallery model with detailed cowling. Adapted from the Sketchfab upload by KojfDiscord.',
       },
       {
         id: 'f6f-pilot',
@@ -238,6 +238,37 @@
       return group;
     }
 
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.1;
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const room = new RoomEnvironment();
+    const environment = pmrem.fromScene(room, .04).texture;
+    room.dispose();
+    pmrem.dispose();
+
+    const visible = new Map();
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        visible.get(entry.target).visible = entry.isIntersecting;
+      }
+    });
+    let lastFrameTime = performance.now();
+    renderer.domElement.addEventListener('webglcontextlost', event => event.preventDefault());
+    function animate(now) {
+      const dt = Math.min((now - lastFrameTime) / 1000, .1);
+      lastFrameTime = now;
+      if (!renderer.getContext().isContextLost()) {
+        for (const viewer of viewers) {
+          if (viewer.visible) viewer.draw(dt);
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
+
     for (const model of MODELS) {
       const card = document.createElement('article');
       card.className = 'card';
@@ -263,15 +294,10 @@
       const status = card.querySelector('.status');
       const badge = card.querySelector('.badge');
       const propBadge = card.querySelector('.prop-status');
-      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.outputColorSpace = THREE.SRGBColorSpace;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.1;
+      const context = canvas.getContext('2d', { alpha: false });
       const scene = new THREE.Scene();
       scene.background = new THREE.Color(0x0b1726);
-      const pmrem = new THREE.PMREMGenerator(renderer);
-      scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+      scene.environment = environment;
       const hemi = new THREE.HemisphereLight(0xcfe8ff, 0x25364a, 2.2);
       scene.add(hemi);
       const key = new THREE.DirectionalLight(0xffffff, 2.2);
@@ -282,28 +308,42 @@
       controls.enableDamping = true;
       controls.dampingFactor = .08;
       controls.autoRotate = false;
+      let propNode;
       const viewer = {
+        draw(dt) {
+          if (!viewer.ready || !canvas.width || !canvas.height) return;
+          if (propNode) propNode.rotation[model.prop.axis] += dt * model.prop.rpm * Math.PI / 30;
+          controls.update();
+          const buffer = renderer.domElement;
+          if (buffer.width !== canvas.width || buffer.height !== canvas.height) {
+            renderer.setSize(canvas.width, canvas.height, false);
+          }
+          renderer.render(scene, camera);
+          context.drawImage(buffer, 0, 0);
+        },
         applyView(viewKey) {
           const preset = VIEWS[viewKey];
           const position = viewKey === 'perspective' && model.perspectivePosition
             ? model.perspectivePosition
             : preset.position;
-          const radius = viewer.radius ?? 20;
+          const radius = viewer.radius / Math.min(camera.aspect, 1);
           camera.position.copy(new THREE.Vector3(...position).normalize().multiplyScalar(radius));
           camera.up.set(...preset.up);
           controls.target.set(0, 0, 0);
           camera.lookAt(controls.target);
           controls.update();
-          renderer.render(scene, camera);
         },
         radius: 20,
       };
       viewers.push(viewer);
+      visible.set(canvas, viewer);
+      observer.observe(canvas);
 
       function resize() {
         const rect = canvas.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
-        renderer.setSize(rect.width, rect.height, false);
+        canvas.width = Math.round(rect.width * pixelRatio);
+        canvas.height = Math.round(rect.height * pixelRatio);
         camera.aspect = rect.width / rect.height;
         camera.updateProjectionMatrix();
         viewer.applyView(activeView);
@@ -320,7 +360,7 @@
 
       loader.load(model.url, async gltf => {
         const root = gltf.scene;
-        const propNode = model.prop ? root.getObjectByName(model.prop.node) : null;
+        propNode = model.prop ? root.getObjectByName(model.prop.node) : null;
         const box = new THREE.Box3().setFromObject(root);
         const size = box.getSize(new THREE.Vector3());
         const center = box.getCenter(new THREE.Vector3());
@@ -341,17 +381,7 @@
         }
         status.remove();
         resize();
-        let lastFrameTime = performance.now();
-        const animate = () => {
-          const now = performance.now();
-          const dt = Math.min((now - lastFrameTime) / 1000, .1);
-          lastFrameTime = now;
-          if (propNode) propNode.rotation[model.prop.axis] += dt * model.prop.rpm * Math.PI / 30;
-          controls.update();
-          renderer.render(scene, camera);
-          requestAnimationFrame(animate);
-        };
-        animate();
+        viewer.ready = true;
       }, undefined, error => {
         status.classList.add('error');
         status.textContent = `Failed to load ${model.id}.glb: ${error?.message ?? error}`;

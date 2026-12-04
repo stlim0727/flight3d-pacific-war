@@ -1,12 +1,7 @@
 {
   "schemaVersion": 1,
   "git": {
-    "repository": "https://github.com/stlim0727/flight3d-pacific-war",
-    "ref": "codex/d3a-sbd3-aircraft",
-    "commit": "62368bc286ea891648bed3c24bac7ff5befc8f0f",
-    "commitDate": "2026-12-04T01:16:48Z",
-    "revision": "62368bc",
-    "builtAt": "2026-12-04T01:29:24.259093Z"
+    "repository": "https://github.com/stlim0727/flight3d-pacific-war"
   },
   "pack": {
     "id": "pacific-war-1942",
@@ -114,7 +109,7 @@
       "title": "USS Enterprise CV-6 (1942)",
       "publisher": "pacific",
       "url": "addons/pacific/vessel/usn-carrier/addon.json",
-      "sha256": "bef532ac04cb90c7835bfa138afaf72b98ea8f2ea46ce7f49f75b9c46a4d20f9"
+      "sha256": "a34871c607282aab9e31edb23b8a1d0476a83b42556592076996af735c8bd0f4"
     },
     {
       "id": "pacific/scenario/midway-dogfight",
@@ -122,7 +117,7 @@
       "title": "Midway Carrier Clash (USN vs IJN)",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/midway-dogfight/addon.json",
-      "sha256": "2a1b11e8fc3d187b7f9e8a407c18a336f546311f7076280f00469042ff46487c"
+      "sha256": "3d2fd34cc6640c8226a9278d650417caebc4c9f608aa2969ca4862435d6d094b"
     },
     {
       "id": "pacific/scenario/midway-4v4",
@@ -138,7 +133,7 @@
       "title": "USS Enterprise Carrier Defense",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/carrier-defense/addon.json",
-      "sha256": "f9725c703188c9477317927742c9c3b32c4c6e3ec7726841f001fd1b3cfbbaf3"
+      "sha256": "9862f382e7888c92854dcd6183c4785f3cc524283ede8c8706805fb6622e6053"
     },
     {
       "id": "pacific/scenario/cv6-long-final",
@@ -146,7 +141,7 @@
       "title": "CV-6 Long Final",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/cv6-long-final/addon.json",
-      "sha256": "d868c3c9eb9dcb838934aa8824eabd257a434b590675f75d67ebe8fb60faaeae"
+      "sha256": "d98ab471561f931b465525bf5a8ba6df9b101156e4052672fe7fffa5e3239e29"
     },
     {
       "id": "pacific/scenario/enterprise-deck-scramble",
@@ -154,7 +149,7 @@
       "title": "USS Enterprise Deck Scramble",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/enterprise-deck-scramble/addon.json",
-      "sha256": "d67541f670551df86977bb6e29444859d02bf9bd468314c83bba50861e120733"
+      "sha256": "c961de71d8d799be4df3ef412bbdd0080354649afe7b1b616e8fe91151196471"
     }
   ]
 }
