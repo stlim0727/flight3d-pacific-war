@@ -113,7 +113,8 @@ function diagnostics(combat) {
 }
 
 export function runReplay({ combat, world, vessels = [], vesselPrograms = null, seconds = 180, dt = 1 / 120, seed = 72 }) {
-  const vesselArray = vessels.vessels ?? vessels;
+  const vesselLayer = vessels ?? [];
+  const vesselArray = vesselLayer.vessels ?? vesselLayer;
   if (vesselPrograms) combat.formationPilotPrograms = vesselPrograms;
   combat.pilotSeed = seed;
   combat.world = world;
@@ -122,7 +123,7 @@ export function runReplay({ combat, world, vessels = [], vesselPrograms = null, 
   combat.setAntiAirVessels?.(vesselArray);
   const events = [];
   for (let tick = 0; tick < Math.round(seconds / dt); tick++) {
-    vessels.update?.(dt);
+    vesselLayer.update?.(dt);
     for (const event of combat.update(dt, world)) events.push(serializeEvent(event, tick * dt));
   }
   const targets = combat.targets.map(target => ({
@@ -179,15 +180,21 @@ export async function runPreset(name, options = {}) {
     let vesselLayer = null;
     let programMap = null;
     let world = makeWorld();
+    const preparePrograms = async scenario => {
+      if (!scenario?.formations?.some(formation => formation.pilotProgram)) return null;
+      const { prepareFormationPilotPrograms } = await fromCore('src/addons/runtime/formationPilotProgram.js');
+      return prepareFormationPilotPrograms(scenario.formations, null, { fetchImpl: async url => {
+        const parsed = new URL(url);
+        const pathname = parsed.hostname === 'raw.githubusercontent.com'
+          ? parsed.pathname.split('/').slice(4).join('/') : parsed.pathname.slice(1);
+        return new Response(await readFile(path.join(root, pathname)));
+      } });
+    };
     if (name === 'carrier-defense') {
       const scenario = scenarioByName(pack, 'carrier-defense');
       vesselLayer = spawnScenarioVessels(pack, scenario, AddonVesselLayer);
       world = makeWorld(vesselLayer.vessels);
-      const { prepareFormationPilotPrograms } = await fromCore('src/addons/runtime/formationPilotProgram.js');
-      programMap = await prepareFormationPilotPrograms(scenario.formations, null, { fetchImpl: async url => {
-        const { pathname } = new URL(url);
-        return new Response(await readFile(path.join(root, pathname.slice(1))));
-      } });
+      programMap = await preparePrograms(scenario);
       combat.formationPilotPrograms = programMap;
       for (const formation of scenario.formations) {
         combat.spawnFormation(formation, { origin: pack.backdropRegion.origin });
@@ -196,6 +203,8 @@ export async function runPreset(name, options = {}) {
       const scenario = scenarioByName(pack, 'carrier-defense');
       const hellcats = scenario.formations.find(item => item.id === 'enterprise-scramble');
       const vals = scenario.formations.find(item => item.id === 'ijn-d3a-strike');
+      programMap = await preparePrograms(scenario);
+      if (programMap) combat.formationPilotPrograms = programMap;
       const start = {
         ...hellcats.start,
         longitude: options.longitude ?? -177.375,
