@@ -13,6 +13,8 @@ test('aircraft performance is real-model reference data and never contains pilot
   assert.equal(AIRCRAFT_PERFORMANCE['f6f-hellcat'].performance.maxSpeedKts.criticalAltitude, 330);
   assert.equal(AIRCRAFT_PERFORMANCE['a6m2-zero'].massKg.loaded, 2410);
   assert.equal(AIRCRAFT_PERFORMANCE['a6m2-zero'].performance.maxSpeedKts.criticalAltitude, 288);
+  assert.equal(AIRCRAFT_PERFORMANCE['d3a1-val'].massKg.loaded, 3800);
+  assert.equal(AIRCRAFT_PERFORMANCE['d3a1-val'].performance.maxSpeedKts.criticalAltitude, 210);
   for (const aircraft of Object.values(AIRCRAFT_PERFORMANCE)) {
     assert.ok(!('reactionSec' in aircraft));
     assert.ok(!('bankLimitDeg' in aircraft));
@@ -27,6 +29,7 @@ test('each aircraft has carrier, squadron, and dogfight personas with bounded hu
   assert.deepEqual(resolvePersonaIds({ aircraftId: 'a6m2-zero' }).sort(), [
     'a6m2-carrier', 'a6m2-dogfight', 'a6m2-squadron',
   ]);
+  assert.deepEqual(resolvePersonaIds({ aircraftId: 'd3a1-val' }), ['d3a1-strike']);
   for (const [id, pilot] of Object.entries(PILOT_PERSONAS)) {
     assert.ok(pilot.reactionSec.nominal >= 0.35, `${id} reaction time should remain human`);
     assert.ok(pilot.reactionSec.nominal <= 0.8, `${id} reaction time should not be superhumanly slow`);
@@ -64,4 +67,13 @@ test('a profile resolves aircraft and pilot together but cannot mutate either', 
   for (const id of Object.keys(PERSONA_PROFILES)) {
     assert.ok(resolvePersonaProfile(id));
   }
+});
+
+test('the D3A strike profile uses a bomber pilot and never fighter tuning', () => {
+  const profile = resolvePersonaProfile('d3a1-strike');
+  assert.equal(profile.aircraft.id, 'd3a1-val');
+  assert.equal(profile.pilot.id, 'ijn-dive-bomber-pilot');
+  assert.equal(profile.pilot.task, 'strike');
+  assert.ok(profile.pilot.reactionSec.nominal > resolvePersonaProfile('a6m2-dogfight').pilot.reactionSec.nominal);
+  assert.ok(profile.pilot.control.loadLimitG < resolvePersonaProfile('a6m2-dogfight').pilot.control.loadLimitG);
 });

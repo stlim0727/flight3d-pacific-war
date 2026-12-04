@@ -73,6 +73,35 @@ const A6M2_PERFORMANCE = freeze({
   ],
 });
 
+const D3A1_PERFORMANCE = freeze({
+  id: 'd3a1-val',
+  displayName: 'Aichi D3A1 Val',
+  variant: 'D3A1 Model 11 (Midway era)',
+  massKg: { empty: 2368, loaded: 3800, maximum: 4100 },
+  wingAreaM2: 25.5,
+  wingspanM: 11.44,
+  lengthM: 10.3,
+  engine: {
+    model: 'Mitsubishi Kinsei 43',
+    takeoffHp: 1000,
+    militaryRatingHp: 1000,
+    militaryRatedAltitudeM: 3000,
+  },
+  performance: {
+    maxSpeedKts: { seaLevel: 184, criticalAltitude: 210, criticalAltitudeM: 3000 },
+    climbMps: { initial: 9.1, at3000M: 8.2 },
+    serviceCeilingM: 9300,
+    cruiseKts: 140,
+    stallKts: { clean: 72, landing: 62 },
+    normalRangeKm: 1470,
+  },
+  sources: [
+    'Aichi D3A1 Model 11 published specifications: 389 km/h at 3,000 m, 1,000 hp Kinsei 43, 3,800 kg loaded, 25.5 m² wing',
+    'Pacific War aircraft data summaries: approximately 210 kt maximum at 3,000 m and 1,470 km normal range',
+    'Simulation envelope in addons/pacific/aircraft/d3a1-val: start 140 kt, VNE 210 kt, 3,000 m cruise altitude',
+  ],
+});
+
 const CARRIER_USN = freeze({
   id: 'usn-carrier-pilot',
   label: 'USN carrier pilot (1943 F6F)',
@@ -187,9 +216,29 @@ const DOGFIGHT_IJN = freeze({
   limits: ['No radar, no all-aspect missile, and no hidden-target knowledge'],
 });
 
+const DIVE_BOMB_IJN = freeze({
+  id: 'ijn-dive-bomber-pilot',
+  label: 'IJN dive bomber pilot (D3A1)',
+  experience: 'trained',
+  task: 'strike',
+  reactionSec: { nominal: 0.55, startleMaximum: 1.3 },
+  perception: { opticalRangeM: 4500, opticalBearingErrorDeg: 3.5, contactTtlSec: 1.2 },
+  control: {
+    bankLimitDeg: 50, loadLimitG: 5.5, pitchRateLimitDegS: 15,
+    smoothSeconds: 0.3, vibrationRms: 0.045,
+  },
+  procedure: [
+    'Hold the strike course through the escort fight instead of turning into a dogfight',
+    'Roll into the dive only within the attack lane and release before the pull-out altitude',
+    'Defend with the rear gunner only while keeping the formation and payload on target',
+  ],
+  limits: ['No fighter-style energy fighting or hidden fleet tracking'],
+});
+
 export const AIRCRAFT_PERFORMANCE = freeze({
   'f6f-hellcat': F6F_PERFORMANCE,
   'a6m2-zero': A6M2_PERFORMANCE,
+  'd3a1-val': D3A1_PERFORMANCE,
 });
 
 export const PILOT_PERSONAS = freeze({
@@ -199,6 +248,7 @@ export const PILOT_PERSONAS = freeze({
   'ijn-carrier': CARRIER_IJN,
   'ijn-squadron': SQUADRON_IJN,
   'ijn-dogfight': DOGFIGHT_IJN,
+  'ijn-dive-bomber': DIVE_BOMB_IJN,
 });
 
 export const PERSONA_PROFILES = freeze({
@@ -208,6 +258,7 @@ export const PERSONA_PROFILES = freeze({
   'a6m2-carrier': freeze({ aircraftId: 'a6m2-zero', personaId: 'ijn-carrier' }),
   'a6m2-squadron': freeze({ aircraftId: 'a6m2-zero', personaId: 'ijn-squadron' }),
   'a6m2-dogfight': freeze({ aircraftId: 'a6m2-zero', personaId: 'ijn-dogfight' }),
+  'd3a1-strike': freeze({ aircraftId: 'd3a1-val', personaId: 'ijn-dive-bomber' }),
 });
 
 export function resolvePersonaProfile(id) {

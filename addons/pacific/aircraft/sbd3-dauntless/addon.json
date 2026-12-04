@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "id": "pacific/aircraft/sbd3-dauntless",
+  "publisher": "pacific",
+  "version": "1.0.0",
+  "coreRange": {
+    "min": "1.0.0",
+    "maxExclusive": "2.0.0"
+  },
+  "dependencies": [],
+  "license": "CC0-1.0",
+  "attribution": "Flight3d Pacific War Pack — procedural SBD-3 Dauntless airframe",
+  "aircraft": {
+    "id": "sbd3-dauntless",
+    "faction": "USN",
+    "role": "Carrier Dive Bomber",
+    "description": "Midway 1942 USN carrier dive bomber with forward 12.7mm guns and twin rear 7.7mm guns.",
+    "gunsight": "reflector-mk8",
+    "physics": {
+      "profile": "flight-model-v1",
+      "name": "Douglas SBD-3 Dauntless",
+      "massKg": 4300,
+      "wingAreaM2": 30.2,
+      "wingspanM": 12.5,
+      "lengthM": 10.09,
+      "propulsion": {
+        "numEngines": 1,
+        "maxStaticThrustPerEngineN": 14500,
+        "fuelCapacityKg": 610
+      },
+      "propulsionNote": "SBD-3 R-1820-52 calibration: published 200 kt at 4,265 m; thrust/drag are simulator tuning values fitted to the measured envelope.",
+      "cockpit": {
+        "hasPhotoCockpit": false,
+        "captainEyePos": {
+          "x": 0,
+          "y": 1.3,
+          "z": -1.72
+        },
+        "defaultLookPitchRad": 0,
+        "defaultFov": 68,
+        "exteriorFov": 55,
+        "chaseDistance": 16,
+        "chaseHeight": 4
+      },
+      "specs": {
+        "id": "sbd3-dauntless",
+        "name": "Douglas SBD-3 Dauntless",
+        "type": "dive-bomber",
+        "performanceEnvelope": {
+          "cruiseAltitudeM": 3000,
+          "startTasKnots": 145,
+          "vneKnots": 200,
+          "minSpecFraction": 0.8,
+          "maxSpecFraction": 1.25
+        }
+      },
+      "aerodynamics": {
+        "cd0Clean": 0.018,
+        "claPerRad": 5.3,
+        "oswaldEfficiency": 0.78,
+        "alphaStallDeg": 15,
+        "flapAngles": [
+          0,
+          20,
+          40
+        ]
+      },
+      "landingGear": {
+        "isFixed": false,
+        "cgGroundHeightM": 1.91,
+        "gearTransitTimeSec": 4,
+        "contacts": [
+          {
+            "id": "mainLeft",
+            "localPos": {
+              "x": -3.65,
+              "y": -1.91,
+              "z": -0.21
+            },
+            "wheelRadius": 0.4,
+            "restLength": 0.22,
+            "kSpring": 155000,
+            "cDamper": 16000
+          },
+          {
+            "id": "mainRight",
+            "localPos": {
+              "x": 3.65,
+              "y": -1.91,
+              "z": -0.21
+            },
+            "wheelRadius": 0.4,
+            "restLength": 0.22,
+            "kSpring": 155000,
+            "cDamper": 16000
+          },
+          {
+            "id": "tail",
+            "localPos": {
+              "x": 0.1,
+              "y": -0.72,
+              "z": 3.685
+            },
+            "wheelRadius": 0.15,
+            "restLength": 0.14,
+            "kSpring": 60000,
+            "cDamper": 6000,
+            "isSteerable": true,
+            "maxSteeringDeg": 25
+          }
+        ]
+      }
+    },
+    "model": {
+      "url": "assets/sbd3-dauntless.glb",
+      "sha256": "63eda41ec6a68084c2dc840dd3da44aea7c665fe3f2262460f5962f64b16104c"
+    },
+    "controlBindings": {
+      "azimuth": "SBD3_Propeller"
+    },
+    "animation": {
+      "schema": "transform-v1",
+      "controls": {
+        "azimuth": {
+          "node": "SBD3_Propeller",
+          "axis": "z",
+          "input": "rpm",
+          "continuous": true,
+          "rpmRange": [
+            25,
+            100
+          ]
+        },
+        "elevator": {
+          "node": "SBD3_elevatorL",
+          "axis": "x",
+          "input": "elevator",
+          "rangeDeg": [
+            -20,
+            20
+          ],
+          "invert": true
+        },
+        "elevatorRight": {
+          "node": "SBD3_elevatorR",
+          "axis": "x",
+          "input": "elevator",
+          "rangeDeg": [
+            -20,
+            20
+          ],
+          "invert": true
+        },
+        "rudder": {
+          "node": "SBD3_rudder",
+          "axis": "y",
+          "input": "rudder",
+          "rangeDeg": [
+            -25,
+            25
+          ]
+        },
+        "aileronLeft": {
+          "node": "SBD3_aileronL",
+          "axis": "x",
+          "input": "aileron",
+          "rangeDeg": [
+            -20,
+            20
+          ],
+          "invert": false
+        },
+        "aileronRight": {
+          "node": "SBD3_aileronR",
+          "axis": "x",
+          "input": "aileron",
+          "rangeDeg": [
+            -20,
+            20
+          ],
+          "invert": true
+        },
+        "flaps": {
+          "node": "SBD3_flapsL",
+          "axis": "x",
+          "input": "flapsIndex",
+          "rangeDeg": [
+            0,
+            40
+          ],
+          "invert": false
+        },
+        "flapsRight": {
+          "node": "SBD3_flapsR",
+          "axis": "x",
+          "input": "flapsIndex",
+          "rangeDeg": [
+            0,
+            40
+          ],
+          "invert": false
+        },
+        "gear": {
+          "node": "SBD3_gearL",
+          "axis": "z",
+          "input": "gearState",
+          "rangeDeg": [
+            0,
+            90
+          ],
+          "invert": false
+        },
+        "gearRight": {
+          "node": "SBD3_gearR",
+          "axis": "z",
+          "input": "gearState",
+          "rangeDeg": [
+            0,
+            -90
+          ],
+          "invert": false
+        }
+      }
+    },
+    "weapons": {
+      "missiles": false,
+      "rwr": false,
+      "guns": [
+        {
+          "id": "m2-browning-2x",
+          "caliberMm": 12.7,
+          "capacity": 660,
+          "roundsPerSecond": 18,
+          "muzzleVelocityMps": 860,
+          "projectileMassKg": 0.045,
+          "damagePerHit": 25,
+          "targetRadiusM": 2.1,
+          "damageRangeM": 3.2,
+          "integrity": 1000,
+          "gunRangeM": 850,
+          "muzzleOffsets": [
+            [
+              -0.46,
+              0.84,
+              -3.6
+            ],
+            [
+              0.46,
+              0.84,
+              -3.6
+            ]
+          ],
+          "tracerColor": "#ffaa33"
+        }
+      ]
+    }
+  },
+  "assets": [
+    {
+      "url": "assets/sbd3-dauntless.glb",
+      "sha256": "63eda41ec6a68084c2dc840dd3da44aea7c665fe3f2262460f5962f64b16104c"
+    }
+  ]
+}
