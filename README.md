@@ -41,10 +41,10 @@ The fork must publish its own regenerated `catalog.json` at that ref; otherwise
 the catalog still describes the upstream pack. This requires Flight3d core with
 relative addon URL resolution.
 
-## Watch Hellcat Pursuit 8v8
+## Watch Hellcat Pursuit
 
 Open the [Pacific War lobby](https://stlim0727.github.io/flight3d/?pack=pacific)
-and launch **Hellcat Pursuit 8v8**. The demo begins in spectator mode. Use the
+and launch **Hellcat Pursuit 1v1** or **Hellcat Pursuit 8v8**. Both demos begin in spectator mode. Use the
 aircraft list to choose a view, then select **Take Control** to fly the selected aircraft.
 
 ## Renderless combat replays
@@ -54,10 +54,11 @@ the sibling `../flight3d` checkout by default. Set `FLIGHT3D_CORE_DIR` to use
 another checkout.
 
 Use the same catalog ID in the player link and the renderless command.
+[Launch Hellcat Pursuit 1v1](https://stlim0727.github.io/flight3d/?pack=pacific&scenario=pacific%2Fscenario%2Ff6f-vs-d3a-pursuit-1v1) or
 [Launch Hellcat Pursuit 8v8](https://stlim0727.github.io/flight3d/?pack=pacific&scenario=pacific%2Fscenario%2Ff6f-vs-d3a-pursuit).
 
 ```sh
-node scripts/renderless-replay.mjs pacific/scenario/f6f-vs-d3a-pursuit
+node scripts/renderless-replay.mjs pacific/scenario/f6f-vs-d3a-pursuit-1v1
 node scripts/renderless-replay.mjs pacific/scenario/carrier-defense --seconds=180 --full
 ```
 
