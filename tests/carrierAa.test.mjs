@@ -132,7 +132,8 @@ test('Enterprise encounters spawn only autonomous AI formations', async t => {
     assert.ok(combat.targets.every(target => target.dogfight && target.groupId));
     const d3aTargets = combat.targets.filter(target => target.aircraftId === 'd3a1-val');
     assert.equal(d3aTargets.length, 8);
-    assert.ok(d3aTargets.every(target => target.groupId === 'ijn-d3a-strike' && target.dogfight));
+    assert.ok(d3aTargets.every(target => target.groupId === 'ijn-d3a-strike' && target.bomber && target.dogfight === target.bomber && !target.dogfightCannon));
+    assert.ok(d3aTargets.every(target => target.bomber.strike?.kind === 'vessel' && target.bomber.strike.id === 'enterprise-defense'));
     assert.equal(combat.raid, null);
   }
 });

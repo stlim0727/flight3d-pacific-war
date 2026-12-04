@@ -115,18 +115,18 @@ const carrierAaScript = {
 
 function enterpriseScenario({ id, title, staged }) {
   const d3aStrikePilot = {
+    pilotKind: 'bomber',
+    aircraftId: 'd3a1-val',
     stallSpeedKnots: 72,
-    reactionSec: { nominal: 0.55, startleMaximum: 1.3 },
-    perception: { opticalRangeM: 4500, opticalBearingErrorDeg: 3.5, contactTtlSec: 1.2 },
+    cruiseStallFactor: 1.7,
     control: {
-      bankLimitDeg: 50, loadLimitG: 5.5, pitchRateLimitDegS: 15,
-      smoothSeconds: 0.3, vibrationRms: 0.045,
+      bankLimitDeg: 50, loadLimitG: 5, pitchRateLimitDegS: 15,
+      smoothSeconds: 0.22, vibrationRms: 0.02,
     },
-    guidance: {
-      pursuitSpeedOffsetMps: -12,
-      searchSpeedOffsetMps: -10,
-      cruiseStallFactor: 2,
-      closingStallFactor: 1.8,
+    dive: {
+      startRangeM: [700, 5200], releaseRangeM: [200, 900],
+      releaseAltitudeM: [100, 450], minimumAltitudeM: [80, 300],
+      diveAngleDeg: [15, 60], speedStallFactor: [1.2, 2.4],
     },
   };
   const formations = [
@@ -156,11 +156,14 @@ function enterpriseScenario({ id, title, staged }) {
       id: 'ijn-d3a-strike',
       faction: 'hostile',
       aircraftId: 'd3a1-val',
-      pilotPersonaId: 'd3a1-strike',
+      pilotPersonaId: 'd3a1-val-bomber',
+      pilotKind: 'bomber',
+      task: 'strike',
       pilotProfile: d3aStrikePilot,
+      strikeTarget: { kind: 'vessel', id: 'enterprise-defense', offset: [0, 0, 0], leadSeconds: 6, egressSeconds: 60 },
       count: 8,
       pattern: 'v-formation',
-      role: 'intercept',
+      role: 'cap',
       start: { latitude: 28.19, longitude: -177.399, altitudeM: 1500, headingDeg: 90, speedKnots: 145 },
       orbitRadiusM: 2000,
     },
