@@ -26,8 +26,8 @@ test('the pursuit trace measures the first burst without altering the replay', {
   assert.equal(observed.hits, original.gunDamageEvents + original.gunKills);
   assert.deepEqual(observed.aliveByFaction, original.aliveByFaction);
   assert.ok(observed.firstBurst.rounds > 0);
-  assert.equal(observed.firstBurst.hits, 0);
+  assert.ok(observed.firstBurst.hits > 0);
   assert.ok(observed.firstBurst.timeSec < observed.firstHitSec);
   assert.ok(Math.abs(observed.firstBurst.sight.yawErrorDeg) < 1);
-  assert.ok(observed.firstBurst.sight.pitchErrorDeg < -3);
+  assert.ok(Math.abs(observed.firstBurst.sight.pitchErrorDeg) < 1);
 });

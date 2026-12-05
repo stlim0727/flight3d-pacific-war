@@ -129,7 +129,7 @@ test('published 8v8 pursuit records aircraft losses by damage source', { skip },
 
   const duel = compactReport(await runPreset('pursuit-1v1', { seconds: 300 }));
   assert.ok(duel.gunDamageEvents > 0);
-  assert.deepEqual(duel.killsBySource, { wingLoss: 1 });
+  assert.deepEqual(duel.killsBySource, { fuelFire: 1 });
   assert.equal(duel.lossesWithoutKillEvent, 0);
   assert.equal(duel.aliveByFaction.friendly, 1);
 });

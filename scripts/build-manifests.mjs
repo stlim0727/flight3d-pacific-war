@@ -136,6 +136,7 @@ function pursuitDemo({ id = 'f6f-vs-d3a-pursuit', count = 8 } = {}) {
         gunnery: {
           acceptanceM: 10, acceptanceDeg: 7, stableSec: 0.2, maxFireRangeM: 1200,
           sightHeadingGain: 0.5, sightAltitudeGain: 0.5, sightFollowSecureSec: 0.4,
+          ...(solo && { firstPassRangeM: 550 }),
         },
       },
       count: 1,
