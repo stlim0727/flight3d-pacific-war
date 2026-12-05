@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
-    "ref": "fix/aa-fire-rendering",
-    "commit": "4a2412c0f82cd1ba79752ee6aba7aa1e28b728c1",
-    "commitDate": "2026-12-05T16:59:41Z",
-    "revision": "4a2412c",
-    "builtAt": "2026-12-05T16:59:47.651Z"
+    "ref": "fix/aa-tracer-motion",
+    "commit": "b94afc2cd5c6e157cd5db3dea10ad607c86a51e7",
+    "commitDate": "2026-12-05T17:12:22Z",
+    "revision": "b94afc2",
+    "builtAt": "2026-12-05T17:12:22.596Z"
   },
   "pack": {
     "id": "pacific-war-1942",
@@ -120,7 +120,7 @@
       "title": "Midway Carrier Clash (USN vs IJN)",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/midway-dogfight/addon.json",
-      "sha256": "19abbf73e251a038da2201b85bf3984b4aa691fc68ac5d4504251626541801c8"
+      "sha256": "dbb33166c96cf7e303ba3c13a73c63e672e34aa09ed803d056584f7868b32daf"
     },
     {
       "id": "pacific/scenario/f6f-vs-d3a-pursuit",
@@ -152,7 +152,7 @@
       "title": "USS Enterprise Carrier Defense",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/carrier-defense/addon.json",
-      "sha256": "abcfbc7d31262a6ef33f1d3000b1d37421ebbcdb1c48a0e6fae73283774cee77"
+      "sha256": "989eab9bd365c8b073d291c56a57b17a84e8dcd07b4903c1619504a08b76ec90"
     },
     {
       "id": "pacific/scenario/enterprise-deck-scramble",
@@ -160,7 +160,7 @@
       "title": "USS Enterprise Deck Scramble",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/enterprise-deck-scramble/addon.json",
-      "sha256": "4ba4df4c5d7158ddd1aceb795f65a05f28e3a9396444a847924132d0ab48e373"
+      "sha256": "3f8bf6b05c4f91fa82d55d03ea33822bbc46ceab2b7674aac6057eb061917d93"
     },
     {
       "id": "pacific/scenario/cv6-long-final",
@@ -168,7 +168,7 @@
       "title": "CV-6 Long Final",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/cv6-long-final/addon.json",
-      "sha256": "108b130e01cf107ca638afdf82fdc0f7aa313bc61e9615d57c6c16631b4200b8"
+      "sha256": "68210fbb178d271de56adf37e0d49013ad01e443f6d25067698e6241c7ae04f8"
     }
   ]
 }

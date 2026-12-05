@@ -3,7 +3,7 @@
 // solution produced by its autonomous gunner.
 const validPosition = point => point && [point.x, point.y, point.z].every(Number.isFinite);
 const validAngle = value => Number.isFinite(value) ? value : null;
-const MAX_FX = 8;
+const MAX_FX = 64;
 const MAX_TRACER_M = 90;
 
 function tracerEnd(pose, aim) {
@@ -60,9 +60,10 @@ export function step(guns, _tick, { vessels }) {
             kind: 'beam',
             position: { x: pose.x, y: pose.y, z: pose.z },
             end: tracerEnd(pose, aim),
+            trailM: 6,
             color: '#ffd08a',
-            sizeM: 1.1,
-            lifetimeSec: 0.16,
+            sizeM: 0.7,
+            lifetimeSec: 0.18,
           });
         }
       }
