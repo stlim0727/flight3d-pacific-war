@@ -95,7 +95,11 @@ test('Carrier Clash and Long Final load the pinned AA guest and mount', async t 
       assert.equal(engagement.entities[0].pose.headingDeg, 90);
       assert.equal(engagement.entities[0].pose.pitchDeg, 12);
       assert.equal(engagement.fx.length, 1);
-      assert.equal(engagement.fx[0].kind, 'puff');
+      assert.equal(engagement.fx[0].kind, 'beam');
+      assert.ok(engagement.fx[0].end);
+      const tracer = engagement.fx[0];
+      assert.ok(Math.hypot(tracer.end.x - tracer.position.x, tracer.end.y - tracer.position.y,
+        tracer.end.z - tracer.position.z) <= 1000);
       assert.equal((await step(0.2)).fx, undefined);
       assert.equal((await step(0.8)).fx, undefined);
     });
@@ -146,11 +150,11 @@ test('local AA guest follows the autonomous gunner solution instead of the ship 
     clock: { elapsedSec: 0, status: 'active' },
     vessels: [{
       id: 'enterprise', x: 0, y: 0, z: 0, headingDeg: 0,
-      antiAir: [{
-        id: 'enterprise-aa-1', mount: { x: 0, y: 16.5, z: -45 },
+      antiAir: Array.from({ length: 12 }, (_, index) => ({
+        id: `enterprise-aa-${index + 1}`, mount: { x: index, y: 16.5, z: -45 },
         aim: { headingDeg: 90, pitchDeg: 12, rangeM: 1200, targetId: 'BANDIT' },
         lastBurst: null,
-      }],
+      })),
     }],
   };
   await host.step(0, observation);
@@ -158,12 +162,17 @@ test('local AA guest follows the autonomous gunner solution instead of the ship 
   assert.equal(commands.at(-1).entities[0].pose.headingDeg, 90);
   assert.equal(commands.at(-1).entities[0].pose.pitchDeg, 12);
   observation.clock.elapsedSec = 0.1;
-  observation.vessels[0].antiAir[0].lastBurst = { timeSec: 0.1, target: 'BANDIT' };
+  for (const battery of observation.vessels[0].antiAir) {
+    battery.lastBurst = { timeSec: 0.1, target: 'BANDIT' };
+  }
   await host.step(12, observation);
   assert.ifError(fault);
   assert.equal(commands.at(-1).entities[0].op, 'setPose');
   assert.equal(commands.at(-1).entities[0].pose.headingDeg, 90);
-  assert.equal(commands.at(-1).fx[0].kind, 'puff');
+  assert.equal(commands.at(-1).entities.length, 12);
+  assert.ok(commands.at(-1).fx.length <= 8, 'simultaneous bursts stay within the cue budget');
+  assert.ok(commands.at(-1).fx.every(effect => effect.kind === 'beam'));
+  assert.equal(commands.at(-1).fx[0].kind, 'beam');
 });
 
 test('both Enterprise encounters declare the published strike and AA setup', async () => {

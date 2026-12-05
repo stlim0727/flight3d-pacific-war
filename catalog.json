@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
-    "ref": "feat/realistic-aa-mounts",
-    "commit": "d8d9d059c4c5bb1c5424b751acd424c01f8e57f9",
-    "commitDate": "2026-12-05T16:21:01Z",
-    "revision": "d8d9d05",
-    "builtAt": "2026-12-05T16:22:47.666Z"
+    "ref": "fix/aa-fire-rendering",
+    "commit": "4a2412c0f82cd1ba79752ee6aba7aa1e28b728c1",
+    "commitDate": "2026-12-05T16:59:41Z",
+    "revision": "4a2412c",
+    "builtAt": "2026-12-05T16:59:47.651Z"
   },
   "pack": {
     "id": "pacific-war-1942",
@@ -120,7 +120,7 @@
       "title": "Midway Carrier Clash (USN vs IJN)",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/midway-dogfight/addon.json",
-      "sha256": "0d5a28035e9137cb28c86327b625bc2caf5b351d2e6c53ac379252903331aa4d"
+      "sha256": "19abbf73e251a038da2201b85bf3984b4aa691fc68ac5d4504251626541801c8"
     },
     {
       "id": "pacific/scenario/f6f-vs-d3a-pursuit",
@@ -152,7 +152,7 @@
       "title": "USS Enterprise Carrier Defense",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/carrier-defense/addon.json",
-      "sha256": "1845f6e86d2cc53e4ec371ef59f2fe2b2d642cf427c97d79fbbe6a1a70a76e81"
+      "sha256": "abcfbc7d31262a6ef33f1d3000b1d37421ebbcdb1c48a0e6fae73283774cee77"
     },
     {
       "id": "pacific/scenario/enterprise-deck-scramble",
@@ -160,7 +160,7 @@
       "title": "USS Enterprise Deck Scramble",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/enterprise-deck-scramble/addon.json",
-      "sha256": "353ee67b0427da157b034f3287f00ef99c4099f86e95337bb5ec0693c557a78a"
+      "sha256": "4ba4df4c5d7158ddd1aceb795f65a05f28e3a9396444a847924132d0ab48e373"
     },
     {
       "id": "pacific/scenario/cv6-long-final",
@@ -168,7 +168,7 @@
       "title": "CV-6 Long Final",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/cv6-long-final/addon.json",
-      "sha256": "c1608a907864c8af15cd5d3811f47bdb327a1bd50892270f1f4d1b05db6f06e3"
+      "sha256": "108b130e01cf107ca638afdf82fdc0f7aa313bc61e9615d57c6c16631b4200b8"
     }
   ]
 }
