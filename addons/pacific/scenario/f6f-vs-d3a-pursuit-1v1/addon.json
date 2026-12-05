@@ -92,7 +92,8 @@
             "maxFireRangeM": 1200,
             "sightHeadingGain": 0.5,
             "sightAltitudeGain": 0.5,
-            "sightFollowSecureSec": 0.4
+            "sightFollowSecureSec": 0.4,
+            "firstPassRangeM": 550
           }
         },
         "count": 1,
