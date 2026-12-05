@@ -37,7 +37,7 @@
       "longitude": -177.375,
       "altitudeM": 900,
       "headingDeg": 90,
-      "speedKnots": 145
+      "speedKnots": 165
     },
     "objectives": [
       {
@@ -61,7 +61,7 @@
             "startleMaximum": 1.2
           },
           "perception": {
-            "opticalRangeM": 5000,
+            "opticalRangeM": 780,
             "opticalBearingErrorDeg": 3,
             "contactTtlSec": 1.2
           },
@@ -89,7 +89,7 @@
             "acceptanceM": 10,
             "acceptanceDeg": 7,
             "stableSec": 0.2,
-            "maxFireRangeM": 1200,
+            "maxFireRangeM": 650,
             "sightHeadingGain": 0.5,
             "sightAltitudeGain": 0.5,
             "sightFollowSecureSec": 0.4
@@ -97,11 +97,11 @@
         },
         "count": 1,
         "start": {
-          "latitude": 28.19,
+          "latitude": 28.195665722379605,
           "longitude": -177.375,
           "altitudeM": 900,
           "headingDeg": 90,
-          "speedKnots": 145
+          "speedKnots": 165
         }
       },
       {
@@ -116,7 +116,7 @@
             "startleMaximum": 1.2
           },
           "perception": {
-            "opticalRangeM": 5000,
+            "opticalRangeM": 780,
             "opticalBearingErrorDeg": 3,
             "contactTtlSec": 1.2
           },
@@ -144,7 +144,7 @@
             "acceptanceM": 10,
             "acceptanceDeg": 7,
             "stableSec": 0.2,
-            "maxFireRangeM": 1200,
+            "maxFireRangeM": 650,
             "sightHeadingGain": 0.5,
             "sightAltitudeGain": 0.5,
             "sightFollowSecureSec": 0.4
@@ -152,11 +152,11 @@
         },
         "count": 1,
         "start": {
-          "latitude": 28.189595305544316,
+          "latitude": 28.19404694455686,
           "longitude": -177.375,
           "altitudeM": 900,
           "headingDeg": 90,
-          "speedKnots": 145
+          "speedKnots": 165
         }
       },
       {
@@ -171,7 +171,7 @@
             "startleMaximum": 1.2
           },
           "perception": {
-            "opticalRangeM": 5000,
+            "opticalRangeM": 780,
             "opticalBearingErrorDeg": 3,
             "contactTtlSec": 1.2
           },
@@ -199,7 +199,7 @@
             "acceptanceM": 10,
             "acceptanceDeg": 7,
             "stableSec": 0.2,
-            "maxFireRangeM": 1200,
+            "maxFireRangeM": 650,
             "sightHeadingGain": 0.5,
             "sightAltitudeGain": 0.5,
             "sightFollowSecureSec": 0.4
@@ -207,11 +207,11 @@
         },
         "count": 1,
         "start": {
-          "latitude": 28.190404694455687,
+          "latitude": 28.192428166734118,
           "longitude": -177.375,
           "altitudeM": 900,
           "headingDeg": 90,
-          "speedKnots": 145
+          "speedKnots": 165
         }
       },
       {
@@ -226,7 +226,7 @@
             "startleMaximum": 1.2
           },
           "perception": {
-            "opticalRangeM": 5000,
+            "opticalRangeM": 780,
             "opticalBearingErrorDeg": 3,
             "contactTtlSec": 1.2
           },
@@ -254,7 +254,7 @@
             "acceptanceM": 10,
             "acceptanceDeg": 7,
             "stableSec": 0.2,
-            "maxFireRangeM": 1200,
+            "maxFireRangeM": 650,
             "sightHeadingGain": 0.5,
             "sightAltitudeGain": 0.5,
             "sightFollowSecureSec": 0.4
@@ -262,11 +262,11 @@
         },
         "count": 1,
         "start": {
-          "latitude": 28.18919061108863,
+          "latitude": 28.190809388911372,
           "longitude": -177.375,
           "altitudeM": 900,
           "headingDeg": 90,
-          "speedKnots": 145
+          "speedKnots": 165
         }
       },
       {
@@ -281,7 +281,7 @@
             "startleMaximum": 1.2
           },
           "perception": {
-            "opticalRangeM": 5000,
+            "opticalRangeM": 780,
             "opticalBearingErrorDeg": 3,
             "contactTtlSec": 1.2
           },
@@ -309,7 +309,7 @@
             "acceptanceM": 10,
             "acceptanceDeg": 7,
             "stableSec": 0.2,
-            "maxFireRangeM": 1200,
+            "maxFireRangeM": 650,
             "sightHeadingGain": 0.5,
             "sightAltitudeGain": 0.5,
             "sightFollowSecureSec": 0.4
@@ -317,11 +317,11 @@
         },
         "count": 1,
         "start": {
-          "latitude": 28.190809388911372,
+          "latitude": 28.18919061108863,
           "longitude": -177.375,
           "altitudeM": 900,
           "headingDeg": 90,
-          "speedKnots": 145
+          "speedKnots": 165
         }
       },
       {
@@ -336,7 +336,7 @@
             "startleMaximum": 1.2
           },
           "perception": {
-            "opticalRangeM": 5000,
+            "opticalRangeM": 780,
             "opticalBearingErrorDeg": 3,
             "contactTtlSec": 1.2
           },
@@ -364,7 +364,7 @@
             "acceptanceM": 10,
             "acceptanceDeg": 7,
             "stableSec": 0.2,
-            "maxFireRangeM": 1200,
+            "maxFireRangeM": 650,
             "sightHeadingGain": 0.5,
             "sightAltitudeGain": 0.5,
             "sightFollowSecureSec": 0.4
@@ -372,11 +372,11 @@
         },
         "count": 1,
         "start": {
-          "latitude": 28.188785916632945,
+          "latitude": 28.187571833265885,
           "longitude": -177.375,
           "altitudeM": 900,
           "headingDeg": 90,
-          "speedKnots": 145
+          "speedKnots": 165
         }
       },
       {
@@ -391,7 +391,7 @@
             "startleMaximum": 1.2
           },
           "perception": {
-            "opticalRangeM": 5000,
+            "opticalRangeM": 780,
             "opticalBearingErrorDeg": 3,
             "contactTtlSec": 1.2
           },
@@ -419,7 +419,7 @@
             "acceptanceM": 10,
             "acceptanceDeg": 7,
             "stableSec": 0.2,
-            "maxFireRangeM": 1200,
+            "maxFireRangeM": 650,
             "sightHeadingGain": 0.5,
             "sightAltitudeGain": 0.5,
             "sightFollowSecureSec": 0.4
@@ -427,11 +427,11 @@
         },
         "count": 1,
         "start": {
-          "latitude": 28.191214083367058,
+          "latitude": 28.185953055443143,
           "longitude": -177.375,
           "altitudeM": 900,
           "headingDeg": 90,
-          "speedKnots": 145
+          "speedKnots": 165
         }
       },
       {
@@ -446,7 +446,7 @@
             "startleMaximum": 1.2
           },
           "perception": {
-            "opticalRangeM": 5000,
+            "opticalRangeM": 780,
             "opticalBearingErrorDeg": 3,
             "contactTtlSec": 1.2
           },
@@ -474,7 +474,7 @@
             "acceptanceM": 10,
             "acceptanceDeg": 7,
             "stableSec": 0.2,
-            "maxFireRangeM": 1200,
+            "maxFireRangeM": 650,
             "sightHeadingGain": 0.5,
             "sightAltitudeGain": 0.5,
             "sightFollowSecureSec": 0.4
@@ -482,11 +482,11 @@
         },
         "count": 1,
         "start": {
-          "latitude": 28.188381222177256,
+          "latitude": 28.184334277620398,
           "longitude": -177.375,
           "altitudeM": 900,
           "headingDeg": 90,
-          "speedKnots": 145
+          "speedKnots": 165
         }
       },
       {
@@ -495,11 +495,123 @@
         "aircraftId": "d3a1-val",
         "pilotPersonaId": "d3a1-val-bomber",
         "pilotKind": "bomber",
-        "count": 8,
+        "count": 1,
         "pattern": "line-abreast",
         "start": {
-          "latitude": 28.19,
-          "longitude": -177.36990398496047,
+          "latitude": 28.195665722379605,
+          "longitude": -177.3663367744328,
+          "altitudeM": 900,
+          "headingDeg": 90,
+          "speedKnots": 145
+        }
+      },
+      {
+        "id": "ijn-d3a-strike-2",
+        "faction": "hostile",
+        "aircraftId": "d3a1-val",
+        "pilotPersonaId": "d3a1-val-bomber",
+        "pilotKind": "bomber",
+        "count": 1,
+        "pattern": "line-abreast",
+        "start": {
+          "latitude": 28.19404694455686,
+          "longitude": -177.3663367744328,
+          "altitudeM": 900,
+          "headingDeg": 90,
+          "speedKnots": 145
+        }
+      },
+      {
+        "id": "ijn-d3a-strike-3",
+        "faction": "hostile",
+        "aircraftId": "d3a1-val",
+        "pilotPersonaId": "d3a1-val-bomber",
+        "pilotKind": "bomber",
+        "count": 1,
+        "pattern": "line-abreast",
+        "start": {
+          "latitude": 28.192428166734118,
+          "longitude": -177.3663367744328,
+          "altitudeM": 900,
+          "headingDeg": 90,
+          "speedKnots": 145
+        }
+      },
+      {
+        "id": "ijn-d3a-strike-4",
+        "faction": "hostile",
+        "aircraftId": "d3a1-val",
+        "pilotPersonaId": "d3a1-val-bomber",
+        "pilotKind": "bomber",
+        "count": 1,
+        "pattern": "line-abreast",
+        "start": {
+          "latitude": 28.190809388911372,
+          "longitude": -177.3663367744328,
+          "altitudeM": 900,
+          "headingDeg": 90,
+          "speedKnots": 145
+        }
+      },
+      {
+        "id": "ijn-d3a-strike-5",
+        "faction": "hostile",
+        "aircraftId": "d3a1-val",
+        "pilotPersonaId": "d3a1-val-bomber",
+        "pilotKind": "bomber",
+        "count": 1,
+        "pattern": "line-abreast",
+        "start": {
+          "latitude": 28.18919061108863,
+          "longitude": -177.3663367744328,
+          "altitudeM": 900,
+          "headingDeg": 90,
+          "speedKnots": 145
+        }
+      },
+      {
+        "id": "ijn-d3a-strike-6",
+        "faction": "hostile",
+        "aircraftId": "d3a1-val",
+        "pilotPersonaId": "d3a1-val-bomber",
+        "pilotKind": "bomber",
+        "count": 1,
+        "pattern": "line-abreast",
+        "start": {
+          "latitude": 28.187571833265885,
+          "longitude": -177.3663367744328,
+          "altitudeM": 900,
+          "headingDeg": 90,
+          "speedKnots": 145
+        }
+      },
+      {
+        "id": "ijn-d3a-strike-7",
+        "faction": "hostile",
+        "aircraftId": "d3a1-val",
+        "pilotPersonaId": "d3a1-val-bomber",
+        "pilotKind": "bomber",
+        "count": 1,
+        "pattern": "line-abreast",
+        "start": {
+          "latitude": 28.185953055443143,
+          "longitude": -177.3663367744328,
+          "altitudeM": 900,
+          "headingDeg": 90,
+          "speedKnots": 145
+        }
+      },
+      {
+        "id": "ijn-d3a-strike-8",
+        "faction": "hostile",
+        "aircraftId": "d3a1-val",
+        "pilotPersonaId": "d3a1-val-bomber",
+        "pilotKind": "bomber",
+        "count": 1,
+        "pattern": "line-abreast",
+        "start": {
+          "latitude": 28.184334277620398,
+          "longitude": -177.3663367744328,
           "altitudeM": 900,
           "headingDeg": 90,
           "speedKnots": 145
