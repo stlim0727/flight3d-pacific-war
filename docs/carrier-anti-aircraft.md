@@ -44,10 +44,32 @@ aircraft only after it actually reaches the target; bursts never apply damage
 at the firing instant. Hits still flow through Flight3D's shared localized
 damage path. Batteries skip aircraft at 80% global damage.
 
-| Carrier | Range | Burst interval | Muzzle velocity | Hit radius | Aim error |
+The declared outfits follow the Midway 1942 fit, counting one mount per
+emplacement and one barrel per gun tube:
+
+| Carrier | AA/DP outfit | Mounts | Barrels |
+| --- | --- | ---: | ---: |
+| USS Enterprise | 8× 5"/38 single, 4× 1.1"/75 quadruple, 32× 20 mm single | 44 | 56 |
+| IJN Akagi | 6× 120 mm twin, 14× 25 mm twin | 20 | 40 |
+
+Akagi's count excludes the 200 mm guns carried for surface action. Enterprise's
+20 mm figure follows the 32-gun Midway study; the April 1942 refit table lists
+30 guns, which would give 42 mounts and 54 barrels. The earlier eight mounts
+were a representative sample equal to Enterprise's 5"/38 mount count.
+
+Each mount declares `barrels`; Flight3D creates one ballistic port per barrel
+and divides the mount's aggregate rate of fire between them. Per-hit damage is
+scaled by caliber and mount count so that the full outfit stays near the
+previous representative battery's overall lethality rather than multiplying
+it by 44 or 20.
+
+| Mount | Range | Burst interval | Muzzle velocity | Hit radius | Aim error |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Enterprise | 6,000 m | 0.5 s | 900 m/s | 12 m | 0.15° |
-| Akagi | 4,800 m | 0.75 s | 880 m/s | 11 m | 0.25° |
+| Enterprise 5"/38 single | 8,000 m | 2.5 s | 820 m/s | 14 m | 0.45° |
+| Enterprise 1.1"/75 quadruple | 6,000 m | 2.0 s | 820 m/s | 10 m | 0.35° |
+| Enterprise 20 mm single | 3,500 m | 0.5 s | 844 m/s | 6 m | 0.60° |
+| Akagi 120 mm twin | 7,500 m | 3.0 s | 840 m/s | 12 m | 0.55° |
+| Akagi 25 mm twin | 4,500 m | 0.75 s | 900 m/s | 7 m | 0.50° |
 
 Aircraft manifests define incoming damage with `aircraft.damageMultiplier`
 and per-fuselage-hit ignition probability with `aircraft.fuelFireChance`.

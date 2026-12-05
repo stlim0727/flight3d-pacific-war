@@ -9,7 +9,9 @@ const coreDir = path.resolve(process.env.FLIGHT3D_CORE_DIR ?? '../flight3d');
 const fromCore = relative => import(pathToFileURL(path.join(coreDir, relative)).href);
 const CORE_VERSION = '1.4.0';
 const root = new URL('../', import.meta.url);
+const vesselMounts = async id => JSON.parse(await readFile(new URL(`addons/pacific/vessel/${id}/addon.json`, root))).vessel.antiAir.mounts;
 const catalog = JSON.parse(await readFile(new URL('catalog.json', root)));
+const { create, step: stepCarrierAa } = await import(new URL('../src/carrierAa.js', import.meta.url).href);
 const catalogUrl = 'https://pack.example/catalog.json';
 const fetchImpl = async url => {
   const { hostname, pathname } = new URL(url);
@@ -62,9 +64,15 @@ test('Carrier Clash and Long Final load the pinned AA guest and mount', async t 
         maxFaults: 1,
       });
       t.after(() => host.dispose());
+      const mountOutfits = await Promise.all(scenario.vessels.map(vessel => vesselMounts(vessel.vesselId)));
       const vessels = scenario.vessels.map((vessel, index) => ({
         id: vessel.id, x: index * 10_000, y: 0, z: 0, headingDeg: 90,
-        antiAir: [{ id: `${vessel.id}-aa-1`, mount: { x: index === 0 ? -14 : 13, y: 16.5, z: -45 }, lastBurst: null }],
+        antiAir: mountOutfits[index].map((mount, mountIndex) => ({
+          id: `${vessel.id}-aa-${mountIndex + 1}`,
+          mount: { x: mount.offset[0], y: mount.offset[1], z: mount.offset[2] },
+          aim: { headingDeg: 90, pitchDeg: 12 },
+          lastBurst: null,
+        })),
       }));
       const observation = { clock: { elapsedSec: 0, status: 'active' }, vessels };
       const step = async elapsedSec => {
@@ -75,20 +83,40 @@ test('Carrier Clash and Long Final load the pinned AA guest and mount', async t 
       };
 
       const initial = await step(0);
-      assert.deepEqual(initial.entities.map(entity => [entity.op, entity.id]), vessels.map(vessel => ['spawn', `${vessel.id}-aa-1`]));
+      assert.deepEqual(initial.entities.map(entity => [entity.op, entity.id]),
+        vessels.flatMap(vessel => vessel.antiAir.map(battery => ['spawn', battery.id])));
+      assert.ok(initial.entities.length <= 64, 'one entity command per mount, within the core budget');
       assert.equal(initial.fx, undefined);
 
       vessels[0].x += 10;
       vessels[0].antiAir[0].lastBurst = { timeSec: 0.1, target: 'BANDIT' };
       const engagement = await step(0.1);
-      assert.equal(engagement.entities[0].op, 'setPose');
-      assert.equal(engagement.entities[0].pose.x, 55);
+      assert.ok(engagement.entities.every(entity => entity.op === 'setPose'));
+      assert.equal(engagement.entities[0].pose.headingDeg, 90);
+      assert.equal(engagement.entities[0].pose.pitchDeg, 12);
       assert.equal(engagement.fx.length, 1);
       assert.equal(engagement.fx[0].kind, 'puff');
       assert.equal((await step(0.2)).fx, undefined);
       assert.equal((await step(0.8)).fx, undefined);
     });
   }
+});
+
+test('AA mount guest despawns batteries for vessels that leave the observation', () => {
+  const mounts = id => Array.from({ length: 2 }, (_, index) => ({
+    id: `${id}-aa-${index + 1}`, mount: { x: index, y: 0, z: 0 }, lastBurst: null,
+  }));
+  const vessels = [
+    { id: 'enterprise', x: 0, y: 0, z: 0, headingDeg: 0, antiAir: mounts('enterprise') },
+    { id: 'akagi', x: 10, y: 0, z: 0, headingDeg: 0, antiAir: mounts('akagi') },
+  ];
+  const guns = create();
+  assert.deepEqual(stepCarrierAa(guns, 0, { vessels }).entities.map(entity => entity.op),
+    ['spawn', 'spawn', 'spawn', 'spawn']);
+  vessels.shift();
+  assert.deepEqual(stepCarrierAa(guns, 1, { vessels }).entities.map(entity => [entity.op, entity.id]),
+    [['setPose', 'akagi-aa-1'], ['setPose', 'akagi-aa-2'],
+      ['despawn', 'enterprise-aa-1'], ['despawn', 'enterprise-aa-2']]);
 });
 
 test('local AA guest follows the autonomous gunner solution instead of the ship heading', async t => {

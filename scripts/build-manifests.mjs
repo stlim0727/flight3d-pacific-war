@@ -94,7 +94,7 @@ const carrierAaScript = {
   kind: 'scenario-script',
   abiVersion: 1,
   ...pinnedResource('src/carrierAa.js'),
-  capabilities: ['world.clock', 'world.vessels', 'world.aircraft', 'world.player', 'entities.spawn', 'entities.setPose', 'fx.emit'],
+  capabilities: ['world.clock', 'world.vessels', 'world.aircraft', 'world.player', 'entities.spawn', 'entities.setPose', 'entities.despawn', 'fx.emit'],
   entityAssets: [{
     id: 'aa-mount',
     ...pinnedResource('assets/carrier-aa.glb'),
