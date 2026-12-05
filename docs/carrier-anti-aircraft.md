@@ -31,12 +31,15 @@ those files at their own commits and keep working.
 ## Carrier batteries
 
 Each mount has an autonomous gunner instead of a fixed, hitscan turret. It
-acquires the nearest eligible hostile, waits through its reaction delay, slews
-the mount toward a lead solution, and fires short bursts only after the sight
-settles. The lead solution advances the target by projectile flight time and
-aims above it to compensate gravity; seeded aim error keeps the shot from being
-perfect. The scene script reads the gunner's heading and pitch and turns the
-displayed mount to match.
+scores eligible hostiles by predicted closest approach, so a nearby closing
+aircraft outranks a farther aircraft already departing. It then waits through
+its reaction delay, slews toward a lead solution, and fires short bursts only
+after the sight settles. The lead solution advances the target by projectile
+flight time and aims above it to compensate gravity; seeded aim error keeps
+the shot from being perfect. Assignments are spread across a vessel's mounts
+so simultaneous threats meet a fire screen rather than every gun stacking on
+one aircraft. The scene script reads the gunner's heading and pitch and turns
+the displayed mount to match.
 
 Rounds use the same ballistic projectile model as aircraft guns: finite muzzle
 velocity, drag, gravity, lifetime and swept-path hit tests. A round damages an
