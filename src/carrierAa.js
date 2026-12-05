@@ -60,9 +60,10 @@ export function step(guns, _tick, { vessels }) {
             kind: 'beam',
             position: { x: pose.x, y: pose.y, z: pose.z },
             end: tracerEnd(pose, aim),
+            trailM: 6,
             color: '#ffd08a',
-            sizeM: 1.1,
-            lifetimeSec: 0.16,
+            sizeM: 0.7,
+            lifetimeSec: 0.18,
           });
         }
       }
