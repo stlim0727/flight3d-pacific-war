@@ -84,6 +84,41 @@
         "faction": "friendly",
         "aircraftId": "f6f-hellcat",
         "pilotPersonaId": "f6f-dogfight",
+        "pilotProfile": {
+          "stallSpeedKnots": 84,
+          "reactionSec": {
+            "nominal": 0.5,
+            "startleMaximum": 1.2
+          },
+          "perception": {
+            "opticalRangeM": 5000,
+            "opticalBearingErrorDeg": 3,
+            "contactTtlSec": 1.2
+          },
+          "control": {
+            "bankLimitDeg": 60,
+            "loadLimitG": 7,
+            "pitchRateLimitDegS": 20,
+            "smoothSeconds": 0.2,
+            "vibrationRms": 0.04
+          },
+          "guidance": {
+            "pursuitSpeedOffsetMps": 12,
+            "searchSpeedOffsetMps": 0,
+            "cruiseStallFactor": 0,
+            "closingStallFactor": 1.8,
+            "extension": {
+              "stallFactor": 1.55,
+              "lostContactRangeM": 1000,
+              "durationSec": 5,
+              "speedOffsetMps": 18,
+              "bankLimitDeg": 25
+            }
+          },
+          "gunnery": {
+            "ballisticFireGate": true
+          }
+        },
         "count": 8,
         "pattern": "finger-four",
         "role": "intercept",

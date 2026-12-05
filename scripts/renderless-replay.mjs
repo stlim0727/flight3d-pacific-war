@@ -257,9 +257,11 @@ function spawnHeadOnHunt(combat, pack, options) {
     headingDeg: options.blueHeading ?? 90,
     speedKnots: options.blueSpeed ?? 165,
   };
-  combat.spawnFormation({
-    ...hellcats, pilotProfile: options.blueProfile ?? hellcats.pilotProfile, start,
-  }, { origin });
+  // The synthetic hunt has its own baseline and does not inherit the carrier firing gate.
+  const pilotProfile = options.blueProfile ?? {
+    ...hellcats.pilotProfile, gunnery: { ...hellcats.pilotProfile?.gunnery, ballisticFireGate: false },
+  };
+  combat.spawnFormation({ ...hellcats, pilotProfile, start }, { origin });
   combat.spawnFormation({
     ...vals,
     strikeTarget: null,
