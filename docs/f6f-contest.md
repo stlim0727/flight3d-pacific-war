@@ -8,7 +8,7 @@ the hosting account.
 
 ## Run a replay
 
-Use Node 22 and install dependencies in the contest-enabled Flight3d checkout.
+Use Node 22.23.2 and install dependencies in the contest-enabled Flight3d checkout.
 From the Pacific War pack checkout, point `FLIGHT3D_CORE_DIR` at that checkout.
 
 ```sh
@@ -19,7 +19,8 @@ node scripts/f6f-contest.mjs https://raw.githubusercontent.com/ACCOUNT/REPO/COMM
 node scripts/f6f-contest.mjs --file examples/f6f-contest-entry.mjs --scenario deck-scramble
 ```
 
-The first command runs the stock pilot. `--sha256 HEX` verifies the loaded
+The first command runs the stock pilot. If your environment requires an HTTPS
+proxy, run Node with `NODE_USE_ENV_PROXY=1`. `--sha256 HEX` verifies the loaded
 source against a prior result. Replays use the published scenario's seed and
 fixed simulation step for 600 simulated seconds. Record both repository
 commits alongside scores for reproducibility. Compare Val bomb releases,

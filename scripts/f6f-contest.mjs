@@ -83,7 +83,7 @@ async function main() {
 
   const scenario = values.scenario;
   try {
-    const result = await runPublishedScenario(scenario, { seconds: 600, hellcatGuidance: instantiate ? step : undefined });
+    const result = await runPublishedScenario(scenario === 'deck-scramble' ? 'enterprise-deck-scramble' : scenario, { seconds: 600, hellcatGuidance: instantiate ? step : undefined });
     if (instantiate && !steps) throw new Error('Submission did not control any aircraft');
     const vals = result.setup.formations.filter(group => group.aircraftId === 'd3a1-val')
       .map(group => group.id.toUpperCase());
