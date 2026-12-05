@@ -272,7 +272,7 @@ function spawnHeadOnHunt(combat, pack, options) {
   }, { origin });
 }
 
-export async function runPublishedScenario(id, { seconds, dt, hellcatGuidance } = {}) {
+export async function runPublishedScenario(id, { seconds, dt, hellcatGuidance, onCombatReady } = {}) {
   if (seconds !== undefined && (!Number.isFinite(seconds) || seconds < 0)) {
     throw new Error('replay duration must be a finite, nonnegative number');
   }
@@ -309,6 +309,7 @@ export async function runPublishedScenario(id, { seconds, dt, hellcatGuidance } 
     installScenarioEncounter(scenario, {
       combat, vessels: vesselLayer, vesselDescriptors: pack.addonPack.vessels, programs, origin,
     });
+    onCombatReady?.(combat);
     const runner = new AddonScenarioRunner();
     runner.start(scenario);
     const world = {
