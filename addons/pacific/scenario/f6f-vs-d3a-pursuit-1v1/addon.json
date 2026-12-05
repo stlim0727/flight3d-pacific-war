@@ -30,7 +30,7 @@
     "spectator": true,
     "aircraftId": "f6f-hellcat",
     "timeOfDay": 11,
-    "briefing": "Watch one Hellcat pursue one unarmed Val. Select Take Control to fly the followed aircraft.",
+    "briefing": "Watch one Hellcat pursue one unarmed Val. Select Take Control to fly the followed aircraft. In the Hellcat, close to 250–300 m and fire a short half- to one-second burst when the sight is steady.",
     "start": {
       "frame": "wgs84",
       "latitude": 28.19,

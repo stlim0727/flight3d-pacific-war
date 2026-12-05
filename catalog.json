@@ -72,7 +72,7 @@
       "title": "Grumman F6F Hellcat (USN)",
       "publisher": "pacific",
       "url": "addons/pacific/aircraft/f6f-hellcat/addon.json",
-      "sha256": "1b3407dffa51aaffe26d155f9743d24e1c6b3290f03eb17bc6af4b4f2d4c0d90"
+      "sha256": "02d51a16fb7b2314da279eb746973719d012ac11b67d9dc575e63c40d870d697"
     },
     {
       "id": "pacific/aircraft/a6m2-zero",
@@ -88,7 +88,7 @@
       "title": "Aichi D3A1 Val (IJN)",
       "publisher": "pacific",
       "url": "addons/pacific/aircraft/d3a1-val/addon.json",
-      "sha256": "2320a145baf00f05224d3c08798f1a02403ff441156597d3c041503de6a089c3"
+      "sha256": "013c6a2d129f13ca70b57688a8c97553c52e51807185defef6f6be1438260ecc"
     },
     {
       "id": "pacific/aircraft/sbd3-dauntless",
@@ -128,7 +128,7 @@
       "title": "Hellcat Pursuit 8v8",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/f6f-vs-d3a-pursuit/addon.json",
-      "sha256": "20934f7a62308cdc03e04df142a1fcd3e35df221cc689ffc0eff6431f785772a"
+      "sha256": "337c28f4cb9cb2bdf9fffcb33872452df6248a943cfe0c6d3eea4edfba357de7"
     },
     {
       "id": "pacific/scenario/f6f-vs-d3a-pursuit-1v1",
@@ -136,7 +136,7 @@
       "title": "Hellcat Pursuit 1v1",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/f6f-vs-d3a-pursuit-1v1/addon.json",
-      "sha256": "d601e46c0eab97885538d47bcac573b3263ab4d5d92019c512b78a855f17b8eb"
+      "sha256": "690933f62047a8cd61ed76bc0da1cae6b799a8cdf4c8e041eee4435ec504348d"
     },
     {
       "id": "pacific/scenario/midway-4v4",

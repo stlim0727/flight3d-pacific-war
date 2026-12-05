@@ -161,9 +161,10 @@ function pursuitDemo({ id = 'f6f-vs-d3a-pursuit', count = 8 } = {}) {
         spectator: true,
         aircraftId: 'f6f-hellcat',
         timeOfDay: 11,
-        briefing: solo
+        briefing: (solo
           ? 'Watch one Hellcat pursue one unarmed Val. Select Take Control to fly the followed aircraft.'
-          : 'Watch eight Hellcats pursue eight unarmed Vals. Choose an aircraft to follow, or select Take Control to fly it.',
+          : 'Watch eight Hellcats pursue eight unarmed Vals. Choose an aircraft to follow, or select Take Control to fly it.')
+          + ' In the Hellcat, close to 250–300 m and fire a short half- to one-second burst when the sight is steady.',
         start: { frame: 'wgs84', ...start },
         objectives: [{ id: 'watch-pursuit', type: 'survive', durationSec: solo ? 180 : 90, seed: 72 }],
         events: [],
@@ -424,7 +425,8 @@ const manifests = [
               id: 'm2-browning-6x',
               caliberMm: 12.7,
               capacity: 2400,
-              roundsPerSecond: 75,
+              roundsPerSecond: 80,
+              convergenceM: 275,
               muzzleVelocityMps: 880, gravityScale: 1,
               projectileMassKg: 0.045,
               damagePerHit: 25,
@@ -611,8 +613,8 @@ const manifests = [
         },
         model: { url: relativeFrom(d3aManifest, d3aGlb), sha256: d3aSha },
         controlBindings: {},
-        damageMultiplier: 1,
-        fuelFireChance: 0.15,
+        damageMultiplier: 2.8,
+        fuelFireChance: 0.3,
         weapons: {
           missiles: false,
           rwr: false,

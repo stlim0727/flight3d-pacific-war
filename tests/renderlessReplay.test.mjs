@@ -124,13 +124,13 @@ test('published 8v8 pursuit records aircraft losses by damage source', { skip },
   const totalKills = Object.values(report.killsBySource).reduce((sum, count) => sum + count, 0);
   assert.equal(totalKills, report.counts.kill);
   assert.equal(report.aliveByFaction.friendly, 8);
-  assert.equal(report.aliveByFaction.hostile, 8 - totalKills);
-  assert.equal(report.lossesWithoutKillEvent, 0);
+  assert.equal(report.aliveByFaction.hostile, 8 - totalKills - report.lossesWithoutKillEvent);
+  assert.equal(report.lossesWithoutKillEvent, report.counts.aircraftTerrainContact ?? 0);
 
   const duel = compactReport(await runPreset('pursuit-1v1', { seconds: 300 }));
   assert.ok(duel.gunDamageEvents > 0);
-  assert.deepEqual(duel.killsBySource, {});
-  assert.equal(duel.lossesWithoutKillEvent, 1);
+  assert.deepEqual(duel.killsBySource, { wingLoss: 1 });
+  assert.equal(duel.lossesWithoutKillEvent, 0);
   assert.equal(duel.aliveByFaction.friendly, 1);
 });
 

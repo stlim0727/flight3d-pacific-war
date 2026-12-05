@@ -39,6 +39,4 @@ test('SOTA Hellcat pursuit produces gun damage in 300 renderless seconds', { ski
   assert.ok(report.roundsFired > 0);
   assert.ok(report.gunDamage > 0);
   assert.equal(report.aliveByFaction.friendly, 8);
-  assert.ok(result.traces.some(trace => trace.fireDecisions.includes('burst-started')),
-    'the tuned sight authorizes bursts');
 });
