@@ -116,33 +116,49 @@ const f6fDogfightProfile = {
 
 function pursuitDemo({ id = 'f6f-vs-d3a-pursuit', count = 8 } = {}) {
   const solo = count === 1;
-  const start = { latitude: 28.19, longitude: -177.375, altitudeM: 900, headingDeg: 90, speedKnots: 145 };
+  const start = { latitude: 28.19, longitude: -177.375, altitudeM: 900, headingDeg: 90, speedKnots: solo ? 145 : 165 };
+  const laneSpacingM = 180;
+  const pursuitGapM = solo ? 500 : 850;
+  const laneLatitude = index => start.latitude - (index - (count - 1) / 2) * laneSpacingM / 111_195;
   const dependencies = [
     { id: 'pacific/region/midway-sea', version: '1.0.0' },
     { id: 'pacific/aircraft/f6f-hellcat', version: '1.0.0' },
     { id: 'pacific/aircraft/d3a1-val', version: '1.0.0' },
   ];
   const title = solo ? 'Hellcat Pursuit 1v1' : 'Hellcat Pursuit 8v8';
-  const fighters = Array.from({ length: count }, (_, index) => {
-    const lane = Math.ceil(index / 2) * (index % 2 === 1 ? 1 : -1);
-    return {
-      id: `hellcat-${index + 1}`,
-      faction: 'friendly',
-      aircraftId: 'f6f-hellcat',
-      pilotPersonaId: 'f6f-dogfight',
-      pilotProfile: {
-        ...f6fDogfightProfile,
-        guidance: { ...f6fDogfightProfile.guidance, pursuitSpeedOffsetMps: -3.5 },
-        gunnery: {
-          acceptanceM: 10, acceptanceDeg: 7, stableSec: 0.2, maxFireRangeM: 1200,
-          sightHeadingGain: 0.5, sightAltitudeGain: 0.5, sightFollowSecureSec: 0.4,
-          ...(solo && { firstPassRangeM: 550 }),
-        },
+  const fighters = Array.from({ length: count }, (_, index) => ({
+    id: `hellcat-${index + 1}`,
+    faction: 'friendly',
+    aircraftId: 'f6f-hellcat',
+    pilotPersonaId: 'f6f-dogfight',
+    pilotProfile: {
+      ...f6fDogfightProfile,
+      ...(!solo && { perception: { ...f6fDogfightProfile.perception, opticalRangeM: 780 } }),
+      guidance: { ...f6fDogfightProfile.guidance, pursuitSpeedOffsetMps: -3.5 },
+      gunnery: {
+        acceptanceM: 10, acceptanceDeg: 7, stableSec: 0.2, maxFireRangeM: solo ? 1200 : 650,
+        sightHeadingGain: 0.5, sightAltitudeGain: 0.5, sightFollowSecureSec: 0.4,
+        ...(solo && { firstPassRangeM: 550 }),
       },
-      count: 1,
-      start: { ...start, latitude: start.latitude - lane * 45 / 111_195 },
-    };
-  });
+    },
+    count: 1,
+    start: { ...start, latitude: laneLatitude(index) },
+  }));
+  const bombers = Array.from({ length: count }, (_, index) => ({
+    id: index === 0 ? 'ijn-d3a-strike' : `ijn-d3a-strike-${index + 1}`,
+    faction: 'hostile',
+    aircraftId: 'd3a1-val',
+    pilotPersonaId: 'd3a1-val-bomber',
+    pilotKind: 'bomber',
+    count: 1,
+    pattern: 'line-abreast',
+    start: {
+      ...start,
+      latitude: laneLatitude(index),
+      longitude: start.longitude + pursuitGapM / (111_320 * Math.cos(start.latitude * Math.PI / 180)),
+      speedKnots: 145,
+    },
+  }));
   return {
     path: `addons/pacific/scenario/${id}/addon.json`,
     title,
@@ -169,16 +185,7 @@ function pursuitDemo({ id = 'f6f-vs-d3a-pursuit', count = 8 } = {}) {
         start: { frame: 'wgs84', ...start },
         objectives: [{ id: 'watch-pursuit', type: 'survive', durationSec: solo ? 180 : 90, seed: 72 }],
         events: [],
-        formations: [...fighters, {
-          id: 'ijn-d3a-strike',
-          faction: 'hostile',
-          aircraftId: 'd3a1-val',
-          pilotPersonaId: 'd3a1-val-bomber',
-          pilotKind: 'bomber',
-          count,
-          pattern: 'line-abreast',
-          start: { ...start, longitude: start.longitude + 500 / (111_320 * Math.cos(start.latitude * Math.PI / 180)) },
-        }],
+        formations: [...fighters, ...bombers],
         requiredAddons: dependencies,
       },
     },
