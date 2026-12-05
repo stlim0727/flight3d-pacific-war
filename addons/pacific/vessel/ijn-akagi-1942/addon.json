@@ -51,10 +51,523 @@
       "mounts": [
         {
           "offset": [
-            13,
+            -17.5,
             18.5,
-            -45
-          ]
+            -85
+          ],
+          "gun": {
+            "dragCoefficient": 0.02,
+            "lifeSeconds": 12,
+            "barrels": 2,
+            "roundsPerSecond": 2,
+            "roundsPerBurst": 2,
+            "burstIntervalSec": 3,
+            "muzzleVelocityMps": 840,
+            "projectileMassKg": 21,
+            "projectileDiameterM": 0.12,
+            "hitRadiusM": 12,
+            "targetRadiusM": 8,
+            "rangeM": 7500,
+            "reactionSec": 0.9,
+            "slewDegPerSec": 25,
+            "aimErrorDeg": 0.55,
+            "acceptanceDeg": 2.2,
+            "damagePerHit": 0.01
+          }
+        },
+        {
+          "offset": [
+            -17.5,
+            18.5,
+            -30
+          ],
+          "gun": {
+            "dragCoefficient": 0.02,
+            "lifeSeconds": 12,
+            "barrels": 2,
+            "roundsPerSecond": 2,
+            "roundsPerBurst": 2,
+            "burstIntervalSec": 3,
+            "muzzleVelocityMps": 840,
+            "projectileMassKg": 21,
+            "projectileDiameterM": 0.12,
+            "hitRadiusM": 12,
+            "targetRadiusM": 8,
+            "rangeM": 7500,
+            "reactionSec": 0.9,
+            "slewDegPerSec": 25,
+            "aimErrorDeg": 0.55,
+            "acceptanceDeg": 2.2,
+            "damagePerHit": 0.01
+          }
+        },
+        {
+          "offset": [
+            -17.5,
+            18.5,
+            30
+          ],
+          "gun": {
+            "dragCoefficient": 0.02,
+            "lifeSeconds": 12,
+            "barrels": 2,
+            "roundsPerSecond": 2,
+            "roundsPerBurst": 2,
+            "burstIntervalSec": 3,
+            "muzzleVelocityMps": 840,
+            "projectileMassKg": 21,
+            "projectileDiameterM": 0.12,
+            "hitRadiusM": 12,
+            "targetRadiusM": 8,
+            "rangeM": 7500,
+            "reactionSec": 0.9,
+            "slewDegPerSec": 25,
+            "aimErrorDeg": 0.55,
+            "acceptanceDeg": 2.2,
+            "damagePerHit": 0.01
+          }
+        },
+        {
+          "offset": [
+            17.5,
+            18.5,
+            -55
+          ],
+          "gun": {
+            "dragCoefficient": 0.02,
+            "lifeSeconds": 12,
+            "barrels": 2,
+            "roundsPerSecond": 2,
+            "roundsPerBurst": 2,
+            "burstIntervalSec": 3,
+            "muzzleVelocityMps": 840,
+            "projectileMassKg": 21,
+            "projectileDiameterM": 0.12,
+            "hitRadiusM": 12,
+            "targetRadiusM": 8,
+            "rangeM": 7500,
+            "reactionSec": 0.9,
+            "slewDegPerSec": 25,
+            "aimErrorDeg": 0.55,
+            "acceptanceDeg": 2.2,
+            "damagePerHit": 0.01
+          }
+        },
+        {
+          "offset": [
+            17.5,
+            18.5,
+            0
+          ],
+          "gun": {
+            "dragCoefficient": 0.02,
+            "lifeSeconds": 12,
+            "barrels": 2,
+            "roundsPerSecond": 2,
+            "roundsPerBurst": 2,
+            "burstIntervalSec": 3,
+            "muzzleVelocityMps": 840,
+            "projectileMassKg": 21,
+            "projectileDiameterM": 0.12,
+            "hitRadiusM": 12,
+            "targetRadiusM": 8,
+            "rangeM": 7500,
+            "reactionSec": 0.9,
+            "slewDegPerSec": 25,
+            "aimErrorDeg": 0.55,
+            "acceptanceDeg": 2.2,
+            "damagePerHit": 0.01
+          }
+        },
+        {
+          "offset": [
+            17.5,
+            18.5,
+            60
+          ],
+          "gun": {
+            "dragCoefficient": 0.02,
+            "lifeSeconds": 12,
+            "barrels": 2,
+            "roundsPerSecond": 2,
+            "roundsPerBurst": 2,
+            "burstIntervalSec": 3,
+            "muzzleVelocityMps": 840,
+            "projectileMassKg": 21,
+            "projectileDiameterM": 0.12,
+            "hitRadiusM": 12,
+            "targetRadiusM": 8,
+            "rangeM": 7500,
+            "reactionSec": 0.9,
+            "slewDegPerSec": 25,
+            "aimErrorDeg": 0.55,
+            "acceptanceDeg": 2.2,
+            "damagePerHit": 0.01
+          }
+        },
+        {
+          "offset": [
+            -18.5,
+            18.5,
+            -105
+          ],
+          "gun": {
+            "dragCoefficient": 0.02,
+            "lifeSeconds": 8,
+            "barrels": 2,
+            "roundsPerSecond": 8,
+            "roundsPerBurst": 4,
+            "burstIntervalSec": 0.75,
+            "muzzleVelocityMps": 900,
+            "projectileMassKg": 0.25,
+            "projectileDiameterM": 0.025,
+            "hitRadiusM": 7,
+            "targetRadiusM": 5,
+            "rangeM": 4500,
+            "reactionSec": 0.6,
+            "slewDegPerSec": 50,
+            "aimErrorDeg": 0.5,
+            "acceptanceDeg": 2.5,
+            "damagePerHit": 0.0016
+          }
+        },
+        {
+          "offset": [
+            18.5,
+            18.5,
+            -105
+          ],
+          "gun": {
+            "dragCoefficient": 0.02,
+            "lifeSeconds": 8,
+            "barrels": 2,
+            "roundsPerSecond": 8,
+            "roundsPerBurst": 4,
+            "burstIntervalSec": 0.75,
+            "muzzleVelocityMps": 900,
+            "projectileMassKg": 0.25,
+            "projectileDiameterM": 0.025,
+            "hitRadiusM": 7,
+            "targetRadiusM": 5,
+            "rangeM": 4500,
+            "reactionSec": 0.6,
+            "slewDegPerSec": 50,
+            "aimErrorDeg": 0.5,
+            "acceptanceDeg": 2.5,
+            "damagePerHit": 0.0016
+          }
+        },
+        {
+          "offset": [
+            -18.5,
+            18.5,
+            -80
+          ],
+          "gun": {
+            "dragCoefficient": 0.02,
+            "lifeSeconds": 8,
+            "barrels": 2,
+            "roundsPerSecond": 8,
+            "roundsPerBurst": 4,
+            "burstIntervalSec": 0.75,
+            "muzzleVelocityMps": 900,
+            "projectileMassKg": 0.25,
+            "projectileDiameterM": 0.025,
+            "hitRadiusM": 7,
+            "targetRadiusM": 5,
+            "rangeM": 4500,
+            "reactionSec": 0.6,
+            "slewDegPerSec": 50,
+            "aimErrorDeg": 0.5,
+            "acceptanceDeg": 2.5,
+            "damagePerHit": 0.0016
+          }
+        },
+        {
+          "offset": [
+            18.5,
+            18.5,
+            -80
+          ],
+          "gun": {
+            "dragCoefficient": 0.02,
+            "lifeSeconds": 8,
+            "barrels": 2,
+            "roundsPerSecond": 8,
+            "roundsPerBurst": 4,
+            "burstIntervalSec": 0.75,
+            "muzzleVelocityMps": 900,
+            "projectileMassKg": 0.25,
+            "projectileDiameterM": 0.025,
+            "hitRadiusM": 7,
+            "targetRadiusM": 5,
+            "rangeM": 4500,
+            "reactionSec": 0.6,
+            "slewDegPerSec": 50,
+            "aimErrorDeg": 0.5,
+            "acceptanceDeg": 2.5,
+            "damagePerHit": 0.0016
+          }
+        },
+        {
+          "offset": [
+            -18.5,
+            18.5,
+            -55
+          ],
+          "gun": {
+            "dragCoefficient": 0.02,
+            "lifeSeconds": 8,
+            "barrels": 2,
+            "roundsPerSecond": 8,
+            "roundsPerBurst": 4,
+            "burstIntervalSec": 0.75,
+            "muzzleVelocityMps": 900,
+            "projectileMassKg": 0.25,
+            "projectileDiameterM": 0.025,
+            "hitRadiusM": 7,
+            "targetRadiusM": 5,
+            "rangeM": 4500,
+            "reactionSec": 0.6,
+            "slewDegPerSec": 50,
+            "aimErrorDeg": 0.5,
+            "acceptanceDeg": 2.5,
+            "damagePerHit": 0.0016
+          }
+        },
+        {
+          "offset": [
+            18.5,
+            18.5,
+            -55
+          ],
+          "gun": {
+            "dragCoefficient": 0.02,
+            "lifeSeconds": 8,
+            "barrels": 2,
+            "roundsPerSecond": 8,
+            "roundsPerBurst": 4,
+            "burstIntervalSec": 0.75,
+            "muzzleVelocityMps": 900,
+            "projectileMassKg": 0.25,
+            "projectileDiameterM": 0.025,
+            "hitRadiusM": 7,
+            "targetRadiusM": 5,
+            "rangeM": 4500,
+            "reactionSec": 0.6,
+            "slewDegPerSec": 50,
+            "aimErrorDeg": 0.5,
+            "acceptanceDeg": 2.5,
+            "damagePerHit": 0.0016
+          }
+        },
+        {
+          "offset": [
+            -18.5,
+            18.5,
+            -30
+          ],
+          "gun": {
+            "dragCoefficient": 0.02,
+            "lifeSeconds": 8,
+            "barrels": 2,
+            "roundsPerSecond": 8,
+            "roundsPerBurst": 4,
+            "burstIntervalSec": 0.75,
+            "muzzleVelocityMps": 900,
+            "projectileMassKg": 0.25,
+            "projectileDiameterM": 0.025,
+            "hitRadiusM": 7,
+            "targetRadiusM": 5,
+            "rangeM": 4500,
+            "reactionSec": 0.6,
+            "slewDegPerSec": 50,
+            "aimErrorDeg": 0.5,
+            "acceptanceDeg": 2.5,
+            "damagePerHit": 0.0016
+          }
+        },
+        {
+          "offset": [
+            18.5,
+            18.5,
+            -30
+          ],
+          "gun": {
+            "dragCoefficient": 0.02,
+            "lifeSeconds": 8,
+            "barrels": 2,
+            "roundsPerSecond": 8,
+            "roundsPerBurst": 4,
+            "burstIntervalSec": 0.75,
+            "muzzleVelocityMps": 900,
+            "projectileMassKg": 0.25,
+            "projectileDiameterM": 0.025,
+            "hitRadiusM": 7,
+            "targetRadiusM": 5,
+            "rangeM": 4500,
+            "reactionSec": 0.6,
+            "slewDegPerSec": 50,
+            "aimErrorDeg": 0.5,
+            "acceptanceDeg": 2.5,
+            "damagePerHit": 0.0016
+          }
+        },
+        {
+          "offset": [
+            -18.5,
+            18.5,
+            0
+          ],
+          "gun": {
+            "dragCoefficient": 0.02,
+            "lifeSeconds": 8,
+            "barrels": 2,
+            "roundsPerSecond": 8,
+            "roundsPerBurst": 4,
+            "burstIntervalSec": 0.75,
+            "muzzleVelocityMps": 900,
+            "projectileMassKg": 0.25,
+            "projectileDiameterM": 0.025,
+            "hitRadiusM": 7,
+            "targetRadiusM": 5,
+            "rangeM": 4500,
+            "reactionSec": 0.6,
+            "slewDegPerSec": 50,
+            "aimErrorDeg": 0.5,
+            "acceptanceDeg": 2.5,
+            "damagePerHit": 0.0016
+          }
+        },
+        {
+          "offset": [
+            18.5,
+            18.5,
+            0
+          ],
+          "gun": {
+            "dragCoefficient": 0.02,
+            "lifeSeconds": 8,
+            "barrels": 2,
+            "roundsPerSecond": 8,
+            "roundsPerBurst": 4,
+            "burstIntervalSec": 0.75,
+            "muzzleVelocityMps": 900,
+            "projectileMassKg": 0.25,
+            "projectileDiameterM": 0.025,
+            "hitRadiusM": 7,
+            "targetRadiusM": 5,
+            "rangeM": 4500,
+            "reactionSec": 0.6,
+            "slewDegPerSec": 50,
+            "aimErrorDeg": 0.5,
+            "acceptanceDeg": 2.5,
+            "damagePerHit": 0.0016
+          }
+        },
+        {
+          "offset": [
+            -18.5,
+            18.5,
+            30
+          ],
+          "gun": {
+            "dragCoefficient": 0.02,
+            "lifeSeconds": 8,
+            "barrels": 2,
+            "roundsPerSecond": 8,
+            "roundsPerBurst": 4,
+            "burstIntervalSec": 0.75,
+            "muzzleVelocityMps": 900,
+            "projectileMassKg": 0.25,
+            "projectileDiameterM": 0.025,
+            "hitRadiusM": 7,
+            "targetRadiusM": 5,
+            "rangeM": 4500,
+            "reactionSec": 0.6,
+            "slewDegPerSec": 50,
+            "aimErrorDeg": 0.5,
+            "acceptanceDeg": 2.5,
+            "damagePerHit": 0.0016
+          }
+        },
+        {
+          "offset": [
+            18.5,
+            18.5,
+            30
+          ],
+          "gun": {
+            "dragCoefficient": 0.02,
+            "lifeSeconds": 8,
+            "barrels": 2,
+            "roundsPerSecond": 8,
+            "roundsPerBurst": 4,
+            "burstIntervalSec": 0.75,
+            "muzzleVelocityMps": 900,
+            "projectileMassKg": 0.25,
+            "projectileDiameterM": 0.025,
+            "hitRadiusM": 7,
+            "targetRadiusM": 5,
+            "rangeM": 4500,
+            "reactionSec": 0.6,
+            "slewDegPerSec": 50,
+            "aimErrorDeg": 0.5,
+            "acceptanceDeg": 2.5,
+            "damagePerHit": 0.0016
+          }
+        },
+        {
+          "offset": [
+            -18.5,
+            18.5,
+            60
+          ],
+          "gun": {
+            "dragCoefficient": 0.02,
+            "lifeSeconds": 8,
+            "barrels": 2,
+            "roundsPerSecond": 8,
+            "roundsPerBurst": 4,
+            "burstIntervalSec": 0.75,
+            "muzzleVelocityMps": 900,
+            "projectileMassKg": 0.25,
+            "projectileDiameterM": 0.025,
+            "hitRadiusM": 7,
+            "targetRadiusM": 5,
+            "rangeM": 4500,
+            "reactionSec": 0.6,
+            "slewDegPerSec": 50,
+            "aimErrorDeg": 0.5,
+            "acceptanceDeg": 2.5,
+            "damagePerHit": 0.0016
+          }
+        },
+        {
+          "offset": [
+            18.5,
+            18.5,
+            60
+          ],
+          "gun": {
+            "dragCoefficient": 0.02,
+            "lifeSeconds": 8,
+            "barrels": 2,
+            "roundsPerSecond": 8,
+            "roundsPerBurst": 4,
+            "burstIntervalSec": 0.75,
+            "muzzleVelocityMps": 900,
+            "projectileMassKg": 0.25,
+            "projectileDiameterM": 0.025,
+            "hitRadiusM": 7,
+            "targetRadiusM": 5,
+            "rangeM": 4500,
+            "reactionSec": 0.6,
+            "slewDegPerSec": 50,
+            "aimErrorDeg": 0.5,
+            "acceptanceDeg": 2.5,
+            "damagePerHit": 0.0016
+          }
         }
       ],
       "rangeM": 4800,

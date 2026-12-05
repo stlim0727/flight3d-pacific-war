@@ -94,7 +94,7 @@ const carrierAaScript = {
   kind: 'scenario-script',
   abiVersion: 1,
   ...pinnedResource('src/carrierAa.js'),
-  capabilities: ['world.clock', 'world.vessels', 'world.aircraft', 'world.player', 'entities.spawn', 'entities.setPose', 'fx.emit'],
+  capabilities: ['world.clock', 'world.vessels', 'world.aircraft', 'world.player', 'entities.spawn', 'entities.setPose', 'entities.despawn', 'fx.emit'],
   entityAssets: [{
     id: 'aa-mount',
     ...pinnedResource('assets/carrier-aa.glb'),
@@ -130,6 +130,71 @@ const akagiAaGun = {
   aimErrorDeg: 0.25,
   acceptanceDeg: 2,
 };
+
+function aaGun(overrides) {
+  return { dragCoefficient: 0.02, lifeSeconds: 8, ...overrides };
+}
+
+const enterpriseFiveInchGun = aaGun({
+  barrels: 1, roundsPerSecond: 2, roundsPerBurst: 1, burstIntervalSec: 2.5,
+  muzzleVelocityMps: 820, projectileMassKg: 25, projectileDiameterM: 0.127,
+  lifeSeconds: 12, hitRadiusM: 14, targetRadiusM: 9, rangeM: 8000,
+  reactionSec: 0.8, slewDegPerSec: 30, aimErrorDeg: 0.45, acceptanceDeg: 2,
+  damagePerHit: 0.012,
+});
+
+const enterpriseQuadrupleGun = aaGun({
+  barrels: 4, roundsPerSecond: 8, roundsPerBurst: 4, burstIntervalSec: 2,
+  muzzleVelocityMps: 820, projectileMassKg: 0.4, projectileDiameterM: 0.028,
+  hitRadiusM: 10, targetRadiusM: 7, rangeM: 6000,
+  reactionSec: 0.6, slewDegPerSec: 45, aimErrorDeg: 0.35, acceptanceDeg: 2,
+  damagePerHit: 0.004,
+});
+
+const enterpriseTwentyMmGun = aaGun({
+  barrels: 1, roundsPerSecond: 8, roundsPerBurst: 3, burstIntervalSec: 0.5,
+  muzzleVelocityMps: 844, projectileMassKg: 0.12, projectileDiameterM: 0.02,
+  hitRadiusM: 6, targetRadiusM: 5, rangeM: 3500,
+  reactionSec: 0.4, slewDegPerSec: 70, aimErrorDeg: 0.6, acceptanceDeg: 2.5,
+  damagePerHit: 0.0009,
+});
+
+const akagi120MmGun = aaGun({
+  barrels: 2, roundsPerSecond: 2, roundsPerBurst: 2, burstIntervalSec: 3,
+  muzzleVelocityMps: 840, projectileMassKg: 21, projectileDiameterM: 0.12,
+  lifeSeconds: 12, hitRadiusM: 12, targetRadiusM: 8, rangeM: 7500,
+  reactionSec: 0.9, slewDegPerSec: 25, aimErrorDeg: 0.55, acceptanceDeg: 2.2,
+  damagePerHit: 0.01,
+});
+
+const akagi25MmGun = aaGun({
+  barrels: 2, roundsPerSecond: 8, roundsPerBurst: 4, burstIntervalSec: 0.75,
+  muzzleVelocityMps: 900, projectileMassKg: 0.25, projectileDiameterM: 0.025,
+  hitRadiusM: 7, targetRadiusM: 5, rangeM: 4500,
+  reactionSec: 0.6, slewDegPerSec: 50, aimErrorDeg: 0.5, acceptanceDeg: 2.5,
+  damagePerHit: 0.0016,
+});
+
+function bothSides(stations, y, gun) {
+  return stations.flatMap(z => [(-1), 1].map(side => ({ offset: [side * 18.5, y, z], gun })));
+}
+
+const enterpriseAaMounts = [
+  ...[-78, -38, 28, 78].flatMap(z => [(-1), 1].map(side => ({
+    offset: [side * 17.5, 15.5, z], gun: enterpriseFiveInchGun,
+  }))),
+  ...[-58, 52].flatMap(z => [(-1), 1].map(side => ({
+    offset: [side * 10, 17.5, z], gun: enterpriseQuadrupleGun,
+  }))),
+  ...bothSides([-102, -88, -74, -60, -46, -32, -18, -4, 10, 24, 38, 52, 66, 80, 94, 108],
+    17, enterpriseTwentyMmGun),
+];
+
+const akagiAaMounts = [
+  ...[-85, -30, 30].map(z => ({ offset: [-17.5, 18.5, z], gun: akagi120MmGun })),
+  ...[-55, 0, 60].map(z => ({ offset: [17.5, 18.5, z], gun: akagi120MmGun })),
+  ...bothSides([-105, -80, -55, -30, 0, 30, 60], 18.5, akagi25MmGun),
+];
 
 
 
@@ -770,7 +835,7 @@ const manifests = [
         ],
         antiAir: {
           faction: 'hostile',
-          mounts: [{ offset: [13, 18.5, -45] }],
+          mounts: akagiAaMounts,
           rangeM: 4800,
           burstIntervalSec: 0.75,
           roundsPerBurst: 3,
@@ -823,7 +888,7 @@ const manifests = [
         ],
         antiAir: {
           faction: 'friendly',
-          mounts: [{ offset: [-14, 16.5, -45] }],
+          mounts: enterpriseAaMounts,
           rangeM: 6000,
           burstIntervalSec: 0.5,
           roundsPerBurst: 3,

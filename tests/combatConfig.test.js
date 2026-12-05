@@ -37,6 +37,24 @@ test('Enterprise and Akagi batteries differ in gunner ballistics, interval and r
   assert.deepEqual(settings('ijn-akagi-1942'), [880, 0.25, 11, 0.75, 4800]);
 });
 
+test('Enterprise and Akagi declare Midway 1942 mount and barrel counts', () => {
+  const enterprise = addon('vessel', 'usn-carrier').antiAir.mounts;
+  const akagi = addon('vessel', 'ijn-akagi-1942').antiAir.mounts;
+  const barrels = mounts => mounts.reduce((sum, mount) => sum + mount.gun.barrels, 0);
+  const burstDps = mounts => mounts.reduce((sum, mount) => sum
+    + mount.gun.roundsPerBurst / mount.gun.burstIntervalSec * mount.gun.damagePerHit, 0);
+
+  assert.equal(enterprise.length, 44);
+  assert.equal(barrels(enterprise), 56);
+  assert.equal(enterprise.filter(mount => mount.gun.barrels === 1).length, 40);
+  assert.equal(enterprise.filter(mount => mount.gun.barrels === 4).length, 4);
+  assert.equal(akagi.length, 20);
+  assert.equal(barrels(akagi), 40);
+  assert.ok(akagi.every(mount => mount.gun.barrels === 2));
+  assert.ok(burstDps(enterprise) < 0.3);
+  assert.ok(burstDps(akagi) < 0.3);
+});
+
 test('catalog hashes match the checked-in manifests', () => {
   const url = new URL('../catalog.json', import.meta.url);
   for (const { url: path, sha256 } of JSON.parse(readFileSync(url)).addons) {
