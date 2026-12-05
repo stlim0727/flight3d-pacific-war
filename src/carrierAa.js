@@ -3,6 +3,21 @@
 // solution produced by its autonomous gunner.
 const validPosition = point => point && [point.x, point.y, point.z].every(Number.isFinite);
 const validAngle = value => Number.isFinite(value) ? value : null;
+const MAX_FX = 8;
+const MAX_TRACER_M = 90;
+
+function tracerEnd(pose, aim) {
+  const heading = (validAngle(aim?.headingDeg) ?? pose.headingDeg) * Math.PI / 180;
+  const pitch = (validAngle(aim?.pitchDeg) ?? 0) * Math.PI / 180;
+  const rangeM = Number.isFinite(aim?.rangeM) ? aim.rangeM : MAX_TRACER_M;
+  const lengthM = Math.min(MAX_TRACER_M, Math.max(12, rangeM * 0.2));
+  const horizontal = Math.cos(pitch) * lengthM;
+  return {
+    x: pose.x + Math.sin(heading) * horizontal,
+    y: pose.y + Math.sin(pitch) * lengthM,
+    z: pose.z - Math.cos(heading) * horizontal,
+  };
+}
 
 export function create() {
   return {};
@@ -40,7 +55,16 @@ export function step(guns, _tick, { vessels }) {
       if (lastBurst && Number.isFinite(lastBurst.timeSec)
         && guns[batteryId].lastBurstSec !== lastBurst.timeSec) {
         guns[batteryId].lastBurstSec = lastBurst.timeSec;
-        fx.push({ kind: 'puff', position: pose, sizeM: 1.2, color: '#ffbb66', lifetimeSec: 0.08 });
+        if (fx.length < MAX_FX) {
+          fx.push({
+            kind: 'beam',
+            position: { x: pose.x, y: pose.y, z: pose.z },
+            end: tracerEnd(pose, aim),
+            color: '#ffd08a',
+            sizeM: 1.1,
+            lifetimeSec: 0.16,
+          });
+        }
       }
     }
   }
