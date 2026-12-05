@@ -3,7 +3,7 @@
 // solution produced by its autonomous gunner.
 const validPosition = point => point && [point.x, point.y, point.z].every(Number.isFinite);
 const validAngle = value => Number.isFinite(value) ? value : null;
-const MAX_FX = 8;
+const MAX_FX = 64;
 const MAX_TRACER_M = 90;
 
 function tracerEnd(pose, aim) {
