@@ -272,7 +272,7 @@ function spawnHeadOnHunt(combat, pack, options) {
   }, { origin });
 }
 
-export async function runPublishedScenario(id, { seconds, dt } = {}) {
+export async function runPublishedScenario(id, { seconds, dt, hellcatGuidance } = {}) {
   if (seconds !== undefined && (!Number.isFinite(seconds) || seconds < 0)) {
     throw new Error('replay duration must be a finite, nonnegative number');
   }
@@ -301,7 +301,10 @@ export async function runPublishedScenario(id, { seconds, dt } = {}) {
     const seed = scenarioSeed(scenario);
     const origin = pack.backdropRegion?.origin ?? (start.frame === 'wgs84' ? start : null);
     const programs = await prepareFormationPilotPrograms(formations, null, { fetchImpl: fetchPackFile });
-    combat = new AirToAirMissileSystem({ banditCount: 0 });
+    combat = new AirToAirMissileSystem({ banditCount: 0, hellcatGuidance });
+    if (hellcatGuidance && combat.hellcatGuidance !== hellcatGuidance) {
+      throw new Error('FLIGHT3D_CORE_DIR must point to a contest-enabled Flight3d checkout');
+    }
     const vesselLayer = new AddonVesselLayer();
     installScenarioEncounter(scenario, {
       combat, vessels: vesselLayer, vesselDescriptors: pack.addonPack.vessels, programs, origin,

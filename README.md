@@ -54,6 +54,8 @@ the sibling `../flight3d` checkout by default. Set `FLIGHT3D_CORE_DIR` to use
 another checkout.
 
 Use the same catalog ID in the player link and the renderless command.
+
+See the [F6F pilot contest](docs/f6f-contest.md) for submitted pilot modules and their renderless evaluation.
 [Launch Hellcat Pursuit 1v1](https://stlim0727.github.io/flight3d/?pack=pacific&scenario=pacific%2Fscenario%2Ff6f-vs-d3a-pursuit-1v1) or
 [Launch Hellcat Pursuit 8v8](https://stlim0727.github.io/flight3d/?pack=pacific&scenario=pacific%2Fscenario%2Ff6f-vs-d3a-pursuit).
 
