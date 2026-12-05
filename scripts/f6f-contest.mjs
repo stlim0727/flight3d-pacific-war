@@ -85,20 +85,19 @@ async function main() {
   try {
     const result = await runPublishedScenario(scenario === 'deck-scramble' ? 'enterprise-deck-scramble' : scenario, { seconds: 600, hellcatGuidance: instantiate ? step : undefined });
     if (instantiate && !steps) throw new Error('Submission did not control any aircraft');
-    const vals = result.setup.formations.filter(group => group.aircraftId === 'd3a1-val')
-      .map(group => group.id.toUpperCase());
-    if (!vals.length) throw new Error('Scenario has no D3A formations to score');
-    const isVal = callsign => typeof callsign === 'string' && vals.some(id => callsign.startsWith(`${id} `));
-    const releases = result.events.filter(event => event.type === 'bombRelease' && isVal(event.source));
+    const vals = new Set(result.aircraft.filter(aircraft => aircraft.aircraftId === 'd3a1-val')
+      .map(aircraft => aircraft.callsign));
+    if (!vals.size) throw new Error('Scenario has no D3As to score');
+    const releases = result.events.filter(event => event.type === 'bombRelease' && vals.has(event.source));
     const releaseTimes = new Map(releases.map(event => [event.source, event.timeSec]));
-    const hits = result.events.filter(event => ['damage', 'kill'].includes(event.type) && event.source === 'gun' && isVal(event.target));
-    const f6fCallsigns = new Set(result.traces.filter(trace => trace.faction === 'friendly'
-      && trace.aircraftId === 'f6f-hellcat').map(trace => trace.callsign));
+    const hits = result.events.filter(event => ['damage', 'kill'].includes(event.type) && event.source === 'gun' && vals.has(event.target));
+    const f6fCallsigns = new Set(result.aircraft.filter(aircraft => aircraft.faction === 'friendly'
+      && aircraft.aircraftId === 'f6f-hellcat').map(aircraft => aircraft.callsign));
     console.log(JSON.stringify({
       abiVersion: 1, entry: digest, scenario, seed: result.seed, seconds: result.seconds,
       steps, valBombReleases: releases.length, valGunHits: hits.length,
       valGunHitsBeforeRelease: hits.filter(hit => hit.timeSec < (releaseTimes.get(hit.target) ?? Infinity)).length,
-      valLosses: result.crashed.filter(target => isVal(target.callsign)).length,
+      valLosses: result.crashed.filter(target => vals.has(target.callsign)).length,
       f6fRoundsFired: result.shooters.filter(shooter => f6fCallsigns.has(shooter.callsign))
         .reduce((sum, shooter) => sum + shooter.roundsFired, 0),
       roundsFired: result.roundsFired, aliveByFaction: result.aliveByFaction, counts: result.counts,
