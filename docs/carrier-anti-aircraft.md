@@ -39,7 +39,8 @@ flight time and aims above it to compensate gravity; seeded aim error keeps
 the shot from being perfect. Assignments are spread across a vessel's mounts
 so simultaneous threats meet a fire screen rather than every gun stacking on
 one aircraft. The scene script reads the gunner's heading and pitch and turns
-the displayed mount to match.
+the displayed mount to match, then draws a short tracer beam in the 3D scene
+for each burst it observes.
 
 Rounds use the same ballistic projectile model as aircraft guns: finite muzzle
 velocity, drag, gravity, lifetime and swept-path hit tests. A round damages an
