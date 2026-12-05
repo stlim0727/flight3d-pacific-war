@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import path from 'node:path';
@@ -88,6 +89,53 @@ test('Carrier Clash and Long Final load the pinned AA guest and mount', async t 
       assert.equal((await step(0.8)).fx, undefined);
     });
   }
+});
+
+test('local AA guest follows the autonomous gunner solution instead of the ship heading', async t => {
+  const source = await readFile(new URL('../src/carrierAa.js', import.meta.url), 'utf8');
+  const script = {
+    id: 'carrier-aa',
+    kind: 'scenario-script',
+    abiVersion: 1,
+    url: 'https://pack.example/carrier-aa.js',
+    sha256: createHash('sha256').update(source).digest('hex'),
+    capabilities: ['world.clock', 'world.vessels', 'entities.spawn', 'entities.setPose', 'fx.emit'],
+    entityAssets: [{ id: 'aa-mount', url: 'https://pack.example/aa-mount.glb', sha256: 'a'.repeat(64) }],
+  };
+  const guest = await loadScenarioScript(script, {
+    createWorker: createNodeAddonWorker,
+    fetchImpl: async url => url === script.url ? new Response(source) : new Response(null, { status: 404 }),
+  });
+  const commands = [];
+  let fault;
+  const host = createScenarioScriptHost(guest, script, {
+    onCommand: command => commands.push(command),
+    onDisabled: error => { fault = error; },
+    maxFaults: 1,
+  });
+  t.after(() => host.dispose());
+  const observation = {
+    clock: { elapsedSec: 0, status: 'active' },
+    vessels: [{
+      id: 'enterprise', x: 0, y: 0, z: 0, headingDeg: 0,
+      antiAir: [{
+        id: 'enterprise-aa-1', mount: { x: 0, y: 16.5, z: -45 },
+        aim: { headingDeg: 90, pitchDeg: 12, rangeM: 1200, targetId: 'BANDIT' },
+        lastBurst: null,
+      }],
+    }],
+  };
+  await host.step(0, observation);
+  assert.ifError(fault);
+  assert.equal(commands.at(-1).entities[0].pose.headingDeg, 90);
+  assert.equal(commands.at(-1).entities[0].pose.pitchDeg, 12);
+  observation.clock.elapsedSec = 0.1;
+  observation.vessels[0].antiAir[0].lastBurst = { timeSec: 0.1, target: 'BANDIT' };
+  await host.step(12, observation);
+  assert.ifError(fault);
+  assert.equal(commands.at(-1).entities[0].op, 'setPose');
+  assert.equal(commands.at(-1).entities[0].pose.headingDeg, 90);
+  assert.equal(commands.at(-1).fx[0].kind, 'puff');
 });
 
 test('both Enterprise encounters declare the published strike and AA setup', async () => {

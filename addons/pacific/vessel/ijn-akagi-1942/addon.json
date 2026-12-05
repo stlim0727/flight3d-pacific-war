@@ -60,7 +60,20 @@
       "rangeM": 4800,
       "burstIntervalSec": 0.75,
       "roundsPerBurst": 3,
-      "hitChance": 0.04,
+      "gun": {
+        "muzzleVelocityMps": 880,
+        "roundsPerSecond": 7,
+        "projectileMassKg": 0.9,
+        "projectileDiameterM": 0.04,
+        "dragCoefficient": 0.02,
+        "lifeSeconds": 8,
+        "hitRadiusM": 11,
+        "targetRadiusM": 7,
+        "reactionSec": 0.5,
+        "slewDegPerSec": 55,
+        "aimErrorDeg": 0.25,
+        "acceptanceDeg": 2
+      },
       "damagePerHit": 0.035,
       "minimumAltitudeM": 20,
       "maximumAltitudeM": 4000

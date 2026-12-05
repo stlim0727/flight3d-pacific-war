@@ -1,6 +1,8 @@
 // AA lethality is owned by Flight3d core from the vessel antiAir declaration.
-// This script only renders the mount at the declaration's world offset.
+// This script renders the mount at the declaration's offset and follows the
+// solution produced by its autonomous gunner.
 const validPosition = point => point && [point.x, point.y, point.z].every(Number.isFinite);
+const validAngle = value => Number.isFinite(value) ? value : null;
 
 export function create() {
   return {};
@@ -17,11 +19,13 @@ export function step(guns, _tick, { vessels }) {
     const cos = Math.cos(rad);
     const sin = Math.sin(rad);
     const { x: lx, y: ly, z: lz } = battery.mount;
+    const aim = battery.aim;
     const pose = {
       x: vessel.x + lx * cos - lz * sin,
       y: vessel.y + ly,
       z: vessel.z + lx * sin + lz * cos,
-      headingDeg: vessel.headingDeg,
+      headingDeg: validAngle(aim?.headingDeg) ?? vessel.headingDeg,
+      pitchDeg: validAngle(aim?.pitchDeg) ?? 0,
     };
     const wasSpawned = !guns[batteryId];
     if (wasSpawned) {

@@ -28,13 +28,13 @@ test('Pacific aircraft declare target durability, ignition chances and per-mount
   assert.equal(mg.muzzleOffsets.length, 2);
 });
 
-test('Enterprise and Akagi batteries differ in hit chance, interval and reach', () => {
+test('Enterprise and Akagi batteries differ in gunner ballistics, interval and reach', () => {
   const settings = id => {
-    const { hitChance, burstIntervalSec, rangeM } = addon('vessel', id).antiAir;
-    return [hitChance, burstIntervalSec, rangeM];
+    const { gun, burstIntervalSec, rangeM } = addon('vessel', id).antiAir;
+    return [gun.muzzleVelocityMps, gun.aimErrorDeg, gun.hitRadiusM, burstIntervalSec, rangeM];
   };
-  assert.deepEqual(settings('usn-carrier'), [0.075, 0.5, 6000]);
-  assert.deepEqual(settings('ijn-akagi-1942'), [0.04, 0.75, 4800]);
+  assert.deepEqual(settings('usn-carrier'), [900, 0.15, 12, 0.5, 6000]);
+  assert.deepEqual(settings('ijn-akagi-1942'), [880, 0.25, 11, 0.75, 4800]);
 });
 
 test('catalog hashes match the checked-in manifests', () => {
