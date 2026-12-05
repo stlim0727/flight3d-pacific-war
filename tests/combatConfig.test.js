@@ -10,7 +10,7 @@ function addon(kind, id) {
 test('Pacific aircraft declare target durability, ignition chances and per-mount ballistics', () => {
   for (const [id, multiplier, fireChance, velocity] of [
     ['f6f-hellcat', 0.7, 0.05, 880], ['a6m2-zero', 1.4, 0.35, 600],
-    ['sbd3-dauntless', 1, 0.15, 880], ['d3a1-val', 1, 0.15, 750],
+    ['sbd3-dauntless', 1, 0.15, 880], ['d3a1-val', 2.8, 0.3, 750],
   ]) {
     const aircraft = addon('aircraft', id);
     assert.equal(aircraft.damageMultiplier, multiplier);

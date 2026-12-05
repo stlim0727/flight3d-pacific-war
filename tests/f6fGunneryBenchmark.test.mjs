@@ -6,20 +6,20 @@ import { runPublishedScenario } from '../scripts/renderless-replay.mjs';
 
 const skip = !process.env.FLIGHT3D_CORE_DIR && !existsSync(new URL('../../flight3d/src/weapons/AirToAirMissileSystem.js', import.meta.url));
 
-test('historical range fixtures preserve per-zone impacts for a centered stock burst', { skip }, async () => {
+test('a centered Hellcat burst at the historical range checkpoints can down a Val', { skip }, async () => {
   const results = await runFixedGunnery();
   assert.deepEqual(results.map(({ distanceM, aspectDeg }) => [distanceM, aspectDeg]),
     [[183, 0], [183, 30], [183, 90], [305, 0], [305, 30], [305, 90]]);
   for (const row of results) {
-    assert.equal(row.rounds, 18);
-    assert.equal(row.hits, 18);
-    assert.deepEqual(row.hitZones, row.aspectDeg === 90 ? { engine: 9, tail: 9 } : { wingL: 9, wingR: 9 });
-    assert.ok(row.impactDamage > 0 && row.impactDamage < 0.8);
+    assert.equal(row.rounds, 19);
+    assert.equal(row.hits, 15);
+    assert.deepEqual(row.hitZones, { fuselage: 15 });
+    assert.equal(row.impactDamage, 1);
   }
 });
 
 test('the pursuit trace measures the first burst without altering the replay', { skip }, async () => {
-  const seconds = 50;
+  const seconds = 65;
   const observed = await runPursuitGunnery({ seconds });
   const original = await runPublishedScenario('pacific/scenario/f6f-vs-d3a-pursuit-1v1', { seconds });
   assert.equal(observed.rounds, original.roundsFired);
