@@ -25,7 +25,22 @@ test('renderless f6f-vs-d3a preset runs deterministically with unarmed bombers',
 
 test('Enterprise replays run approved strike programs and stage defenders as published', { skip }, async () => {
   for (const id of ['carrier-defense', 'enterprise-deck-scramble']) {
-    const report = compactReport(await runPublishedScenario(id, { seconds: 180 }));
+    const report = compactReport(await runPublishedScenario(id, {
+      seconds: 180,
+      onCombatReady(combat) {
+        if (id !== 'carrier-defense') return;
+        for (const target of combat.targets.filter(aircraft => aircraft.aircraftId === 'f6f-hellcat')) {
+          const pilot = target.dogfight;
+          assert.equal(pilot.profile.gunnery.ballisticFireGate, true);
+          const trigger = pilot.trigger.bind(pilot);
+          pilot.trigger = (self, traffic, aim, time, sight) => {
+            const fire = trigger(self, traffic, aim, time, sight);
+            if (fire) assert.ok(sight?.inRange, 'the published interceptor fires with a valid sight');
+            return fire;
+          };
+        }
+      },
+    }));
     assert.ok(report.counts.aaBurst > 0, id);
     assert.ok(report.counts.aaHit > 0, id);
     assert.ok(report.counts.bombRelease > 0, id);
