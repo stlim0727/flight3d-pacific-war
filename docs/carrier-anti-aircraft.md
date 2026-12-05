@@ -30,16 +30,24 @@ those files at their own commits and keep working.
 
 ## Carrier batteries
 
-Flight3D resolves each battery burst as seeded hit rolls against eligible
-opposing AI aircraft. Each battery fires three rounds per burst. A hit adds
-3.5% base aircraft damage and resolves shrapnel against the fuselage (50%),
-left wing (15%), right wing (15%) or tail (20%). Batteries skip aircraft at
-80% global damage. The carrier scene script draws the visual mount.
+Each mount has an autonomous gunner instead of a fixed, hitscan turret. It
+acquires the nearest eligible hostile, waits through its reaction delay, slews
+the mount toward a lead solution, and fires short bursts only after the sight
+settles. The lead solution advances the target by projectile flight time and
+aims above it to compensate gravity; seeded aim error keeps the shot from being
+perfect. The scene script reads the gunner's heading and pitch and turns the
+displayed mount to match.
 
-| Carrier | Range | Burst interval | Hit chance per round |
-| --- | ---: | ---: | ---: |
-| Enterprise | 6,000 m | 0.5 s | 7.5% |
-| Akagi | 4,800 m | 0.75 s | 4% |
+Rounds use the same ballistic projectile model as aircraft guns: finite muzzle
+velocity, drag, gravity, lifetime and swept-path hit tests. A round damages an
+aircraft only after it actually reaches the target; bursts never apply damage
+at the firing instant. Hits still flow through Flight3D's shared localized
+damage path. Batteries skip aircraft at 80% global damage.
+
+| Carrier | Range | Burst interval | Muzzle velocity | Hit radius | Aim error |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Enterprise | 6,000 m | 0.5 s | 900 m/s | 12 m | 0.15° |
+| Akagi | 4,800 m | 0.75 s | 880 m/s | 11 m | 0.25° |
 
 Aircraft manifests define incoming damage with `aircraft.damageMultiplier`
 and per-fuselage-hit ignition probability with `aircraft.fuelFireChance`.

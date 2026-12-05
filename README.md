@@ -30,9 +30,11 @@ The carrier pilot digest uses its working file.
 
 Carrier Clash equips Enterprise and Akagi with one AA mount each. Long Final and
 the autonomous Enterprise encounters equip Enterprise with the same mount. The
-core applies seeded, deterministic range-limited AA bursts and damage using the
-vessel `antiAir` declaration; this pack supplies the mount model and script that
-renders the mount at its declared position. Gunfire effects are emitted by core.
+core gives each mount an autonomous gunner that tracks and leads hostile
+aircraft, then fires ballistic rounds with finite flight time and swept-path
+hit tests. Hits use the shared localized aircraft damage path. This pack
+declares the gun ballistics and supplies the mount model and script; the script
+turns the displayed mount to the gunner's current heading and pitch.
 
 Carrier Defense and USS Enterprise Deck Scramble are autonomous air-combat encounters around Enterprise. Every Hellcat, Zero, and D3A is a real independently piloted aircraft from the scenario formations: there is no board raid, payload token, guard token, cover order, or scripted bomb-release timer. Spectator view cycles through live aircraft and the tower; Take control transfers the followed aircraft to the player. The pack supplies a pinned D3A formation pilot that establishes a lane, commits to a straight-in dive, proposes release from target geometry, and egresses. Flight3d validates the proposed controls and owns aircraft physics and release events.
 

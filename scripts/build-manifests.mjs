@@ -101,6 +101,36 @@ const carrierAaScript = {
   }],
 };
 
+const enterpriseAaGun = {
+  muzzleVelocityMps: 900,
+  roundsPerSecond: 8,
+  projectileMassKg: 0.9,
+  projectileDiameterM: 0.04,
+  dragCoefficient: 0.02,
+  lifeSeconds: 8,
+  hitRadiusM: 12,
+  targetRadiusM: 8,
+  reactionSec: 0.35,
+  slewDegPerSec: 70,
+  aimErrorDeg: 0.15,
+  acceptanceDeg: 1.5,
+};
+
+const akagiAaGun = {
+  muzzleVelocityMps: 880,
+  roundsPerSecond: 7,
+  projectileMassKg: 0.9,
+  projectileDiameterM: 0.04,
+  dragCoefficient: 0.02,
+  lifeSeconds: 8,
+  hitRadiusM: 11,
+  targetRadiusM: 7,
+  reactionSec: 0.5,
+  slewDegPerSec: 55,
+  aimErrorDeg: 0.25,
+  acceptanceDeg: 2,
+};
+
 
 
 const f6fDogfightProfile = {
@@ -744,7 +774,7 @@ const manifests = [
           rangeM: 4800,
           burstIntervalSec: 0.75,
           roundsPerBurst: 3,
-          hitChance: 0.04,
+          gun: akagiAaGun,
           damagePerHit: 0.035,
           minimumAltitudeM: 20,
           maximumAltitudeM: 4000,
@@ -797,7 +827,7 @@ const manifests = [
           rangeM: 6000,
           burstIntervalSec: 0.5,
           roundsPerBurst: 3,
-          hitChance: 0.075,
+          gun: enterpriseAaGun,
           damagePerHit: 0.035,
           minimumAltitudeM: 20,
           maximumAltitudeM: 4000,
