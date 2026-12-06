@@ -138,8 +138,8 @@
         "role": "intercept",
         "start": {
           "latitude": 28.192,
-          "longitude": -177.334,
-          "altitudeM": 260,
+          "longitude": -177.359,
+          "altitudeM": 1080,
           "headingDeg": 270,
           "speedKnots": 165
         },

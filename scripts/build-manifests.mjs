@@ -298,7 +298,11 @@ function enterpriseScenario({ id, title, staged }) {
       count: 8,
       pattern: 'finger-four',
       role: 'intercept',
-      start: { latitude: 28.192, longitude: -177.334, altitudeM: 260, headingDeg: 270, speedKnots: 165 },
+      // Carrier Defense opens with an airborne fighter merge west of Enterprise.
+      start: {
+        latitude: 28.192, longitude: staged ? -177.334 : -177.359,
+        altitudeM: staged ? 260 : 1080, headingDeg: 270, speedKnots: 165,
+      },
       orbitRadiusM: 1600,
     },
     {
