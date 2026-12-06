@@ -25,7 +25,7 @@ test('renderless f6f-vs-d3a preset runs deterministically with unarmed bombers',
 
 test('Enterprise replays run approved strike programs and stage defenders as published', { skip }, async () => {
   for (const id of ['carrier-defense', 'enterprise-deck-scramble']) {
-    const report = compactReport(await runPublishedScenario(id, {
+    const result = await runPublishedScenario(id, {
       seconds: 180,
       onCombatReady(combat) {
         if (id !== 'carrier-defense') return;
@@ -40,7 +40,17 @@ test('Enterprise replays run approved strike programs and stage defenders as pub
           };
         }
       },
-    }));
+    });
+    const report = compactReport(result);
+    if (id === 'carrier-defense') {
+      const escorts = result.traces.filter(trace => trace.aircraftId === 'a6m2-zero');
+      assert.equal(escorts.length, 8);
+      for (const escort of escorts) {
+        const pass = escort.transitions.find(transition => transition.mode === 'gun-track');
+        assert.ok(pass && pass.timeSec < 20 && pass.aimErrorDeg < 12 && Math.abs(pass.aspectDeg) > 150,
+          `${escort.callsign} tracks the inbound Hellcat during the opening pass`);
+      }
+    }
     assert.ok(report.counts.aaBurst > 0, id);
     assert.ok(report.counts.aaHit > 0, id);
     assert.ok(report.counts.bombRelease > 0, id);

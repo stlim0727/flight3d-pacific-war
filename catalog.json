@@ -153,7 +153,7 @@
       "title": "USS Enterprise Carrier Defense",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/carrier-defense/addon.json",
-      "sha256": "04954cb783dadfc9e738fef64edd4add1179320e58b93af17b7a01b3760aae5b"
+      "sha256": "dcdf499fcb70174092dd78a39da930912e488e6b2cfed593d1479a0c2f695ad8"
     },
     {
       "id": "pacific/scenario/enterprise-deck-scramble",
