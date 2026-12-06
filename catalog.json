@@ -38,6 +38,7 @@
       "showAutopilot": false,
       "showObjectives": true,
       "showVesselsOnCompass": true,
+      "contactMarkerMode": "minimal",
       "contactMarkers": {
         "friendly": {
           "color": "#60a5fa",

@@ -1267,6 +1267,7 @@ writeJson('catalog.json', {
       showAutopilot: false,
       showObjectives: true,
       showVesselsOnCompass: true,
+      contactMarkerMode: 'minimal',
       contactMarkers: {
         friendly: { color: '#60a5fa', aircraft: 'corners', vessel: 'rectangle' },
         hostile: { color: '#ff6b57', aircraft: 'diamond', vessel: 'rectangle' },
