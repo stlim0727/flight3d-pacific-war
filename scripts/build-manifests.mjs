@@ -725,7 +725,7 @@ const manifests = [
         weapons: {
           missiles: false,
           rwr: false,
-          bomb: { id: 'd3a-centerline', label: 'D3A centerline bomb', mount: [0, -1.2, 0] },
+          bomb: { id: 'd3a-centerline', label: '250 kg IJN centerline bomb', mount: [0, -1.2, 0] },
           guns: [{
             id: 'type-97-7-7mm-3x', caliberMm: 7.7, capacity: 1800, roundsPerSecond: 22,
             muzzleVelocityMps: 750, gravityScale: 1, projectileMassKg: 0.0075, damagePerHit: 8,
