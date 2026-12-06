@@ -17,8 +17,18 @@ export function step(state, _tick, { own, reference, payloadAvailable }) {
   let targetSpeed = state.speed;
   let release = false;
 
-  if (!payloadAvailable) state.phase = 'egress';
-  if (state.phase === 'egress') {
+  if (!payloadAvailable && (state.phase === 'ingress' || state.phase === 'dive')) {
+    state.phase = 'recover';
+    state.recoveryAltitude = position.y + 70;
+  }
+  if (state.phase === 'recover' && velocity.y >= 0 && position.y >= state.recoveryAltitude) {
+    state.phase = 'egress';
+  }
+  if (state.phase === 'recover') {
+    // Unload the bank and establish a climb before asking for a turn.
+    targetVz = 15;
+    targetSpeed = 90;
+  } else if (state.phase === 'egress') {
     desiredHeading = state.course + Math.PI;
     const exitAltitude = 900 + 50 * state.slot;
     targetVz = clamp((exitAltitude - position.y) * 0.16, -4, 16);
@@ -54,14 +64,14 @@ export function step(state, _tick, { own, reference, payloadAvailable }) {
     }
   }
 
-  const turningOut = state.phase === 'egress';
-  const bankLimit = turningOut ? 0.67 : 0.27;
-  const desiredBank = clamp(wrap(desiredHeading - heading) * 1.7, -bankLimit, bankLimit);
+  const bankLimit = state.phase === 'egress' ? 0.43 : 0.27;
+  const desiredBank = state.phase === 'recover' ? 0
+    : clamp(wrap(desiredHeading - heading) * 1.7, -bankLimit, bankLimit);
   const targetGamma = Math.atan2(targetVz, Math.max(45, horizontalSpeed));
   const trimAlpha = clamp(0.06 * (75 / Math.max(speed, 45)) ** 2 / Math.cos(bank), 0.018, 0.17);
   const desiredPitch = targetGamma + trimAlpha + clamp((targetGamma - gamma) * 0.3, -0.1, 0.1);
   return {
-    phase: state.phase,
+    phase: state.phase === 'recover' ? 'egress' : state.phase,
     release,
     elevator: clamp((desiredPitch - pitch) * 2.3 - angularVelocity.x * 0.7 + (trimAlpha - alpha) * 0.16, -0.6, 0.6),
     aileron: clamp((desiredBank - bank) * 1.7 + angularVelocity.z * 0.54, -0.65, 0.65),
