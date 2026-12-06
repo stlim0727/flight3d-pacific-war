@@ -152,7 +152,7 @@
       "title": "USS Enterprise Carrier Defense",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/carrier-defense/addon.json",
-      "sha256": "31afe4ea94f779273b91ee905b5ffd5dc6184aa5ca03d34e56052b6efad8efa5"
+      "sha256": "078416b8770e9eacfceb576c42379b7c789593f9f6bc593fca6c85a3594784a2"
     },
     {
       "id": "pacific/scenario/enterprise-deck-scramble",
@@ -160,7 +160,7 @@
       "title": "USS Enterprise Deck Scramble",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/enterprise-deck-scramble/addon.json",
-      "sha256": "6f28cfac90f1c8f203ee9fec80a3c8890cc5fd016e7130ee28f599acca4bd482"
+      "sha256": "fc72c83ce360214a49df53518aa935b19e01ad6a1c06cdd4ce19da43a05f66c6"
     },
     {
       "id": "pacific/scenario/cv6-long-final",
