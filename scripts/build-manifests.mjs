@@ -354,6 +354,9 @@ function enterpriseScenario({ id, title, staged }) {
       title,
       kind: 'challenge',
       spectator: true,
+      spectatorViews: [
+        { kind: 'vessel', label: 'CV-6 Tower', vesselId: 'enterprise-defense', offset: [12, 46, -8], pitchDeg: -8 },
+      ],
       scripts: [carrierAaScript],
       briefing: staged
         ? 'Hellcats launch one by one from Enterprise and their AI pilots immediately join the autonomous air battle.'
