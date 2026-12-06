@@ -40,6 +40,11 @@
       "kind": "formation-pilot",
       "abiVersion": 1,
       "sha256": "d739a477e0bcfa44575e78edce570001bdd160b99bea9a8c7a868ad0a50ac3c9"
+    },
+    {
+      "kind": "formation-pilot",
+      "abiVersion": 1,
+      "sha256": "43b5301a2ebd9be6b9b22005aa48dbff92f593ab2df8121e2fd8c0db607711a8"
     }
   ]
 }

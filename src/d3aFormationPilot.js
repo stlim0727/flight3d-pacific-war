@@ -17,7 +17,7 @@ export function step(state, _tick, { own, reference, payloadAvailable }) {
   let targetSpeed = state.speed;
   let release = false;
 
-  if (!payloadAvailable && (state.phase === 'ingress' || state.phase === 'dive')) {
+  if ((!payloadAvailable || own.fireDetected === true) && (state.phase === 'ingress' || state.phase === 'dive')) {
     state.phase = 'recover';
     state.recoveryAltitude = position.y + 70;
   }
