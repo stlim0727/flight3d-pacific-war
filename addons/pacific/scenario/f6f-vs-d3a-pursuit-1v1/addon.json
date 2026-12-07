@@ -111,6 +111,43 @@
         "aircraftId": "d3a1-val",
         "pilotPersonaId": "d3a1-val-bomber",
         "pilotKind": "bomber",
+        "pilotProfile": {
+          "stallSpeedKnots": 72,
+          "cruiseStallFactor": 1.6,
+          "control": {
+            "bankLimitDeg": 50,
+            "loadLimitG": 5,
+            "pitchRateLimitDegS": 15,
+            "smoothSeconds": 0.22,
+            "vibrationRms": 0.02
+          },
+          "dive": {
+            "startRangeM": [
+              700,
+              5200
+            ],
+            "releaseRangeM": [
+              200,
+              900
+            ],
+            "releaseAltitudeM": [
+              100,
+              450
+            ],
+            "minimumAltitudeM": [
+              80,
+              300
+            ],
+            "diveAngleDeg": [
+              15,
+              60
+            ],
+            "speedStallFactor": [
+              1.2,
+              2.4
+            ]
+          }
+        },
         "count": 1,
         "pattern": "line-abreast",
         "start": {

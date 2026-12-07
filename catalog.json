@@ -2,11 +2,7 @@
   "schemaVersion": 1,
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
-    "ref": "feat/addon-api-version",
-    "commit": "856bde09b424606e4140ba6efd20d7cfca002dde",
-    "commitDate": "2026-12-07T16:59:06+09:00",
-    "revision": "856bde0",
-    "builtAt": "2026-12-07T15:18:26.545Z"
+    "ref": "main"
   },
   "pack": {
     "id": "pacific-war-1942",
@@ -65,7 +61,7 @@
       "title": "Midway Atoll & Pacific Theatre (1942)",
       "publisher": "pacific",
       "url": "addons/pacific/region/midway-sea/addon.json",
-      "sha256": "a4325cf3f2677eaa632bc954625fa2a969363ef4447b0ae3d6adf04061a2a5d0"
+      "sha256": "2228d2ae03cd2e67e0e4cf4c73c3192aaf010c758b1393c0691243db610e3221"
     },
     {
       "id": "pacific/aircraft/f6f-hellcat",
@@ -121,7 +117,7 @@
       "title": "Midway Carrier Clash (USN vs IJN)",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/midway-dogfight/addon.json",
-      "sha256": "6ae84a966025308ca37881b91bf1c759d50644468d5b3ddb3ddfdac5e515eddb"
+      "sha256": "8ca45936bafdfdab1801b922377953f7c353e5c089889b0fe0a46d75e0c091a8"
     },
     {
       "id": "pacific/scenario/f6f-vs-d3a-pursuit",
@@ -129,7 +125,7 @@
       "title": "Hellcat Pursuit 8v8",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/f6f-vs-d3a-pursuit/addon.json",
-      "sha256": "da3bd667cd2465fbdfa152acd76ff0e47421de10ac424d38b1bae757237185b6"
+      "sha256": "c8bbb06fbde1ffc3fd6f88c6bd98e82cb159d3e7c96aa0d72f34c41c12eee59e"
     },
     {
       "id": "pacific/scenario/f6f-vs-d3a-pursuit-1v1",
@@ -137,7 +133,7 @@
       "title": "Hellcat Pursuit 1v1",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/f6f-vs-d3a-pursuit-1v1/addon.json",
-      "sha256": "0d31a99f5fdb169c30539b29ba83099dac04bf8cce83addbd207351ac8690756"
+      "sha256": "0f036fdde1b82a762516734e17c5d4f6428b677c4350fc08731c50fe46f7d124"
     },
     {
       "id": "pacific/scenario/midway-4v4",
@@ -153,7 +149,7 @@
       "title": "USS Enterprise Carrier Defense",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/carrier-defense/addon.json",
-      "sha256": "d59548f64fbbe6d62977f93174ac635080b2569e8b50c754722e488ec8b6b464"
+      "sha256": "e6d2a0e5b79490c8edb07c7b54f3fd60ac6dd01a4b44469730bc5b7406c11195"
     },
     {
       "id": "pacific/scenario/enterprise-deck-scramble",
@@ -161,7 +157,7 @@
       "title": "USS Enterprise Deck Scramble",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/enterprise-deck-scramble/addon.json",
-      "sha256": "ee9e1665a8cf85c62131f7e694f0dda77b74a5d8b2246a13c088479bb130d865"
+      "sha256": "e7300863e36d68321428100e38ed288c4b50bcfc793d5f636a848613212f98d1"
     },
     {
       "id": "pacific/scenario/cv6-long-final",
@@ -169,7 +165,7 @@
       "title": "CV-6 Long Final",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/cv6-long-final/addon.json",
-      "sha256": "1bc287aa328e37125c577418a4a172cdd73c323cade1baad922ea684adf5661e"
+      "sha256": "96601438a5bf91a128cf84eb27f9fcc1f458f1a943e94b43d777fd25d4ace431"
     }
   ]
 }

@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -36,8 +38,8 @@ jobs:
         run: |
           printf 'Pacific War %s\n' "$(git rev-parse HEAD)"
           printf 'Flight3d %s\n' "$(git -C flight3d rev-parse HEAD)"
-      - name: Generate the catalog and manifests
-        run: node scripts/build-manifests.mjs
+      - name: Check generated catalog and manifests
+        run: npm run check:generated
       - run: FLIGHT3D_CORE_DIR=flight3d npm test
       - name: Stage the tested Pages output
         if: github.event_name != 'pull_request'
@@ -46,7 +48,8 @@ jobs:
           mkdir -p "$pages_dir"
           git archive HEAD | tar -x -C "$pages_dir"
           node --input-type=module - "$pages_dir" <<'JS'
-          import { copyFileSync, mkdirSync, readFileSync } from 'node:fs';
+          import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+          import { execFileSync } from 'node:child_process';
           import { dirname, join } from 'node:path';
 
           const output = process.argv[2];
@@ -56,6 +59,14 @@ jobs:
             mkdirSync(dirname(destination), { recursive: true });
             copyFileSync(path, destination);
           }
+          catalog.git = {
+            ...catalog.git,
+            ref: process.env.GITHUB_REF_NAME,
+            commit: process.env.GITHUB_SHA,
+            revision: process.env.GITHUB_SHA.slice(0, 7),
+            commitDate: execFileSync('git', ['show', '-s', '--format=%cI', process.env.GITHUB_SHA], { encoding: 'utf8' }).trim(),
+          };
+          writeFileSync(join(output, 'catalog.json'), `${JSON.stringify(catalog, null, 2)}\n`);
           JS
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'

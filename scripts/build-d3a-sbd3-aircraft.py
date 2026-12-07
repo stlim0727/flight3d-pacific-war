@@ -16,8 +16,8 @@ from mathutils import Matrix, Vector
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUTPUTS = {
-    "D3A": os.path.join(ROOT, "addons/pacific/aircraft/d3a1-val/assets/d3a1-val.glb"),
-    "SBD3": os.path.join(ROOT, "addons/pacific/aircraft/sbd3-dauntless/assets/sbd3-dauntless.glb"),
+    "D3A": os.path.join(ROOT, "assets/d3a-single.glb"),
+    "SBD3": os.path.join(ROOT, "assets/sbd3-entity.glb"),
 }
 
 MATERIALS = {}
