@@ -32,12 +32,15 @@ export async function loadPack({ coreVersion, disarm = [] } = {}) {
   const [
     { ADDON_API_VERSION },
     { resolveExclusivePackCatalog },
+    { setBehaviorApprovalUrls },
     aircraftConfig,
   ] = await Promise.all([
     fromCore('src/addons/addonContract.js'),
     fromCore('src/addons/addonCatalogBrowser.js'),
+    fromCore('src/addons/runtime/loadApprovedAddonBehavior.js'),
     fromCore('src/config/aircraftConfigs.js'),
   ]);
+  setBehaviorApprovalUrls([new URL('behavior-approvals.json', catalogUrl).href]);
   const catalog = JSON.parse(await readFile(path.join(root, 'catalog.json'), 'utf8'));
   const pack = await resolveExclusivePackCatalog(catalog, {
     catalogUrl,

@@ -9,13 +9,13 @@ import { Worker as NodeWorker } from 'node:worker_threads';
 const coreDir = path.resolve(process.env.FLIGHT3D_CORE_DIR ?? '../flight3d');
 const fromCore = relative => import(pathToFileURL(path.join(coreDir, relative)));
 const [
-  { DEFAULT_EXCLUSIVE_PACKS },
+  { setBehaviorApprovalUrls },
   { createAddonBehaviorVm },
   { createScenarioFlightUiController, loadScenarioFlightUiController },
   { FlightUiPlanner },
   { getLanguage, setLanguage },
 ] = await Promise.all([
-  fromCore('src/addons/packRegistry.js'),
+  fromCore('src/addons/runtime/loadApprovedAddonBehavior.js'),
   fromCore('src/addons/runtime/addonBehaviorVm.js'),
   fromCore('src/addons/ScenarioFlightUiController.js'),
   fromCore('src/ui/FlightUiPlanner.js'),
@@ -26,7 +26,10 @@ const root = new URL('../', import.meta.url);
 const manifest = JSON.parse(await readFile(new URL('addons/pacific/scenario/midway-4v4/addon.json', root), 'utf8'));
 const panelSource = await readFile(new URL('src/midway4v4Panel.js', root), 'utf8');
 const behaviorApprovalsText = await readFile(new URL('behavior-approvals.json', root), 'utf8');
-const approvalUrls = new Set(DEFAULT_EXCLUSIVE_PACKS.map(pack => pack.behaviorApprovalsUrl).filter(Boolean));
+const policyUrl = 'https://pack.example/behavior-approvals.json';
+const approvalUrls = new Set([policyUrl]);
+test.beforeEach(() => setBehaviorApprovalUrls([policyUrl]));
+test.after(() => setBehaviorApprovalUrls([]));
 
 function createDomStub() {
   class StubClassList {

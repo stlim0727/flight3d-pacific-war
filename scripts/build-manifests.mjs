@@ -209,6 +209,25 @@ const f6fDogfightProfile = {
   },
 };
 
+const a6m2DogfightProfile = {
+  stallSpeedKnots: 78,
+  reactionSec: { nominal: 0.4, startleMaximum: 1 },
+  perception: { opticalRangeM: 5500, opticalBearingErrorDeg: 2, contactTtlSec: 1.4 },
+  control: { bankLimitDeg: 65, loadLimitG: 6.5, pitchRateLimitDegS: 19, smoothSeconds: 0.18, vibrationRms: 0.035 },
+  guidance: { pursuitSpeedOffsetMps: -8, searchSpeedOffsetMps: -8, cruiseStallFactor: 1.65, closingStallFactor: 1.65 },
+};
+
+const d3aBomberProfile = {
+  pilotKind: 'bomber',
+  stallSpeedKnots: 72,
+  control: { bankLimitDeg: 50, loadLimitG: 5, pitchRateLimitDegS: 15, smoothSeconds: 0.22, vibrationRms: 0.02 },
+  dive: {
+    startRangeM: [700, 5200], releaseRangeM: [200, 900],
+    releaseAltitudeM: [100, 450], minimumAltitudeM: [80, 300],
+    diveAngleDeg: [15, 60], speedStallFactor: [1.2, 2.4],
+  },
+};
+
 function pursuitDemo({ id = 'f6f-vs-d3a-pursuit', count = 8 } = {}) {
   const solo = count === 1;
   const start = { latitude: 28.19, longitude: -177.375, altitudeM: 900, headingDeg: 90, speedKnots: solo ? 145 : 165 };
@@ -245,6 +264,7 @@ function pursuitDemo({ id = 'f6f-vs-d3a-pursuit', count = 8 } = {}) {
     aircraftId: 'd3a1-val',
     pilotPersonaId: 'd3a1-val-bomber',
     pilotKind: 'bomber',
+    pilotProfile: d3aBomberProfile,
     count: 1,
     pattern: 'line-abreast',
     start: {
@@ -319,6 +339,7 @@ function enterpriseScenario({ id, title, staged }) {
       faction: 'hostile',
       aircraftId: 'a6m2-zero',
       pilotPersonaId: 'a6m2-dogfight',
+      pilotProfile: a6m2DogfightProfile,
       count: staged ? 4 : 8,
       pattern: 'v-formation',
       role: 'escort',
@@ -332,6 +353,7 @@ function enterpriseScenario({ id, title, staged }) {
       // Older simulator builds still bind the legacy persona.
       pilotPersonaId: 'd3a1-val-bomber',
       pilotKind: 'bomber',
+      pilotProfile: d3aBomberProfile,
       task: 'strike',
       pilotProgram: {
         kind: 'formation-pilot',
@@ -992,6 +1014,7 @@ const manifests = [
             id: 'usn-vf-escort',
             faction: 'friendly',
             aircraftId: 'f6f-hellcat',
+            pilotProfile: f6fDogfightProfile,
             count: 4,
             pattern: 'finger-four',
             role: 'escort',
@@ -1002,6 +1025,7 @@ const manifests = [
             id: 'ijn-kido-butai-cap',
             faction: 'hostile',
             aircraftId: 'a6m2-zero',
+            pilotProfile: a6m2DogfightProfile,
             count: 4,
             pattern: 'v-formation',
             role: 'intercept',
@@ -1094,13 +1118,7 @@ const manifests = [
             faction: 'hostile',
             aircraftId: 'a6m2-zero',
             pilotPersonaId: 'a6m2-dogfight',
-            pilotProfile: {
-              stallSpeedKnots: 78,
-              reactionSec: { nominal: 0.4, startleMaximum: 1 },
-              perception: { opticalRangeM: 5500, opticalBearingErrorDeg: 2, contactTtlSec: 1.4 },
-              control: { bankLimitDeg: 65, loadLimitG: 6.5, pitchRateLimitDegS: 19, smoothSeconds: 0.18, vibrationRms: 0.035 },
-              guidance: { pursuitSpeedOffsetMps: -8, searchSpeedOffsetMps: -8, cruiseStallFactor: 1.65, closingStallFactor: 1.65 },
-            },
+            pilotProfile: a6m2DogfightProfile,
             count: 4,
             pattern: 'v-formation',
             start: { latitude: 28.16, longitude: -177.502, altitudeM: 1850, headingDeg: 90, speedKnots: 180 },
@@ -1261,6 +1279,7 @@ writeJson('catalog.json', {
     title: 'Pacific War 1942',
     subtitle: 'Midway Carrier Operations',
     mode: 'exclusive',
+    behaviorApprovalsUrl: `https://raw.githubusercontent.com/${REPO}/${REF}/behavior-approvals.json`,
     lobby: {
       layout: 'theater',
       theme: 'pacific-1942',
