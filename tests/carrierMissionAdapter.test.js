@@ -381,9 +381,14 @@ test('the approved pack pilot traps the Hellcat through QuickJS', {
   skip: !fs.existsSync(path.join(CORE_DIR, 'src/pilot/AddonPilotHost.js')),
 }, async t => {
   const { createNodeAddonWorker } = await coreImport('tests/helpers/nodeAddonWorker.js');
+  const { setBehaviorApprovalUrls } = await coreImport('src/addons/runtime/loadApprovedAddonBehavior.js');
   const worker = globalThis.Worker;
   globalThis.Worker = function AddonWorker() { return createNodeAddonWorker(); };
-  t.after(() => { globalThis.Worker = worker; });
+  setBehaviorApprovalUrls(['https://addons.example/pacific/behavior-approvals.json']);
+  t.after(() => {
+    setBehaviorApprovalUrls([]);
+    globalThis.Worker = worker;
+  });
   const approval = readJson('behavior-approvals.json');
   const { scenario } = pack();
   const source = fs.readFileSync(path.join(ROOT, 'src/carrierLandingPilot.js'), 'utf8');
