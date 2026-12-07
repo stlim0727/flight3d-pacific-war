@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
-    "ref": "fix/aa-tracer-motion",
-    "commit": "b94afc2cd5c6e157cd5db3dea10ad607c86a51e7",
-    "commitDate": "2026-12-05T17:12:22Z",
-    "revision": "b94afc2",
-    "builtAt": "2026-12-05T17:12:22.596Z"
+    "ref": "main",
+    "commit": "b3815948602b30e19589446ac6eb4f93a1de23e5",
+    "commitDate": "2026-12-07T09:19:40+09:00",
+    "revision": "b381594",
+    "builtAt": "2026-12-07T07:04:39.151Z"
   },
   "pack": {
     "id": "pacific-war-1942",
@@ -121,7 +121,7 @@
       "title": "Midway Carrier Clash (USN vs IJN)",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/midway-dogfight/addon.json",
-      "sha256": "dbb33166c96cf7e303ba3c13a73c63e672e34aa09ed803d056584f7868b32daf"
+      "sha256": "a96ad801f5e661fe3c7f328d4783d4e8259e689557eb490828aaa4b9128dc5f9"
     },
     {
       "id": "pacific/scenario/f6f-vs-d3a-pursuit",
@@ -153,7 +153,7 @@
       "title": "USS Enterprise Carrier Defense",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/carrier-defense/addon.json",
-      "sha256": "83c29ad8578c55d4daa94c0af16503fc8685b246ba1e080390d8d9875bfa0680"
+      "sha256": "54f9f308677590c0cf37c8b8cf90fadd02cc065c8d7dbe25e838b5f0777df407"
     },
     {
       "id": "pacific/scenario/enterprise-deck-scramble",
@@ -161,7 +161,7 @@
       "title": "USS Enterprise Deck Scramble",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/enterprise-deck-scramble/addon.json",
-      "sha256": "cd77eb0861b2affbe3a90887afc0f2d2ae6002f02460c4e3ed801d32f5088336"
+      "sha256": "132f748159ee7cec439ce45341160ceb62c9646b074b317892fa58c60bdc4037"
     },
     {
       "id": "pacific/scenario/cv6-long-final",
@@ -169,7 +169,7 @@
       "title": "CV-6 Long Final",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/cv6-long-final/addon.json",
-      "sha256": "68210fbb178d271de56adf37e0d49013ad01e443f6d25067698e6241c7ae04f8"
+      "sha256": "75d63f32c39c33a03113c49a947db33cdcd363d451919533cdcc14cd4bd7f5b4"
     }
   ]
 }
