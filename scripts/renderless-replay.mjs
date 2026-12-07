@@ -30,13 +30,11 @@ async function fetchPackFile(url) {
 
 export async function loadPack({ coreVersion, disarm = [] } = {}) {
   const [
-    { ADDON_API_VERSION },
-    { resolveExclusivePackCatalog },
+    { ADDON_API_VERSION, resolveExclusivePackCatalog },
     aircraftConfig,
   ] = await Promise.all([
-    fromCore('src/addons/addonContract.js'),
-    fromCore('src/addons/addonCatalogBrowser.js'),
-    fromCore('src/config/aircraftConfigs.js'),
+    fromCore('src/public/addon-contract.js'),
+    fromCore('src/public/headless-addon.js'),
   ]);
   const catalog = JSON.parse(await readFile(path.join(root, 'catalog.json'), 'utf8'));
   const pack = await resolveExclusivePackCatalog(catalog, {
@@ -52,10 +50,7 @@ export async function loadPack({ coreVersion, disarm = [] } = {}) {
 }
 
 export async function createCombat() {
-  const [{ AirToAirMissileSystem }, { AddonVesselLayer }] = await Promise.all([
-    fromCore('src/weapons/AirToAirMissileSystem.js'),
-    fromCore('src/environment/AddonVessels.js'),
-  ]);
+  const { AirToAirMissileSystem, AddonVesselLayer } = await fromCore('src/public/headless-addon.js');
   return {
     AirToAirMissileSystem,
     AddonVesselLayer,
@@ -288,16 +283,14 @@ export async function runPublishedScenario(id, { seconds, dt, hellcatGuidance, o
   try {
     const [
       { AirToAirMissileSystem, AddonVesselLayer },
+      { AddonScenarioRunner, installScenarioEncounter, scenarioSeed, scenarioCombatObservation, scenarioEncounterSnapshot, spectatorCombatState },
       { publishedScenarioById },
-      { AddonScenarioRunner },
-      { installScenarioEncounter, scenarioSeed, scenarioCombatObservation, scenarioEncounterSnapshot, spectatorCombatState },
       { prepareFormationPilotPrograms },
     ] = await Promise.all([
       createCombat(),
-      fromCore('src/addons/scenarioPackBinding.js'),
-      fromCore('src/addons/ScenarioRunner.js'),
-      fromCore('src/addons/scenarioEncounter.js'),
-      fromCore('src/addons/runtime/formationPilotProgram.js'),
+      fromCore('src/public/headless-addon.js'),
+      fromCore('src/public/addon-contract.js'),
+      fromCore('src/public/addon-runtime.js'),
     ]);
     const scenario = publishedScenarioById(pack, id);
     if (!scenario) throw new Error(`unknown published scenario: ${id}`);

@@ -6,15 +6,15 @@ import { pathToFileURL } from 'node:url';
 
 const coreDir = path.resolve(process.env.FLIGHT3D_CORE_DIR ?? '../flight3d');
 const fromCore = relative => import(pathToFileURL(path.join(coreDir, relative)));
-const [{ ADDON_API_VERSION }, { resolveExclusivePackCatalog }, { registerAddonAircraft, unregisterAddonAircraft }, { AirToAirMissileSystem }, { planFlightUi }, { installScenarioEncounter }] =
-  await Promise.all([
-    fromCore('src/addons/addonContract.js'),
-    fromCore('src/addons/addonCatalogBrowser.js'),
-    fromCore('src/config/aircraftConfigs.js'),
-    fromCore('src/weapons/AirToAirMissileSystem.js'),
-    fromCore('src/ui/FlightUiPlanner.js'),
-    fromCore('src/addons/scenarioEncounter.js'),
-  ]);
+const [
+  { ADDON_API_VERSION, resolveExclusivePackCatalog },
+  { registerAddonAircraft, unregisterAddonAircraft, AirToAirMissileSystem, installScenarioEncounter },
+  { planFlightUi },
+] = await Promise.all([
+  fromCore('src/public/addon-contract.js'),
+  fromCore('src/public/headless-addon.js'),
+  fromCore('src/public/addon-testing.js'),
+]);
 
 const root = new URL('../', import.meta.url);
 const catalog = JSON.parse(await readFile(new URL('catalog.json', root)));

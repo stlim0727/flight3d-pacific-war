@@ -4,29 +4,22 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import test from 'node:test';
 import { pathToFileURL } from 'node:url';
-import { Worker as NodeWorker } from 'node:worker_threads';
 
 const coreDir = path.resolve(process.env.FLIGHT3D_CORE_DIR ?? '../flight3d');
 const fromCore = relative => import(pathToFileURL(path.join(coreDir, relative)));
 const [
-  { DEFAULT_EXCLUSIVE_PACKS },
+  { createScenarioFlightUiController, loadScenarioFlightUiController, FlightUiPlanner, getLanguage, setLanguage, createNodeAddonWorker },
   { createAddonBehaviorVm },
-  { createScenarioFlightUiController, loadScenarioFlightUiController },
-  { FlightUiPlanner },
-  { getLanguage, setLanguage },
 ] = await Promise.all([
-  fromCore('src/addons/packRegistry.js'),
-  fromCore('src/addons/runtime/addonBehaviorVm.js'),
-  fromCore('src/addons/ScenarioFlightUiController.js'),
-  fromCore('src/ui/FlightUiPlanner.js'),
-  fromCore('src/i18n/index.js'),
+  fromCore('src/public/addon-testing.js'),
+  fromCore('src/public/addon-runtime.js'),
 ]);
 
 const root = new URL('../', import.meta.url);
 const manifest = JSON.parse(await readFile(new URL('addons/pacific/scenario/midway-4v4/addon.json', root), 'utf8'));
 const panelSource = await readFile(new URL('src/midway4v4Panel.js', root), 'utf8');
 const behaviorApprovalsText = await readFile(new URL('behavior-approvals.json', root), 'utf8');
-const approvalUrls = new Set(DEFAULT_EXCLUSIVE_PACKS.map(pack => pack.behaviorApprovalsUrl).filter(Boolean));
+const approvalUrl = 'https://pack.example/behavior-approvals.json';
 
 function createDomStub() {
   class StubClassList {
@@ -124,23 +117,7 @@ function createDomStub() {
   return { doc, host: doc.createElement('div') };
 }
 
-function createNodeWorker() {
-  const url = pathToFileURL(path.join(coreDir, 'src/addons/runtime/addonBehavior.worker.js')).href;
-  const node = new NodeWorker(`
-    const { parentPort } = require('node:worker_threads');
-    global.self = { postMessage: data => parentPort.postMessage(data) };
-    import(${JSON.stringify(url)}).then(() => {
-      parentPort.on('message', data => self.onmessage({ data }));
-    });
-  `, { eval: true });
-  const worker = {
-    postMessage: message => node.postMessage(message),
-    terminate: () => node.terminate(),
-  };
-  node.on('message', data => worker.onmessage?.({ data }));
-  node.on('error', error => worker.onerror?.(error));
-  return worker;
-}
+const createNodeWorker = createNodeAddonWorker;
 
 test('midway-4v4 addon manifest pins exact disk SHA-256 for src/midway4v4Panel.js', () => {
   const actualSha = createHash('sha256').update(panelSource).digest('hex');
@@ -231,11 +208,12 @@ test('midway4v4Panel drives one unified foldable FlightUiPlanner card and dispat
     };
     const module = await loadScenarioFlightUiController(descriptor, {
       fetchImpl: async url => {
-        if (approvalUrls.has(url)) return new Response(behaviorApprovalsText, { status: 200 });
+        if (url === approvalUrl) return new Response(behaviorApprovalsText, { status: 200 });
         if (url === descriptor.url) return new Response(panelSource, { status: 200 });
         return new Response('not found', { status: 404 });
       },
       createWorker: createNodeWorker,
+      approvalUrls: [approvalUrl],
     });
     const actionsInvoked = [];
     const controller = createScenarioFlightUiController(module, descriptor, {

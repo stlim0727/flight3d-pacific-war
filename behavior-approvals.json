@@ -2,11 +2,6 @@
   "schemaVersion": 1,
   "approvals": [
     {
-      "kind": "carrier-approach-light",
-      "abiVersion": 1,
-      "sha256": "2c286bbed3f32b0647d49efadc5e0fe9f0379a5bfc55c5d4fa99119511b1c794"
-    },
-    {
       "kind": "carrier-deck-status-board",
       "abiVersion": 1,
       "sha256": "8f1e014b44755e3f2fc852299ddfb5e516656042995b13f7e045387903155013"

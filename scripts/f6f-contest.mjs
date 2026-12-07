@@ -26,8 +26,7 @@ async function main() {
     throw new Error('Usage: node scripts/f6f-contest.mjs [RAW_GITHUB_URL | --file ENTRY.mjs] [--scenario carrier-defense|deck-scramble] [--sha256 HEX]');
   }
 
-  const { MAX_BEHAVIOR_SOURCE_BYTES: maxBytes } = await fromCore('src/addons/runtime/behaviorLimits.js');
-  const { readBoundedAddonText } = await fromCore('src/addons/runtime/loadVerifiedAddonSource.js');
+  const { MAX_BEHAVIOR_SOURCE_BYTES: maxBytes, readBoundedAddonText, prepareAddonBehaviorVm } = await fromCore('src/public/addon-runtime.js');
   let source;
   if (locator) {
     const url = new URL(locator);
@@ -46,7 +45,6 @@ async function main() {
 
   const digest = source === undefined ? null : createHash('sha256').update(source).digest('hex');
   if (values.sha256 && values.sha256 !== digest) throw new Error('Submission SHA-256 mismatch');
-  const { prepareAddonBehaviorVm } = await fromCore('src/addons/runtime/addonBehaviorVm.js');
   const instantiate = source === undefined ? null : await prepareAddonBehaviorVm(source);
   const guests = new Map();
   let steps = 0;

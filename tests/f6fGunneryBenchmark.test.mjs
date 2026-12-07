@@ -4,7 +4,10 @@ import test from 'node:test';
 import { runFixedGunnery, runPursuitGunnery } from '../scripts/f6f-gunnery-benchmark.mjs';
 import { runPublishedScenario } from '../scripts/renderless-replay.mjs';
 
-const skip = !process.env.FLIGHT3D_CORE_DIR && !existsSync(new URL('../../flight3d/src/weapons/AirToAirMissileSystem.js', import.meta.url));
+const coreDir = process.env.FLIGHT3D_CORE_DIR
+  ? new URL(`file://${process.env.FLIGHT3D_CORE_DIR.replace(/\/$/, '')}/`)
+  : new URL('../../flight3d/', import.meta.url);
+const skip = !existsSync(new URL('src/public/headless-addon.js', coreDir));
 
 test('a centered Hellcat burst at the historical range checkpoints can down a Val', { skip }, async () => {
   const results = await runFixedGunnery();

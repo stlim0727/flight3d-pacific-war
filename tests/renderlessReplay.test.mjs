@@ -1,12 +1,9 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { runPreset, compactReport, runPublishedScenario, runReplay } from '../scripts/renderless-replay.mjs';
 
 const skip = !process.env.FLIGHT3D_CORE_DIR && !process.env.FLIGHT3D_MODELLED_AA;
-const sightLoop = existsSync(join(process.env.FLIGHT3D_CORE_DIR ?? 'flight3d', 'src/persona/SquadronDogfight.js'))
-  && readFileSync(join(process.env.FLIGHT3D_CORE_DIR ?? 'flight3d', 'src/persona/SquadronDogfight.js'), 'utf8').includes('gun-track');
 
 test('renderless f6f-vs-d3a preset runs deterministically with unarmed bombers', { skip }, async () => {
   const first = compactReport(await runPreset('f6f-vs-d3a', {
@@ -114,7 +111,7 @@ test('the demo defaults replay the published Hellcat Pursuit scenarios', { skip 
   }
 });
 
-test('8v8 Hellcat pursuit converts ballistic sight tracking into gun damage', { skip: skip || !sightLoop }, async () => {
+test('8v8 Hellcat pursuit converts ballistic sight tracking into gun damage', { skip }, async () => {
   const result = await runPreset('f6f-vs-d3a', { disarm: ['d3a1-val'], seconds: 180, seed: 72 });
   const report = compactReport(result);
   assert.ok(report.roundsFired > 0, 'the pilot fires when it has a firing solution');
@@ -125,7 +122,7 @@ test('8v8 Hellcat pursuit converts ballistic sight tracking into gun damage', { 
     || trace.fireDecisions.includes('burst-continuing')), 'bursts are authorized by the sight gate');
 });
 
-test('synthetic engagements fire with mismatched speed and heading', { skip: skip || !sightLoop }, async () => {
+test('synthetic engagements fire with mismatched speed and heading', { skip }, async () => {
   const cases = [
     { name: 'speed mismatch', blueSpeed: 190, redSpeed: 135 },
     { name: 'heading mismatch', blueHeading: 90, redHeading: 200, expectDamage: true },

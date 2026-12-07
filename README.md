@@ -104,8 +104,7 @@ Flight3D releases keep using their built-in profiles.
 The CV-6 scenario selects the built-in `carrier-landing-v1` recovery in Flight3d
 add-on API 1.1.0. The scenario supplies the approach, target vessel placement,
 pilot tuning, and completion event. Flight3d owns aircraft setup, moving-deck
-contact, arrestment, and trap scoring. Older pinned scenarios still use
-`src/carrierMissionAdapter.js`.
+contact, arrestment, and trap scoring.
 
 CV-6 Long Final publishes a longer, higher initial approach on the same carrier.
 The manifest pins the default recovery pilot in `src/carrierLandingPilot.js`.

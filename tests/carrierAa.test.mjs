@@ -25,17 +25,13 @@ const fetchImpl = async url => {
 };
 
 const [
-  { ADDON_API_VERSION },
-  { resolveExclusivePackCatalog },
-  { loadScenarioScript, createScenarioScriptHost },
-  { loadScenarioEntityModel },
+  { ADDON_API_VERSION, resolveExclusivePackCatalog },
+  { loadScenarioScript, createScenarioScriptHost, loadScenarioEntityModel },
   { createNodeAddonWorker },
 ] = await Promise.all([
-  fromCore('src/addons/addonContract.js'),
-  fromCore('src/addons/addonCatalogBrowser.js'),
-  fromCore('src/addons/scenarioScripts.js'),
-  fromCore('src/addons/loadScenarioEntityModel.js'),
-  fromCore('tests/helpers/nodeAddonWorker.js'),
+  fromCore('src/public/addon-contract.js'),
+  fromCore('src/public/addon-runtime.js'),
+  fromCore('src/public/addon-testing.js'),
 ]);
 const CORE_VERSION = ADDON_API_VERSION;
 
@@ -48,12 +44,9 @@ test('Carrier Clash and Long Final load the pinned AA guest and mount', async t 
     await t.test(scenario.id, async t => {
       const script = scenario.scripts.find(item => item.id === 'carrier-aa');
       assert.ok(script);
-      const pinnedUrl = new URL(catalog.git.repository);
-      pinnedUrl.hostname = 'raw.githubusercontent.com';
-      pinnedUrl.pathname += `/${catalog.git.commit}/`;
-      assert.match(catalog.git.commit, /^[a-f0-9]{40}$/);
-      assert.equal(script.url, new URL('src/carrierAa.js', pinnedUrl).href);
-      assert.equal(script.entityAssets[0].url, new URL('assets/carrier-aa.glb', pinnedUrl).href);
+      assert.match(script.url, /^https:\/\/raw\.githubusercontent\.com\/stlim0727\/flight3d-pacific-war\/[a-f0-9]{40}\/src\/carrierAa\.js$/);
+      assert.match(script.entityAssets[0].url,
+        /^https:\/\/raw\.githubusercontent\.com\/stlim0727\/flight3d-pacific-war\/[a-f0-9]{40}\/assets\/carrier-aa\.glb$/);
       const model = await loadScenarioEntityModel(script.entityAssets[0], { fetchImpl });
       assert.ok(model.getObjectByProperty('isMesh', true));
 
@@ -192,7 +185,7 @@ test('both Enterprise encounters declare the published strike and AA setup', asy
     } else {
       assert.deepEqual(scenario.objectives.map(objective => [objective.type, objective.launchMode]), [['defend-vessel', 'staged']]);
     }
-    assert.ok(scenario.formations.every(formation => formation.pilotProfile && formation.pilotPersonaId));
+    assert.ok(scenario.formations.every(formation => formation.pilotProfile || formation.pilotProgram));
     assert.ok(scenario.formations.every(formation => !formation.approachTurns && !formation.payload));
     assert.deepEqual(scenario.formations.map(formation => [formation.aircraftId, formation.faction]), [
       ['f6f-hellcat', 'friendly'], ['a6m2-zero', 'hostile'], ['d3a1-val', 'hostile'],

@@ -6,8 +6,7 @@ import { create, step } from '../src/d3aFormationPilot.js';
 
 const core = resolve(process.env.FLIGHT3D_CORE_DIR ?? '../flight3d');
 const fromCore = file => import(pathToFileURL(resolve(core, file)).href);
-const { Vector3, Quaternion, Euler } = await fromCore('node_modules/three/build/three.module.js');
-const { BanditFlightModel } = await fromCore('src/weapons/BanditFlightModel.js');
+const { Vector3, Quaternion, Euler, BanditFlightModel } = await fromCore('src/public/headless-addon.js');
 const { pack, unregister } = await loadPack();
 const dt = 1 / 120;
 
