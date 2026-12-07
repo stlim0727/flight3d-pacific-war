@@ -43,7 +43,9 @@ test('Enterprise replays run approved strike programs and stage defenders as pub
     });
     const report = compactReport(result);
     if (id === 'carrier-defense') {
-      const escorts = result.traces.filter(trace => trace.aircraftId === 'a6m2-zero');
+      // trace.transitions keeps only the latest 20 entries; inspect the opening 25s before later dogfight transitions evict t < 20s.
+      const opening = await runPublishedScenario(id, { seconds: 25 });
+      const escorts = opening.traces.filter(trace => trace.aircraftId === 'a6m2-zero');
       assert.equal(escorts.length, 8);
       for (const escort of escorts) {
         const pass = escort.transitions.find(transition => transition.mode === 'gun-track');
