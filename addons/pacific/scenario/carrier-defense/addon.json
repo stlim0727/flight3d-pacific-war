@@ -130,7 +130,11 @@
             }
           },
           "gunnery": {
-            "ballisticFireGate": true
+            "ballisticFireGate": true,
+          "predictiveBurst": true,
+          "sightHeadingGain": 0.65,
+          "sightAltitudeGain": 0.65,
+          "sightFollowSecureSec": 0.2
           }
         },
         "count": 8,

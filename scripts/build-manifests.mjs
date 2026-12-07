@@ -294,7 +294,18 @@ function enterpriseScenario({ id, title, staged }) {
       faction: 'friendly',
       aircraftId: 'f6f-hellcat',
       pilotPersonaId: 'f6f-dogfight',
-      ...(!staged && { pilotProfile: { ...f6fDogfightProfile, gunnery: { ballisticFireGate: true } } }),
+      ...(!staged && {
+        pilotProfile: {
+          ...f6fDogfightProfile,
+          gunnery: {
+            ballisticFireGate: true,
+            predictiveBurst: true,
+            sightHeadingGain: 0.65,
+            sightAltitudeGain: 0.65,
+            sightFollowSecureSec: 0.2,
+          },
+        },
+      }),
       count: 8,
       pattern: 'finger-four',
       role: 'intercept',
