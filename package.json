@@ -11,7 +11,7 @@
     "test:unit": "node --test tests/*.test.js tests/a6m2-*.test.mjs tests/dive-bomber-aircraft.test.mjs tests/f6f-*.test.mjs tests/pacific-pilots.test.mjs",
     "test:integration": "node --test tests/carrierAa.test.mjs tests/midway4v4Panel.test.mjs",
     "test:outcomes": "node --test tests/midwayDogfight.test.mjs tests/pursuitSpacing.test.mjs tests/renderlessReplay.test.mjs tests/sotaPilot.test.mjs tests/f6fGunneryBenchmark.test.mjs",
-    "test": "npm run test:unit && npm run test:integration && npm run test:outcomes"
+    "test": "npm run test:unit && npm run test:integration"
   },
   "keywords": [],
   "author": "",

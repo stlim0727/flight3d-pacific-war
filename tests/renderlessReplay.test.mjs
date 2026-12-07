@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { runPreset, compactReport, runPublishedScenario, runReplay } from '../scripts/renderless-replay.mjs';
 
