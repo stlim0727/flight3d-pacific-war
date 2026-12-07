@@ -3,8 +3,8 @@
   "id": "pacific/scenario/carrier-defense",
   "publisher": "pacific",
   "version": "1.3.0",
-  "coreRange": {
-    "min": "1.0.0",
+  "addonApiRange": {
+    "min": "1.8.0",
     "maxExclusive": "2.0.0"
   },
   "dependencies": [
@@ -54,7 +54,7 @@
         "id": "carrier-aa",
         "kind": "scenario-script",
         "abiVersion": 1,
-        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/6ed9a68aafbc340cefa16f2a39d67b5f59515a78/src/carrierAa.js",
+        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/856bde09b424606e4140ba6efd20d7cfca002dde/src/carrierAa.js",
         "sha256": "d2693d20f9d886592b3e35ca9fe56b65f283dbdba3f4c177a85b91a3f6b8871c",
         "capabilities": [
           "world.clock",
@@ -69,7 +69,7 @@
         "entityAssets": [
           {
             "id": "aa-mount",
-            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/6ed9a68aafbc340cefa16f2a39d67b5f59515a78/assets/carrier-aa.glb",
+            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/856bde09b424606e4140ba6efd20d7cfca002dde/assets/carrier-aa.glb",
             "sha256": "65f02a167fe1f3b65706fb9a728acb34fc17818df7aea27bbb418753b27385ed"
           }
         ]
@@ -176,7 +176,7 @@
         "pilotProgram": {
           "kind": "formation-pilot",
           "abiVersion": 1,
-          "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/6ed9a68aafbc340cefa16f2a39d67b5f59515a78/src/d3aFormationPilot.js",
+          "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/856bde09b424606e4140ba6efd20d7cfca002dde/src/d3aFormationPilot.js",
           "sha256": "43b5301a2ebd9be6b9b22005aa48dbff92f593ab2df8121e2fd8c0db607711a8",
           "capabilities": [
             "pilot.observation.read",

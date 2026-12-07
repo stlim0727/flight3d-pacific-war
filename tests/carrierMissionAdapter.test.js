@@ -24,7 +24,7 @@ const {
 }))();
 const { aircraftPackFromProfile } = await coreImport('src/addons/aircraftPackBinding.js');
 const { scenarioPackFromProfile } = await coreImport('src/addons/scenarioPackBinding.js');
-const { resolveProfile, validateAddonManifest } = await coreImport('src/addons/addonContract.js');
+const { ADDON_API_VERSION, resolveProfile, validateAddonManifest } = await coreImport('src/addons/addonContract.js');
 const { registerAddonAircraft, unregisterAddonAircraft } = await coreImport('src/config/aircraftConfigs.js');
 const { createHeadlessSimulation } = await coreImport('src/core/HeadlessSimulation.js');
 const { AddonVesselLayer } = await coreImport('src/environment/AddonVessels.js');
@@ -71,11 +71,11 @@ function pack() {
     id: manifest.id, version: manifest.version, url, sha256: sha, manifest,
   }));
   const [aircraft, vessel, region, scenario] = pinned.map(({ manifest }) => manifest);
-  const profile = { schemaVersion: 1, coreVersion: '1.2.0', pins };
+  const profile = { schemaVersion: 1, coreVersion: ADDON_API_VERSION, pins };
   return {
     aircraft, vessel, region, scenario, profile,
-    aircraftDescriptor: aircraftPackFromProfile(profile, aircraft.id, { coreVersion: '1.2.0' }),
-    scenarioDescriptor: scenarioPackFromProfile(profile, scenario.id, { coreVersion: '1.2.0' }),
+    aircraftDescriptor: aircraftPackFromProfile(profile, aircraft.id, { coreVersion: ADDON_API_VERSION }),
+    scenarioDescriptor: scenarioPackFromProfile(profile, scenario.id, { coreVersion: ADDON_API_VERSION }),
     origin: region.region.origin,
   };
 }
@@ -87,7 +87,7 @@ async function seededFlight({
   const fixtures = pack();
   registerAddonAircraft([fixtures.aircraftDescriptor]);
   try {
-    const validation = validateAddonManifest(fixtures.scenario, { coreVersion: '1.2.0' });
+    const validation = validateAddonManifest(fixtures.scenario, { coreVersion: ADDON_API_VERSION });
     assert.deepEqual(validation.errors, []);
     assert.equal(fixtures.scenarioDescriptor.pilotProfile.missionId, 'carrier-landing-v1');
 
@@ -312,10 +312,10 @@ test('published catalog resolves the Long Final behavior pin against its relativ
     const relative = new URL(url).pathname.replace('/pacific/', '');
     return new Response(fs.readFileSync(path.join(ROOT, relative)));
   };
-  const profile = await resolveProfile(catalog, [id], { coreVersion: '1.2.0', catalogUrl, fetchImpl });
+  const profile = await resolveProfile(catalog, [id], { coreVersion: ADDON_API_VERSION, catalogUrl, fetchImpl });
   const descriptor = scenarioPackFromProfile(profile, id);
   assert.equal(descriptor.behavior.url, 'https://addons.example/pacific/src/deckStatusBoard.js');
-  await assert.rejects(resolveProfile(catalog, [id], { coreVersion: '1.0.0', catalogUrl, fetchImpl }), /core/);
+  await assert.rejects(resolveProfile(catalog, [id], { coreVersion: '1.0.0', catalogUrl, fetchImpl }), /addon API version/);
 });
 
 
@@ -351,7 +351,7 @@ test('the Long Final manifest pins the steam effects and limits its capabilities
   assert.equal(crypto.createHash('sha256').update(source).digest('hex'), doc.scenario.effects.sha256);
   assert.deepEqual(doc.scenario.effects.capabilities, ['vessel.motion.read', 'effects.emitPuff']);
   doc.scenario.effects.capabilities.push('scene.write');
-  assert.equal(validateAddonManifest(doc, { coreVersion: '1.2.0' }).ok, false);
+  assert.equal(validateAddonManifest(doc, { coreVersion: ADDON_API_VERSION }).ok, false);
 });
 
 
@@ -359,10 +359,10 @@ test('the Long Final manifest pins the deck board and limits its capabilities', 
   const doc = pack().scenario;
   const source = fs.readFileSync(path.join(ROOT, 'src/deckStatusBoard.js'));
   assert.equal(crypto.createHash('sha256').update(source).digest('hex'), doc.scenario.behavior.sha256);
-  assert.equal(validateAddonManifest(doc, { coreVersion: '1.1.0' }).ok, false);
-  assert.equal(validateAddonManifest(doc, { coreVersion: '1.2.0' }).ok, true);
+  assert.equal(validateAddonManifest(doc, { coreVersion: '1.7.0' }).ok, false);
+  assert.equal(validateAddonManifest(doc, { coreVersion: ADDON_API_VERSION }).ok, true);
   doc.scenario.behavior.capabilities.push('aircraft.write');
-  assert.equal(validateAddonManifest(doc, { coreVersion: '1.2.0' }).ok, false);
+  assert.equal(validateAddonManifest(doc, { coreVersion: ADDON_API_VERSION }).ok, false);
 });
 
 test('adjacent touchdown and arrestment between decisions both reach the board', async () => {

@@ -7,7 +7,6 @@ import { pathToFileURL } from 'node:url';
 
 const coreDir = path.resolve(process.env.FLIGHT3D_CORE_DIR ?? '../flight3d');
 const fromCore = relative => import(pathToFileURL(path.join(coreDir, relative)).href);
-const CORE_VERSION = '1.4.0';
 const root = new URL('../', import.meta.url);
 const vesselMounts = async id => JSON.parse(await readFile(new URL(`addons/pacific/vessel/${id}/addon.json`, root))).vessel.antiAir.mounts;
 const catalog = JSON.parse(await readFile(new URL('catalog.json', root)));
@@ -26,16 +25,19 @@ const fetchImpl = async url => {
 };
 
 const [
+  { ADDON_API_VERSION },
   { resolveExclusivePackCatalog },
   { loadScenarioScript, createScenarioScriptHost },
   { loadScenarioEntityModel },
   { createNodeAddonWorker },
 ] = await Promise.all([
+  fromCore('src/addons/addonContract.js'),
   fromCore('src/addons/addonCatalogBrowser.js'),
   fromCore('src/addons/scenarioScripts.js'),
   fromCore('src/addons/loadScenarioEntityModel.js'),
   fromCore('tests/helpers/nodeAddonWorker.js'),
 ]);
+const CORE_VERSION = ADDON_API_VERSION;
 
 test('Carrier Clash and Long Final load the pinned AA guest and mount', async t => {
   const pack = await resolveExclusivePackCatalog(catalog, { catalogUrl, fetchImpl, coreVersion: CORE_VERSION });

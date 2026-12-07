@@ -28,11 +28,13 @@ async function fetchPackFile(url) {
   }
 }
 
-export async function loadPack({ coreVersion = '1.8.0', disarm = [] } = {}) {
+export async function loadPack({ coreVersion, disarm = [] } = {}) {
   const [
+    { ADDON_API_VERSION },
     { resolveExclusivePackCatalog },
     aircraftConfig,
   ] = await Promise.all([
+    fromCore('src/addons/addonContract.js'),
     fromCore('src/addons/addonCatalogBrowser.js'),
     fromCore('src/config/aircraftConfigs.js'),
   ]);
@@ -40,7 +42,7 @@ export async function loadPack({ coreVersion = '1.8.0', disarm = [] } = {}) {
   const pack = await resolveExclusivePackCatalog(catalog, {
     catalogUrl,
     fetchImpl: fetchPackFile,
-    coreVersion,
+    coreVersion: coreVersion ?? ADDON_API_VERSION,
   });
   const descriptors = pack.aircrafts.map(aircraft => disarm.includes(aircraft.id)
     ? { ...aircraft, config: { ...aircraft.config, weapons: { ...aircraft.config.weapons, guns: [] } } }
