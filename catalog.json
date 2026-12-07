@@ -3,10 +3,10 @@
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
     "ref": "main",
-    "commit": "b3815948602b30e19589446ac6eb4f93a1de23e5",
-    "commitDate": "2026-12-07T09:19:40+09:00",
-    "revision": "b381594",
-    "builtAt": "2026-12-07T07:04:39.151Z"
+    "commit": "6ed9a68aafbc340cefa16f2a39d67b5f59515a78",
+    "commitDate": "2026-12-07T07:04:48Z",
+    "revision": "6ed9a68",
+    "builtAt": "2026-12-07T07:08:04.118Z"
   },
   "pack": {
     "id": "pacific-war-1942",
@@ -121,7 +121,7 @@
       "title": "Midway Carrier Clash (USN vs IJN)",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/midway-dogfight/addon.json",
-      "sha256": "a96ad801f5e661fe3c7f328d4783d4e8259e689557eb490828aaa4b9128dc5f9"
+      "sha256": "4d6319ccef788a13838cfb40153ad83f3e74a4fa16f3ca380845159e78dd5f7a"
     },
     {
       "id": "pacific/scenario/f6f-vs-d3a-pursuit",
@@ -153,7 +153,7 @@
       "title": "USS Enterprise Carrier Defense",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/carrier-defense/addon.json",
-      "sha256": "54f9f308677590c0cf37c8b8cf90fadd02cc065c8d7dbe25e838b5f0777df407"
+      "sha256": "5dcb232c6f90bc0d0e1fcc356b0b9fde4385f09b1b2abf190c34ff26878aa370"
     },
     {
       "id": "pacific/scenario/enterprise-deck-scramble",
@@ -161,7 +161,7 @@
       "title": "USS Enterprise Deck Scramble",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/enterprise-deck-scramble/addon.json",
-      "sha256": "132f748159ee7cec439ce45341160ceb62c9646b074b317892fa58c60bdc4037"
+      "sha256": "2bb6fb940f7c9a7264f40ed7a3407383017db0ac7a749fe736825a684a6ff914"
     },
     {
       "id": "pacific/scenario/cv6-long-final",
@@ -169,7 +169,7 @@
       "title": "CV-6 Long Final",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/cv6-long-final/addon.json",
-      "sha256": "75d63f32c39c33a03113c49a947db33cdcd363d451919533cdcc14cd4bd7f5b4"
+      "sha256": "0541808632422fe4987b45c281bfad915cc76d40f8d0d60c1237a6c9b155a852"
     }
   ]
 }
