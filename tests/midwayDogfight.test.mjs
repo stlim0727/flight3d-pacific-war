@@ -6,8 +6,9 @@ import { pathToFileURL } from 'node:url';
 
 const coreDir = path.resolve(process.env.FLIGHT3D_CORE_DIR ?? '../flight3d');
 const fromCore = relative => import(pathToFileURL(path.join(coreDir, relative)));
-const [{ resolveExclusivePackCatalog }, { registerAddonAircraft, unregisterAddonAircraft }, { AirToAirMissileSystem }, { planFlightUi }, { installScenarioEncounter }] =
+const [{ ADDON_API_VERSION }, { resolveExclusivePackCatalog }, { registerAddonAircraft, unregisterAddonAircraft }, { AirToAirMissileSystem }, { planFlightUi }, { installScenarioEncounter }] =
   await Promise.all([
+    fromCore('src/addons/addonContract.js'),
     fromCore('src/addons/addonCatalogBrowser.js'),
     fromCore('src/config/aircraftConfigs.js'),
     fromCore('src/weapons/AirToAirMissileSystem.js'),
@@ -34,7 +35,7 @@ const ENCOUNTER_SEC = 90;
 const world = { spectator: true, active: false, terrainHeight: () => 0 };
 
 test('the published 4v4 demo acquires both squadrons, fires, scores a gun hit without collisions, deterministically', async t => {
-  const pack = await resolveExclusivePackCatalog(catalog, { catalogUrl, fetchImpl, coreVersion: '1.4.0' });
+  const pack = await resolveExclusivePackCatalog(catalog, { catalogUrl, fetchImpl, coreVersion: ADDON_API_VERSION });
   assert.equal(pack.defaultScenario.id, 'midway-dogfight');
   const scenario = pack.scenarios.find(item => item.id === 'midway-4v4');
   assert.ok(scenario?.spectator);
