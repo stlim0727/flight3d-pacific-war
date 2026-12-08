@@ -113,7 +113,7 @@
     },
     "model": {
       "url": "../../../../assets/d3a-single.glb",
-      "sha256": "1df1ce21ec98bf14c5322abe06c374cb1198042a5b59ddc2e472276a6108a667"
+      "sha256": "1430f22c7b6ca4e8176fa2fc5c10acf3c9e12f6721a7b8dfea1bcba1c4a75c0c"
     },
     "controlBindings": {},
     "damageMultiplier": 2.8,
@@ -169,7 +169,7 @@
   "assets": [
     {
       "url": "../../../../assets/d3a-single.glb",
-      "sha256": "1df1ce21ec98bf14c5322abe06c374cb1198042a5b59ddc2e472276a6108a667"
+      "sha256": "1430f22c7b6ca4e8176fa2fc5c10acf3c9e12f6721a7b8dfea1bcba1c4a75c0c"
     }
   ]
 }

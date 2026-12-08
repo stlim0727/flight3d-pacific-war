@@ -139,6 +139,14 @@ All GLBs were normalized from source meshes using `scripts/normalize-glbs.mjs`:
 - `a6m2-zero.glb`: converted from deprecated `KHR_materials_pbrSpecularGlossiness` to standard `metallicRoughness` PBR
 - `ijn-akagi-1942.glb`: resized textures and pruned primitives from 27.8 MB to 19.8 MB (within Flight3d's 25 MB single-asset budget)
 
+`scripts/compress-glbs.mjs` then shrinks the published payload: textures become
+WebP and, for models with no runtime node lookups, vertices become 16-bit
+(`KHR_mesh_quantization`). Aircraft keep float32 vertices and their node
+transforms because their `aircraft.animation` hinge pivots and canopy normal
+checks depend on them. Both extensions decode in three.js `GLTFLoader`, and
+`tests/payloadBudget.test.mjs` holds the size budget, extension allowlist, and
+un-baked control nodes.
+
 ## Licenses & Attribution
 
 - **A6M2 Reisen**: KojfDiscord (Sketchfab, CC-BY-4.0)

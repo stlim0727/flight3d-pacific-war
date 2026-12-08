@@ -173,11 +173,11 @@
     },
     "model": {
       "url": "assets/f6f-hellcat.glb",
-      "sha256": "947bab43b77e64c95206cc93e993029b1610bae4c1a50f6d55802297a3592ddb"
+      "sha256": "5e69b59d2ef986e5058a84a8287b6c981844ef4683feb5e3f735f4488b2602ee"
     },
     "cockpit": {
       "url": "assets/f6f-cockpit.glb",
-      "sha256": "320cf72a3899105d9aee85e5de685b507f3f2f813e1c87049db4df321a2e515e",
+      "sha256": "5b313de852414c03a645b3d2ed183b8d9bca7e6946d5735b95991a1e45a89c83",
       "showExterior": true
     },
     "controlBindings": {
@@ -398,11 +398,11 @@
   "assets": [
     {
       "url": "assets/f6f-hellcat.glb",
-      "sha256": "947bab43b77e64c95206cc93e993029b1610bae4c1a50f6d55802297a3592ddb"
+      "sha256": "5e69b59d2ef986e5058a84a8287b6c981844ef4683feb5e3f735f4488b2602ee"
     },
     {
       "url": "assets/f6f-cockpit.glb",
-      "sha256": "320cf72a3899105d9aee85e5de685b507f3f2f813e1c87049db4df321a2e515e"
+      "sha256": "5b313de852414c03a645b3d2ed183b8d9bca7e6946d5735b95991a1e45a89c83"
     }
   ]
 }

@@ -69,7 +69,7 @@
       "title": "Grumman F6F Hellcat (USN)",
       "publisher": "pacific",
       "url": "addons/pacific/aircraft/f6f-hellcat/addon.json",
-      "sha256": "40e644092f9f65847ee2280a1fcbf7999ea5949d53ca1ceefa47923d818fac66"
+      "sha256": "6c1413c1bfd2cccf505767d239081ab3ad4c8569c2d875973bcb0b920f24cdcd"
     },
     {
       "id": "pacific/aircraft/a6m2-zero",
@@ -77,7 +77,7 @@
       "title": "Mitsubishi A6M2 Reisen Zero (IJN)",
       "publisher": "pacific",
       "url": "addons/pacific/aircraft/a6m2-zero/addon.json",
-      "sha256": "ff19a6b4925d949a9ebf40d82443efa481fa198a4c2e8b1503bd0f081fe934ba"
+      "sha256": "d278dcdc53eb269fa08cba53c61d440eb3f36d2683da43dd2a0fec71c7d03969"
     },
     {
       "id": "pacific/aircraft/d3a1-val",
@@ -85,7 +85,7 @@
       "title": "Aichi D3A1 Val (IJN)",
       "publisher": "pacific",
       "url": "addons/pacific/aircraft/d3a1-val/addon.json",
-      "sha256": "41f95b25544e3bd372c1e5dcd26ff4cacace2221ac95088456f7e64bd5994035"
+      "sha256": "d7228a3c6853d857e032dafacd8d79c3f7bd833603639cabcc18cd1aed1864b4"
     },
     {
       "id": "pacific/aircraft/sbd3-dauntless",
@@ -93,7 +93,7 @@
       "title": "Douglas SBD-3 Dauntless (USN)",
       "publisher": "pacific",
       "url": "addons/pacific/aircraft/sbd3-dauntless/addon.json",
-      "sha256": "c3ebef72557cbe2baa87f30030750f0f5282d2420cccb9c8d64b7f06a7e63ef8"
+      "sha256": "6ac0ef945c0907d6d01e03dfe52d215db3dd4542e92d963e01c05cda8bda17cb"
     },
     {
       "id": "pacific/vessel/ijn-akagi-1942",
@@ -101,7 +101,7 @@
       "title": "IJN Aircraft Carrier Akagi (1942)",
       "publisher": "pacific",
       "url": "addons/pacific/vessel/ijn-akagi-1942/addon.json",
-      "sha256": "10839aa47b18fbc0de99f82e492c25eed9ab767c6fb026db0601416ee6a788ed"
+      "sha256": "0f488e384ad9aedc0328bb1b751486e4647ad6946cb74d74bdfa8430422952f3"
     },
     {
       "id": "pacific/vessel/usn-carrier",
@@ -109,7 +109,7 @@
       "title": "USS Enterprise CV-6 (1942)",
       "publisher": "pacific",
       "url": "addons/pacific/vessel/usn-carrier/addon.json",
-      "sha256": "db3c7c1c6777d6375c34b3daf5c4cfa91973cff9c102827459057035d9294494"
+      "sha256": "6bbca211c5d0a0e71a42ef36c6442ea88ca7fac68762f32ce02a2f934d772485"
     },
     {
       "id": "pacific/scenario/midway-dogfight",
