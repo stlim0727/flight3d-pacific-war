@@ -100,7 +100,7 @@
     },
     "model": {
       "url": "assets/a6m2-zero.glb",
-      "sha256": "7c31ffed6e3c9188807711f23888c0e69c6b1869577d16c2d2be929bc36c1155"
+      "sha256": "2aee265829878a5a6a35d431460b7e3b2a8f89a5ff489f481cce6e44f62bdd07"
     },
     "controlBindings": {
       "azimuth": "A6M2_Propeller"
@@ -279,7 +279,7 @@
   "assets": [
     {
       "url": "assets/a6m2-zero.glb",
-      "sha256": "7c31ffed6e3c9188807711f23888c0e69c6b1869577d16c2d2be929bc36c1155"
+      "sha256": "2aee265829878a5a6a35d431460b7e3b2a8f89a5ff489f481cce6e44f62bdd07"
     }
   ]
 }

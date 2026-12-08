@@ -18,7 +18,7 @@
     "heightM": 32,
     "model": {
       "url": "assets/ijn-akagi-1942.glb",
-      "sha256": "56d1116138046782dd6c6ada45a115fab038ae19bfbb58b85a98ef18ada28aaa"
+      "sha256": "81472ae176e3bf26fa4412e7b67f745a302d9bb56d806209b1619668abb94557"
     },
     "collisionBoxes": [
       {
@@ -621,7 +621,7 @@
   "assets": [
     {
       "url": "assets/ijn-akagi-1942.glb",
-      "sha256": "56d1116138046782dd6c6ada45a115fab038ae19bfbb58b85a98ef18ada28aaa"
+      "sha256": "81472ae176e3bf26fa4412e7b67f745a302d9bb56d806209b1619668abb94557"
     }
   ]
 }
