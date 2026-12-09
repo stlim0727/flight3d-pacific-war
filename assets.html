@@ -33,6 +33,12 @@
     .notice { border: 1px solid rgba(95, 208, 255, .35); background: var(--accent-dim); padding: 12px 16px; border-radius: 10px; line-height: 1.55; font-size: .86rem; margin-bottom: 20px; }
     .notice.scrolled { visibility: hidden; }
     .build-info { font-size: .72rem; color: var(--muted); font-family: ui-monospace, monospace; margin-top: 6px; }
+    .section-title { font-size: 1.05rem; margin: 30px 0 6px; }
+    .section-note { color: var(--muted); font-size: .82rem; line-height: 1.55; max-width: 900px; margin: 0 0 14px; }
+    .audio-card { padding: 12px 14px; }
+    .audio-card h3 { font-size: .86rem; margin: 0 0 2px; }
+    .audio-card .card-meta { display: block; margin-bottom: 8px; }
+    .audio-card audio { width: 100%; height: 32px; }
     .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
     button.active { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px; }
@@ -80,6 +86,9 @@
     <div class="notice">These previews load GLBs directly from the addon pack. The engine convention is <strong>+Y up</strong> and <strong>-Z forward</strong>; red/green/blue axis guides mark +X/+Y/+Z.</div>
     <div class="toolbar" id="toolbar" aria-label="Camera view controls"></div>
     <div class="grid" id="grid"></div>
+    <h2 class="section-title">Audio bed (<code>assets/audio/</code>)</h2>
+    <p class="section-note">Fetched from Freesound previews and re-encoded. Licenses and provenance are in <a href="assets/CREDITS.md">assets/CREDITS.md</a>. Flight3d add-on API 1.4 exposes only the synthesized <code>audio.playSound</code> cues (<code>chime</code>, <code>hiss</code>, <code>rumble</code>, <code>siren</code>), so these files ship ready for a future sample-loading cue or a core-side mixer.</p>
+    <div class="grid audio-grid" id="audio-grid"></div>
   </main>
   <div class="footer">Pacific War 1942 addon pack · live three.js GLB gallery</div>
 
@@ -101,6 +110,39 @@
       })
       .catch(error => { buildInfo.textContent = `git info unavailable: ${error.message}`; });
     const notice = document.querySelector('.notice');
+    const AUDIO = [
+      { file: 'prop-plane-loop.mp3', title: 'Propeller plane loop', meta: '20.0 s · Breviceps · CC0-1.0', source: 'https://freesound.org/people/Breviceps/sounds/515293/' },
+      { file: 'prop-plane-flyby.mp3', title: 'Propeller plane flyby', meta: '3.3 s · YuriNikolai · CC-BY-4.0', source: 'https://freesound.org/people/YuriNikolai/sounds/347973/' },
+      { file: 'aa-gun-burst.mp3', title: 'AA gun burst', meta: '2.9 s · PicassoCT · CC0-1.0', source: 'https://freesound.org/people/PicassoCT/sounds/260939/' },
+      { file: 'artillery-cannon.mp3', title: 'Field-artillery single shot', meta: '2.1 s · InMotionAudio · CC0-1.0', source: 'https://freesound.org/people/InMotionAudio/sounds/702245/' },
+      { file: 'flak-airburst.mp3', title: 'Flak airburst', meta: '0.5 s · kantouth · CC-BY-4.0', source: 'https://freesound.org/people/kantouth/sounds/104398/' },
+      { file: 'bomb-falling.mp3', title: 'Bomb falling', meta: '2.9 s · Daleonfire · CC0-1.0', source: 'https://freesound.org/people/Daleonfire/sounds/506313/' },
+      { file: 'bomb-whistle-nc.mp3', title: 'Bomb whistle (long)', meta: '15.0 s · chimerical · CC-BY-NC-4.0 · non-commercial', source: 'https://freesound.org/people/chimerical/sounds/104551/' },
+      { file: 'bomb-explosion.mp3', title: 'Bomb explosion', meta: '8.0 s · klangfabrik · CC0-1.0', source: 'https://freesound.org/people/klangfabrik/sounds/506211/' },
+      { file: 'distant-blasts.mp3', title: 'Distant blasts', meta: '12.0 s · DylanTheFish · CC0-1.0', source: 'https://freesound.org/people/DylanTheFish/sounds/455513/' },
+    ];
+    const audioGrid = document.getElementById('audio-grid');
+    for (const clip of AUDIO) {
+      const card = document.createElement('article');
+      card.className = 'card audio-card';
+      const title = document.createElement('h3');
+      title.textContent = clip.title;
+      const meta = document.createElement('span');
+      meta.className = 'card-meta';
+      meta.textContent = clip.meta;
+      const player = document.createElement('audio');
+      player.controls = true;
+      player.preload = 'none';
+      player.src = new URL(`assets/audio/${clip.file}`, window.location.href).href;
+      const link = document.createElement('a');
+      link.className = 'link';
+      link.href = clip.source;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = 'Source';
+      card.append(title, meta, player, link);
+      audioGrid.append(card);
+    }
     const updateNotice = () => notice?.classList.toggle('scrolled', window.scrollY > 24);
     addEventListener('scroll', updateNotice, { passive: true });
     updateNotice();
@@ -196,6 +238,30 @@
         meta: 'Vessel · USN · 246.7 m length',
         url: `${BASE}/pacific/vessel/usn-carrier/assets/usn-carrier.glb`,
         note: 'Yorktown-class straight-deck carrier with a -Z bow and waterline-aligned hull.',
+      },
+      {
+        id: 'bomb-lowpoly',
+        title: 'Bomb (low-poly stand-in)',
+        meta: 'Ordnance · 166 tris · 0.82 m along +X',
+        url: new URL('assets/models/bomb-lowpoly.glb', window.location.href).href,
+        source: 'https://poly.pizza/m/qGUAks6IHQ',
+        note: 'Quaternius CC0 bomb, the CC0 stand-in for the SC250JA centerline store. 0.82 m along +X with the nose at +X: scale ×3 and rotate -90° about Y for a 2.5 m bomb pointing along -Z.',
+      },
+      {
+        id: 'aa-turret',
+        title: 'AA deck turret (low-poly stand-in)',
+        meta: 'Ordnance · 576 tris · 0.9 m tall',
+        url: new URL('assets/models/aa-turret.glb', window.location.href).href,
+        source: 'https://poly.pizza/m/mXKbcMPLSS',
+        note: 'Kenney CC0 turret with the barrel along +Z; re-centre its (-2.0, 0.45, -1.5) group offset first. Alternate entity model for the carrier AA mount script; the shipped mount is assets/carrier-aa.glb.',
+      },
+      {
+        id: 'aa-cannon',
+        title: 'AA cannon (low-poly stand-in)',
+        meta: 'Ordnance · 2 362 tris · 1.48 m · atlas textured',
+        url: new URL('assets/models/aa-cannon.glb', window.location.href).href,
+        source: 'https://poly.pizza/m/J15vlPVvKK',
+        note: 'Quaternius CC0 cannon, 1.48 m with the barrel along -Z, matching the pack scene convention. Closest stand-in for a 20 mm Oerlikon or 25 mm Type 96 mount.',
       },
     ];
     const VIEWS = {

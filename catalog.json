@@ -117,7 +117,7 @@
       "title": "Midway Carrier Clash (USN vs IJN)",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/midway-dogfight/addon.json",
-      "sha256": "6715bab4d2ea6f4ae146cb1748a4768d8a07559ed3deae98c8cf12ccb806d923"
+      "sha256": "b8df5d4a24996ac5f4dcb3fc07eb468413f34cb3ead587f8cbaf0f3e3a4c2d44"
     },
     {
       "id": "pacific/scenario/f6f-vs-d3a-pursuit",
@@ -149,7 +149,7 @@
       "title": "USS Enterprise Carrier Defense",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/carrier-defense/addon.json",
-      "sha256": "bad54393d8cb4489ca68585b4ed227f71200d486abb7b7279482a0eaf8d036bd"
+      "sha256": "d877af14188785b4f5b3a2dee4463582a5ec930dc00b24ea0e3369e39434b9ed"
     },
     {
       "id": "pacific/scenario/enterprise-deck-scramble",
@@ -157,7 +157,7 @@
       "title": "USS Enterprise Deck Scramble",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/enterprise-deck-scramble/addon.json",
-      "sha256": "804898f4190464dc2c94b27b4991cc20a8a02a81b7e0c207cfdd77429ae77d3b"
+      "sha256": "de3023851da367666f91d2dd812917ae8f80d6698bdc8fafe51bc5b991478768"
     },
     {
       "id": "pacific/scenario/cv6-long-final",
@@ -165,7 +165,7 @@
       "title": "CV-6 Long Final",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/cv6-long-final/addon.json",
-      "sha256": "acf76d49f2701f4b3384caae6c03e0e07d327e976070495a97b98cc34ec47d4c"
+      "sha256": "a7063ad9753e513b7b85797b231d4727b92472a1e7efa184b49c9ea938217384"
     }
   ]
 }

@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "comment": "Single source of truth for assets downloaded by scripts/fetch-assets.mjs. sha256 is of the committed file; sourceSha256 is of the bytes the origin serves before transcoding.",
+  "audio": [
+    {
+      "path": "assets/audio/prop-plane-loop.mp3",
+      "url": "https://cdn.freesound.org/previews/515/515293_9159316-hq.mp3",
+      "sourceSha256": "f5ddd77f1156b760d48b97d1cc78a974e9e14001ea4e0bf51ca68078dc5a7e75",
+      "sha256": "3dc1703932703b1b2c3b78d736abbaab9dee214faf801d3d28397746b75a1335",
+      "bytes": 321035,
+      "seconds": 20,
+      "channels": 2,
+      "title": "Propeller plane",
+      "author": "Breviceps",
+      "license": "CC0-1.0",
+      "source": "https://freesound.org/people/Breviceps/sounds/515293/"
+    },
+    {
+      "path": "assets/audio/prop-plane-flyby.mp3",
+      "url": "https://cdn.freesound.org/previews/347/347973_6329768-hq.mp3",
+      "sourceSha256": "aca83708826f469759d495a66235daec5b2ec35439e7c52d7405727ffb7d8c35",
+      "sha256": "0b37936252efb80cebe980ac03bd749e0f6057f97edc032b16ddb4650eebdf3f",
+      "bytes": 53959,
+      "seconds": 3.3,
+      "channels": 2,
+      "title": "Propeller plane flyby.flac",
+      "author": "YuriNikolai",
+      "license": "CC-BY-4.0",
+      "source": "https://freesound.org/people/YuriNikolai/sounds/347973/"
+    },
+    {
+      "path": "assets/audio/aa-gun-burst.mp3",
+      "url": "https://cdn.freesound.org/previews/260/260939_2665409-hq.mp3",
+      "sourceSha256": "19af2f0c0a13eac005dbe7616a0b8bc3faf7f68ca9142ef2d751282ceb27db80",
+      "sha256": "934a3c8e64f23b1eb25ea0f1b50ebad606790a8c11dedbba094f9bdb9830347b",
+      "bytes": 48044,
+      "seconds": 2.95,
+      "channels": 2,
+      "title": "antiair.ogg",
+      "author": "PicassoCT",
+      "license": "CC0-1.0",
+      "source": "https://freesound.org/people/PicassoCT/sounds/260939/"
+    },
+    {
+      "path": "assets/audio/artillery-cannon.mp3",
+      "url": "https://cdn.freesound.org/previews/702/702245_14083205-hq.mp3",
+      "sourceSha256": "e669fc87ce37f6ac96ffa148c2ccd5c9d78a8d323c1eee3acf67e6233790a2f0",
+      "sha256": "3fe55bab6330964258a1b05eb3a6a1eeda1ef63b8cac816e95a79d163d54b6e0",
+      "bytes": 34988,
+      "seconds": 2.14,
+      "channels": 2,
+      "title": "GUNArtl_69thFieldArtilleryGun01",
+      "author": "InMotionAudio",
+      "license": "CC0-1.0",
+      "source": "https://freesound.org/people/InMotionAudio/sounds/702245/"
+    },
+    {
+      "path": "assets/audio/flak-airburst.mp3",
+      "url": "https://cdn.freesound.org/previews/104/104398_1752241-hq.mp3",
+      "sourceSha256": "ec90d2717fbb53e94ecf5ae9efe89c4913ea084635622fe6bd9fdbb0f9497006",
+      "sha256": "c9745003fdb9f8288f4e0adbd6590e77111b3e48ff87a0ac0c9bffc335e3dff3",
+      "bytes": 8876,
+      "seconds": 0.5,
+      "channels": 1,
+      "title": "Flak_Exp.wav",
+      "author": "kantouth",
+      "license": "CC-BY-4.0",
+      "source": "https://freesound.org/people/kantouth/sounds/104398/"
+    },
+    {
+      "path": "assets/audio/bomb-falling.mp3",
+      "url": "https://cdn.freesound.org/previews/506/506313_150886-hq.mp3",
+      "sourceSha256": "f78b6f58d79a87392e713a82c1f77442dcbd13c55e179fc8b766c8429a7fbbfb",
+      "sha256": "f14ab9de491e9929a6783651da576020b99b47a3636b6ee01d80371f42fcb7ed",
+      "bytes": 47660,
+      "seconds": 2.92,
+      "channels": 2,
+      "title": "Falling Bomb.wav",
+      "author": "Daleonfire",
+      "license": "CC0-1.0",
+      "source": "https://freesound.org/people/Daleonfire/sounds/506313/"
+    },
+    {
+      "path": "assets/audio/bomb-whistle-nc.mp3",
+      "url": "https://cdn.freesound.org/previews/104/104551_420640-hq.mp3",
+      "sourceSha256": "875bab1928af6cb6664476cd3a747d40cd6b49a33cbe59efb0e0c8d36d826cac",
+      "sha256": "2f3ba6cbbff93fa5abf23f2a7d5377463f1672ef050b9c91fd4a15b3623c0940",
+      "bytes": 241205,
+      "seconds": 15,
+      "channels": 2,
+      "nonCommercial": true,
+      "title": "Bomb Whistle long.wav",
+      "author": "chimerical",
+      "license": "CC-BY-NC-4.0",
+      "source": "https://freesound.org/people/chimerical/sounds/104551/"
+    },
+    {
+      "path": "assets/audio/bomb-explosion.mp3",
+      "url": "https://cdn.freesound.org/previews/506/506211_181941-hq.mp3",
+      "sourceSha256": "88d9c3676342eb282d165156d72723b18929c4a8b72e2755fc93b1e0eea3630b",
+      "sha256": "09dfec397528b87a54354abeaf2b68f11d51f0b66531091169445200f94e77c8",
+      "bytes": 129192,
+      "seconds": 8,
+      "channels": 2,
+      "title": "Explosion010.wav",
+      "author": "klangfabrik",
+      "license": "CC0-1.0",
+      "source": "https://freesound.org/people/klangfabrik/sounds/506211/"
+    },
+    {
+      "path": "assets/audio/distant-blasts.mp3",
+      "url": "https://cdn.freesound.org/previews/455/455513_7482766-hq.mp3",
+      "sourceSha256": "5ae180edffed04d44f91089763615f733894ffb368ed6b038722a44874178564",
+      "sha256": "e22b1ad5793bfc0cfda136b9358e6e61710bd20c9869d374ac26435b24da3cfe",
+      "bytes": 192812,
+      "seconds": 12,
+      "channels": 2,
+      "title": "Distant Blasts.wav",
+      "author": "DylanTheFish",
+      "license": "CC0-1.0",
+      "source": "https://freesound.org/people/DylanTheFish/sounds/455513/"
+    }
+  ],
+  "models": [
+    {
+      "path": "assets/models/bomb-lowpoly.glb",
+      "url": "https://static.poly.pizza/9d3bebc0-0b3d-4d7e-b860-a596d558f304.glb",
+      "sha256": "7f72112a995cde6d68c6ae891ba9f4ec292ca0a1c38599c73d851a66e66ddf90",
+      "bytes": 13516,
+      "title": "Bomb",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "source": "https://poly.pizza/m/qGUAks6IHQ",
+      "role": "SC250-class centerline store stand-in; 0.82 m along +X, nose at +X"
+    },
+    {
+      "path": "assets/models/aa-turret.glb",
+      "url": "https://static.poly.pizza/a33cbcdb-0421-4587-b06d-92cc5e2e5fa6.glb",
+      "sha256": "ae07dbd77ae8bc8ae06661e6850a9f8dd0b3b7dd411be873f19b83840fc1fce1",
+      "bytes": 42352,
+      "title": "Turret",
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://poly.pizza/m/mXKbcMPLSS",
+      "role": "alternate AA deck-mount entity model; pivot at origin, barrel along +Z"
+    },
+    {
+      "path": "assets/models/aa-cannon.glb",
+      "url": "https://static.poly.pizza/6d76c733-c77c-46f5-9d4f-af847d4052b3.glb",
+      "sha256": "13ecd509b2e36cfcf934e84c30f6a946b6a892166a75e553613123217703cef0",
+      "bytes": 98148,
+      "title": "Cannon",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "source": "https://poly.pizza/m/J15vlPVvKK",
+      "role": "20 mm Oerlikon / 25 mm Type 96 stand-in; 1.48 m, barrel along -Z"
+    }
+  ],
+  "unavailable": [
+    {
+      "what": "Sketchfab SC250JA 250 kg bomb",
+      "url": "https://sketchfab.com/3d-models/sc250ja-4caa9d8bb96f4194b96d8794d73b3a8b",
+      "license": "CC-BY-4.0",
+      "reason": "api.sketchfab.com/v3/models/4caa9d8bb96f4194b96d8794d73b3a8b/download returns 401 Authentication credentials were not provided"
+    },
+    {
+      "what": "Sketchfab AA gun collection (25 mm Type 96 Twin, 20 mm Oerlikon, 1.1\"/75)",
+      "url": "https://sketchfab.com/cu_w/collections/aa-gun-32fa80bbe06e4ddb9b84a73ba9f74093",
+      "license": "per model",
+      "reason": "same 401 on the download endpoint without an OAuth token"
+    },
+    {
+      "what": "Sketchfab 40 mm Bofors stationary cannon",
+      "url": "https://sketchfab.com/3d-models/bofors-40mm-stationary-cannon-ac-130-variant-b1d95402d63a49a5956e7c5580fe6980",
+      "license": "per model",
+      "reason": "same 401 on the download endpoint without an OAuth token"
+    },
+    {
+      "what": "BOOM Library free ZU-23-2 pack (70 WAV)",
+      "url": "https://www.boomlibrary.com/sound-effects/free-sounds-zu-23-2/",
+      "license": "BOOM free license",
+      "reason": "archive is released through a Mailchimp newsletter form; no direct file URL on the page"
+    }
+  ]
+}
