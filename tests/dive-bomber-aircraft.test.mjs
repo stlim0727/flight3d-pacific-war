@@ -42,3 +42,20 @@ test('D3A1 and SBD-3 manifests publish the existing credited GLBs', async () => 
     assert.ok(names.size >= 3, `${spec.id} model has named nodes`);
   }
 });
+
+test('both dive bombers bind the downloaded CC0 bomb GLB as their centerline store', async () => {
+  const expected = createHash('sha256')
+    .update(await readFile(new URL('../assets/models/bomb-lowpoly.glb', import.meta.url)))
+    .digest('hex');
+  for (const [id, lengthM] of [['d3a1-val', 2.5], ['sbd3-dauntless', 2.3]]) {
+    const manifestPath = new URL(`../addons/pacific/aircraft/${id}/addon.json`, import.meta.url);
+    const manifest = JSON.parse(await readFile(manifestPath));
+    const bomb = manifest.aircraft.weapons.bomb;
+    assert.ok(bomb, `${id} declares a bomb`);
+    assert.equal(bomb.model.sha256, expected, `${id} pins the downloaded GLB`);
+    assert.equal(bomb.model.lengthM, lengthM, `${id} store length`);
+    assert.match(bomb.model.url, /^https:\/\/raw\.githubusercontent\.com\//);
+    const bytes = await readFile(new URL(bomb.model.url.replace(/^.*\/[a-f0-9]{40}\//, '../../../../'), manifestPath));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), expected);
+  }
+});
