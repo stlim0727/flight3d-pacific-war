@@ -85,7 +85,7 @@
       "title": "Aichi D3A1 Val (IJN)",
       "publisher": "pacific",
       "url": "addons/pacific/aircraft/d3a1-val/addon.json",
-      "sha256": "7601c14b0ee72bfa22a0d9e7f028b2363d8165e656d19e6dd0f814eb9ecfac5c"
+      "sha256": "8bd29255c0e81f372007660394cdedf410ab25bf1c6eabbdf03d017830ad8df6"
     },
     {
       "id": "pacific/aircraft/sbd3-dauntless",
@@ -93,7 +93,7 @@
       "title": "Douglas SBD-3 Dauntless (USN)",
       "publisher": "pacific",
       "url": "addons/pacific/aircraft/sbd3-dauntless/addon.json",
-      "sha256": "66e92ab7d3b057d621b6bf1df3e39608ba16578f7d49e41a9a836538c77b46cf"
+      "sha256": "d56ac2817bc55d232a57ff79c6cc3f81544a14bfcec8aa9fc57267872bf6527e"
     },
     {
       "id": "pacific/vessel/ijn-akagi-1942",
@@ -117,7 +117,7 @@
       "title": "Midway Carrier Clash (USN vs IJN)",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/midway-dogfight/addon.json",
-      "sha256": "6f4a53d0516b16066c2f0d661f9c4917232a57bcd81bb6e4158a13aefb15f34f"
+      "sha256": "5f1d9b9f84465f90f5aaa4693159ba75b1930dbbddf545365d3ea46def2ec3c1"
     },
     {
       "id": "pacific/scenario/f6f-vs-d3a-pursuit",
@@ -149,7 +149,7 @@
       "title": "USS Enterprise Carrier Defense",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/carrier-defense/addon.json",
-      "sha256": "60d35930e13f7d8b85f801bc19023621d4221c7b9fcb6c1fdd1be54bd0e7e66c"
+      "sha256": "e1109b8bd42a6a6817eb3247e01eb9d7b9375b4a3f85118858e14f3168d667d8"
     },
     {
       "id": "pacific/scenario/enterprise-deck-scramble",
@@ -157,7 +157,7 @@
       "title": "USS Enterprise Deck Scramble",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/enterprise-deck-scramble/addon.json",
-      "sha256": "c974ca48c941d58bbf0f8bbfadae21d3fdf68d43fe7fe1f265a23562ac29bcc8"
+      "sha256": "13ab8ee6c1b605f6cd381219fd513b386fbd7f7f74fa3d1a0382c4ea79df9344"
     },
     {
       "id": "pacific/scenario/cv6-long-final",
@@ -165,7 +165,7 @@
       "title": "CV-6 Long Final",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/cv6-long-final/addon.json",
-      "sha256": "e5e941489d91a3f468a9aee4b33af71302f3b54a9dd980f9e347e6d997fe3ce0"
+      "sha256": "3d4268ab3ee6bbc5b5aa4815ec0d2d9b0719843c27bdc0e33fad3b4209e4090e"
     }
   ]
 }

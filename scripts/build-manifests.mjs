@@ -64,6 +64,7 @@ const f6fGlb = 'addons/pacific/aircraft/f6f-hellcat/assets/f6f-hellcat.glb';
 const f6fCockpitGlb = 'addons/pacific/aircraft/f6f-hellcat/assets/f6f-cockpit.glb';
 const a6m2Glb = 'addons/pacific/aircraft/a6m2-zero/assets/a6m2-zero.glb';
 const d3aGlb = 'assets/d3a-single.glb';
+const bombGlb = 'assets/models/bomb-lowpoly.glb';
 const sbd3Glb = 'assets/sbd3-entity.glb';
 const akagiGlb = 'addons/pacific/vessel/ijn-akagi-1942/assets/ijn-akagi-1942.glb';
 const usnCarrierGlb = 'addons/pacific/vessel/usn-carrier/assets/usn-carrier.glb';
@@ -766,7 +767,10 @@ const manifests = [
         weapons: {
           missiles: false,
           rwr: false,
-          bomb: { id: 'd3a-centerline', label: '250 kg IJN centerline bomb', mount: [0, -1.2, 0] },
+          bomb: {
+            id: 'd3a-centerline', label: '250 kg IJN centerline bomb', mount: [0, -1.2, 0],
+            model: { ...pinnedResource(bombGlb), lengthM: 2.5 },
+          },
           guns: [{
             id: 'type-97-7-7mm-3x', caliberMm: 7.7, capacity: 1800, roundsPerSecond: 22,
             muzzleVelocityMps: 750, gravityScale: 1, projectileMassKg: 0.0075, damagePerHit: 8,
@@ -844,6 +848,10 @@ const manifests = [
         weapons: {
           missiles: false,
           rwr: false,
+          bomb: {
+            id: 'sbd-centerline', label: '500 lb USN centerline bomb', mount: [0, -1.3, 0],
+            model: { ...pinnedResource(bombGlb), lengthM: 2.3 },
+          },
           guns: [{
             id: 'm2-browning-2x', caliberMm: 12.7, capacity: 660, roundsPerSecond: 18,
             muzzleVelocityMps: 880, gravityScale: 1, projectileMassKg: 0.045, damagePerHit: 25,
