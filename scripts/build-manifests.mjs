@@ -27,20 +27,19 @@ function resolveRepo() {
 }
 
 const REPO = resolveRepo();
-const REF = process.env.ADDON_PACK_REF
-  ?? gitInfo(['symbolic-ref', '--quiet', '--short', 'HEAD'], process.env.GITHUB_REF_NAME || 'main');
-const COMMIT = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim();
-const COMMIT_DATE = gitInfo(['log', '-1', '--format=%cI', COMMIT], 'unknown');
+// Pin each executable resource to the commit that last changed its bytes.
+const resourceCommit = relPath => execFileSync('git', ['log', '-1', '--format=%H', '--', relPath], { cwd: ROOT, encoding: 'utf8' }).trim();
+const CHECK = process.argv.includes('--check');
 
 function sha256File(relPath) {
-  const bytes = execFileSync('git', ['show', `${COMMIT}:${relPath}`], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 });
+  const bytes = fs.readFileSync(path.join(ROOT, relPath));
   return crypto.createHash('sha256').update(bytes).digest('hex');
 }
 
 // Tier-0 resources require HTTPS. Hash the same committed bytes the URL serves.
 function pinnedResource(relPath) {
   return {
-    url: `https://raw.githubusercontent.com/${REPO}/${COMMIT}/${relPath}`,
+    url: `https://raw.githubusercontent.com/${REPO}/${resourceCommit(relPath)}/${relPath}`,
     sha256: sha256File(relPath),
   };
 }
@@ -49,7 +48,11 @@ function writeJson(relPath, data) {
   const full = path.join(ROOT, relPath);
   fs.mkdirSync(path.dirname(full), { recursive: true });
   const bytes = Buffer.from(`${JSON.stringify(data, null, 2)}\n`);
-  fs.writeFileSync(full, bytes);
+  if (CHECK) {
+    if (!fs.existsSync(full) || !fs.readFileSync(full).equals(bytes)) {
+      throw new Error(`Generated file differs: ${relPath}. Run npm run generate.`);
+    }
+  } else fs.writeFileSync(full, bytes);
   return crypto.createHash('sha256').update(bytes).digest('hex');
 }
 
@@ -209,6 +212,25 @@ const f6fDogfightProfile = {
   },
 };
 
+const a6m2DogfightProfile = {
+  stallSpeedKnots: 78,
+  reactionSec: { nominal: 0.4, startleMaximum: 1 },
+  perception: { opticalRangeM: 5500, opticalBearingErrorDeg: 2, contactTtlSec: 1.4 },
+  control: { bankLimitDeg: 65, loadLimitG: 6.5, pitchRateLimitDegS: 19, smoothSeconds: 0.18, vibrationRms: 0.035 },
+  guidance: { pursuitSpeedOffsetMps: -8, searchSpeedOffsetMps: -8, cruiseStallFactor: 1.65, closingStallFactor: 1.65 },
+};
+
+const d3aBomberProfile = {
+  stallSpeedKnots: 72,
+  cruiseStallFactor: 1.6,
+  control: { bankLimitDeg: 50, loadLimitG: 5, pitchRateLimitDegS: 15, smoothSeconds: 0.22, vibrationRms: 0.02 },
+  dive: {
+    startRangeM: [700, 5200], releaseRangeM: [200, 900],
+    releaseAltitudeM: [100, 450], minimumAltitudeM: [80, 300],
+    diveAngleDeg: [15, 60], speedStallFactor: [1.2, 2.4],
+  },
+};
+
 function pursuitDemo({ id = 'f6f-vs-d3a-pursuit', count = 8 } = {}) {
   const solo = count === 1;
   const start = { latitude: 28.19, longitude: -177.375, altitudeM: 900, headingDeg: 90, speedKnots: solo ? 145 : 165 };
@@ -245,6 +267,7 @@ function pursuitDemo({ id = 'f6f-vs-d3a-pursuit', count = 8 } = {}) {
     aircraftId: 'd3a1-val',
     pilotPersonaId: 'd3a1-val-bomber',
     pilotKind: 'bomber',
+    pilotProfile: d3aBomberProfile,
     count: 1,
     pattern: 'line-abreast',
     start: {
@@ -262,7 +285,7 @@ function pursuitDemo({ id = 'f6f-vs-d3a-pursuit', count = 8 } = {}) {
       id: `pacific/scenario/${id}`,
       publisher: 'pacific',
       version: '1.0.0',
-      coreRange: { min: '1.3.0', maxExclusive: '2.0.0' },
+      addonApiRange: { min: '1.8.0', maxExclusive: '2.0.0' },
       dependencies,
       license: 'CC0-1.0',
       attribution: 'Pacific War Theatre Pack',
@@ -319,6 +342,7 @@ function enterpriseScenario({ id, title, staged }) {
       faction: 'hostile',
       aircraftId: 'a6m2-zero',
       pilotPersonaId: 'a6m2-dogfight',
+      pilotProfile: a6m2DogfightProfile,
       count: staged ? 4 : 8,
       pattern: 'v-formation',
       role: 'escort',
@@ -352,7 +376,7 @@ function enterpriseScenario({ id, title, staged }) {
     id: 'pacific/scenario/' + id,
     publisher: 'pacific',
     version: '1.3.0',
-    coreRange: { min: staged ? '1.4.0' : '1.0.0', maxExclusive: '2.0.0' },
+    addonApiRange: { min: '1.8.0', maxExclusive: '2.0.0' },
     dependencies: [
       { id: 'pacific/region/midway-sea', version: '1.0.0' },
       { id: 'pacific/aircraft/f6f-hellcat', version: '1.0.0' },
@@ -408,7 +432,7 @@ const manifests = [
       id: 'pacific/region/midway-sea',
       publisher: 'pacific',
       version: '1.0.0',
-      coreRange: { min: '1.0.0', maxExclusive: '2.0.0' },
+      addonApiRange: { min: '1.0.0', maxExclusive: '2.0.0' },
       dependencies: [],
       license: 'CC0-1.0',
       attribution: 'Pacific War Theatre Region Pack',
@@ -416,13 +440,6 @@ const manifests = [
         bounds: { west: -178.0, south: 27.6, east: -176.6, north: 29.0 },
         origin: { latitude: 28.21, longitude: -177.38 },
         verticalDatum: 'EGM2008',
-        tiles: {
-          format: 'xyz-image',
-          url: relativeFrom(midwayManifest, 'addons/pacific/region/midway-sea/tiles/{z}/{y}/{x}.png'),
-          checksum: '0'.repeat(64),
-          minZoom: 8,
-          maxZoom: 13,
-        },
         palette: {
           sea: { deepColor: '#052b52', shallowColor: '#1ca3b8', roughness: 0.24 },
           sky: { hazeColor: '#d4e6f5' },
@@ -448,7 +465,7 @@ const manifests = [
       id: 'pacific/aircraft/f6f-hellcat',
       publisher: 'pacific',
       version: '1.0.0',
-      coreRange: { min: '1.0.0', maxExclusive: '2.0.0' },
+      addonApiRange: { min: '1.8.0', maxExclusive: '2.0.0' },
       dependencies: [],
       license: 'CC-BY-NC-4.0',
       attribution: 'F6F by ThomasBeerens (Sketchfab, CC-BY-NC-4.0)',
@@ -582,7 +599,7 @@ const manifests = [
       id: 'pacific/aircraft/a6m2-zero',
       publisher: 'pacific',
       version: '1.0.0',
-      coreRange: { min: '1.0.0', maxExclusive: '2.0.0' },
+      addonApiRange: { min: '1.8.0', maxExclusive: '2.0.0' },
       dependencies: [],
       license: 'CC-BY-4.0',
       attribution: 'A6M2 Reisen by KojfDiscord (Sketchfab, CC-BY-4.0)',
@@ -684,7 +701,7 @@ const manifests = [
       id: 'pacific/aircraft/d3a1-val',
       publisher: 'pacific',
       version: '1.0.0',
-      coreRange: { min: '1.0.0', maxExclusive: '2.0.0' },
+      addonApiRange: { min: '1.8.0', maxExclusive: '2.0.0' },
       dependencies: [],
       license: 'CC-BY-4.0',
       attribution: 'D3A by manilov.ap (Sketchfab, CC-BY-4.0); adapted for Flight3d Pacific War Pack',
@@ -762,7 +779,7 @@ const manifests = [
       id: 'pacific/aircraft/sbd3-dauntless',
       publisher: 'pacific',
       version: '1.0.0',
-      coreRange: { min: '1.0.0', maxExclusive: '2.0.0' },
+      addonApiRange: { min: '1.8.0', maxExclusive: '2.0.0' },
       dependencies: [],
       license: 'CC-BY-4.0',
       attribution: 'SBD-3 Dauntless (War Thunder) by KojfDiscord (Sketchfab, CC-BY-4.0); adapted for Flight3d Pacific War Pack',
@@ -839,7 +856,7 @@ const manifests = [
       id: 'pacific/vessel/ijn-akagi-1942',
       publisher: 'pacific',
       version: '1.0.0',
-      coreRange: { min: '1.0.0', maxExclusive: '2.0.0' },
+      addonApiRange: { min: '1.8.0', maxExclusive: '2.0.0' },
       dependencies: [],
       license: 'CC-BY-NC-SA-4.0',
       attribution: 'IJN Aircraft Carrier Akagi (1942) by lxyun_2 (Sketchfab, CC-BY-NC-SA-4.0)',
@@ -889,7 +906,7 @@ const manifests = [
       id: 'pacific/vessel/usn-carrier',
       publisher: 'pacific',
       version: '1.0.0',
-      coreRange: { min: '1.0.0', maxExclusive: '2.0.0' },
+      addonApiRange: { min: '1.8.0', maxExclusive: '2.0.0' },
       dependencies: [],
       license: 'CC-BY-4.0',
       attribution: 'CV-6 USS Enterprise (War Thunder) by KojfDiscord (Sketchfab, CC-BY-4.0)',
@@ -942,7 +959,7 @@ const manifests = [
       id: 'pacific/scenario/midway-dogfight',
       publisher: 'pacific',
       version: '1.0.0',
-      coreRange: { min: '1.0.0', maxExclusive: '2.0.0' },
+      addonApiRange: { min: '1.8.0', maxExclusive: '2.0.0' },
       dependencies: [
         { id: 'pacific/region/midway-sea', version: '1.0.0' },
         { id: 'pacific/aircraft/f6f-hellcat', version: '1.0.0' },
@@ -996,6 +1013,7 @@ const manifests = [
             id: 'usn-vf-escort',
             faction: 'friendly',
             aircraftId: 'f6f-hellcat',
+            pilotProfile: f6fDogfightProfile,
             count: 4,
             pattern: 'finger-four',
             role: 'escort',
@@ -1006,6 +1024,7 @@ const manifests = [
             id: 'ijn-kido-butai-cap',
             faction: 'hostile',
             aircraftId: 'a6m2-zero',
+            pilotProfile: a6m2DogfightProfile,
             count: 4,
             pattern: 'v-formation',
             role: 'intercept',
@@ -1049,7 +1068,7 @@ const manifests = [
       id: 'pacific/scenario/midway-4v4',
       publisher: 'pacific',
       version: '1.2.0',
-      coreRange: { min: '1.3.0', maxExclusive: '2.0.0' },
+      addonApiRange: { min: '1.8.0', maxExclusive: '2.0.0' },
       dependencies: [
         { id: 'pacific/region/midway-sea', version: '1.0.0' },
         { id: 'pacific/aircraft/f6f-hellcat', version: '1.0.0' },
@@ -1098,13 +1117,7 @@ const manifests = [
             faction: 'hostile',
             aircraftId: 'a6m2-zero',
             pilotPersonaId: 'a6m2-dogfight',
-            pilotProfile: {
-              stallSpeedKnots: 78,
-              reactionSec: { nominal: 0.4, startleMaximum: 1 },
-              perception: { opticalRangeM: 5500, opticalBearingErrorDeg: 2, contactTtlSec: 1.4 },
-              control: { bankLimitDeg: 65, loadLimitG: 6.5, pitchRateLimitDegS: 19, smoothSeconds: 0.18, vibrationRms: 0.035 },
-              guidance: { pursuitSpeedOffsetMps: -8, searchSpeedOffsetMps: -8, cruiseStallFactor: 1.65, closingStallFactor: 1.65 },
-            },
+            pilotProfile: a6m2DogfightProfile,
             count: 4,
             pattern: 'v-formation',
             start: { latitude: 28.16, longitude: -177.502, altitudeM: 1850, headingDeg: 90, speedKnots: 180 },
@@ -1136,7 +1149,7 @@ const manifests = [
       id: 'pacific/scenario/cv6-long-final',
       publisher: 'pacific',
       version: '1.2.0',
-      coreRange: { min: '1.2.0', maxExclusive: '2.0.0' },
+      addonApiRange: { min: '1.8.0', maxExclusive: '2.0.0' },
       dependencies: [
         { id: 'pacific/region/midway-sea', version: '1.0.0' },
         { id: 'pacific/aircraft/f6f-hellcat', version: '1.0.0' },
@@ -1253,11 +1266,7 @@ writeJson('catalog.json', {
   schemaVersion: 1,
   git: {
     repository: `https://github.com/${REPO}`,
-    ref: REF,
-    commit: COMMIT,
-    commitDate: COMMIT_DATE,
-    revision: COMMIT.slice(0, 7),
-    builtAt: new Date().toISOString(),
+    ref: 'main',
   },
   pack: {
     id: 'pacific-war-1942',
