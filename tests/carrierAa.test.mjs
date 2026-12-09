@@ -171,6 +171,9 @@ test('local AA guest poses every mount and emits a tracer for every burst', asyn
   assert.ok(commands.at(-1).fx.every(effect => effect.kind === 'beam' && effect.trailM === 6));
   assert.equal(commands.at(-1).fx[0].kind, 'beam');
   assert.equal(commands.at(-1).sounds?.[0]?.preset, 'siren');
+  const burstCues = commands.at(-1).sounds.filter(sound => sound.preset === 'sample');
+  assert.equal(burstCues.length, 3, 'the siren leaves three of the four cue slots for burst samples');
+  assert.ok(burstCues.every(sound => sound.name === 'aa-gun-burst' && sound.volume === 0.7));
 });
 
 test('both Enterprise encounters declare the published strike and AA setup', async () => {

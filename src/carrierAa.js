@@ -11,7 +11,8 @@ const SIREN_MAX_BLASTS = 3;
 const sirenStates = new WeakMap();
 // At most 4 sound voices per step; the host caps them further at 8 concurrent.
 const MAX_SOUNDS = 4;
-const SOUND_PRESET = 'rumble';
+const SOUND_PRESET = 'sample';
+const AA_BURST_SAMPLE = 'aa-gun-burst';
 const SOUND_COOLDOWN_SEC = 0.12;
 
 function tracerEnd(pose, aim) {
@@ -103,9 +104,8 @@ export function step(guns, tick, { vessels, aircraft = [] }) {
             lifetimeSec: 0.18,
           });
         }
-        // The downloaded AA burst sample ships in assets/audio/aa-gun-burst.mp3.
-        // Add-on API 1.8 exposes only synthesized presets; 'rumble' is the
-        // closest host-owned cue until sample-loading lands in the core.
+        // The pack declares this sample in scenario.soundAssets. The host
+        // fetches, verifies, and decodes it; this guest only sends its name.
         if (sounds.length < MAX_SOUNDS
           && (guns[batteryId].lastSoundSec === null
             || Number.isFinite(lastBurst.timeSec)
@@ -113,6 +113,7 @@ export function step(guns, tick, { vessels, aircraft = [] }) {
           guns[batteryId].lastSoundSec = Number.isFinite(lastBurst.timeSec) ? lastBurst.timeSec : 0;
           sounds.push({
             preset: SOUND_PRESET,
+            name: AA_BURST_SAMPLE,
             position: { x: pose.x, y: pose.y, z: pose.z },
             volume: 0.7,
             pitch: 1.2,

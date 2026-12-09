@@ -87,7 +87,7 @@
     <div class="toolbar" id="toolbar" aria-label="Camera view controls"></div>
     <div class="grid" id="grid"></div>
     <h2 class="section-title">Audio bed (<code>assets/audio/</code>)</h2>
-    <p class="section-note">Fetched from Freesound previews and re-encoded. Licenses and provenance are in <a href="assets/CREDITS.md">assets/CREDITS.md</a>. Flight3d add-on API 1.4 exposes only the synthesized <code>audio.playSound</code> cues (<code>chime</code>, <code>hiss</code>, <code>rumble</code>, <code>siren</code>), so these files ship ready for a future sample-loading cue or a core-side mixer.</p>
+    <p class="section-note">Fetched from Freesound previews and re-encoded. Licenses and provenance are in <a href="assets/CREDITS.md">assets/CREDITS.md</a>. The carrier AA scenarios declare these files as SHA-256-pinned <code>soundAssets</code>; core verifies and decodes them, and <code>carrierAa.js</code> plays the AA burst sample through <code>audio.playSound</code>.</p>
     <div class="grid audio-grid" id="audio-grid"></div>
   </main>
   <div class="footer">Pacific War 1942 addon pack · live three.js GLB gallery</div>

@@ -167,10 +167,11 @@ Sketchfab models (SC250JA, AA-gun collection, 40 mm Bofors) and the BOOM Library
 ZU-23-2 pack need a logged-in or form-gated download, so they stay in the
 lockfile's `unavailable` list with the exact reason. See `assets/CREDITS.md`.
 
-Flight3d add-on API 1.4 has no addon-declared audio-file cue — scenario scripts
-can only synthesize `chime`, `hiss`, `rumble`, and `siren` through
-`audio.playSound` — so the mp3 files are staged for a future sample-loading cue
-or a core mixer rather than wired into a manifest today.
+The four carrier AA scenarios declare `scenario.soundAssets` for
+`aa-gun-burst.mp3` and `flak-airburst.mp3`. Core fetches, SHA-256 verifies, and
+decodes them; `carrierAa.js` emits `{ preset: 'sample', name: 'aa-gun-burst' }`
+per burst while the raid siren keeps priority. The bomb GLB is gallery-only
+until core accepts a model binding for `aircraft.weapons.bomb`.
 
 ## Licenses & Attribution
 
