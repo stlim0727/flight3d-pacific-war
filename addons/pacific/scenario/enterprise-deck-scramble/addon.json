@@ -54,7 +54,7 @@
         "id": "carrier-aa",
         "kind": "scenario-script",
         "abiVersion": 1,
-        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/70d50b7775a1bb34ce3fb805cd7b7e45fb8e16ba/src/carrierAa.js",
+        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/3367373c8f7c3643b4ef249583bd34e7f108b0ac/src/carrierAa.js",
         "sha256": "7ccbba912affda648570e87ae906cf1fb3b19726fe61450f0b9cec15d33c17b4",
         "capabilities": [
           "world.clock",
@@ -70,7 +70,7 @@
         "entityAssets": [
           {
             "id": "aa-mount",
-            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/a40f8642ba362bdcbeebae04a9348b31f0801933/assets/models/aa-turret.glb",
+            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/3367373c8f7c3643b4ef249583bd34e7f108b0ac/assets/models/aa-turret.glb",
             "sha256": "ae07dbd77ae8bc8ae06661e6850a9f8dd0b3b7dd411be873f19b83840fc1fce1"
           }
         ]
@@ -208,7 +208,7 @@
         "pilotProgram": {
           "kind": "formation-pilot",
           "abiVersion": 1,
-          "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/63232b87278178dc42f17d91a5d71d66d80710fd/src/d3aFormationPilot.js",
+          "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/3367373c8f7c3643b4ef249583bd34e7f108b0ac/src/d3aFormationPilot.js",
           "sha256": "43b5301a2ebd9be6b9b22005aa48dbff92f593ab2df8121e2fd8c0db607711a8",
           "capabilities": [
             "pilot.observation.read",
