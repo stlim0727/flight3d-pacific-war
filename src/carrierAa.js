@@ -5,6 +5,10 @@ const validPosition = point => point && [point.x, point.y, point.z].every(Number
 const validAngle = value => Number.isFinite(value) ? value : null;
 const MAX_FX = 64;
 const MAX_TRACER_M = 90;
+const SIREN_RANGE_M = 4500;
+const SIREN_INTERVAL_SEC = 12;
+const SIREN_MAX_BLASTS = 3;
+const sirenStates = new WeakMap();
 
 function tracerEnd(pose, aim) {
   const heading = (validAngle(aim?.headingDeg) ?? pose.headingDeg) * Math.PI / 180;
@@ -23,17 +27,26 @@ export function create() {
   return {};
 }
 
-export function step(guns, _tick, { vessels }) {
+export function step(guns, tick, { vessels, aircraft = [] }) {
   const entities = [];
   const fx = [];
+  const sounds = [];
   const seen = new Set();
+  const elapsedSec = Number.isFinite(tick?.elapsedSec) ? tick.elapsedSec : 0;
+  let siren = sirenStates.get(guns);
+  if (!siren) {
+    siren = { count: 0, nextSec: 0 };
+    sirenStates.set(guns, siren);
+  }
   for (const vessel of vessels) {
     if (!validPosition(vessel) || !Number.isFinite(vessel.headingDeg)) continue;
     const rad = vessel.headingDeg * Math.PI / 180;
     const cos = Math.cos(rad);
     const sin = Math.sin(rad);
+    let firing = false;
     for (const battery of vessel.antiAir ?? []) {
       if (!battery?.id || !validPosition(battery.mount)) continue;
+      if (battery.lastBurst && Number.isFinite(battery.lastBurst.timeSec)) firing = true;
       const batteryId = battery.id;
       seen.add(batteryId);
       const { x: lx, y: ly, z: lz } = battery.mount;
@@ -68,14 +81,33 @@ export function step(guns, _tick, { vessels }) {
         }
       }
     }
+    if ((vessel.antiAir?.length ?? 0) > 0 && siren.count < SIREN_MAX_BLASTS && elapsedSec >= siren.nextSec) {
+      const hostileClose = aircraft.some(craft =>
+        validPosition(craft) && craft.faction && vessel.faction && craft.faction !== vessel.faction
+        && Math.hypot(craft.x - vessel.x, craft.y - vessel.y, craft.z - vessel.z) <= SIREN_RANGE_M);
+      if (firing || hostileClose) {
+        sounds.push({
+          preset: 'siren',
+          position: { x: vessel.x, y: vessel.y + 35, z: vessel.z },
+          volume: 0.95,
+          pitch: 1,
+        });
+        siren.count += 1;
+        siren.nextSec = elapsedSec + SIREN_INTERVAL_SEC;
+      }
+    }
   }
   for (const batteryId of Object.keys(guns)) {
     if (seen.has(batteryId)) continue;
     entities.push({ op: 'despawn', id: batteryId });
     delete guns[batteryId];
   }
-  if (!entities.length) return null;
-  return fx.length ? { entities, fx } : { entities };
+  if (!entities.length && !fx.length && !sounds.length) return null;
+  const result = {};
+  if (entities.length) result.entities = entities;
+  if (fx.length) result.fx = fx;
+  if (sounds.length) result.sounds = sounds;
+  return result;
 }
 
 export function snapshot(guns) {

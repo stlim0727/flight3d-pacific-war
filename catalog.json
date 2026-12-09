@@ -3,10 +3,10 @@
   "git": {
     "repository": "https://github.com/stlim0727/flight3d-pacific-war",
     "ref": "feat/pacific-piston-audio",
-    "commit": "93944fc49ad439530c757587580d836c0c9b74e5",
-    "commitDate": "2026-12-08T18:11:23+09:00",
-    "revision": "93944fc",
-    "builtAt": "2026-12-09T01:38:31.539Z"
+    "commit": "c02605dd8ea42f0a9aa2a19f694da0fd24e13950",
+    "commitDate": "2026-12-09T01:38:36Z",
+    "revision": "c02605d",
+    "builtAt": "2026-12-09T02:01:41.369Z"
   },
   "pack": {
     "id": "pacific-war-1942",
@@ -121,7 +121,7 @@
       "title": "Midway Carrier Clash (USN vs IJN)",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/midway-dogfight/addon.json",
-      "sha256": "26fee8874c48e2346065c74429b408608efa258e648ed670a19de033d6c8483c"
+      "sha256": "5dfa73aeaebf0fff0963cb053cd073100d40563c21c0169db29170fd46155b71"
     },
     {
       "id": "pacific/scenario/f6f-vs-d3a-pursuit",
@@ -153,7 +153,7 @@
       "title": "USS Enterprise Carrier Defense",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/carrier-defense/addon.json",
-      "sha256": "252bb4021818c094ad1625e4cbfe97abfa3bad9dd94407731d8413bbe15d81f2"
+      "sha256": "11c731ce708c9b2725c220d5a3d309f3217b7926ea3e32473ed6ded887513ae6"
     },
     {
       "id": "pacific/scenario/enterprise-deck-scramble",
@@ -161,7 +161,7 @@
       "title": "USS Enterprise Deck Scramble",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/enterprise-deck-scramble/addon.json",
-      "sha256": "e29bd4e004043df292a9eedbb14cca99577121b33ba3139193bb93bd8f062e6c"
+      "sha256": "993e3389adfcc6b767017fbcf9ba4b3377a100df82d20921d82692469313ef86"
     },
     {
       "id": "pacific/scenario/cv6-long-final",
@@ -169,7 +169,7 @@
       "title": "CV-6 Long Final",
       "publisher": "pacific",
       "url": "addons/pacific/scenario/cv6-long-final/addon.json",
-      "sha256": "08db63c12ffc3b8fb0af1212602f4c0792cf0cf07fb01b9dee77afcfadbe77bf"
+      "sha256": "2217066b9e8f9ce5ad41bf584dc542284e413462e1d75390d2adcb4edeec9e77"
     }
   ]
 }

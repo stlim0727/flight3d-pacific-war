@@ -127,7 +127,7 @@ test('local AA guest poses every mount and emits a tracer for every burst', asyn
     abiVersion: 1,
     url: 'https://pack.example/carrier-aa.js',
     sha256: createHash('sha256').update(source).digest('hex'),
-    capabilities: ['world.clock', 'world.vessels', 'entities.spawn', 'entities.setPose', 'fx.emit'],
+    capabilities: ['world.clock', 'world.vessels', 'entities.spawn', 'entities.setPose', 'fx.emit', 'audio.playSound'],
     entityAssets: [{ id: 'aa-mount', url: 'https://pack.example/aa-mount.glb', sha256: 'a'.repeat(64) }],
   };
   const guest = await loadScenarioScript(script, {
@@ -170,6 +170,7 @@ test('local AA guest poses every mount and emits a tracer for every burst', asyn
   assert.equal(commands.at(-1).fx.length, 64, 'every carrier burst gets its own tracer cue');
   assert.ok(commands.at(-1).fx.every(effect => effect.kind === 'beam' && effect.trailM === 6));
   assert.equal(commands.at(-1).fx[0].kind, 'beam');
+  assert.equal(commands.at(-1).sounds?.[0]?.preset, 'siren');
 });
 
 test('both Enterprise encounters declare the published strike and AA setup', async () => {
