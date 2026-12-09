@@ -147,6 +147,31 @@ checks depend on them. Both extensions decode in three.js `GLTFLoader`, and
 `tests/payloadBudget.test.mjs` holds the size budget, extension allowlist, and
 un-baked control nodes.
 
+## Downloaded ordnance & audio assets
+
+`node scripts/fetch-assets.mjs [--force]` downloads, verifies, and transcodes the
+Pacific War sound effects and low-poly ordnance models. All URLs, checksums,
+licenses, and authors live in `assets/downloads.lock.json`; the script fails on
+any source or output checksum mismatch, and `tests/downloads.test.js` re-checks
+the committed files against that lockfile.
+
+- `assets/audio/*.mp3` — Freesound HQ previews re-encoded to 128 kbps mp3 and
+  trimmed. CC0 apart from the CC-BY-4.0 flyby and flak burst and the
+  non-commercial `bomb-whistle-nc.mp3` (CC-BY-NC-4.0; `bomb-falling.mp3` is the
+  CC0 substitute).
+- `assets/models/*.glb` — CC0 low-poly bomb, deck turret, and cannon from
+  Poly Pizza, as stand-ins for the credited SC250JA and Oerlikon/Type 96 mounts.
+  They are previewed in `assets.html` and are not yet referenced by a manifest.
+
+Sketchfab models (SC250JA, AA-gun collection, 40 mm Bofors) and the BOOM Library
+ZU-23-2 pack need a logged-in or form-gated download, so they stay in the
+lockfile's `unavailable` list with the exact reason. See `assets/CREDITS.md`.
+
+Flight3d add-on API 1.4 has no addon-declared audio-file cue — scenario scripts
+can only synthesize `chime`, `hiss`, `rumble`, and `siren` through
+`audio.playSound` — so the mp3 files are staged for a future sample-loading cue
+or a core mixer rather than wired into a manifest today.
+
 ## Licenses & Attribution
 
 - **A6M2 Reisen**: KojfDiscord (Sketchfab, CC-BY-4.0)
@@ -155,3 +180,4 @@ un-baked control nodes.
 - **F6F Hellcat**: ThomasBeerens (Sketchfab, CC-BY-NC-4.0)
 - **IJN Akagi (1942)**: lxyun_2 (Sketchfab, CC-BY-NC-SA-4.0)
 - **USS Enterprise CV-6 (1942)**: KojfDiscord (Sketchfab, CC-BY-4.0)
+- **Downloaded SFX & ordnance stand-ins**: see `assets/CREDITS.md` (Freesound and Poly Pizza; CC0 / CC-BY-4.0 / one CC-BY-NC-4.0)
