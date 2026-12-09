@@ -46,7 +46,7 @@
         "id": "carrier-aa",
         "kind": "scenario-script",
         "abiVersion": 1,
-        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/6a8a50dee77158eaaa0b503fe0407954d92baeb1/src/carrierAa.js",
+        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/73c58f6aaafdce94042f949ab17af4d0fca09b97/src/carrierAa.js",
         "sha256": "9710f1c7cf60783509d1f29b1db63afafcf748949cc37ab1dbb4785b0b2c0510",
         "capabilities": [
           "world.clock",
@@ -62,7 +62,7 @@
         "entityAssets": [
           {
             "id": "aa-mount",
-            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/3367373c8f7c3643b4ef249583bd34e7f108b0ac/assets/models/aa-turret.glb",
+            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/73c58f6aaafdce94042f949ab17af4d0fca09b97/assets/models/aa-turret.glb",
             "sha256": "ae07dbd77ae8bc8ae06661e6850a9f8dd0b3b7dd411be873f19b83840fc1fce1"
           }
         ]
@@ -71,12 +71,12 @@
     "soundAssets": [
       {
         "id": "aa-gun-burst",
-        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/3367373c8f7c3643b4ef249583bd34e7f108b0ac/assets/audio/aa-gun-burst.mp3",
+        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/73c58f6aaafdce94042f949ab17af4d0fca09b97/assets/audio/aa-gun-burst.mp3",
         "sha256": "934a3c8e64f23b1eb25ea0f1b50ebad606790a8c11dedbba094f9bdb9830347b"
       },
       {
         "id": "flak-airburst",
-        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/3367373c8f7c3643b4ef249583bd34e7f108b0ac/assets/audio/flak-airburst.mp3",
+        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/73c58f6aaafdce94042f949ab17af4d0fca09b97/assets/audio/flak-airburst.mp3",
         "sha256": "c9745003fdb9f8288f4e0adbd6590e77111b3e48ff87a0ac0c9bffc335e3dff3"
       }
     ],
