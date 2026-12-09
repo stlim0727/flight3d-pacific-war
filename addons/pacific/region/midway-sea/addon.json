@@ -3,7 +3,7 @@
   "id": "pacific/region/midway-sea",
   "publisher": "pacific",
   "version": "1.0.0",
-  "addonApiRange": {
+  "coreRange": {
     "min": "1.0.0",
     "maxExclusive": "2.0.0"
   },
@@ -22,6 +22,13 @@
       "longitude": -177.38
     },
     "verticalDatum": "EGM2008",
+    "tiles": {
+      "format": "xyz-image",
+      "url": "tiles/{z}/{y}/{x}.png",
+      "checksum": "0000000000000000000000000000000000000000000000000000000000000000",
+      "minZoom": 8,
+      "maxZoom": 13
+    },
     "palette": {
       "sea": {
         "deepColor": "#052b52",

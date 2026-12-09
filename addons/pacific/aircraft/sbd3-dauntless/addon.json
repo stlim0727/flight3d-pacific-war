@@ -3,8 +3,8 @@
   "id": "pacific/aircraft/sbd3-dauntless",
   "publisher": "pacific",
   "version": "1.0.0",
-  "addonApiRange": {
-    "min": "1.8.0",
+  "coreRange": {
+    "min": "1.0.0",
     "maxExclusive": "2.0.0"
   },
   "dependencies": [],
@@ -27,6 +27,13 @@
         "numEngines": 1,
         "maxStaticThrustPerEngineN": 14500,
         "fuelCapacityKg": 610
+      },
+      "audio": {
+        "engineType": "piston",
+        "cylinders": 9,
+        "propellerBlades": 3,
+        "idleRpm": 650,
+        "maxRpm": 2500
       },
       "propulsionNote": "SBD-3 R-1820-52 calibration: published 200 kt at 4,265 m; thrust/drag are simulator tuning values fitted to the measured envelope.",
       "cockpit": {
