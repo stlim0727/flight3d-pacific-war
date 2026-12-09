@@ -28,6 +28,13 @@
         "maxStaticThrustPerEngineN": 34000,
         "fuelCapacityKg": 680
       },
+      "audio": {
+        "engineType": "piston",
+        "cylinders": 18,
+        "propellerBlades": 3,
+        "idleRpm": 650,
+        "maxRpm": 2700
+      },
       "propulsionNote": "F6F-3 R-2800-10 calibration: published 330 kt at critical altitude; thrust/drag are simulator tuning values fitted to measured envelope.",
       "cockpit": {
         "hasPhotoCockpit": false,

@@ -28,6 +28,13 @@
         "maxStaticThrustPerEngineN": 14500,
         "fuelCapacityKg": 610
       },
+      "audio": {
+        "engineType": "piston",
+        "cylinders": 9,
+        "propellerBlades": 3,
+        "idleRpm": 650,
+        "maxRpm": 2500
+      },
       "propulsionNote": "SBD-3 R-1820-52 calibration: published 200 kt at 4,265 m; thrust/drag are simulator tuning values fitted to the measured envelope.",
       "cockpit": {
         "hasPhotoCockpit": false,

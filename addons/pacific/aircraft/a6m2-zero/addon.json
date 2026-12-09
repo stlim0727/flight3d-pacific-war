@@ -28,6 +28,13 @@
         "maxStaticThrustPerEngineN": 18000,
         "fuelCapacityKg": 380
       },
+      "audio": {
+        "engineType": "piston",
+        "cylinders": 14,
+        "propellerBlades": 3,
+        "idleRpm": 650,
+        "maxRpm": 2550
+      },
       "propulsionNote": "A6M2 Model 21 Sakae 12 calibration: published 288 kt at 4,550 m; thrust/drag are simulator tuning values fitted to measured envelope.",
       "specs": {
         "id": "a6m2-zero",

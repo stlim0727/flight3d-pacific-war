@@ -54,8 +54,8 @@
         "id": "carrier-aa",
         "kind": "scenario-script",
         "abiVersion": 1,
-        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/42f2a0d6c16ae3305821d94ea855a85bcb6c7517/src/carrierAa.js",
-        "sha256": "d2693d20f9d886592b3e35ca9fe56b65f283dbdba3f4c177a85b91a3f6b8871c",
+        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/5c219b3fff14fdbcb55865f2844ee133a9be0859/src/carrierAa.js",
+        "sha256": "ae1eb9d96dadc431201b91ac4ded67866b72ef1964120856eaf6dbe56c2ce0f4",
         "capabilities": [
           "world.clock",
           "world.vessels",
@@ -64,7 +64,8 @@
           "entities.spawn",
           "entities.setPose",
           "entities.despawn",
-          "fx.emit"
+          "fx.emit",
+          "audio.playSound"
         ],
         "entityAssets": [
           {

@@ -28,6 +28,13 @@
         "maxStaticThrustPerEngineN": 13000,
         "fuelCapacityKg": 540
       },
+      "audio": {
+        "engineType": "piston",
+        "cylinders": 14,
+        "propellerBlades": 2,
+        "idleRpm": 650,
+        "maxRpm": 2500
+      },
       "propulsionNote": "D3A1 Model 11 Kinsei 43 calibration: published 210 kt at 3,000 m; thrust/drag are simulator tuning values fitted to the measured envelope.",
       "cockpit": {
         "hasPhotoCockpit": false,

@@ -97,7 +97,7 @@ const carrierAaScript = {
   kind: 'scenario-script',
   abiVersion: 1,
   ...pinnedResource('src/carrierAa.js'),
-  capabilities: ['world.clock', 'world.vessels', 'world.aircraft', 'world.player', 'entities.spawn', 'entities.setPose', 'entities.despawn', 'fx.emit'],
+  capabilities: ['world.clock', 'world.vessels', 'world.aircraft', 'world.player', 'entities.spawn', 'entities.setPose', 'entities.despawn', 'fx.emit', 'audio.playSound'],
   entityAssets: [{
     id: 'aa-mount',
     ...pinnedResource('assets/carrier-aa.glb'),
@@ -483,6 +483,7 @@ const manifests = [
           wingspanM: 13.06,
           lengthM: 10.24,
           propulsion: { numEngines: 1, maxStaticThrustPerEngineN: 34000, fuelCapacityKg: 680 },
+          audio: { engineType: 'piston', cylinders: 18, propellerBlades: 3, idleRpm: 650, maxRpm: 2700 },
           propulsionNote: 'F6F-3 R-2800-10 calibration: published 330 kt at critical altitude; thrust/drag are simulator tuning values fitted to measured envelope.',
           cockpit: {
             hasPhotoCockpit: false,
@@ -616,6 +617,7 @@ const manifests = [
           wingspanM: 12.0,
           lengthM: 9.06,
           propulsion: { numEngines: 1, maxStaticThrustPerEngineN: 18000, fuelCapacityKg: 380 },
+          audio: { engineType: 'piston', cylinders: 14, propellerBlades: 3, idleRpm: 650, maxRpm: 2550 },
           propulsionNote: 'A6M2 Model 21 Sakae 12 calibration: published 288 kt at 4,550 m; thrust/drag are simulator tuning values fitted to measured envelope.',
           specs: {
             id: 'a6m2-zero',
@@ -717,6 +719,7 @@ const manifests = [
           wingspanM: 11.44,
           lengthM: 10.3,
           propulsion: { numEngines: 1, maxStaticThrustPerEngineN: 13000, fuelCapacityKg: 540 },
+          audio: { engineType: 'piston', cylinders: 14, propellerBlades: 2, idleRpm: 650, maxRpm: 2500 },
           propulsionNote: 'D3A1 Model 11 Kinsei 43 calibration: published 210 kt at 3,000 m; thrust/drag are simulator tuning values fitted to the measured envelope.',
           cockpit: {
             hasPhotoCockpit: false,
@@ -794,6 +797,7 @@ const manifests = [
           wingspanM: 12.5,
           lengthM: 10.09,
           propulsion: { numEngines: 1, maxStaticThrustPerEngineN: 14500, fuelCapacityKg: 610 },
+          audio: { engineType: 'piston', cylinders: 9, propellerBlades: 3, idleRpm: 650, maxRpm: 2500 },
           propulsionNote: 'SBD-3 R-1820-52 calibration: published 200 kt at 4,265 m; thrust/drag are simulator tuning values fitted to the measured envelope.',
           cockpit: {
             hasPhotoCockpit: false,
