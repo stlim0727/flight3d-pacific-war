@@ -54,8 +54,8 @@
         "id": "carrier-aa",
         "kind": "scenario-script",
         "abiVersion": 1,
-        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/3367373c8f7c3643b4ef249583bd34e7f108b0ac/src/carrierAa.js",
-        "sha256": "7ccbba912affda648570e87ae906cf1fb3b19726fe61450f0b9cec15d33c17b4",
+        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/db8cf0b77d24463cd585f1af77b3d5e74d53661e/src/carrierAa.js",
+        "sha256": "9710f1c7cf60783509d1f29b1db63afafcf748949cc37ab1dbb4785b0b2c0510",
         "capabilities": [
           "world.clock",
           "world.vessels",
@@ -74,6 +74,18 @@
             "sha256": "ae07dbd77ae8bc8ae06661e6850a9f8dd0b3b7dd411be873f19b83840fc1fce1"
           }
         ]
+      }
+    ],
+    "soundAssets": [
+      {
+        "id": "aa-gun-burst",
+        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/3367373c8f7c3643b4ef249583bd34e7f108b0ac/assets/audio/aa-gun-burst.mp3",
+        "sha256": "934a3c8e64f23b1eb25ea0f1b50ebad606790a8c11dedbba094f9bdb9830347b"
+      },
+      {
+        "id": "flak-airburst",
+        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/3367373c8f7c3643b4ef249583bd34e7f108b0ac/assets/audio/flak-airburst.mp3",
+        "sha256": "c9745003fdb9f8288f4e0adbd6590e77111b3e48ff87a0ac0c9bffc335e3dff3"
       }
     ],
     "briefing": "Every Hellcat, Zero and D3A is an independently piloted aircraft. Watch the autonomous air battle around Enterprise, or take control of any live aircraft.",
@@ -202,7 +214,7 @@
         "pilotProgram": {
           "kind": "formation-pilot",
           "abiVersion": 1,
-          "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/3367373c8f7c3643b4ef249583bd34e7f108b0ac/src/d3aFormationPilot.js",
+          "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/63232b87278178dc42f17d91a5d71d66d80710fd/src/d3aFormationPilot.js",
           "sha256": "43b5301a2ebd9be6b9b22005aa48dbff92f593ab2df8121e2fd8c0db607711a8",
           "capabilities": [
             "pilot.observation.read",

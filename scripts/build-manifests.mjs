@@ -92,6 +92,13 @@ const steamSha = sha256File(steamJs);
 const carrierPilotSha = sha256File(carrierPilotJs);
 const midway4v4PanelSha = sha256File(midway4v4PanelJs);
 
+// Core PR #1439: samples are declared by the pack and verified by the host.
+// The guest only emits the short name; no URL or digest crosses the sandbox.
+const carrierAaSoundAssets = [
+  { id: 'aa-gun-burst', ...pinnedResource('assets/audio/aa-gun-burst.mp3') },
+  { id: 'flak-airburst', ...pinnedResource('assets/audio/flak-airburst.mp3') },
+];
+
 const carrierAaScript = {
   id: 'carrier-aa',
   kind: 'scenario-script',
@@ -395,6 +402,7 @@ function enterpriseScenario({ id, title, staged }) {
         { kind: 'vessel', label: 'CV-6 Tower', vesselId: 'enterprise-defense', offset: [12, 46, -8], pitchDeg: -8 },
       ],
       scripts: [carrierAaScript],
+      soundAssets: carrierAaSoundAssets,
       briefing: staged
         ? 'Hellcats launch one by one from Enterprise and their AI pilots immediately join the autonomous air battle.'
         : 'Every Hellcat, Zero and D3A is an independently piloted aircraft. Watch the autonomous air battle around Enterprise, or take control of any live aircraft.',
@@ -974,6 +982,7 @@ const manifests = [
       scenario: {
         id: 'midway-dogfight',
         scripts: [carrierAaScript],
+      soundAssets: carrierAaSoundAssets,
         title: 'Midway Carrier Clash (USN vs IJN)',
         briefing: 'Fictionalized 1942 Midway carrier air clash: launch airborne on USN Task Force CAP in an F6F Hellcat alongside CV-6 Enterprise, intercept the incoming IJN A6M2 Zero formation, and hold air superiority over the fleet.',
         kind: 'challenge',
@@ -1160,6 +1169,7 @@ const manifests = [
       scenario: {
         id: 'cv6-long-final',
         scripts: [carrierAaScript],
+      soundAssets: carrierAaSoundAssets,
         title: 'CV-6 Long Final',
         briefing: 'Start farther astern of Enterprise. Establish a steady glide path and keep the deck in sight as you close to the arrestor zone.',
         pilotProfile: {
