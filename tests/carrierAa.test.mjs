@@ -46,7 +46,7 @@ test('Carrier Clash and Long Final load the pinned AA guest and mount', async t 
       assert.ok(script);
       assert.match(script.url, /^https:\/\/raw\.githubusercontent\.com\/stlim0727\/flight3d-pacific-war\/[a-f0-9]{40}\/src\/carrierAa\.js$/);
       assert.match(script.entityAssets[0].url,
-        /^https:\/\/raw\.githubusercontent\.com\/stlim0727\/flight3d-pacific-war\/[a-f0-9]{40}\/assets\/carrier-aa\.glb$/);
+        /^https:\/\/raw\.githubusercontent\.com\/stlim0727\/flight3d-pacific-war\/[a-f0-9]{40}\/assets\/models\/aa-turret\.glb$/);
       const model = await loadScenarioEntityModel(script.entityAssets[0], { fetchImpl });
       assert.ok(model.getObjectByProperty('isMesh', true));
 

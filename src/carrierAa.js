@@ -9,6 +9,10 @@ const SIREN_RANGE_M = 4500;
 const SIREN_INTERVAL_SEC = 12;
 const SIREN_MAX_BLASTS = 3;
 const sirenStates = new WeakMap();
+// At most 4 sound voices per step; the host caps them further at 8 concurrent.
+const MAX_SOUNDS = 4;
+const SOUND_PRESET = 'rumble';
+const SOUND_COOLDOWN_SEC = 0.12;
 
 function tracerEnd(pose, aim) {
   const heading = (validAngle(aim?.headingDeg) ?? pose.headingDeg) * Math.PI / 180;
@@ -38,6 +42,26 @@ export function step(guns, tick, { vessels, aircraft = [] }) {
     siren = { count: 0, nextSec: 0 };
     sirenStates.set(guns, siren);
   }
+  // Raid sirens are emitted before per-burst cues so the alert stays first in
+  // a step even when every mount fires simultaneously.
+  for (const vessel of vessels) {
+    if (!validPosition(vessel) || !(vessel.antiAir?.length > 0)) continue;
+    if (siren.count >= SIREN_MAX_BLASTS || elapsedSec < siren.nextSec) continue;
+    const hostileClose = aircraft.some(craft =>
+      validPosition(craft) && craft.faction && vessel.faction && craft.faction !== vessel.faction
+      && Math.hypot(craft.x - vessel.x, craft.y - vessel.y, craft.z - vessel.z) <= SIREN_RANGE_M);
+    const firing = vessel.antiAir.some(battery => battery.lastBurst && Number.isFinite(battery.lastBurst.timeSec));
+    if (firing || hostileClose) {
+      sounds.push({
+        preset: 'siren',
+        position: { x: vessel.x, y: vessel.y + 35, z: vessel.z },
+        volume: 0.95,
+        pitch: 1,
+      });
+      siren.count += 1;
+      siren.nextSec = elapsedSec + SIREN_INTERVAL_SEC;
+    }
+  }
   for (const vessel of vessels) {
     if (!validPosition(vessel) || !Number.isFinite(vessel.headingDeg)) continue;
     const rad = vessel.headingDeg * Math.PI / 180;
@@ -60,7 +84,7 @@ export function step(guns, tick, { vessels, aircraft = [] }) {
       };
       if (!guns[batteryId]) {
         entities.push({ op: 'spawn', id: batteryId, assetId: 'aa-mount', pose });
-        guns[batteryId] = { lastBurstSec: null };
+        guns[batteryId] = { lastBurstSec: null, lastSoundSec: null };
       } else {
         entities.push({ op: 'setPose', id: batteryId, pose, lerpSec: 0.1 });
       }
@@ -79,21 +103,21 @@ export function step(guns, tick, { vessels, aircraft = [] }) {
             lifetimeSec: 0.18,
           });
         }
-      }
-    }
-    if ((vessel.antiAir?.length ?? 0) > 0 && siren.count < SIREN_MAX_BLASTS && elapsedSec >= siren.nextSec) {
-      const hostileClose = aircraft.some(craft =>
-        validPosition(craft) && craft.faction && vessel.faction && craft.faction !== vessel.faction
-        && Math.hypot(craft.x - vessel.x, craft.y - vessel.y, craft.z - vessel.z) <= SIREN_RANGE_M);
-      if (firing || hostileClose) {
-        sounds.push({
-          preset: 'siren',
-          position: { x: vessel.x, y: vessel.y + 35, z: vessel.z },
-          volume: 0.95,
-          pitch: 1,
-        });
-        siren.count += 1;
-        siren.nextSec = elapsedSec + SIREN_INTERVAL_SEC;
+        // The downloaded AA burst sample ships in assets/audio/aa-gun-burst.mp3.
+        // Add-on API 1.8 exposes only synthesized presets; 'rumble' is the
+        // closest host-owned cue until sample-loading lands in the core.
+        if (sounds.length < MAX_SOUNDS
+          && (guns[batteryId].lastSoundSec === null
+            || Number.isFinite(lastBurst.timeSec)
+              && lastBurst.timeSec - guns[batteryId].lastSoundSec >= SOUND_COOLDOWN_SEC)) {
+          guns[batteryId].lastSoundSec = Number.isFinite(lastBurst.timeSec) ? lastBurst.timeSec : 0;
+          sounds.push({
+            preset: SOUND_PRESET,
+            position: { x: pose.x, y: pose.y, z: pose.z },
+            volume: 0.7,
+            pitch: 1.2,
+          });
+        }
       }
     }
   }

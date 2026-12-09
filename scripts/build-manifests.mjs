@@ -100,7 +100,7 @@ const carrierAaScript = {
   capabilities: ['world.clock', 'world.vessels', 'world.aircraft', 'world.player', 'entities.spawn', 'entities.setPose', 'entities.despawn', 'fx.emit', 'audio.playSound'],
   entityAssets: [{
     id: 'aa-mount',
-    ...pinnedResource('assets/carrier-aa.glb'),
+    ...pinnedResource('assets/models/aa-turret.glb'),
   }],
 };
 
