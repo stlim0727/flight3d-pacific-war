@@ -219,3 +219,23 @@ test('carrier AA scenarios publish both mount models with orienting transforms',
     assert.match(cannon.url, /aa-cannon\.glb$/);
   }
 });
+
+test('CV-6 sounds raid siren from carrier island when hostile aircraft approach without vessel.faction', () => {
+  const guns = {};
+  const command = stepCarrierAa(guns, { elapsedSec: 0 }, {
+    vessels: [{
+      id: 'enterprise-defense', x: 100, y: 0, z: -200, headingDeg: 90,
+      antiAir: [{ id: 'aa-1', mount: { x: 0, y: 15, z: -50 }, aim: null, lastBurst: null }],
+    }],
+    aircraft: [
+      { id: 'f6f-1', hostile: false, x: 120, y: 50, z: -200 },
+      { id: 'd3a-1', hostile: true, x: 100, y: 800, z: 5000 },
+    ],
+  });
+  assert.deepEqual(command.sounds, [{
+    preset: 'siren',
+    position: { x: 100, y: 35, z: -200 },
+    volume: 0.95,
+    pitch: 1,
+  }]);
+});
