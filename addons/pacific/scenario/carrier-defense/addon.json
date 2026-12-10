@@ -54,7 +54,7 @@
         "id": "carrier-aa",
         "kind": "scenario-script",
         "abiVersion": 1,
-        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/a65e0e905b7de6de2865151334a7c8147916e91d/src/carrierAa.js",
+        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/dc3818c605ae70a79505be9cc085ce415b78b40a/src/carrierAa.js",
         "sha256": "22f3591d0c1f98564efa0f7547f749feefa7e0f19e8816d7976f9203fa574acd",
         "capabilities": [
           "world.clock",
