@@ -106,10 +106,18 @@ const carrierAaScript = {
   abiVersion: 1,
   ...pinnedResource('src/carrierAa.js'),
   capabilities: ['world.clock', 'world.vessels', 'world.aircraft', 'world.player', 'entities.spawn', 'entities.setPose', 'entities.despawn', 'fx.emit', 'audio.playSound'],
-  entityAssets: [{
-    id: 'aa-mount',
-    ...pinnedResource('assets/models/aa-turret.glb'),
-  }],
+  entityAssets: [
+    {
+      id: 'aa-mount',
+      ...pinnedResource('assets/models/aa-turret.glb'),
+      transform: { position: [1.49, -0.45, -2], rotationDeg: [0, 90, 0], scale: 1.5 },
+    },
+    {
+      id: 'aa-cannon',
+      ...pinnedResource('assets/models/aa-cannon.glb'),
+      transform: { position: [0, -0.56, 0.13], rotationDeg: [0, 180, 0], scale: 1.3 },
+    },
+  ],
 };
 
 const enterpriseAaGun = {
