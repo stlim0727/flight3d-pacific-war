@@ -54,8 +54,8 @@
         "id": "carrier-aa",
         "kind": "scenario-script",
         "abiVersion": 1,
-        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/084b67fd648c9d9350cc2269a37ef900b5ec55c0/src/carrierAa.js",
-        "sha256": "9710f1c7cf60783509d1f29b1db63afafcf748949cc37ab1dbb4785b0b2c0510",
+        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/a4dc1c3b4d6bd5633fbfe04536f7ef17fc4216bb/src/carrierAa.js",
+        "sha256": "840abcf36d6ed5ab33f542667c8f9d7f88bf4ab197db62d89f0952495a3b22ed",
         "capabilities": [
           "world.clock",
           "world.vessels",
@@ -70,8 +70,39 @@
         "entityAssets": [
           {
             "id": "aa-mount",
-            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/084b67fd648c9d9350cc2269a37ef900b5ec55c0/assets/models/aa-turret.glb",
-            "sha256": "ae07dbd77ae8bc8ae06661e6850a9f8dd0b3b7dd411be873f19b83840fc1fce1"
+            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/3367373c8f7c3643b4ef249583bd34e7f108b0ac/assets/models/aa-turret.glb",
+            "sha256": "ae07dbd77ae8bc8ae06661e6850a9f8dd0b3b7dd411be873f19b83840fc1fce1",
+            "transform": {
+              "position": [
+                1.49,
+                -0.45,
+                -2
+              ],
+              "rotationDeg": [
+                0,
+                90,
+                0
+              ],
+              "scale": 1.5
+            }
+          },
+          {
+            "id": "aa-cannon",
+            "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/3367373c8f7c3643b4ef249583bd34e7f108b0ac/assets/models/aa-cannon.glb",
+            "sha256": "13ecd509b2e36cfcf934e84c30f6a946b6a892166a75e553613123217703cef0",
+            "transform": {
+              "position": [
+                0,
+                -0.56,
+                0.13
+              ],
+              "rotationDeg": [
+                0,
+                180,
+                0
+              ],
+              "scale": 1.3
+            }
           }
         ]
       }
@@ -79,12 +110,12 @@
     "soundAssets": [
       {
         "id": "aa-gun-burst",
-        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/084b67fd648c9d9350cc2269a37ef900b5ec55c0/assets/audio/aa-gun-burst.mp3",
+        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/3367373c8f7c3643b4ef249583bd34e7f108b0ac/assets/audio/aa-gun-burst.mp3",
         "sha256": "934a3c8e64f23b1eb25ea0f1b50ebad606790a8c11dedbba094f9bdb9830347b"
       },
       {
         "id": "flak-airburst",
-        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/084b67fd648c9d9350cc2269a37ef900b5ec55c0/assets/audio/flak-airburst.mp3",
+        "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/3367373c8f7c3643b4ef249583bd34e7f108b0ac/assets/audio/flak-airburst.mp3",
         "sha256": "c9745003fdb9f8288f4e0adbd6590e77111b3e48ff87a0ac0c9bffc335e3dff3"
       }
     ],
@@ -220,7 +251,7 @@
         "pilotProgram": {
           "kind": "formation-pilot",
           "abiVersion": 1,
-          "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/084b67fd648c9d9350cc2269a37ef900b5ec55c0/src/d3aFormationPilot.js",
+          "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/63232b87278178dc42f17d91a5d71d66d80710fd/src/d3aFormationPilot.js",
           "sha256": "43b5301a2ebd9be6b9b22005aa48dbff92f593ab2df8121e2fd8c0db607711a8",
           "capabilities": [
             "pilot.observation.read",

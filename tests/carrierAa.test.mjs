@@ -128,7 +128,10 @@ test('local AA guest poses every mount and emits a tracer for every burst', asyn
     url: 'https://pack.example/carrier-aa.js',
     sha256: createHash('sha256').update(source).digest('hex'),
     capabilities: ['world.clock', 'world.vessels', 'entities.spawn', 'entities.setPose', 'fx.emit', 'audio.playSound'],
-    entityAssets: [{ id: 'aa-mount', url: 'https://pack.example/aa-mount.glb', sha256: 'a'.repeat(64) }],
+    entityAssets: [
+      { id: 'aa-mount', url: 'https://pack.example/aa-mount.glb', sha256: 'a'.repeat(64) },
+      { id: 'aa-cannon', url: 'https://pack.example/aa-cannon.glb', sha256: 'b'.repeat(64) },
+    ],
   };
   const guest = await loadScenarioScript(script, {
     createWorker: createNodeAddonWorker,
@@ -199,5 +202,20 @@ test('both Enterprise encounters declare the published strike and AA setup', asy
     assert.equal(strike.pilotProgram.kind, 'formation-pilot');
     assert.equal(strike.strikeTarget.kind, 'vessel');
     assert.equal(strike.strikeTarget.id, 'enterprise-defense');
+  }
+});
+
+test('carrier AA scenarios publish both mount models with orienting transforms', async () => {
+  const pack = await resolveExclusivePackCatalog(catalog, { catalogUrl, fetchImpl, coreVersion: CORE_VERSION });
+  for (const scenario of pack.scenarios.filter(item => item.scripts.some(script => script.id === 'carrier-aa'))) {
+    const script = scenario.scripts.find(item => item.id === 'carrier-aa');
+    const ids = script.entityAssets.map(asset => asset.id).sort();
+    assert.deepEqual(ids, ['aa-cannon', 'aa-mount'], `${scenario.id} declares both mount models`);
+    const turret = script.entityAssets.find(asset => asset.id === 'aa-mount');
+    const cannon = script.entityAssets.find(asset => asset.id === 'aa-cannon');
+    assert.deepEqual(turret.transform, { position: [1.49, -0.45, -2], rotationDeg: [0, 90, 0], scale: 1.5 });
+    assert.deepEqual(cannon.transform, { position: [0, -0.56, 0.13], rotationDeg: [0, 180, 0], scale: 1.3 });
+    assert.match(turret.url, /aa-turret\.glb$/);
+    assert.match(cannon.url, /aa-cannon\.glb$/);
   }
 });

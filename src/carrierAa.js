@@ -84,7 +84,11 @@ export function step(guns, tick, { vessels, aircraft = [] }) {
         pitchDeg: validAngle(aim?.pitchDeg) ?? 0,
       };
       if (!guns[batteryId]) {
-        entities.push({ op: 'spawn', id: batteryId, assetId: 'aa-mount', pose });
+        // Alternate models so carriers show both the turret and the cannon;
+        // the trailing mount number is stable across every observation.
+        const suffix = Number(batteryId.match(/(\d+)$/)?.[1] ?? 0);
+        const assetId = suffix % 2 === 0 ? 'aa-cannon' : 'aa-mount';
+        entities.push({ op: 'spawn', id: batteryId, assetId, pose });
         guns[batteryId] = { lastBurstSec: null, lastSoundSec: null };
       } else {
         entities.push({ op: 'setPose', id: batteryId, pose, lerpSec: 0.1 });
