@@ -5,7 +5,7 @@ const validPosition = point => point && [point.x, point.y, point.z].every(Number
 const validAngle = value => Number.isFinite(value) ? value : null;
 const MAX_FX = 64;
 const MAX_TRACER_M = 90;
-const SIREN_RANGE_M = 4500;
+const SIREN_RANGE_M = 6500;
 const SIREN_INTERVAL_SEC = 12;
 const SIREN_MAX_BLASTS = 3;
 const sirenStates = new WeakMap();
@@ -38,19 +38,30 @@ export function step(guns, tick, { vessels, aircraft = [] }) {
   const sounds = [];
   const seen = new Set();
   const elapsedSec = Number.isFinite(tick?.elapsedSec) ? tick.elapsedSec : 0;
-  let siren = sirenStates.get(guns);
-  if (!siren) {
-    siren = { count: 0, nextSec: 0 };
-    sirenStates.set(guns, siren);
+  let sirens = sirenStates.get(guns);
+  if (!sirens) {
+    sirens = new Map();
+    sirenStates.set(guns, sirens);
   }
   // Raid sirens are emitted before per-burst cues so the alert stays first in
   // a step even when every mount fires simultaneously.
   for (const vessel of vessels) {
     if (!validPosition(vessel) || !(vessel.antiAir?.length > 0)) continue;
+    const vesselKey = String(vessel.id ?? '');
+    if (vessel.faction === 'hostile' || vesselKey.toLowerCase().includes('akagi')) continue;
+    let siren = sirens.get(vesselKey);
+    if (!siren) {
+      siren = { count: 0, nextSec: 0 };
+      sirens.set(vesselKey, siren);
+    }
     if (siren.count >= SIREN_MAX_BLASTS || elapsedSec < siren.nextSec) continue;
-    const hostileClose = aircraft.some(craft =>
-      validPosition(craft) && craft.faction && vessel.faction && craft.faction !== vessel.faction
-      && Math.hypot(craft.x - vessel.x, craft.y - vessel.y, craft.z - vessel.z) <= SIREN_RANGE_M);
+    const hostileClose = aircraft.some(craft => {
+      if (!validPosition(craft)) return false;
+      const isEnemy = craft.faction && vessel.faction
+        ? craft.faction !== vessel.faction
+        : craft.hostile === true;
+      return isEnemy && Math.hypot(craft.x - vessel.x, craft.y - vessel.y, craft.z - vessel.z) <= SIREN_RANGE_M;
+    });
     const firing = vessel.antiAir.some(battery => battery.lastBurst && Number.isFinite(battery.lastBurst.timeSec));
     if (firing || hostileClose) {
       sounds.push({
