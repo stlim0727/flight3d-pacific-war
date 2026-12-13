@@ -3,7 +3,7 @@ import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 
 const root = path.resolve(import.meta.dirname, '..');
-const coreDir = path.resolve(process.env.FLIGHT3D_CORE_DIR ?? path.join(root, '../flight3d'));
+export const coreDir = path.resolve(process.env.FLIGHT3D_CORE_DIR ?? path.join(root, '../flight3d'));
 const fromCore = relative => import(pathToFileURL(path.join(coreDir, relative)).href);
 const catalogUrl = 'https://pack.example/catalog.json';
 const rawPackPrefix = '/stlim0727/flight3d-pacific-war/';
@@ -114,7 +114,7 @@ function diagnostics(combat) {
   });
 }
 
-export function runReplay({ combat, world, vessels = [], seconds = 180, dt = 1 / 120, seed = 72, stepScenario }) {
+export function runReplay({ combat, world, vessels = [], seconds = 180, dt = 1 / 120, seed = 72, stepScenario, onFrame }) {
   const vesselLayer = vessels ?? [];
   const vesselArray = vesselLayer.vessels ?? vesselLayer;
   combat.pilotSeed = seed;
@@ -127,11 +127,13 @@ export function runReplay({ combat, world, vessels = [], seconds = 180, dt = 1 /
   const targetsWithKillEvents = new Set();
   for (let tick = 0; tick < Math.round(seconds / dt); tick++) {
     vesselLayer.update?.(dt);
-    for (const event of combat.update(dt, world)) {
+    const frameEvents = combat.update(dt, world);
+    for (const event of frameEvents) {
       if (event.type === 'kill') targetsWithKillEvents.add(event.target);
       events.push(serializeEvent(event, tick * dt));
     }
     stepScenario?.(dt);
+    onFrame?.(combat, frameEvents, tick + 1);
   }
   const targets = combat.targets.map(target => ({
     callsign: target.callsign,
@@ -271,7 +273,7 @@ function spawnHeadOnHunt(combat, pack, options) {
   }, { origin });
 }
 
-export async function runPublishedScenario(id, { seconds, dt, hellcatGuidance, onCombatReady } = {}) {
+export async function runPublishedScenario(id, { seconds, dt, hellcatGuidance, onCombatReady, onFrame, measurementSeed } = {}) {
   if (seconds !== undefined && (!Number.isFinite(seconds) || seconds < 0)) {
     throw new Error('replay duration must be a finite, nonnegative number');
   }
@@ -292,12 +294,19 @@ export async function runPublishedScenario(id, { seconds, dt, hellcatGuidance, o
       fromCore('src/public/addon-contract.js'),
       fromCore('src/public/addon-runtime.js'),
     ]);
-    const scenario = publishedScenarioById(pack, id);
+    let scenario = publishedScenarioById(pack, id);
     if (!scenario) throw new Error(`unknown published scenario: ${id}`);
+    if (measurementSeed !== undefined) {
+      if (!Number.isSafeInteger(measurementSeed)) throw new Error('Invalid measurement seed');
+      scenario = { ...scenario, objectives: scenario.objectives.map((objective, index) =>
+        index === 0 || Number.isSafeInteger(objective.seed) ? { ...objective, seed: measurementSeed } : objective) };
+    }
     const { formations, start, objectives, events, vessels, spectator } = scenario;
     const seed = scenarioSeed(scenario);
     const origin = pack.backdropRegion?.origin ?? (start.frame === 'wgs84' ? start : null);
-    const programs = await prepareFormationPilotPrograms(formations, null, { fetchImpl: fetchPackFile });
+    const programs = await prepareFormationPilotPrograms(formations, null, {
+      fetchImpl: fetchPackFile, approvalUrls: [new URL('behavior-approvals.json', catalogUrl).href],
+    });
     combat = new AirToAirMissileSystem({ banditCount: 0, hellcatGuidance });
     if (hellcatGuidance && combat.hellcatGuidance !== hellcatGuidance) {
       throw new Error('FLIGHT3D_CORE_DIR must point to a contest-enabled Flight3d checkout');
@@ -318,7 +327,7 @@ export async function runPublishedScenario(id, { seconds, dt, hellcatGuidance, o
     };
     const duration = objectives.find(objective => objective.type === 'survive')?.durationSec;
     const result = runReplay({
-      combat, world, vessels: vesselLayer, dt, seed,
+      combat, world, vessels: vesselLayer, dt, seed, onFrame,
       seconds: seconds ?? (Number.isFinite(duration) && duration < Number.MAX_SAFE_INTEGER ? duration : 180),
       stepScenario(step) {
         runner.update(step, { raid: combat.raid, combat: scenarioCombatObservation(combat) });

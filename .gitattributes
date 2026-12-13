@@ -1,0 +1,4 @@
+# Keep hashed resources and generated JSON byte-identical across checkouts.
+/src/*.js text eol=lf
+/addons/**/addon.json text eol=lf
+/catalog.json text eol=lf
