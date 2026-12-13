@@ -45,10 +45,7 @@ test('Carrier Clash and Long Final load the pinned AA guest and mount', async t 
       const script = scenario.scripts.find(item => item.id === 'carrier-aa');
       assert.ok(script);
       assert.match(script.url, /^https:\/\/raw\.githubusercontent\.com\/stlim0727\/flight3d-pacific-war\/[a-f0-9]{40}\/src\/carrierAa\.js$/);
-      assert.match(script.entityAssets[0].url,
-        /^https:\/\/raw\.githubusercontent\.com\/stlim0727\/flight3d-pacific-war\/[a-f0-9]{40}\/assets\/models\/aa-turret\.glb$/);
-      const model = await loadScenarioEntityModel(script.entityAssets[0], { fetchImpl });
-      assert.ok(model.getObjectByProperty('isMesh', true));
+      assert.equal(script.entityAssets, undefined);
 
       const guest = await loadScenarioScript(script, { createWorker: createNodeAddonWorker, fetchImpl });
       const commands = [];
@@ -78,7 +75,7 @@ test('Carrier Clash and Long Final load the pinned AA guest and mount', async t 
       };
 
       const initial = await step(0);
-      assert.equal(initial, undefined);
+      assert.deepEqual(initial, {});
 
       vessels[0].x += 10;
       vessels[0].antiAir[0].lastBurst = { timeSec: 0.1, target: 'BANDIT' };
@@ -149,7 +146,7 @@ test('local AA guest emits a tracer and audio cues without spawning floating mod
   };
   await host.step(0, observation);
   assert.ifError(fault);
-  assert.equal(commands.at(-1), undefined);
+  assert.deepEqual(commands.at(-1), {});
   observation.clock.elapsedSec = 0.1;
   for (const vessel of observation.vessels) {
     for (const battery of vessel.antiAir) battery.lastBurst = { timeSec: 0.1, target: 'BANDIT' };
