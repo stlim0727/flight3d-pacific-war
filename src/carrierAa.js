@@ -1,6 +1,6 @@
 // AA lethality is owned by Flight3d core from the vessel antiAir declaration.
-// This script renders the mount at the declaration's offset and follows the
-// solution produced by its autonomous gunner.
+// The carrier hull GLBs already include the deck AA turrets; this script emits
+// tracer FX, raid sirens, and burst audio cues without spawning floating models.
 const validPosition = point => point && [point.x, point.y, point.z].every(Number.isFinite);
 const validAngle = value => Number.isFinite(value) ? value : null;
 const MAX_FX = 64;
@@ -33,7 +33,6 @@ export function create() {
 }
 
 export function step(guns, tick, { vessels, aircraft = [] }) {
-  const entities = [];
   const fx = [];
   const sounds = [];
   const seen = new Set();
@@ -95,14 +94,7 @@ export function step(guns, tick, { vessels, aircraft = [] }) {
         pitchDeg: validAngle(aim?.pitchDeg) ?? 0,
       };
       if (!guns[batteryId]) {
-        // Alternate models so carriers show both the turret and the cannon;
-        // the trailing mount number is stable across every observation.
-        const suffix = Number(batteryId.match(/(\d+)$/)?.[1] ?? 0);
-        const assetId = suffix % 2 === 0 ? 'aa-cannon' : 'aa-mount';
-        entities.push({ op: 'spawn', id: batteryId, assetId, pose });
         guns[batteryId] = { lastBurstSec: null, lastSoundSec: null };
-      } else {
-        entities.push({ op: 'setPose', id: batteryId, pose, lerpSec: 0.1 });
       }
       const lastBurst = battery.lastBurst;
       if (lastBurst && Number.isFinite(lastBurst.timeSec)
@@ -139,12 +131,10 @@ export function step(guns, tick, { vessels, aircraft = [] }) {
   }
   for (const batteryId of Object.keys(guns)) {
     if (seen.has(batteryId)) continue;
-    entities.push({ op: 'despawn', id: batteryId });
     delete guns[batteryId];
   }
-  if (!entities.length && !fx.length && !sounds.length) return null;
+  if (!fx.length && !sounds.length) return null;
   const result = {};
-  if (entities.length) result.entities = entities;
   if (fx.length) result.fx = fx;
   if (sounds.length) result.sounds = sounds;
   return result;

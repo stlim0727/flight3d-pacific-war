@@ -45,10 +45,7 @@ test('Carrier Clash and Long Final load the pinned AA guest and mount', async t 
       const script = scenario.scripts.find(item => item.id === 'carrier-aa');
       assert.ok(script);
       assert.match(script.url, /^https:\/\/raw\.githubusercontent\.com\/stlim0727\/flight3d-pacific-war\/[a-f0-9]{40}\/src\/carrierAa\.js$/);
-      assert.match(script.entityAssets[0].url,
-        /^https:\/\/raw\.githubusercontent\.com\/stlim0727\/flight3d-pacific-war\/[a-f0-9]{40}\/assets\/models\/aa-turret\.glb$/);
-      const model = await loadScenarioEntityModel(script.entityAssets[0], { fetchImpl });
-      assert.ok(model.getObjectByProperty('isMesh', true));
+      assert.equal(script.entityAssets, undefined);
 
       const guest = await loadScenarioScript(script, { createWorker: createNodeAddonWorker, fetchImpl });
       const commands = [];
@@ -78,17 +75,12 @@ test('Carrier Clash and Long Final load the pinned AA guest and mount', async t 
       };
 
       const initial = await step(0);
-      assert.deepEqual(initial.entities.map(entity => [entity.op, entity.id]),
-        vessels.flatMap(vessel => vessel.antiAir.map(battery => ['spawn', battery.id])));
-      assert.ok(initial.entities.length <= 64, 'one entity command per mount, within the core budget');
-      assert.equal(initial.fx, undefined);
+      assert.deepEqual(initial, {});
 
       vessels[0].x += 10;
       vessels[0].antiAir[0].lastBurst = { timeSec: 0.1, target: 'BANDIT' };
       const engagement = await step(0.1);
-      assert.ok(engagement.entities.every(entity => entity.op === 'setPose'));
-      assert.equal(engagement.entities[0].pose.headingDeg, 90);
-      assert.equal(engagement.entities[0].pose.pitchDeg, 12);
+      assert.equal(engagement.entities, undefined);
       assert.equal(engagement.fx.length, 1);
       assert.equal(engagement.fx[0].kind, 'beam');
       assert.equal(engagement.fx[0].trailM, 6);
@@ -102,7 +94,7 @@ test('Carrier Clash and Long Final load the pinned AA guest and mount', async t 
   }
 });
 
-test('AA mount guest despawns batteries for vessels that leave the observation', () => {
+test('AA mount guest prunes batteries for vessels that leave the observation', () => {
   const mounts = id => Array.from({ length: 2 }, (_, index) => ({
     id: `${id}-aa-${index + 1}`, mount: { x: index, y: 0, z: 0 }, lastBurst: null,
   }));
@@ -111,15 +103,14 @@ test('AA mount guest despawns batteries for vessels that leave the observation',
     { id: 'akagi', x: 10, y: 0, z: 0, headingDeg: 0, antiAir: mounts('akagi') },
   ];
   const guns = create();
-  assert.deepEqual(stepCarrierAa(guns, 0, { vessels }).entities.map(entity => entity.op),
-    ['spawn', 'spawn', 'spawn', 'spawn']);
+  assert.equal(stepCarrierAa(guns, 0, { vessels }), null);
+  assert.deepEqual(Object.keys(guns), ['enterprise-aa-1', 'enterprise-aa-2', 'akagi-aa-1', 'akagi-aa-2']);
   vessels.shift();
-  assert.deepEqual(stepCarrierAa(guns, 1, { vessels }).entities.map(entity => [entity.op, entity.id]),
-    [['setPose', 'akagi-aa-1'], ['setPose', 'akagi-aa-2'],
-      ['despawn', 'enterprise-aa-1'], ['despawn', 'enterprise-aa-2']]);
+  assert.equal(stepCarrierAa(guns, 1, { vessels }), null);
+  assert.deepEqual(Object.keys(guns), ['akagi-aa-1', 'akagi-aa-2']);
 });
 
-test('local AA guest poses every mount and emits a tracer for every burst', async t => {
+test('local AA guest emits a tracer and audio cues without spawning floating models', async t => {
   const source = await readFile(new URL('../src/carrierAa.js', import.meta.url), 'utf8');
   const script = {
     id: 'carrier-aa',
@@ -127,11 +118,7 @@ test('local AA guest poses every mount and emits a tracer for every burst', asyn
     abiVersion: 1,
     url: 'https://pack.example/carrier-aa.js',
     sha256: createHash('sha256').update(source).digest('hex'),
-    capabilities: ['world.clock', 'world.vessels', 'entities.spawn', 'entities.setPose', 'fx.emit', 'audio.playSound'],
-    entityAssets: [
-      { id: 'aa-mount', url: 'https://pack.example/aa-mount.glb', sha256: 'a'.repeat(64) },
-      { id: 'aa-cannon', url: 'https://pack.example/aa-cannon.glb', sha256: 'b'.repeat(64) },
-    ],
+    capabilities: ['world.clock', 'world.vessels', 'fx.emit', 'audio.playSound'],
   };
   const guest = await loadScenarioScript(script, {
     createWorker: createNodeAddonWorker,
@@ -159,17 +146,14 @@ test('local AA guest poses every mount and emits a tracer for every burst', asyn
   };
   await host.step(0, observation);
   assert.ifError(fault);
-  assert.equal(commands.at(-1).entities[0].pose.headingDeg, 90);
-  assert.equal(commands.at(-1).entities[0].pose.pitchDeg, 12);
+  assert.deepEqual(commands.at(-1), {});
   observation.clock.elapsedSec = 0.1;
   for (const vessel of observation.vessels) {
     for (const battery of vessel.antiAir) battery.lastBurst = { timeSec: 0.1, target: 'BANDIT' };
   }
   await host.step(12, observation);
   assert.ifError(fault);
-  assert.equal(commands.at(-1).entities[0].op, 'setPose');
-  assert.equal(commands.at(-1).entities[0].pose.headingDeg, 90);
-  assert.equal(commands.at(-1).entities.length, 64);
+  assert.equal(commands.at(-1).entities, undefined);
   assert.equal(commands.at(-1).fx.length, 64, 'every carrier burst gets its own tracer cue');
   assert.ok(commands.at(-1).fx.every(effect => effect.kind === 'beam' && effect.trailM === 6));
   assert.equal(commands.at(-1).fx[0].kind, 'beam');
@@ -205,18 +189,11 @@ test('both Enterprise encounters declare the published strike and AA setup', asy
   }
 });
 
-test('carrier AA scenarios publish both mount models with orienting transforms', async () => {
+test('carrier AA scenarios omit floating mount models and keep tracer/sound cues', async () => {
   const pack = await resolveExclusivePackCatalog(catalog, { catalogUrl, fetchImpl, coreVersion: CORE_VERSION });
   for (const scenario of pack.scenarios.filter(item => item.scripts.some(script => script.id === 'carrier-aa'))) {
     const script = scenario.scripts.find(item => item.id === 'carrier-aa');
-    const ids = script.entityAssets.map(asset => asset.id).sort();
-    assert.deepEqual(ids, ['aa-cannon', 'aa-mount'], `${scenario.id} declares both mount models`);
-    const turret = script.entityAssets.find(asset => asset.id === 'aa-mount');
-    const cannon = script.entityAssets.find(asset => asset.id === 'aa-cannon');
-    assert.deepEqual(turret.transform, { position: [1.49, -0.45, -2], rotationDeg: [0, 90, 0], scale: 1.5 });
-    assert.deepEqual(cannon.transform, { position: [0, -0.56, 0.13], rotationDeg: [0, 180, 0], scale: 1.3 });
-    assert.match(turret.url, /aa-turret\.glb$/);
-    assert.match(cannon.url, /aa-cannon\.glb$/);
+    assert.equal(script.entityAssets, undefined, `${scenario.id} omits floating mount models`);
   }
 });
 
