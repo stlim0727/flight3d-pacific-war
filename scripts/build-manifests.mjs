@@ -151,19 +151,19 @@ const enterpriseFiveInchGun = aaGun({
 });
 
 const enterpriseQuadrupleGun = aaGun({
-  barrels: 4, roundsPerSecond: 8, roundsPerBurst: 4, burstIntervalSec: 2,
+  barrels: 4, roundsPerSecond: 8, roundsPerBurst: 8, burstIntervalSec: 1.3,
   muzzleVelocityMps: 820, projectileMassKg: 0.4, projectileDiameterM: 0.028,
   hitRadiusM: 10, targetRadiusM: 7, rangeM: 6000,
   reactionSec: 0.6, slewDegPerSec: 45, aimErrorDeg: 0.35, acceptanceDeg: 2,
-  damagePerHit: 0.004,
+  damagePerHit: 0.0013,
 });
 
 const enterpriseTwentyMmGun = aaGun({
-  barrels: 1, roundsPerSecond: 8, roundsPerBurst: 3, burstIntervalSec: 0.5,
+  barrels: 1, roundsPerSecond: 8, roundsPerBurst: 12, burstIntervalSec: 1.65,
   muzzleVelocityMps: 844, projectileMassKg: 0.12, projectileDiameterM: 0.02,
   hitRadiusM: 6, targetRadiusM: 5, rangeM: 3500,
   reactionSec: 0.4, slewDegPerSec: 70, aimErrorDeg: 0.6, acceptanceDeg: 2.5,
-  damagePerHit: 0.0009,
+  damagePerHit: 0.00075,
 });
 
 const akagi120MmGun = aaGun({
@@ -175,11 +175,11 @@ const akagi120MmGun = aaGun({
 });
 
 const akagi25MmGun = aaGun({
-  barrels: 2, roundsPerSecond: 8, roundsPerBurst: 4, burstIntervalSec: 0.75,
+  barrels: 2, roundsPerSecond: 8, roundsPerBurst: 10, burstIntervalSec: 1.5,
   muzzleVelocityMps: 900, projectileMassKg: 0.25, projectileDiameterM: 0.025,
   hitRadiusM: 7, targetRadiusM: 5, rangeM: 4500,
   reactionSec: 0.6, slewDegPerSec: 50, aimErrorDeg: 0.5, acceptanceDeg: 2.5,
-  damagePerHit: 0.0016,
+  damagePerHit: 0.0012,
 });
 
 function bothSides(stations, y, gun) {
