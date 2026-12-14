@@ -4,7 +4,15 @@ const wrap = angle => Math.atan2(Math.sin(angle), Math.cos(angle));
 
 export function create({ slot, course, speed }) {
   const rank = Math.ceil(slot / 2);
-  return { slot, course, speed, lane: rank * (slot % 2 ? 1 : -1), phase: 'ingress', runHeading: course };
+  return {
+    slot,
+    course,
+    speed,
+    lane: rank * (slot % 2 ? 1 : -1),
+    phase: 'ingress',
+    runHeading: course,
+    pitchTrim: 0,
+  };
 }
 
 export function step(state, _tick, { own, reference, payloadAvailable }) {
@@ -58,8 +66,8 @@ export function step(state, _tick, { own, reference, payloadAvailable }) {
       desiredHeading = state.runHeading;
       targetSpeed = 94 + state.slot * 0.2;
       const releaseHeight = 275 + state.slot * 13;
-      const secondsToRelease = Math.max(1, (ahead - 650) / Math.max(40, horizontalSpeed + 10));
-      targetVz = clamp((releaseHeight - height) / secondsToRelease, -42, 7);
+      const secondsToRelease = Math.max(4, (ahead - 650) / Math.max(40, horizontalSpeed + 10));
+      targetVz = clamp((releaseHeight - height) / secondsToRelease, -42, 4);
       release = ahead > 170 && range < 820 && height > 120 && height < 500 && speed > 58 && speed < 145;
     }
   }
@@ -68,12 +76,19 @@ export function step(state, _tick, { own, reference, payloadAvailable }) {
   const desiredBank = state.phase === 'recover' ? 0
     : clamp(wrap(desiredHeading - heading) * 1.7, -bankLimit, bankLimit);
   const targetGamma = Math.atan2(targetVz, Math.max(45, horizontalSpeed));
-  const trimAlpha = clamp(0.06 * (75 / Math.max(speed, 45)) ** 2 / Math.cos(bank), 0.018, 0.17);
-  const desiredPitch = targetGamma + trimAlpha + clamp((targetGamma - gamma) * 0.3, -0.1, 0.1);
+  const speedScale = clamp((75 / Math.max(speed, 45)) ** 2, 0.35, 1.4);
+  const trimAlpha = clamp(0.06 * speedScale * Math.cos(targetGamma) / Math.max(0.5, Math.cos(bank)), 0.015, 0.17);
+  const desiredPitch = targetGamma + trimAlpha + clamp((targetGamma - gamma) * 0.2, -0.08, 0.08);
+  const pitchError = desiredPitch - pitch;
+  state.pitchTrim = clamp((state.pitchTrim ?? 0) + pitchError * 0.06, -0.15, 0.15);
   return {
     phase: state.phase === 'recover' ? 'egress' : state.phase,
     release,
-    elevator: clamp((desiredPitch - pitch) * 2.3 - angularVelocity.x * 0.7 + (trimAlpha - alpha) * 0.16, -0.6, 0.6),
+    elevator: clamp(
+      (pitchError * 1.65 - angularVelocity.x * 0.85) * speedScale + state.pitchTrim + (trimAlpha - alpha) * 0.12,
+      -0.6,
+      0.6,
+    ),
     aileron: clamp((desiredBank - bank) * 1.7 + angularVelocity.z * 0.54, -0.65, 0.65),
     rudder: clamp(beta * 1.8 + angularVelocity.y * 0.6, -0.5, 0.5),
     throttle: clamp(0.58 + (targetSpeed - speed) * 0.035 + targetVz * 0.019, 0.05, 1),

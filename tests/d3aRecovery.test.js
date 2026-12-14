@@ -53,3 +53,53 @@ test('a fire warning commits an armed D3A to recovery even if the warning clears
   assert.equal(step(state, 2, input).release, false);
   assert.equal(state.phase, 'recover');
 });
+
+test('the D3A dive controller stays damped without porpoising at 5 Hz', () => {
+  const state = create({ slot: 0, course: 0, speed: 75 });
+  state.phase = 'dive';
+  const reference = { position: { x: 0, y: 0, z: -2600 } };
+  let y = 1000;
+  let z = 0;
+  let vz = -12;
+  let speed = 96;
+  let pitch = -0.15;
+  let pitchRate = 0;
+  let elevator = 0;
+  const dt = 1 / 120;
+  const pitchRatesAfterSettle = [];
+
+  for (let tick = 0; tick < 20 / dt; tick++) {
+    const gamma = Math.atan2(vz, speed);
+    const alpha = pitch - gamma;
+    if (tick % 24 === 0) {
+      const cmd = step(state, tick, {
+        payloadAvailable: true,
+        reference,
+        own: {
+          position: { x: 0, y, z },
+          velocity: { x: 0, y: vz, z: -speed },
+          angularVelocity: { x: pitchRate, y: 0, z: 0 },
+          heading: 0,
+          pitch,
+          bank: 0,
+          alpha,
+          beta: 0,
+        },
+      });
+      elevator = cmd.elevator;
+      if (cmd.release) break;
+      if (tick * dt > 5) pitchRatesAfterSettle.push(Math.abs(pitchRate));
+    }
+    const qRatio = (speed / 75) ** 2;
+    const pitchAccel = (-0.85 * alpha - 1.35 * (elevator * 0.35 + 0.02)) * 8.5 * qRatio - pitchRate * 3.8 * (speed / 75);
+    pitchRate += pitchAccel * dt;
+    pitch += pitchRate * dt;
+    vz += (alpha * 5.2 * 2.8 * qRatio - 0.15) * dt;
+    y += vz * dt;
+    z -= speed * dt;
+  }
+
+  assert.ok(pitchRatesAfterSettle.length > 10);
+  const maxSettledPitchRate = Math.max(...pitchRatesAfterSettle);
+  assert.ok(maxSettledPitchRate < 0.08, `expected damped dive pitch rate, got ${maxSettledPitchRate}`);
+});
