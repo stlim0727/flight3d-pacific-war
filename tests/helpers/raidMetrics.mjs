@@ -34,7 +34,7 @@ function trafficByKey(targets) {
   const byKey = new Map();
   for (const t of targets) {
     if (!t.alive) continue;
-    if (t.dogfight) byKey.set(t.dogfightKey, t);
+    if (t.dogfightKey != null) byKey.set(t.dogfightKey, t);
     else if (t.groupId && !byKey.has(t.id)) byKey.set(t.id, t);
   }
   return byKey;
@@ -84,6 +84,7 @@ function inGunEnvelope(self, other) {
 }
 
 export function createRaidMetrics() {
+  let gunDamageEvents = 0, allOpportunities = 0, longestSame = 0;
   const pilots = new Map();
   const pairs = new Map();
   const previous = new Map();
@@ -181,6 +182,13 @@ export function createRaidMetrics() {
       }
       p.mode = mode;
 
+      const key = target.dogfight.contact?.key;
+      p.same = mode === 'engage' && key != null ? (key === p.key ? p.same + 1 : 1) : 0;
+      p.key = key;
+      longestSame = Math.max(longestSame, p.same);
+      const any = airborne.some(other => other.faction !== target.faction && inGunEnvelope(target, other));
+      if (any && !p.any) allOpportunities++;
+      p.any = any;
       const inCone = live.some(other => other.faction !== target.faction && inGunEnvelope(target, other));
       if (inCone) p.opportunitySamples++;
       if (inCone && !p.inCone) p.opportunities++;
@@ -202,6 +210,7 @@ export function createRaidMetrics() {
   }
 
   function events(list, targets, timeSec) {
+    gunDamageEvents += list.filter(e => e.type === 'damage' && e.source === 'gun').length;
     for (const event of list) {
       if (event.type !== 'aircraftContact') continue;
       const bodies = event.aircraftIds.map(id => targets.find(t => t.id === id));
@@ -254,9 +263,10 @@ export function createRaidMetrics() {
         closestM: Math.round(closestSampled), pairsWithin20m: closePairs.size,
         pilotsWhoFired: all.filter(p => p.roundsFired > 0).length,
       },
-      chase: { runs: chaseRuns.length, p50Sec: round(percentile(chaseRuns, 0.5)),
+      chase: { sameTargetMaxSec: round(longestSame * SAMPLE_SEC), runs: chaseRuns.length, p50Sec: round(percentile(chaseRuns, 0.5)),
         p90Sec: round(percentile(chaseRuns, 0.9)), maxSec: round(Math.max(0, ...chaseRuns)) },
       gun: {
+        allOpportunities, gunDamageEvents,
         opportunities: sum('opportunities'), opportunitySec: round(sum('opportunitySamples') * SAMPLE_SEC),
         bursts: sum('bursts'), roundsFired: sum('roundsFired'),
         pilotsWithOpportunity: all.filter(p => p.opportunities > 0).length,
