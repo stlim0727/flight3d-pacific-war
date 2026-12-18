@@ -15,6 +15,11 @@ for (const scenario of new Set(runs.map(run => run.scenario))) {
     totals.push({ scenario, fps: rate, contacts: sum(m => m.contacts.total),
       maxChaseSec: Math.max(...rows.map(row => row.metrics.chase.maxSec)),
       fired: sum(m => m.gun.pilotsWhoFired), opportunities: sum(m => m.gun.opportunities),
+      ...(rows.every(row => row.metrics.gun.allOpportunities != null) ? {
+        allOpportunities: sum(m => m.gun.allOpportunities),
+        gunDamageEvents: sum(m => m.gun.gunDamageEvents),
+        sameTargetMaxSec: Math.max(...rows.map(row => row.metrics.chase.sameTargetMaxSec)),
+      } : {}),
       separateSec: Number(sum(m => m.modes.seconds.separate ?? 0).toFixed(1)) });
   }
   if (fps.length < 2) continue;

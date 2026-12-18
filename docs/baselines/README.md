@@ -37,3 +37,15 @@ Mode and gun state are sampled at the 5 Hz pilot decision rate. Pass distances a
 
 - Metrics only read simulation state; nothing is written back to the pilots or their flight models.
 - `repeatableAcrossFps` compares status, log, contact count and hull only (null for one rate). Pilot metrics can diverge even when those fields match. Per-frame pass sweeps can differ by one pass near a bucket edge, because a 30 FPS frame interpolates over twice the distance.
+
+## Enterprise 90 second reference (#83)
+
+enterprise-90s.json preserves the pre-change matrix at pack 9f2abda and core 57088f5e.
+New reports also include gun.allOpportunities (entries against any live opponent,
+including add-on bombers), gun.gunDamageEvents (gun damage events across both sides)
+and chase.sameTargetMaxSec (continuous engage with the same contact key).
+Missing fields in old reports are unknown, never zero.
+
+Set RAID_MATRIX=1 and run node --test tests/raidMetrics.test.mjs for the
+long regression test (seeds 72–95, both scenarios, 30/60 FPS). This checks
+contacts and scenario outcomes. Use raid-summary.mjs for tactical differences.

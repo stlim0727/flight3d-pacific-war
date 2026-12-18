@@ -1,0 +1,2544 @@
+{
+  "generatedAt": "2026-12-18T22:47:10.853Z",
+  "flight3d": {
+    "revision": "57088f5e"
+  },
+  "pack": {
+    "revision": "9f2abda"
+  },
+  "seeds": [
+    72,
+    73,
+    74,
+    75,
+    76,
+    77
+  ],
+  "fps": [
+    30,
+    60
+  ],
+  "runs": [
+    {
+      "scenario": "carrier-defense",
+      "seed": 72,
+      "fps": 30,
+      "status": "active",
+      "hull": null,
+      "durationSec": 90,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 12,
+          "rejoins": 0,
+          "longestChaseSec": 60.4,
+          "closestM": 20,
+          "pairsWithin20m": 0,
+          "pilotsWhoFired": 1
+        },
+        "chase": {
+          "sameTargetMaxSec": 51.2,
+          "runs": 48,
+          "p50Sec": 12.4,
+          "p90Sec": 48.6,
+          "maxSec": 60.4
+        },
+        "gun": {
+          "allOpportunities": 8,
+          "gunDamageEvents": 0,
+          "opportunities": 1,
+          "opportunitySec": 1.4,
+          "bursts": 1,
+          "roundsFired": 9,
+          "pilotsWithOpportunity": 1,
+          "pilotsWhoFired": 1,
+          "pilots": 16
+        },
+        "modes": {
+          "seconds": {
+            "engage": 874.8,
+            "escort": 159.8,
+            "formation": 5.2,
+            "gun-track": 223.8,
+            "search": 7.4,
+            "separate": 19.2,
+            "support": 97.2
+          },
+          "transitions": {
+            "engage>escort": 2,
+            "engage>gun-track": 26,
+            "engage>separate": 8,
+            "escort>engage": 10,
+            "escort>separate": 2,
+            "escort>support": 3,
+            "formation>engage": 8,
+            "gun-track>engage": 16,
+            "gun-track>escort": 4,
+            "gun-track>search": 5,
+            "gun-track>separate": 2,
+            "search>gun-track": 1,
+            "search>support": 4,
+            "separate>engage": 8,
+            "separate>escort": 2,
+            "separate>gun-track": 2,
+            "support>engage": 6
+          }
+        },
+        "separation": {
+          "episodes": 12,
+          "contactsAfterSeparation": 0,
+          "onsets": 12,
+          "turnsTowardTraffic": 3,
+          "climbsTowardTraffic": 0,
+          "withTurnFlips": 2,
+          "withThreatSwitches": 0,
+          "rangeP50M": 94.5,
+          "byCause": {
+            "engage/sameGroup": {
+              "onsets": 8,
+              "seconds": 16.4
+            },
+            "escort/sameGroup": {
+              "onsets": 2,
+              "seconds": 1.2
+            },
+            "gun-track/sameGroup": {
+              "onsets": 2,
+              "seconds": 1.6
+            }
+          }
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 212,
+          "sameSide": 152,
+          "opposing": 60,
+          "under10m": 0,
+          "under20m": 0,
+          "under50m": 24,
+          "p10M": 45.5,
+          "p50M": 93.3
+        }
+      }
+    },
+    {
+      "scenario": "carrier-defense",
+      "seed": 72,
+      "fps": 60,
+      "status": "active",
+      "hull": null,
+      "durationSec": 90,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 10,
+          "rejoins": 0,
+          "longestChaseSec": 59.6,
+          "closestM": 20,
+          "pairsWithin20m": 0,
+          "pilotsWhoFired": 0
+        },
+        "chase": {
+          "sameTargetMaxSec": 56.4,
+          "runs": 47,
+          "p50Sec": 13,
+          "p90Sec": 55,
+          "maxSec": 59.6
+        },
+        "gun": {
+          "allOpportunities": 7,
+          "gunDamageEvents": 0,
+          "opportunities": 2,
+          "opportunitySec": 2.8,
+          "bursts": 0,
+          "roundsFired": 0,
+          "pilotsWithOpportunity": 2,
+          "pilotsWhoFired": 0,
+          "pilots": 16
+        },
+        "modes": {
+          "seconds": {
+            "engage": 978.2,
+            "escort": 161.2,
+            "formation": 5.2,
+            "gun-track": 172.8,
+            "search": 7.4,
+            "separate": 18,
+            "support": 76.4
+          },
+          "transitions": {
+            "engage>gun-track": 25,
+            "engage>separate": 8,
+            "escort>engage": 8,
+            "escort>support": 3,
+            "formation>engage": 8,
+            "gun-track>engage": 18,
+            "gun-track>escort": 3,
+            "gun-track>search": 5,
+            "gun-track>separate": 2,
+            "search>gun-track": 1,
+            "search>support": 4,
+            "separate>engage": 8,
+            "separate>gun-track": 2,
+            "support>engage": 5
+          }
+        },
+        "separation": {
+          "episodes": 10,
+          "contactsAfterSeparation": 0,
+          "onsets": 10,
+          "turnsTowardTraffic": 2,
+          "climbsTowardTraffic": 0,
+          "withTurnFlips": 2,
+          "withThreatSwitches": 0,
+          "rangeP50M": 94.5,
+          "byCause": {
+            "engage/sameGroup": {
+              "onsets": 8,
+              "seconds": 16.4
+            },
+            "gun-track/sameGroup": {
+              "onsets": 2,
+              "seconds": 1.6
+            }
+          }
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 207,
+          "sameSide": 149,
+          "opposing": 58,
+          "under10m": 0,
+          "under20m": 0,
+          "under50m": 25,
+          "p10M": 43.3,
+          "p50M": 90.1
+        }
+      }
+    },
+    {
+      "scenario": "carrier-defense",
+      "seed": 73,
+      "fps": 30,
+      "status": "active",
+      "hull": null,
+      "durationSec": 90,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 18,
+          "rejoins": 0,
+          "longestChaseSec": 67.6,
+          "closestM": 21,
+          "pairsWithin20m": 0,
+          "pilotsWhoFired": 3
+        },
+        "chase": {
+          "sameTargetMaxSec": 67.6,
+          "runs": 48,
+          "p50Sec": 9,
+          "p90Sec": 52.4,
+          "maxSec": 67.6
+        },
+        "gun": {
+          "allOpportunities": 10,
+          "gunDamageEvents": 3,
+          "opportunities": 3,
+          "opportunitySec": 0.8,
+          "bursts": 4,
+          "roundsFired": 37,
+          "pilotsWithOpportunity": 3,
+          "pilotsWhoFired": 3,
+          "pilots": 16
+        },
+        "modes": {
+          "seconds": {
+            "engage": 950.2,
+            "escort": 166.2,
+            "formation": 5.2,
+            "gun-track": 124.4,
+            "search": 14.6,
+            "separate": 17.2,
+            "support": 159.6
+          },
+          "transitions": {
+            "engage>gun-track": 20,
+            "engage>search": 2,
+            "engage>separate": 11,
+            "escort>engage": 10,
+            "escort>separate": 1,
+            "escort>support": 3,
+            "formation>engage": 8,
+            "gun-track>engage": 11,
+            "gun-track>escort": 5,
+            "gun-track>search": 5,
+            "gun-track>separate": 6,
+            "search>engage": 1,
+            "search>support": 6,
+            "separate>engage": 10,
+            "separate>escort": 1,
+            "separate>gun-track": 7,
+            "support>engage": 8
+          }
+        },
+        "separation": {
+          "episodes": 18,
+          "contactsAfterSeparation": 0,
+          "onsets": 18,
+          "turnsTowardTraffic": 4,
+          "climbsTowardTraffic": 0,
+          "withTurnFlips": 1,
+          "withThreatSwitches": 0,
+          "rangeP50M": 42.2,
+          "byCause": {
+            "engage/opposing": {
+              "onsets": 1,
+              "seconds": 1.2
+            },
+            "engage/sameGroup": {
+              "onsets": 9,
+              "seconds": 10.2
+            },
+            "engage/sameSide": {
+              "onsets": 1,
+              "seconds": 2
+            },
+            "escort/sameGroup": {
+              "onsets": 1,
+              "seconds": 0.2
+            },
+            "gun-track/sameGroup": {
+              "onsets": 6,
+              "seconds": 3.6
+            }
+          }
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 195,
+          "sameSide": 145,
+          "opposing": 50,
+          "under10m": 0,
+          "under20m": 2,
+          "under50m": 34,
+          "p10M": 41.3,
+          "p50M": 86.9
+        }
+      }
+    },
+    {
+      "scenario": "carrier-defense",
+      "seed": 73,
+      "fps": 60,
+      "status": "active",
+      "hull": null,
+      "durationSec": 90,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 23,
+          "rejoins": 0,
+          "longestChaseSec": 68.2,
+          "closestM": 23,
+          "pairsWithin20m": 0,
+          "pilotsWhoFired": 2
+        },
+        "chase": {
+          "sameTargetMaxSec": 68.2,
+          "runs": 41,
+          "p50Sec": 13.6,
+          "p90Sec": 52.4,
+          "maxSec": 68.2
+        },
+        "gun": {
+          "allOpportunities": 7,
+          "gunDamageEvents": 0,
+          "opportunities": 3,
+          "opportunitySec": 0.8,
+          "bursts": 3,
+          "roundsFired": 27,
+          "pilotsWithOpportunity": 3,
+          "pilotsWhoFired": 2,
+          "pilots": 16
+        },
+        "modes": {
+          "seconds": {
+            "engage": 902.2,
+            "escort": 191.8,
+            "formation": 5.2,
+            "gun-track": 127,
+            "search": 12.6,
+            "separate": 21.2,
+            "support": 159.2
+          },
+          "transitions": {
+            "engage>gun-track": 20,
+            "engage>separate": 10,
+            "escort>engage": 9,
+            "escort>gun-track": 1,
+            "escort>separate": 3,
+            "escort>support": 4,
+            "formation>engage": 8,
+            "gun-track>engage": 7,
+            "gun-track>escort": 6,
+            "gun-track>search": 6,
+            "gun-track>separate": 10,
+            "search>engage": 1,
+            "search>support": 5,
+            "separate>engage": 9,
+            "separate>escort": 3,
+            "separate>gun-track": 11,
+            "support>engage": 7
+          }
+        },
+        "separation": {
+          "episodes": 23,
+          "contactsAfterSeparation": 0,
+          "onsets": 23,
+          "turnsTowardTraffic": 4,
+          "climbsTowardTraffic": 2,
+          "withTurnFlips": 1,
+          "withThreatSwitches": 0,
+          "rangeP50M": 43,
+          "byCause": {
+            "engage/opposing": {
+              "onsets": 1,
+              "seconds": 1.2
+            },
+            "engage/sameGroup": {
+              "onsets": 9,
+              "seconds": 10.8
+            },
+            "escort/sameGroup": {
+              "onsets": 3,
+              "seconds": 3.6
+            },
+            "gun-track/sameGroup": {
+              "onsets": 10,
+              "seconds": 5.6
+            }
+          }
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 197,
+          "sameSide": 144,
+          "opposing": 53,
+          "under10m": 0,
+          "under20m": 0,
+          "under50m": 32,
+          "p10M": 43.3,
+          "p50M": 84.4
+        }
+      }
+    },
+    {
+      "scenario": "carrier-defense",
+      "seed": 74,
+      "fps": 30,
+      "status": "active",
+      "hull": null,
+      "durationSec": 90,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 30,
+          "rejoins": 0,
+          "longestChaseSec": 55.4,
+          "closestM": 25,
+          "pairsWithin20m": 0,
+          "pilotsWhoFired": 3
+        },
+        "chase": {
+          "sameTargetMaxSec": 55.4,
+          "runs": 50,
+          "p50Sec": 12.6,
+          "p90Sec": 40.8,
+          "maxSec": 55.4
+        },
+        "gun": {
+          "allOpportunities": 12,
+          "gunDamageEvents": 0,
+          "opportunities": 4,
+          "opportunitySec": 1.6,
+          "bursts": 3,
+          "roundsFired": 30,
+          "pilotsWithOpportunity": 4,
+          "pilotsWhoFired": 3,
+          "pilots": 16
+        },
+        "modes": {
+          "seconds": {
+            "engage": 781.6,
+            "escort": 274.2,
+            "formation": 5,
+            "gun-track": 145.8,
+            "search": 12,
+            "separate": 20.4,
+            "support": 149.6
+          },
+          "transitions": {
+            "engage>escort": 1,
+            "engage>gun-track": 21,
+            "engage>separate": 17,
+            "escort>engage": 12,
+            "escort>separate": 5,
+            "escort>support": 5,
+            "formation>engage": 8,
+            "gun-track>engage": 7,
+            "gun-track>escort": 8,
+            "gun-track>search": 5,
+            "gun-track>separate": 8,
+            "search>gun-track": 1,
+            "search>support": 4,
+            "separate>engage": 16,
+            "separate>escort": 5,
+            "separate>gun-track": 9,
+            "support>engage": 7
+          }
+        },
+        "separation": {
+          "episodes": 30,
+          "contactsAfterSeparation": 0,
+          "onsets": 30,
+          "turnsTowardTraffic": 3,
+          "climbsTowardTraffic": 0,
+          "withTurnFlips": 0,
+          "withThreatSwitches": 0,
+          "rangeP50M": 51.9,
+          "byCause": {
+            "engage/sameGroup": {
+              "onsets": 17,
+              "seconds": 11.2
+            },
+            "escort/sameGroup": {
+              "onsets": 5,
+              "seconds": 2.4
+            },
+            "gun-track/sameGroup": {
+              "onsets": 8,
+              "seconds": 6.8
+            }
+          }
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 241,
+          "sameSide": 158,
+          "opposing": 83,
+          "under10m": 1,
+          "under20m": 1,
+          "under50m": 33,
+          "p10M": 44.8,
+          "p50M": 95.4
+        }
+      }
+    },
+    {
+      "scenario": "carrier-defense",
+      "seed": 74,
+      "fps": 60,
+      "status": "active",
+      "hull": null,
+      "durationSec": 90,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 30,
+          "rejoins": 0,
+          "longestChaseSec": 55,
+          "closestM": 25,
+          "pairsWithin20m": 0,
+          "pilotsWhoFired": 3
+        },
+        "chase": {
+          "sameTargetMaxSec": 54.4,
+          "runs": 51,
+          "p50Sec": 12.6,
+          "p90Sec": 40.8,
+          "maxSec": 55
+        },
+        "gun": {
+          "allOpportunities": 13,
+          "gunDamageEvents": 0,
+          "opportunities": 4,
+          "opportunitySec": 1.6,
+          "bursts": 3,
+          "roundsFired": 30,
+          "pilotsWithOpportunity": 4,
+          "pilotsWhoFired": 3,
+          "pilots": 16
+        },
+        "modes": {
+          "seconds": {
+            "engage": 780.8,
+            "escort": 272,
+            "formation": 5,
+            "gun-track": 152.8,
+            "search": 13.6,
+            "separate": 20.8,
+            "support": 191
+          },
+          "transitions": {
+            "engage>gun-track": 24,
+            "engage>search": 1,
+            "engage>separate": 16,
+            "escort>engage": 10,
+            "escort>separate": 6,
+            "escort>support": 5,
+            "formation>engage": 8,
+            "gun-track>engage": 10,
+            "gun-track>escort": 8,
+            "gun-track>search": 5,
+            "gun-track>separate": 8,
+            "search>gun-track": 1,
+            "search>support": 5,
+            "separate>engage": 16,
+            "separate>escort": 5,
+            "separate>gun-track": 9,
+            "support>engage": 7
+          }
+        },
+        "separation": {
+          "episodes": 30,
+          "contactsAfterSeparation": 0,
+          "onsets": 30,
+          "turnsTowardTraffic": 3,
+          "climbsTowardTraffic": 0,
+          "withTurnFlips": 0,
+          "withThreatSwitches": 0,
+          "rangeP50M": 51.9,
+          "byCause": {
+            "engage/sameGroup": {
+              "onsets": 16,
+              "seconds": 10.8
+            },
+            "escort/sameGroup": {
+              "onsets": 6,
+              "seconds": 3.2
+            },
+            "gun-track/sameGroup": {
+              "onsets": 8,
+              "seconds": 6.8
+            }
+          }
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 252,
+          "sameSide": 167,
+          "opposing": 85,
+          "under10m": 0,
+          "under20m": 0,
+          "under50m": 30,
+          "p10M": 48.4,
+          "p50M": 92.7
+        }
+      }
+    },
+    {
+      "scenario": "carrier-defense",
+      "seed": 75,
+      "fps": 30,
+      "status": "active",
+      "hull": null,
+      "durationSec": 90,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 24,
+          "rejoins": 0,
+          "longestChaseSec": 67.4,
+          "closestM": 23,
+          "pairsWithin20m": 0,
+          "pilotsWhoFired": 0
+        },
+        "chase": {
+          "sameTargetMaxSec": 67.4,
+          "runs": 44,
+          "p50Sec": 13,
+          "p90Sec": 50.4,
+          "maxSec": 67.4
+        },
+        "gun": {
+          "allOpportunities": 9,
+          "gunDamageEvents": 0,
+          "opportunities": 2,
+          "opportunitySec": 1.4,
+          "bursts": 0,
+          "roundsFired": 0,
+          "pilotsWithOpportunity": 2,
+          "pilotsWhoFired": 0,
+          "pilots": 16
+        },
+        "modes": {
+          "seconds": {
+            "engage": 861,
+            "escort": 230.2,
+            "formation": 4.8,
+            "gun-track": 138.4,
+            "search": 9.2,
+            "separate": 25.6,
+            "support": 168.4
+          },
+          "transitions": {
+            "engage>gun-track": 19,
+            "engage>separate": 15,
+            "escort>engage": 11,
+            "escort>gun-track": 2,
+            "escort>separate": 5,
+            "escort>support": 4,
+            "formation>engage": 8,
+            "gun-track>engage": 5,
+            "gun-track>escort": 9,
+            "gun-track>search": 6,
+            "gun-track>separate": 4,
+            "search>engage": 1,
+            "search>support": 5,
+            "separate>engage": 12,
+            "separate>escort": 5,
+            "separate>gun-track": 7,
+            "support>engage": 7
+          }
+        },
+        "separation": {
+          "episodes": 24,
+          "contactsAfterSeparation": 0,
+          "onsets": 24,
+          "turnsTowardTraffic": 4,
+          "climbsTowardTraffic": 0,
+          "withTurnFlips": 1,
+          "withThreatSwitches": 1,
+          "rangeP50M": 53.8,
+          "byCause": {
+            "engage/opposing": {
+              "onsets": 2,
+              "seconds": 3.8
+            },
+            "engage/sameGroup": {
+              "onsets": 13,
+              "seconds": 14.2
+            },
+            "escort/sameGroup": {
+              "onsets": 5,
+              "seconds": 3.6
+            },
+            "gun-track/opposing": {
+              "onsets": 1,
+              "seconds": 0.4
+            },
+            "gun-track/sameGroup": {
+              "onsets": 3,
+              "seconds": 3.6
+            }
+          }
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 247,
+          "sameSide": 179,
+          "opposing": 68,
+          "under10m": 0,
+          "under20m": 0,
+          "under50m": 37,
+          "p10M": 41.2,
+          "p50M": 87.6
+        }
+      }
+    },
+    {
+      "scenario": "carrier-defense",
+      "seed": 75,
+      "fps": 60,
+      "status": "active",
+      "hull": null,
+      "durationSec": 90,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 24,
+          "rejoins": 0,
+          "longestChaseSec": 60.8,
+          "closestM": 23,
+          "pairsWithin20m": 0,
+          "pilotsWhoFired": 0
+        },
+        "chase": {
+          "sameTargetMaxSec": 50.4,
+          "runs": 44,
+          "p50Sec": 13,
+          "p90Sec": 50.4,
+          "maxSec": 60.8
+        },
+        "gun": {
+          "allOpportunities": 8,
+          "gunDamageEvents": 0,
+          "opportunities": 2,
+          "opportunitySec": 1.4,
+          "bursts": 0,
+          "roundsFired": 0,
+          "pilotsWithOpportunity": 2,
+          "pilotsWhoFired": 0,
+          "pilots": 16
+        },
+        "modes": {
+          "seconds": {
+            "engage": 850.4,
+            "escort": 285.2,
+            "formation": 4.8,
+            "gun-track": 110.2,
+            "search": 9.6,
+            "separate": 25.6,
+            "support": 132.8
+          },
+          "transitions": {
+            "engage>gun-track": 17,
+            "engage>separate": 15,
+            "escort>engage": 11,
+            "escort>gun-track": 2,
+            "escort>separate": 5,
+            "escort>support": 4,
+            "formation>engage": 8,
+            "gun-track>engage": 8,
+            "gun-track>escort": 9,
+            "gun-track>search": 6,
+            "gun-track>separate": 4,
+            "search>engage": 1,
+            "search>support": 5,
+            "separate>engage": 12,
+            "separate>escort": 5,
+            "separate>gun-track": 7,
+            "support>engage": 4,
+            "support>gun-track": 1
+          }
+        },
+        "separation": {
+          "episodes": 24,
+          "contactsAfterSeparation": 0,
+          "onsets": 24,
+          "turnsTowardTraffic": 4,
+          "climbsTowardTraffic": 0,
+          "withTurnFlips": 1,
+          "withThreatSwitches": 1,
+          "rangeP50M": 51,
+          "byCause": {
+            "engage/opposing": {
+              "onsets": 2,
+              "seconds": 3.8
+            },
+            "engage/sameGroup": {
+              "onsets": 13,
+              "seconds": 14.2
+            },
+            "escort/sameGroup": {
+              "onsets": 5,
+              "seconds": 3.6
+            },
+            "gun-track/opposing": {
+              "onsets": 1,
+              "seconds": 0.4
+            },
+            "gun-track/sameGroup": {
+              "onsets": 3,
+              "seconds": 3.6
+            }
+          }
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 248,
+          "sameSide": 182,
+          "opposing": 66,
+          "under10m": 0,
+          "under20m": 1,
+          "under50m": 39,
+          "p10M": 43,
+          "p50M": 86.8
+        }
+      }
+    },
+    {
+      "scenario": "carrier-defense",
+      "seed": 76,
+      "fps": 30,
+      "status": "active",
+      "hull": null,
+      "durationSec": 90,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 19,
+          "rejoins": 0,
+          "longestChaseSec": 59.4,
+          "closestM": 25,
+          "pairsWithin20m": 0,
+          "pilotsWhoFired": 2
+        },
+        "chase": {
+          "sameTargetMaxSec": 32.2,
+          "runs": 39,
+          "p50Sec": 13.4,
+          "p90Sec": 41.8,
+          "maxSec": 59.4
+        },
+        "gun": {
+          "allOpportunities": 11,
+          "gunDamageEvents": 0,
+          "opportunities": 5,
+          "opportunitySec": 3.4,
+          "bursts": 2,
+          "roundsFired": 20,
+          "pilotsWithOpportunity": 5,
+          "pilotsWhoFired": 2,
+          "pilots": 16
+        },
+        "modes": {
+          "seconds": {
+            "engage": 693.2,
+            "escort": 385.2,
+            "formation": 4.8,
+            "gun-track": 126.4,
+            "search": 14,
+            "separate": 18,
+            "support": 173.8
+          },
+          "transitions": {
+            "engage>gun-track": 25,
+            "engage>separate": 4,
+            "escort>engage": 9,
+            "escort>search": 1,
+            "escort>separate": 4,
+            "escort>support": 6,
+            "formation>engage": 8,
+            "gun-track>engage": 11,
+            "gun-track>escort": 7,
+            "gun-track>search": 5,
+            "gun-track>separate": 9,
+            "search>engage": 1,
+            "search>support": 11,
+            "separate>engage": 3,
+            "separate>escort": 6,
+            "separate>gun-track": 8,
+            "separate>support": 2,
+            "support>engage": 7,
+            "support>search": 6,
+            "support>separate": 2
+          }
+        },
+        "separation": {
+          "episodes": 19,
+          "contactsAfterSeparation": 0,
+          "onsets": 19,
+          "turnsTowardTraffic": 4,
+          "climbsTowardTraffic": 0,
+          "withTurnFlips": 1,
+          "withThreatSwitches": 0,
+          "rangeP50M": 90.5,
+          "byCause": {
+            "engage/opposing": {
+              "onsets": 2,
+              "seconds": 1.2
+            },
+            "engage/sameGroup": {
+              "onsets": 2,
+              "seconds": 3.6
+            },
+            "escort/sameGroup": {
+              "onsets": 4,
+              "seconds": 1.6
+            },
+            "gun-track/opposing": {
+              "onsets": 1,
+              "seconds": 1.6
+            },
+            "gun-track/sameGroup": {
+              "onsets": 8,
+              "seconds": 7.6
+            },
+            "support/sameGroup": {
+              "onsets": 2,
+              "seconds": 2.4
+            }
+          }
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 256,
+          "sameSide": 183,
+          "opposing": 73,
+          "under10m": 0,
+          "under20m": 1,
+          "under50m": 46,
+          "p10M": 39.4,
+          "p50M": 90.1
+        }
+      }
+    },
+    {
+      "scenario": "carrier-defense",
+      "seed": 76,
+      "fps": 60,
+      "status": "active",
+      "hull": null,
+      "durationSec": 90,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 21,
+          "rejoins": 0,
+          "longestChaseSec": 59.4,
+          "closestM": 25,
+          "pairsWithin20m": 0,
+          "pilotsWhoFired": 2
+        },
+        "chase": {
+          "sameTargetMaxSec": 59.4,
+          "runs": 41,
+          "p50Sec": 13.2,
+          "p90Sec": 27.6,
+          "maxSec": 59.4
+        },
+        "gun": {
+          "allOpportunities": 12,
+          "gunDamageEvents": 0,
+          "opportunities": 5,
+          "opportunitySec": 3.4,
+          "bursts": 2,
+          "roundsFired": 20,
+          "pilotsWithOpportunity": 5,
+          "pilotsWhoFired": 2,
+          "pilots": 16
+        },
+        "modes": {
+          "seconds": {
+            "engage": 656.2,
+            "escort": 323.8,
+            "formation": 4.8,
+            "gun-track": 164.8,
+            "search": 18.4,
+            "separate": 20,
+            "support": 220.2
+          },
+          "transitions": {
+            "engage>gun-track": 24,
+            "engage>search": 1,
+            "engage>separate": 4,
+            "escort>engage": 9,
+            "escort>separate": 6,
+            "escort>support": 7,
+            "formation>engage": 8,
+            "gun-track>engage": 7,
+            "gun-track>escort": 6,
+            "gun-track>search": 8,
+            "gun-track>separate": 9,
+            "search>engage": 1,
+            "search>support": 8,
+            "separate>engage": 3,
+            "separate>escort": 8,
+            "separate>gun-track": 8,
+            "separate>support": 2,
+            "support>engage": 13,
+            "support>separate": 2
+          }
+        },
+        "separation": {
+          "episodes": 21,
+          "contactsAfterSeparation": 0,
+          "onsets": 21,
+          "turnsTowardTraffic": 4,
+          "climbsTowardTraffic": 0,
+          "withTurnFlips": 1,
+          "withThreatSwitches": 0,
+          "rangeP50M": 90.5,
+          "byCause": {
+            "engage/opposing": {
+              "onsets": 2,
+              "seconds": 1.2
+            },
+            "engage/sameGroup": {
+              "onsets": 2,
+              "seconds": 3.6
+            },
+            "escort/sameGroup": {
+              "onsets": 6,
+              "seconds": 3.6
+            },
+            "gun-track/opposing": {
+              "onsets": 1,
+              "seconds": 1.6
+            },
+            "gun-track/sameGroup": {
+              "onsets": 8,
+              "seconds": 7.6
+            },
+            "support/sameGroup": {
+              "onsets": 2,
+              "seconds": 2.4
+            }
+          }
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 242,
+          "sameSide": 168,
+          "opposing": 74,
+          "under10m": 0,
+          "under20m": 0,
+          "under50m": 45,
+          "p10M": 39.5,
+          "p50M": 89.5
+        }
+      }
+    },
+    {
+      "scenario": "carrier-defense",
+      "seed": 77,
+      "fps": 30,
+      "status": "active",
+      "hull": null,
+      "durationSec": 90,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 23,
+          "rejoins": 0,
+          "longestChaseSec": 60.6,
+          "closestM": 19,
+          "pairsWithin20m": 1,
+          "pilotsWhoFired": 3
+        },
+        "chase": {
+          "sameTargetMaxSec": 33.8,
+          "runs": 34,
+          "p50Sec": 14.6,
+          "p90Sec": 56.8,
+          "maxSec": 60.6
+        },
+        "gun": {
+          "allOpportunities": 7,
+          "gunDamageEvents": 0,
+          "opportunities": 0,
+          "opportunitySec": 0,
+          "bursts": 4,
+          "roundsFired": 34,
+          "pilotsWithOpportunity": 0,
+          "pilotsWhoFired": 3,
+          "pilots": 16
+        },
+        "modes": {
+          "seconds": {
+            "engage": 756.2,
+            "escort": 376,
+            "formation": 5,
+            "gun-track": 69.4,
+            "search": 17.8,
+            "separate": 29.6,
+            "support": 123.8
+          },
+          "transitions": {
+            "engage>gun-track": 12,
+            "engage>search": 2,
+            "engage>separate": 9,
+            "escort>engage": 9,
+            "escort>separate": 6,
+            "escort>support": 6,
+            "formation>engage": 8,
+            "gun-track>engage": 2,
+            "gun-track>escort": 6,
+            "gun-track>search": 7,
+            "gun-track>separate": 8,
+            "search>engage": 1,
+            "search>support": 8,
+            "separate>engage": 4,
+            "separate>escort": 8,
+            "separate>gun-track": 11,
+            "support>engage": 10
+          }
+        },
+        "separation": {
+          "episodes": 23,
+          "contactsAfterSeparation": 0,
+          "onsets": 23,
+          "turnsTowardTraffic": 3,
+          "climbsTowardTraffic": 0,
+          "withTurnFlips": 4,
+          "withThreatSwitches": 3,
+          "rangeP50M": 74.6,
+          "byCause": {
+            "engage/opposing": {
+              "onsets": 3,
+              "seconds": 6
+            },
+            "engage/sameGroup": {
+              "onsets": 6,
+              "seconds": 8.8
+            },
+            "escort/sameGroup": {
+              "onsets": 6,
+              "seconds": 3.6
+            },
+            "gun-track/sameGroup": {
+              "onsets": 8,
+              "seconds": 11.2
+            }
+          }
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 230,
+          "sameSide": 153,
+          "opposing": 77,
+          "under10m": 0,
+          "under20m": 1,
+          "under50m": 40,
+          "p10M": 35.9,
+          "p50M": 89.1
+        }
+      }
+    },
+    {
+      "scenario": "carrier-defense",
+      "seed": 77,
+      "fps": 60,
+      "status": "active",
+      "hull": null,
+      "durationSec": 90,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 21,
+          "rejoins": 0,
+          "longestChaseSec": 60.6,
+          "closestM": 19,
+          "pairsWithin20m": 1,
+          "pilotsWhoFired": 3
+        },
+        "chase": {
+          "sameTargetMaxSec": 46.6,
+          "runs": 36,
+          "p50Sec": 13,
+          "p90Sec": 54.2,
+          "maxSec": 60.6
+        },
+        "gun": {
+          "allOpportunities": 7,
+          "gunDamageEvents": 0,
+          "opportunities": 0,
+          "opportunitySec": 0,
+          "bursts": 4,
+          "roundsFired": 34,
+          "pilotsWithOpportunity": 0,
+          "pilotsWhoFired": 3,
+          "pilots": 16
+        },
+        "modes": {
+          "seconds": {
+            "engage": 721.2,
+            "escort": 318.8,
+            "formation": 5,
+            "gun-track": 84,
+            "search": 16.2,
+            "separate": 28.8,
+            "support": 181.2
+          },
+          "transitions": {
+            "engage>gun-track": 16,
+            "engage>search": 1,
+            "engage>separate": 9,
+            "escort>engage": 9,
+            "escort>separate": 4,
+            "escort>support": 6,
+            "formation>engage": 8,
+            "gun-track>engage": 5,
+            "gun-track>escort": 6,
+            "gun-track>search": 7,
+            "gun-track>separate": 8,
+            "search>engage": 1,
+            "search>support": 7,
+            "separate>engage": 4,
+            "separate>escort": 6,
+            "separate>gun-track": 11,
+            "support>engage": 9
+          }
+        },
+        "separation": {
+          "episodes": 21,
+          "contactsAfterSeparation": 0,
+          "onsets": 21,
+          "turnsTowardTraffic": 3,
+          "climbsTowardTraffic": 0,
+          "withTurnFlips": 4,
+          "withThreatSwitches": 3,
+          "rangeP50M": 86.9,
+          "byCause": {
+            "engage/opposing": {
+              "onsets": 3,
+              "seconds": 6
+            },
+            "engage/sameGroup": {
+              "onsets": 6,
+              "seconds": 8.8
+            },
+            "escort/sameGroup": {
+              "onsets": 4,
+              "seconds": 2.4
+            },
+            "gun-track/sameGroup": {
+              "onsets": 8,
+              "seconds": 11.6
+            }
+          }
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 224,
+          "sameSide": 147,
+          "opposing": 77,
+          "under10m": 0,
+          "under20m": 1,
+          "under50m": 40,
+          "p10M": 36,
+          "p50M": 89.9
+        }
+      }
+    },
+    {
+      "scenario": "enterprise-deck-scramble",
+      "seed": 72,
+      "fps": 30,
+      "status": "active",
+      "hull": 8,
+      "durationSec": 90,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 6,
+          "rejoins": 0,
+          "longestChaseSec": 36.2,
+          "closestM": 16,
+          "pairsWithin20m": 1,
+          "pilotsWhoFired": 0
+        },
+        "chase": {
+          "sameTargetMaxSec": 32.6,
+          "runs": 101,
+          "p50Sec": 0.2,
+          "p90Sec": 2,
+          "maxSec": 36.2
+        },
+        "gun": {
+          "allOpportunities": 0,
+          "gunDamageEvents": 0,
+          "opportunities": 0,
+          "opportunitySec": 0,
+          "bursts": 0,
+          "roundsFired": 0,
+          "pilotsWithOpportunity": 0,
+          "pilotsWhoFired": 0,
+          "pilots": 12
+        },
+        "modes": {
+          "seconds": {
+            "engage": 190,
+            "escort": 46.6,
+            "extend": 423.2,
+            "formation": 9.4,
+            "gun-track": 17.2,
+            "search": 16.8,
+            "separate": 6.8,
+            "support": 83.8
+          },
+          "transitions": {
+            "engage>escort": 3,
+            "engage>extend": 87,
+            "engage>gun-track": 3,
+            "engage>separate": 6,
+            "escort>engage": 6,
+            "extend>engage": 65,
+            "extend>gun-track": 5,
+            "extend>search": 5,
+            "extend>support": 6,
+            "formation>engage": 8,
+            "gun-track>engage": 1,
+            "gun-track>escort": 2,
+            "gun-track>search": 5,
+            "search>engage": 1,
+            "search>support": 9,
+            "separate>engage": 6,
+            "support>engage": 14
+          }
+        },
+        "separation": {
+          "episodes": 6,
+          "contactsAfterSeparation": 0,
+          "onsets": 6,
+          "turnsTowardTraffic": 2,
+          "climbsTowardTraffic": 0,
+          "withTurnFlips": 0,
+          "withThreatSwitches": 0,
+          "rangeP50M": 61.3,
+          "byCause": {
+            "engage/sameGroup": {
+              "onsets": 6,
+              "seconds": 6.8
+            }
+          }
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 70,
+          "sameSide": 67,
+          "opposing": 3,
+          "under10m": 0,
+          "under20m": 1,
+          "under50m": 7,
+          "p10M": 44.7,
+          "p50M": 90
+        }
+      }
+    },
+    {
+      "scenario": "enterprise-deck-scramble",
+      "seed": 72,
+      "fps": 60,
+      "status": "active",
+      "hull": 8,
+      "durationSec": 90,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 4,
+          "rejoins": 0,
+          "longestChaseSec": 38.2,
+          "closestM": 30,
+          "pairsWithin20m": 0,
+          "pilotsWhoFired": 0
+        },
+        "chase": {
+          "sameTargetMaxSec": 32.6,
+          "runs": 102,
+          "p50Sec": 0.2,
+          "p90Sec": 0.6,
+          "maxSec": 38.2
+        },
+        "gun": {
+          "allOpportunities": 0,
+          "gunDamageEvents": 0,
+          "opportunities": 0,
+          "opportunitySec": 0,
+          "bursts": 0,
+          "roundsFired": 0,
+          "pilotsWithOpportunity": 0,
+          "pilotsWhoFired": 0,
+          "pilots": 12
+        },
+        "modes": {
+          "seconds": {
+            "engage": 169.2,
+            "escort": 46.4,
+            "extend": 433.6,
+            "formation": 9.4,
+            "gun-track": 12.8,
+            "search": 16.2,
+            "separate": 2.4,
+            "support": 73.6,
+            "withdraw": 5.6
+          },
+          "transitions": {
+            "engage>escort": 2,
+            "engage>extend": 89,
+            "engage>gun-track": 4,
+            "engage>separate": 4,
+            "escort>engage": 6,
+            "escort>withdraw": 1,
+            "extend>engage": 69,
+            "extend>gun-track": 5,
+            "extend>search": 5,
+            "extend>support": 5,
+            "formation>engage": 8,
+            "gun-track>engage": 2,
+            "gun-track>escort": 2,
+            "gun-track>search": 5,
+            "search>support": 10,
+            "separate>engage": 4,
+            "support>engage": 13
+          }
+        },
+        "separation": {
+          "episodes": 4,
+          "contactsAfterSeparation": 0,
+          "onsets": 4,
+          "turnsTowardTraffic": 0,
+          "climbsTowardTraffic": 0,
+          "withTurnFlips": 0,
+          "withThreatSwitches": 0,
+          "rangeP50M": 49.2,
+          "byCause": {
+            "engage/sameGroup": {
+              "onsets": 4,
+              "seconds": 2.4
+            }
+          }
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 65,
+          "sameSide": 63,
+          "opposing": 2,
+          "under10m": 0,
+          "under20m": 0,
+          "under50m": 7,
+          "p10M": 44.9,
+          "p50M": 90
+        }
+      }
+    },
+    {
+      "scenario": "enterprise-deck-scramble",
+      "seed": 73,
+      "fps": 30,
+      "status": "active",
+      "hull": 8,
+      "durationSec": 90,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 0,
+          "rejoins": 0,
+          "longestChaseSec": 39.8,
+          "closestM": 29,
+          "pairsWithin20m": 0,
+          "pilotsWhoFired": 0
+        },
+        "chase": {
+          "sameTargetMaxSec": 32.4,
+          "runs": 102,
+          "p50Sec": 0.2,
+          "p90Sec": 0.2,
+          "maxSec": 39.8
+        },
+        "gun": {
+          "allOpportunities": 0,
+          "gunDamageEvents": 0,
+          "opportunities": 0,
+          "opportunitySec": 0,
+          "bursts": 0,
+          "roundsFired": 0,
+          "pilotsWithOpportunity": 0,
+          "pilotsWhoFired": 0,
+          "pilots": 12
+        },
+        "modes": {
+          "seconds": {
+            "engage": 178.6,
+            "escort": 73.6,
+            "extend": 448.8,
+            "formation": 8.2,
+            "gun-track": 17.8,
+            "search": 26.6,
+            "support": 59.4,
+            "withdraw": 7.8
+          },
+          "transitions": {
+            "engage>escort": 3,
+            "engage>extend": 93,
+            "engage>gun-track": 3,
+            "engage>search": 1,
+            "engage>withdraw": 1,
+            "escort>engage": 6,
+            "escort>search": 1,
+            "extend>engage": 68,
+            "extend>gun-track": 5,
+            "extend>search": 6,
+            "extend>support": 6,
+            "formation>engage": 8,
+            "gun-track>engage": 1,
+            "gun-track>escort": 2,
+            "gun-track>search": 5,
+            "search>engage": 2,
+            "search>support": 11,
+            "support>engage": 17
+          }
+        },
+        "separation": {
+          "episodes": 0,
+          "contactsAfterSeparation": 0,
+          "onsets": 0,
+          "turnsTowardTraffic": 0,
+          "climbsTowardTraffic": 0,
+          "withTurnFlips": 0,
+          "withThreatSwitches": 0,
+          "rangeP50M": null,
+          "byCause": {}
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 76,
+          "sameSide": 71,
+          "opposing": 5,
+          "under10m": 0,
+          "under20m": 1,
+          "under50m": 4,
+          "p10M": 52.6,
+          "p50M": 90
+        }
+      }
+    },
+    {
+      "scenario": "enterprise-deck-scramble",
+      "seed": 73,
+      "fps": 60,
+      "status": "active",
+      "hull": 8,
+      "durationSec": 90,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 0,
+          "rejoins": 1,
+          "longestChaseSec": 39.8,
+          "closestM": 29,
+          "pairsWithin20m": 0,
+          "pilotsWhoFired": 0
+        },
+        "chase": {
+          "sameTargetMaxSec": 32.4,
+          "runs": 104,
+          "p50Sec": 0.2,
+          "p90Sec": 0.2,
+          "maxSec": 39.8
+        },
+        "gun": {
+          "allOpportunities": 0,
+          "gunDamageEvents": 0,
+          "opportunities": 0,
+          "opportunitySec": 0,
+          "bursts": 0,
+          "roundsFired": 0,
+          "pilotsWithOpportunity": 0,
+          "pilotsWhoFired": 0,
+          "pilots": 12
+        },
+        "modes": {
+          "seconds": {
+            "engage": 190,
+            "escort": 61,
+            "extend": 457.8,
+            "formation": 8.2,
+            "gun-track": 17.8,
+            "rejoin": 5,
+            "search": 17.2,
+            "support": 56.8,
+            "withdraw": 7.8
+          },
+          "transitions": {
+            "engage>escort": 2,
+            "engage>extend": 95,
+            "engage>gun-track": 3,
+            "engage>rejoin": 1,
+            "engage>withdraw": 1,
+            "escort>engage": 5,
+            "escort>support": 1,
+            "extend>engage": 72,
+            "extend>gun-track": 5,
+            "extend>search": 5,
+            "extend>support": 6,
+            "formation>engage": 8,
+            "gun-track>engage": 1,
+            "gun-track>escort": 2,
+            "gun-track>search": 5,
+            "rejoin>engage": 1,
+            "search>engage": 1,
+            "search>support": 9,
+            "support>engage": 16
+          }
+        },
+        "separation": {
+          "episodes": 0,
+          "contactsAfterSeparation": 0,
+          "onsets": 0,
+          "turnsTowardTraffic": 0,
+          "climbsTowardTraffic": 0,
+          "withTurnFlips": 0,
+          "withThreatSwitches": 0,
+          "rangeP50M": null,
+          "byCause": {}
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 76,
+          "sameSide": 72,
+          "opposing": 4,
+          "under10m": 0,
+          "under20m": 0,
+          "under50m": 2,
+          "p10M": 56.7,
+          "p50M": 92
+        }
+      }
+    },
+    {
+      "scenario": "enterprise-deck-scramble",
+      "seed": 74,
+      "fps": 30,
+      "status": "active",
+      "hull": 8,
+      "durationSec": 90,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 2,
+          "rejoins": 0,
+          "longestChaseSec": 38.2,
+          "closestM": 30,
+          "pairsWithin20m": 0,
+          "pilotsWhoFired": 0
+        },
+        "chase": {
+          "sameTargetMaxSec": 32,
+          "runs": 96,
+          "p50Sec": 0.2,
+          "p90Sec": 7.4,
+          "maxSec": 38.2
+        },
+        "gun": {
+          "allOpportunities": 0,
+          "gunDamageEvents": 0,
+          "opportunities": 0,
+          "opportunitySec": 0,
+          "bursts": 0,
+          "roundsFired": 0,
+          "pilotsWithOpportunity": 0,
+          "pilotsWhoFired": 0,
+          "pilots": 12
+        },
+        "modes": {
+          "seconds": {
+            "engage": 235.8,
+            "escort": 57,
+            "extend": 404.4,
+            "formation": 8.8,
+            "gun-track": 13.8,
+            "search": 18.8,
+            "separate": 2.8,
+            "support": 54.8
+          },
+          "transitions": {
+            "engage>escort": 3,
+            "engage>extend": 83,
+            "engage>gun-track": 3,
+            "engage>search": 1,
+            "engage>separate": 2,
+            "escort>engage": 7,
+            "extend>engage": 61,
+            "extend>gun-track": 5,
+            "extend>search": 7,
+            "extend>support": 4,
+            "formation>engage": 8,
+            "gun-track>engage": 3,
+            "gun-track>escort": 2,
+            "gun-track>search": 3,
+            "search>engage": 2,
+            "search>support": 9,
+            "separate>engage": 2,
+            "support>engage": 13
+          }
+        },
+        "separation": {
+          "episodes": 2,
+          "contactsAfterSeparation": 0,
+          "onsets": 2,
+          "turnsTowardTraffic": 0,
+          "climbsTowardTraffic": 0,
+          "withTurnFlips": 0,
+          "withThreatSwitches": 0,
+          "rangeP50M": 40,
+          "byCause": {
+            "engage/sameGroup": {
+              "onsets": 2,
+              "seconds": 2.8
+            }
+          }
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 73,
+          "sameSide": 71,
+          "opposing": 2,
+          "under10m": 0,
+          "under20m": 0,
+          "under50m": 3,
+          "p10M": 56.7,
+          "p50M": 113.8
+        }
+      }
+    },
+    {
+      "scenario": "enterprise-deck-scramble",
+      "seed": 74,
+      "fps": 60,
+      "status": "active",
+      "hull": 8,
+      "durationSec": 90,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 2,
+          "rejoins": 0,
+          "longestChaseSec": 38.8,
+          "closestM": 30,
+          "pairsWithin20m": 0,
+          "pilotsWhoFired": 0
+        },
+        "chase": {
+          "sameTargetMaxSec": 32,
+          "runs": 99,
+          "p50Sec": 0.2,
+          "p90Sec": 0.2,
+          "maxSec": 38.8
+        },
+        "gun": {
+          "allOpportunities": 0,
+          "gunDamageEvents": 0,
+          "opportunities": 0,
+          "opportunitySec": 0,
+          "bursts": 0,
+          "roundsFired": 0,
+          "pilotsWithOpportunity": 0,
+          "pilotsWhoFired": 0,
+          "pilots": 12
+        },
+        "modes": {
+          "seconds": {
+            "engage": 188.4,
+            "escort": 50.2,
+            "extend": 428.2,
+            "formation": 8.8,
+            "gun-track": 15.2,
+            "search": 17.6,
+            "separate": 2.8,
+            "support": 79.8
+          },
+          "transitions": {
+            "engage>escort": 2,
+            "engage>extend": 91,
+            "engage>gun-track": 2,
+            "engage>search": 1,
+            "engage>separate": 2,
+            "escort>engage": 6,
+            "extend>engage": 68,
+            "extend>gun-track": 5,
+            "extend>search": 7,
+            "extend>support": 3,
+            "formation>engage": 8,
+            "gun-track>engage": 1,
+            "gun-track>escort": 2,
+            "gun-track>search": 4,
+            "search>engage": 2,
+            "search>support": 9,
+            "separate>engage": 2,
+            "support>engage": 12
+          }
+        },
+        "separation": {
+          "episodes": 2,
+          "contactsAfterSeparation": 0,
+          "onsets": 2,
+          "turnsTowardTraffic": 0,
+          "climbsTowardTraffic": 0,
+          "withTurnFlips": 0,
+          "withThreatSwitches": 0,
+          "rangeP50M": 40,
+          "byCause": {
+            "engage/sameGroup": {
+              "onsets": 2,
+              "seconds": 2.8
+            }
+          }
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 77,
+          "sameSide": 75,
+          "opposing": 2,
+          "under10m": 0,
+          "under20m": 0,
+          "under50m": 4,
+          "p10M": 56.7,
+          "p50M": 108.7
+        }
+      }
+    },
+    {
+      "scenario": "enterprise-deck-scramble",
+      "seed": 75,
+      "fps": 30,
+      "status": "active",
+      "hull": 8,
+      "durationSec": 90,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 0,
+          "rejoins": 0,
+          "longestChaseSec": 43.4,
+          "closestM": 42,
+          "pairsWithin20m": 0,
+          "pilotsWhoFired": 0
+        },
+        "chase": {
+          "sameTargetMaxSec": 33.4,
+          "runs": 92,
+          "p50Sec": 0.2,
+          "p90Sec": 0.2,
+          "maxSec": 43.4
+        },
+        "gun": {
+          "allOpportunities": 0,
+          "gunDamageEvents": 0,
+          "opportunities": 0,
+          "opportunitySec": 0,
+          "bursts": 0,
+          "roundsFired": 0,
+          "pilotsWithOpportunity": 0,
+          "pilotsWhoFired": 0,
+          "pilots": 12
+        },
+        "modes": {
+          "seconds": {
+            "engage": 201.8,
+            "escort": 55,
+            "extend": 410,
+            "formation": 9,
+            "gun-track": 19.2,
+            "search": 19,
+            "support": 64.6
+          },
+          "transitions": {
+            "engage>escort": 2,
+            "engage>extend": 84,
+            "engage>gun-track": 3,
+            "escort>engage": 5,
+            "extend>engage": 63,
+            "extend>gun-track": 5,
+            "extend>search": 6,
+            "extend>support": 3,
+            "formation>engage": 8,
+            "gun-track>engage": 3,
+            "gun-track>search": 4,
+            "search>engage": 1,
+            "search>support": 9,
+            "support>engage": 12
+          }
+        },
+        "separation": {
+          "episodes": 0,
+          "contactsAfterSeparation": 0,
+          "onsets": 0,
+          "turnsTowardTraffic": 0,
+          "climbsTowardTraffic": 0,
+          "withTurnFlips": 0,
+          "withThreatSwitches": 0,
+          "rangeP50M": null,
+          "byCause": {}
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 65,
+          "sameSide": 63,
+          "opposing": 2,
+          "under10m": 0,
+          "under20m": 0,
+          "under50m": 2,
+          "p10M": 56.7,
+          "p50M": 95.4
+        }
+      }
+    },
+    {
+      "scenario": "enterprise-deck-scramble",
+      "seed": 75,
+      "fps": 60,
+      "status": "active",
+      "hull": 8,
+      "durationSec": 90,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 2,
+          "rejoins": 0,
+          "longestChaseSec": 39.8,
+          "closestM": 42,
+          "pairsWithin20m": 0,
+          "pilotsWhoFired": 0
+        },
+        "chase": {
+          "sameTargetMaxSec": 33.6,
+          "runs": 92,
+          "p50Sec": 0.2,
+          "p90Sec": 0.2,
+          "maxSec": 39.8
+        },
+        "gun": {
+          "allOpportunities": 0,
+          "gunDamageEvents": 0,
+          "opportunities": 0,
+          "opportunitySec": 0,
+          "bursts": 0,
+          "roundsFired": 0,
+          "pilotsWithOpportunity": 0,
+          "pilotsWhoFired": 0,
+          "pilots": 12
+        },
+        "modes": {
+          "seconds": {
+            "engage": 195.4,
+            "escort": 51.8,
+            "extend": 417.2,
+            "formation": 9,
+            "gun-track": 21.8,
+            "search": 11.8,
+            "separate": 2.4,
+            "support": 61.8
+          },
+          "transitions": {
+            "engage>escort": 2,
+            "engage>extend": 85,
+            "engage>gun-track": 3,
+            "escort>engage": 4,
+            "extend>engage": 66,
+            "extend>gun-track": 5,
+            "extend>search": 4,
+            "extend>separate": 1,
+            "extend>support": 5,
+            "formation>engage": 8,
+            "gun-track>engage": 3,
+            "gun-track>escort": 1,
+            "gun-track>search": 3,
+            "search>support": 7,
+            "separate>extend": 1,
+            "separate>support": 1,
+            "support>engage": 11,
+            "support>separate": 1
+          }
+        },
+        "separation": {
+          "episodes": 2,
+          "contactsAfterSeparation": 0,
+          "onsets": 2,
+          "turnsTowardTraffic": 0,
+          "climbsTowardTraffic": 0,
+          "withTurnFlips": 0,
+          "withThreatSwitches": 0,
+          "rangeP50M": 166.8,
+          "byCause": {
+            "extend/sameGroup": {
+              "onsets": 1,
+              "seconds": 1.2
+            },
+            "support/sameGroup": {
+              "onsets": 1,
+              "seconds": 1.2
+            }
+          }
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 61,
+          "sameSide": 59,
+          "opposing": 2,
+          "under10m": 0,
+          "under20m": 0,
+          "under50m": 5,
+          "p10M": 56,
+          "p50M": 113.8
+        }
+      }
+    },
+    {
+      "scenario": "enterprise-deck-scramble",
+      "seed": 76,
+      "fps": 30,
+      "status": "active",
+      "hull": 8,
+      "durationSec": 90,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 6,
+          "rejoins": 0,
+          "longestChaseSec": 32.2,
+          "closestM": 32,
+          "pairsWithin20m": 0,
+          "pilotsWhoFired": 0
+        },
+        "chase": {
+          "sameTargetMaxSec": 30.8,
+          "runs": 103,
+          "p50Sec": 0.2,
+          "p90Sec": 0.4,
+          "maxSec": 32.2
+        },
+        "gun": {
+          "allOpportunities": 0,
+          "gunDamageEvents": 0,
+          "opportunities": 0,
+          "opportunitySec": 0,
+          "bursts": 0,
+          "roundsFired": 0,
+          "pilotsWithOpportunity": 0,
+          "pilotsWhoFired": 0,
+          "pilots": 12
+        },
+        "modes": {
+          "seconds": {
+            "engage": 176.4,
+            "escort": 48,
+            "extend": 428,
+            "formation": 8.4,
+            "gun-track": 19.6,
+            "search": 16.6,
+            "separate": 2.8,
+            "support": 78.2,
+            "withdraw": 2
+          },
+          "transitions": {
+            "engage>escort": 1,
+            "engage>extend": 88,
+            "engage>gun-track": 4,
+            "engage>search": 2,
+            "engage>separate": 6,
+            "escort>engage": 5,
+            "escort>withdraw": 1,
+            "extend>engage": 67,
+            "extend>gun-track": 6,
+            "extend>search": 5,
+            "extend>support": 3,
+            "formation>engage": 8,
+            "gun-track>engage": 4,
+            "gun-track>escort": 3,
+            "gun-track>search": 3,
+            "search>engage": 1,
+            "search>support": 9,
+            "separate>engage": 6,
+            "support>engage": 12
+          }
+        },
+        "separation": {
+          "episodes": 6,
+          "contactsAfterSeparation": 0,
+          "onsets": 6,
+          "turnsTowardTraffic": 0,
+          "climbsTowardTraffic": 0,
+          "withTurnFlips": 0,
+          "withThreatSwitches": 0,
+          "rangeP50M": 40.5,
+          "byCause": {
+            "engage/sameGroup": {
+              "onsets": 6,
+              "seconds": 2.8
+            }
+          }
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 60,
+          "sameSide": 58,
+          "opposing": 2,
+          "under10m": 0,
+          "under20m": 1,
+          "under50m": 4,
+          "p10M": 54.6,
+          "p50M": 91.8
+        }
+      }
+    },
+    {
+      "scenario": "enterprise-deck-scramble",
+      "seed": 76,
+      "fps": 60,
+      "status": "active",
+      "hull": 8,
+      "durationSec": 90,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 6,
+          "rejoins": 0,
+          "longestChaseSec": 38,
+          "closestM": 32,
+          "pairsWithin20m": 0,
+          "pilotsWhoFired": 0
+        },
+        "chase": {
+          "sameTargetMaxSec": 33.6,
+          "runs": 100,
+          "p50Sec": 0.2,
+          "p90Sec": 0.4,
+          "maxSec": 38
+        },
+        "gun": {
+          "allOpportunities": 0,
+          "gunDamageEvents": 0,
+          "opportunities": 0,
+          "opportunitySec": 0,
+          "bursts": 0,
+          "roundsFired": 0,
+          "pilotsWithOpportunity": 0,
+          "pilotsWhoFired": 0,
+          "pilots": 12
+        },
+        "modes": {
+          "seconds": {
+            "engage": 175,
+            "escort": 59.6,
+            "extend": 428.4,
+            "formation": 8.4,
+            "gun-track": 20.4,
+            "search": 16.8,
+            "separate": 2.8,
+            "support": 78.4
+          },
+          "transitions": {
+            "engage>escort": 2,
+            "engage>extend": 88,
+            "engage>gun-track": 4,
+            "engage>separate": 6,
+            "escort>engage": 5,
+            "extend>engage": 69,
+            "extend>gun-track": 6,
+            "extend>search": 4,
+            "extend>support": 1,
+            "formation>engage": 8,
+            "gun-track>engage": 1,
+            "gun-track>escort": 3,
+            "gun-track>search": 6,
+            "search>support": 10,
+            "separate>engage": 6,
+            "support>engage": 11
+          }
+        },
+        "separation": {
+          "episodes": 6,
+          "contactsAfterSeparation": 0,
+          "onsets": 6,
+          "turnsTowardTraffic": 0,
+          "climbsTowardTraffic": 0,
+          "withTurnFlips": 0,
+          "withThreatSwitches": 0,
+          "rangeP50M": 40.5,
+          "byCause": {
+            "engage/sameGroup": {
+              "onsets": 6,
+              "seconds": 2.8
+            }
+          }
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 64,
+          "sameSide": 62,
+          "opposing": 2,
+          "under10m": 0,
+          "under20m": 0,
+          "under50m": 2,
+          "p10M": 56.7,
+          "p50M": 96.7
+        }
+      }
+    },
+    {
+      "scenario": "enterprise-deck-scramble",
+      "seed": 77,
+      "fps": 30,
+      "status": "active",
+      "hull": 8,
+      "durationSec": 90,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 2,
+          "rejoins": 0,
+          "longestChaseSec": 39.8,
+          "closestM": 26,
+          "pairsWithin20m": 0,
+          "pilotsWhoFired": 0
+        },
+        "chase": {
+          "sameTargetMaxSec": 33.6,
+          "runs": 94,
+          "p50Sec": 0.2,
+          "p90Sec": 7.6,
+          "maxSec": 39.8
+        },
+        "gun": {
+          "allOpportunities": 0,
+          "gunDamageEvents": 0,
+          "opportunities": 0,
+          "opportunitySec": 0,
+          "bursts": 0,
+          "roundsFired": 0,
+          "pilotsWithOpportunity": 0,
+          "pilotsWhoFired": 0,
+          "pilots": 12
+        },
+        "modes": {
+          "seconds": {
+            "engage": 266.8,
+            "escort": 70.2,
+            "extend": 393.6,
+            "formation": 9,
+            "gun-track": 20.2,
+            "search": 11.8,
+            "separate": 1.2,
+            "support": 49,
+            "withdraw": 7.8
+          },
+          "transitions": {
+            "engage>escort": 5,
+            "engage>extend": 80,
+            "engage>gun-track": 3,
+            "engage>separate": 2,
+            "escort>engage": 6,
+            "escort>withdraw": 1,
+            "extend>engage": 57,
+            "extend>gun-track": 7,
+            "extend>search": 4,
+            "extend>support": 7,
+            "formation>engage": 8,
+            "gun-track>engage": 6,
+            "gun-track>search": 4,
+            "search>engage": 1,
+            "search>support": 7,
+            "separate>engage": 2,
+            "support>engage": 14
+          }
+        },
+        "separation": {
+          "episodes": 2,
+          "contactsAfterSeparation": 0,
+          "onsets": 2,
+          "turnsTowardTraffic": 0,
+          "climbsTowardTraffic": 0,
+          "withTurnFlips": 0,
+          "withThreatSwitches": 0,
+          "rangeP50M": 33.9,
+          "byCause": {
+            "engage/sameGroup": {
+              "onsets": 2,
+              "seconds": 1.2
+            }
+          }
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 77,
+          "sameSide": 75,
+          "opposing": 2,
+          "under10m": 0,
+          "under20m": 0,
+          "under50m": 9,
+          "p10M": 41.8,
+          "p50M": 88.4
+        }
+      }
+    },
+    {
+      "scenario": "enterprise-deck-scramble",
+      "seed": 77,
+      "fps": 60,
+      "status": "active",
+      "hull": 8,
+      "durationSec": 90,
+      "repeatableAcrossFps": true,
+      "metrics": {
+        "legacy": {
+          "separations": 2,
+          "rejoins": 1,
+          "longestChaseSec": 40.2,
+          "closestM": 26,
+          "pairsWithin20m": 0,
+          "pilotsWhoFired": 0
+        },
+        "chase": {
+          "sameTargetMaxSec": 33.4,
+          "runs": 94,
+          "p50Sec": 0.2,
+          "p90Sec": 10,
+          "maxSec": 40.2
+        },
+        "gun": {
+          "allOpportunities": 0,
+          "gunDamageEvents": 0,
+          "opportunities": 0,
+          "opportunitySec": 0,
+          "bursts": 0,
+          "roundsFired": 0,
+          "pilotsWithOpportunity": 0,
+          "pilotsWhoFired": 0,
+          "pilots": 12
+        },
+        "modes": {
+          "seconds": {
+            "engage": 260.6,
+            "escort": 80,
+            "extend": 397.6,
+            "formation": 9,
+            "gun-track": 23.2,
+            "rejoin": 3.4,
+            "search": 12.8,
+            "separate": 1.2,
+            "support": 43.8
+          },
+          "transitions": {
+            "engage>escort": 4,
+            "engage>extend": 82,
+            "engage>gun-track": 3,
+            "engage>rejoin": 1,
+            "engage>separate": 2,
+            "escort>engage": 6,
+            "extend>engage": 64,
+            "extend>gun-track": 7,
+            "extend>search": 3,
+            "extend>support": 2,
+            "formation>engage": 8,
+            "gun-track>engage": 4,
+            "gun-track>escort": 1,
+            "gun-track>search": 5,
+            "search>support": 8,
+            "separate>engage": 2,
+            "support>engage": 10
+          }
+        },
+        "separation": {
+          "episodes": 2,
+          "contactsAfterSeparation": 0,
+          "onsets": 2,
+          "turnsTowardTraffic": 0,
+          "climbsTowardTraffic": 0,
+          "withTurnFlips": 0,
+          "withThreatSwitches": 0,
+          "rangeP50M": 33.9,
+          "byCause": {
+            "engage/sameGroup": {
+              "onsets": 2,
+              "seconds": 1.2
+            }
+          }
+        },
+        "contacts": {
+          "total": 0,
+          "sameSide": 0,
+          "list": []
+        },
+        "passes": {
+          "count": 77,
+          "sameSide": 74,
+          "opposing": 3,
+          "under10m": 0,
+          "under20m": 0,
+          "under50m": 5,
+          "p10M": 54.4,
+          "p50M": 89.3
+        }
+      }
+    }
+  ],
+  "measurement": {
+    "pack": "142ceaf",
+    "core": "57088f5e",
+    "note": "Replayed with expanded instrumentation. Existing gun, chase, mode and scenario outcome fields matched the original reference."
+  }
+}
