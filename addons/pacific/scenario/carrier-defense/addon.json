@@ -204,7 +204,7 @@
         "pilotProgram": {
           "kind": "formation-pilot",
           "abiVersion": 1,
-          "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/3de56ca2f360e3a2b9edb827f0dcac4d6a74495f/src/d3aFormationPilot.js",
+          "url": "https://raw.githubusercontent.com/stlim0727/flight3d-pacific-war/9f2abdad5a58558d9d51db86691dd1cf012746bf/src/d3aFormationPilot.js",
           "sha256": "e5396a52af57e98fcd1b07940b266dfd9826bd43cb468ad4aa2bdeeb2d8c8cd8",
           "capabilities": [
             "pilot.observation.read",
