@@ -639,9 +639,9 @@ const manifests = [
             cgGroundHeightM: 1.94,
             gearTransitTimeSec: 4,
             contacts: [
-              { id: 'mainLeft', localPos: { x: -2.01, y: -1.67, z: -2.57 }, wheelRadius: 0.32, restLength: 0.25, kSpring: 130000, cDamper: 15000 },
-              { id: 'mainRight', localPos: { x: 2.01, y: -1.67, z: -2.57 }, wheelRadius: 0.32, restLength: 0.25, kSpring: 130000, cDamper: 15000 },
-              { id: 'tail', localPos: { x: 0, y: -0.53, z: 3.69 }, wheelRadius: 0.16, restLength: 0.16, kSpring: 65000, cDamper: 7000, isSteerable: true, maxSteeringDeg: 25 },
+              { id: 'mainLeft', localPos: { x: -2.01, y: -1.67, z: -2.57 }, wheelRadius: 0.32, restLength: 0.25, kSpring: 85000, cDamper: 8500 },
+              { id: 'mainRight', localPos: { x: 2.01, y: -1.67, z: -2.57 }, wheelRadius: 0.32, restLength: 0.25, kSpring: 85000, cDamper: 8500 },
+              { id: 'tail', localPos: { x: 0, y: -0.53, z: 3.69 }, wheelRadius: 0.16, restLength: 0.16, kSpring: 42500, cDamper: 4000, isSteerable: true, maxSteeringDeg: 25 },
             ],
           },
         },
