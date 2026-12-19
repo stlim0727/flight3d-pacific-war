@@ -73,8 +73,8 @@
             },
             "wheelRadius": 0.32,
             "restLength": 0.25,
-            "kSpring": 130000,
-            "cDamper": 15000
+            "kSpring": 85000,
+            "cDamper": 8500
           },
           {
             "id": "mainRight",
@@ -85,8 +85,8 @@
             },
             "wheelRadius": 0.32,
             "restLength": 0.25,
-            "kSpring": 130000,
-            "cDamper": 15000
+            "kSpring": 85000,
+            "cDamper": 8500
           },
           {
             "id": "tail",
@@ -97,8 +97,8 @@
             },
             "wheelRadius": 0.16,
             "restLength": 0.16,
-            "kSpring": 65000,
-            "cDamper": 7000,
+            "kSpring": 42500,
+            "cDamper": 4000,
             "isSteerable": true,
             "maxSteeringDeg": 25
           }
