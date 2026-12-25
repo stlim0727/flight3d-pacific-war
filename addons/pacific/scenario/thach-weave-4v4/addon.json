@@ -1,0 +1,424 @@
+{
+  "schemaVersion": 1,
+  "id": "pacific/scenario/thach-weave-4v4",
+  "publisher": "pacific",
+  "version": "1.0.0",
+  "addonApiRange": {
+    "min": "1.8.0",
+    "maxExclusive": "2.0.0"
+  },
+  "dependencies": [
+    {
+      "id": "pacific/region/midway-sea",
+      "version": "1.0.0"
+    },
+    {
+      "id": "pacific/aircraft/f6f-hellcat",
+      "version": "1.0.0"
+    },
+    {
+      "id": "pacific/aircraft/a6m2-zero",
+      "version": "1.0.0"
+    }
+  ],
+  "license": "CC0-1.0",
+  "attribution": "Pacific War Theatre Pack",
+  "scenario": {
+    "id": "thach-weave-4v4",
+    "title": "Thach Weave 4v4 · Experimental",
+    "kind": "preset",
+    "spectator": true,
+    "aircraftId": "f6f-hellcat",
+    "timeOfDay": 11,
+    "briefing": "Follow a Hellcat pair warning each other about pursuing Zeros. Switch aircraft to compare what each pilot sees and decides. Requires a visual tactics build of Flight3d.",
+    "start": {
+      "frame": "wgs84",
+      "latitude": 28.16,
+      "longitude": -177.42,
+      "altitudeM": 1850,
+      "headingDeg": 0,
+      "speedKnots": 195
+    },
+    "objectives": [
+      {
+        "id": "watch-weave",
+        "type": "survive",
+        "durationSec": 120,
+        "seed": 72
+      }
+    ],
+    "events": [],
+    "formations": [
+      {
+        "id": "hellcat-1",
+        "faction": "friendly",
+        "aircraftId": "f6f-hellcat",
+        "pilotProfile": {
+          "stallSpeedKnots": 84,
+          "reactionSec": {
+            "nominal": 0.5,
+            "startleMaximum": 1.2
+          },
+          "perception": {
+            "opticalRangeM": 5000,
+            "opticalBearingErrorDeg": 3,
+            "contactTtlSec": 1.2
+          },
+          "control": {
+            "bankLimitDeg": 60,
+            "loadLimitG": 7,
+            "pitchRateLimitDegS": 20,
+            "smoothSeconds": 0.2,
+            "vibrationRms": 0.04
+          },
+          "guidance": {
+            "pursuitSpeedOffsetMps": 12,
+            "searchSpeedOffsetMps": 0,
+            "cruiseStallFactor": 0,
+            "closingStallFactor": 1.8,
+            "extension": {
+              "stallFactor": 1.55,
+              "lostContactRangeM": 1000,
+              "durationSec": 5,
+              "speedOffsetMps": 18,
+              "bankLimitDeg": 25
+            }
+          },
+          "visualTactic": "thach-weave",
+          "gunnery": {
+            "ballisticFireGate": true,
+            "predictiveBurst": true
+          }
+        },
+        "count": 1,
+        "start": {
+          "latitude": 28.16,
+          "longitude": -177.42,
+          "altitudeM": 1850,
+          "headingDeg": 0,
+          "speedKnots": 195
+        }
+      },
+      {
+        "id": "hellcat-2",
+        "faction": "friendly",
+        "aircraftId": "f6f-hellcat",
+        "pilotProfile": {
+          "stallSpeedKnots": 84,
+          "reactionSec": {
+            "nominal": 0.5,
+            "startleMaximum": 1.2
+          },
+          "perception": {
+            "opticalRangeM": 5000,
+            "opticalBearingErrorDeg": 3,
+            "contactTtlSec": 1.2
+          },
+          "control": {
+            "bankLimitDeg": 60,
+            "loadLimitG": 7,
+            "pitchRateLimitDegS": 20,
+            "smoothSeconds": 0.2,
+            "vibrationRms": 0.04
+          },
+          "guidance": {
+            "pursuitSpeedOffsetMps": 12,
+            "searchSpeedOffsetMps": 0,
+            "cruiseStallFactor": 0,
+            "closingStallFactor": 1.8,
+            "extension": {
+              "stallFactor": 1.55,
+              "lostContactRangeM": 1000,
+              "durationSec": 5,
+              "speedOffsetMps": 18,
+              "bankLimitDeg": 25
+            }
+          },
+          "visualTactic": "thach-weave",
+          "gunnery": {
+            "ballisticFireGate": true,
+            "predictiveBurst": true
+          }
+        },
+        "count": 1,
+        "start": {
+          "latitude": 28.16,
+          "longitude": -177.4067540763319,
+          "altitudeM": 1850,
+          "headingDeg": 0,
+          "speedKnots": 195
+        }
+      },
+      {
+        "id": "hellcat-3",
+        "faction": "friendly",
+        "aircraftId": "f6f-hellcat",
+        "pilotProfile": {
+          "stallSpeedKnots": 84,
+          "reactionSec": {
+            "nominal": 0.5,
+            "startleMaximum": 1.2
+          },
+          "perception": {
+            "opticalRangeM": 5000,
+            "opticalBearingErrorDeg": 3,
+            "contactTtlSec": 1.2
+          },
+          "control": {
+            "bankLimitDeg": 60,
+            "loadLimitG": 7,
+            "pitchRateLimitDegS": 20,
+            "smoothSeconds": 0.2,
+            "vibrationRms": 0.04
+          },
+          "guidance": {
+            "pursuitSpeedOffsetMps": 12,
+            "searchSpeedOffsetMps": 0,
+            "cruiseStallFactor": 0,
+            "closingStallFactor": 1.8,
+            "extension": {
+              "stallFactor": 1.55,
+              "lostContactRangeM": 1000,
+              "durationSec": 5,
+              "speedOffsetMps": 18,
+              "bankLimitDeg": 25
+            }
+          },
+          "visualTactic": "thach-weave",
+          "gunnery": {
+            "ballisticFireGate": true,
+            "predictiveBurst": true
+          }
+        },
+        "count": 1,
+        "start": {
+          "latitude": 28.16,
+          "longitude": -177.3792433117905,
+          "altitudeM": 1850,
+          "headingDeg": 0,
+          "speedKnots": 195
+        }
+      },
+      {
+        "id": "hellcat-4",
+        "faction": "friendly",
+        "aircraftId": "f6f-hellcat",
+        "pilotProfile": {
+          "stallSpeedKnots": 84,
+          "reactionSec": {
+            "nominal": 0.5,
+            "startleMaximum": 1.2
+          },
+          "perception": {
+            "opticalRangeM": 5000,
+            "opticalBearingErrorDeg": 3,
+            "contactTtlSec": 1.2
+          },
+          "control": {
+            "bankLimitDeg": 60,
+            "loadLimitG": 7,
+            "pitchRateLimitDegS": 20,
+            "smoothSeconds": 0.2,
+            "vibrationRms": 0.04
+          },
+          "guidance": {
+            "pursuitSpeedOffsetMps": 12,
+            "searchSpeedOffsetMps": 0,
+            "cruiseStallFactor": 0,
+            "closingStallFactor": 1.8,
+            "extension": {
+              "stallFactor": 1.55,
+              "lostContactRangeM": 1000,
+              "durationSec": 5,
+              "speedOffsetMps": 18,
+              "bankLimitDeg": 25
+            }
+          },
+          "visualTactic": "thach-weave",
+          "gunnery": {
+            "ballisticFireGate": true,
+            "predictiveBurst": true
+          }
+        },
+        "count": 1,
+        "start": {
+          "latitude": 28.16,
+          "longitude": -177.36599738812242,
+          "altitudeM": 1850,
+          "headingDeg": 0,
+          "speedKnots": 195
+        }
+      },
+      {
+        "id": "zero-1",
+        "faction": "hostile",
+        "aircraftId": "a6m2-zero",
+        "pilotProfile": {
+          "stallSpeedKnots": 78,
+          "reactionSec": {
+            "nominal": 0.4,
+            "startleMaximum": 1
+          },
+          "perception": {
+            "opticalRangeM": 5500,
+            "opticalBearingErrorDeg": 2,
+            "contactTtlSec": 1.4
+          },
+          "control": {
+            "bankLimitDeg": 65,
+            "loadLimitG": 6.5,
+            "pitchRateLimitDegS": 19,
+            "smoothSeconds": 0.18,
+            "vibrationRms": 0.035
+          },
+          "guidance": {
+            "pursuitSpeedOffsetMps": -8,
+            "searchSpeedOffsetMps": -8,
+            "cruiseStallFactor": 1.65,
+            "closingStallFactor": 1.65
+          },
+          "visualTactic": "visual-engage"
+        },
+        "count": 1,
+        "start": {
+          "latitude": 28.156582580151987,
+          "longitude": -177.42,
+          "altitudeM": 1850,
+          "headingDeg": 0,
+          "speedKnots": 198
+        }
+      },
+      {
+        "id": "zero-2",
+        "faction": "hostile",
+        "aircraftId": "a6m2-zero",
+        "pilotProfile": {
+          "stallSpeedKnots": 78,
+          "reactionSec": {
+            "nominal": 0.4,
+            "startleMaximum": 1
+          },
+          "perception": {
+            "opticalRangeM": 5500,
+            "opticalBearingErrorDeg": 2,
+            "contactTtlSec": 1.4
+          },
+          "control": {
+            "bankLimitDeg": 65,
+            "loadLimitG": 6.5,
+            "pitchRateLimitDegS": 19,
+            "smoothSeconds": 0.18,
+            "vibrationRms": 0.035
+          },
+          "guidance": {
+            "pursuitSpeedOffsetMps": -8,
+            "searchSpeedOffsetMps": -8,
+            "cruiseStallFactor": 1.65,
+            "closingStallFactor": 1.65
+          },
+          "visualTactic": "visual-engage"
+        },
+        "count": 1,
+        "start": {
+          "latitude": 28.156582580151987,
+          "longitude": -177.4067540763319,
+          "altitudeM": 1850,
+          "headingDeg": 0,
+          "speedKnots": 198
+        }
+      },
+      {
+        "id": "zero-3",
+        "faction": "hostile",
+        "aircraftId": "a6m2-zero",
+        "pilotProfile": {
+          "stallSpeedKnots": 78,
+          "reactionSec": {
+            "nominal": 0.4,
+            "startleMaximum": 1
+          },
+          "perception": {
+            "opticalRangeM": 5500,
+            "opticalBearingErrorDeg": 2,
+            "contactTtlSec": 1.4
+          },
+          "control": {
+            "bankLimitDeg": 65,
+            "loadLimitG": 6.5,
+            "pitchRateLimitDegS": 19,
+            "smoothSeconds": 0.18,
+            "vibrationRms": 0.035
+          },
+          "guidance": {
+            "pursuitSpeedOffsetMps": -8,
+            "searchSpeedOffsetMps": -8,
+            "cruiseStallFactor": 1.65,
+            "closingStallFactor": 1.65
+          },
+          "visualTactic": "visual-engage"
+        },
+        "count": 1,
+        "start": {
+          "latitude": 28.156582580151987,
+          "longitude": -177.3792433117905,
+          "altitudeM": 1850,
+          "headingDeg": 0,
+          "speedKnots": 198
+        }
+      },
+      {
+        "id": "zero-4",
+        "faction": "hostile",
+        "aircraftId": "a6m2-zero",
+        "pilotProfile": {
+          "stallSpeedKnots": 78,
+          "reactionSec": {
+            "nominal": 0.4,
+            "startleMaximum": 1
+          },
+          "perception": {
+            "opticalRangeM": 5500,
+            "opticalBearingErrorDeg": 2,
+            "contactTtlSec": 1.4
+          },
+          "control": {
+            "bankLimitDeg": 65,
+            "loadLimitG": 6.5,
+            "pitchRateLimitDegS": 19,
+            "smoothSeconds": 0.18,
+            "vibrationRms": 0.035
+          },
+          "guidance": {
+            "pursuitSpeedOffsetMps": -8,
+            "searchSpeedOffsetMps": -8,
+            "cruiseStallFactor": 1.65,
+            "closingStallFactor": 1.65
+          },
+          "visualTactic": "visual-engage"
+        },
+        "count": 1,
+        "start": {
+          "latitude": 28.156582580151987,
+          "longitude": -177.36599738812242,
+          "altitudeM": 1850,
+          "headingDeg": 0,
+          "speedKnots": 198
+        }
+      }
+    ],
+    "requiredAddons": [
+      {
+        "id": "pacific/region/midway-sea",
+        "version": "1.0.0"
+      },
+      {
+        "id": "pacific/aircraft/f6f-hellcat",
+        "version": "1.0.0"
+      },
+      {
+        "id": "pacific/aircraft/a6m2-zero",
+        "version": "1.0.0"
+      }
+    ]
+  }
+}

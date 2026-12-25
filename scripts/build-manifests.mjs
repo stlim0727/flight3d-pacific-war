@@ -428,6 +428,47 @@ function enterpriseScenario({ id, title, staged }) {
   };
 }
 
+function thachExperiment(count, pursuers) {
+  const id = `thach-weave-${count}v${pursuers}`;
+  const title = `Thach Weave ${count}v${pursuers} · Experimental`;
+  const dependencies = ['region/midway-sea', 'aircraft/f6f-hellcat', 'aircraft/a6m2-zero']
+    .map(name => ({ id: 'pacific/' + name, version: '1.0.0' }));
+  const start = { latitude: 28.16, longitude: -177.42, altitudeM: 1850, headingDeg: 0, speedKnots: 195 };
+  const eastDegree = 111320 * Math.cos(start.latitude * Math.PI / 180);
+  const formations = [count, pursuers].flatMap((size, side) => Array.from({ length: size }, (_, i) => ({
+    id: (side ? 'zero' : 'hellcat') + '-' + (i + 1),
+    faction: side ? 'hostile' : 'friendly',
+    aircraftId: side ? 'a6m2-zero' : 'f6f-hellcat',
+    pilotProfile: side
+      ? { ...a6m2DogfightProfile, visualTactic: 'visual-engage' }
+      : { ...f6fDogfightProfile, visualTactic: 'thach-weave',
+        gunnery: { ballisticFireGate: true, predictiveBurst: true } },
+    count: 1,
+    start: {
+      ...start,
+      longitude: start.longitude + (1300 * (i % 2) + 4000 * Math.floor(i / 2)) / eastDegree,
+      latitude: start.latitude - (side ? 380 / 111195 : 0),
+      speedKnots: side ? 198 : 195,
+    },
+  })));
+  return {
+    path: `addons/pacific/scenario/${id}/addon.json`,
+    title,
+    data: {
+      schemaVersion: 1, id: 'pacific/scenario/' + id, publisher: 'pacific', version: '1.0.0',
+      addonApiRange: { min: '1.8.0', maxExclusive: '2.0.0' },
+      dependencies, license: 'CC0-1.0', attribution: 'Pacific War Theatre Pack',
+      scenario: {
+        id, title, kind: 'preset', spectator: true, aircraftId: 'f6f-hellcat', timeOfDay: 11,
+        briefing: 'Follow a Hellcat pair warning each other about pursuing Zeros. Switch aircraft to compare what each pilot sees and decides. Requires a visual tactics build of Flight3d.',
+        start: { frame: 'wgs84', ...start },
+        objectives: [{ id: 'watch-weave', type: 'survive', durationSec: 120, seed: 72 }],
+        events: [], formations, requiredAddons: dependencies,
+      },
+    },
+  };
+}
+
 const manifests = [
   {
     path: 'addons/pacific/region/midway-sea/addon.json',
@@ -1264,6 +1305,7 @@ const manifests = [
 ];
 
 
+manifests.push(thachExperiment(2, 1), thachExperiment(2, 2), thachExperiment(4, 4));
 const catalogEntries = manifests.map(entry => {
   const sha256 = writeJson(entry.path, entry.data);
   return {
