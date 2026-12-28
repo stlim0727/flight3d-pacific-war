@@ -14,6 +14,14 @@
     "id": "d3a1-val",
     "faction": "IJN",
     "role": "Carrier Dive Bomber",
+    "capabilities": [
+      "bomb",
+      "carrier-capable",
+      "dive-bomber",
+      "guns",
+      "propeller",
+      "tailhook"
+    ],
     "description": "Midway 1942 IJN carrier dive bomber with fixed 7.7mm cowling and rear carrier guns.",
     "gunsight": "ww2-ring",
     "physics": {

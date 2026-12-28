@@ -14,6 +14,14 @@
     "id": "sbd3-dauntless",
     "faction": "USN",
     "role": "Carrier Dive Bomber",
+    "capabilities": [
+      "bomb",
+      "carrier-capable",
+      "dive-bomber",
+      "guns",
+      "propeller",
+      "tailhook"
+    ],
     "description": "Midway 1942 USN carrier dive bomber with forward 12.7mm guns and twin rear 7.7mm guns.",
     "gunsight": "reflector-mk8",
     "physics": {

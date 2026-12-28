@@ -56,6 +56,7 @@
         "pilotPersonaId": "f6f-dogfight",
         "pilotProfile": {
           "stallSpeedKnots": 84,
+          "visualTactic": "thach-weave",
           "reactionSec": {
             "nominal": 0.5,
             "startleMaximum": 1.2
