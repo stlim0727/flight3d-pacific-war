@@ -99,6 +99,25 @@ extension tuning. Update the profiles in `scripts/build-manifests.mjs` and
 regenerate the catalog to publish a tuning change. The persona IDs let older
 Flight3D releases keep using their built-in profiles.
 
+### Thach Weave experiment
+
+Choose **Thach Weave 2v1**, **2v2** or **4v4** in the Pacific lobby on a
+Flight3d build with `pilotProfile.visualTactic` support. The original presets
+keep their existing pilots. The experimental spectator label shows the current
+decision and recent TX/RX calls. Older builds may silently use stock pilots.
+
+For a local preview, start Vite in the matching Flight3d checkout with
+`npm run dev -- --host 127.0.0.1 --port 5247 --strictPort`. In this pack run
+`node scripts/serve-thach-pack.mjs` and follow its link. On Windows check out
+the core with LF line endings so its published pack registry digest matches.
+
+Set `FLIGHT3D_CORE_DIR` to that checkout for automated runs. Execute
+`node scripts/thach-review.mjs` and open `thach-review.html` for a timeline.
+Run `node scripts/thach-weave-benchmark.mjs 2v1 both 35 72` for JSON or
+`node scripts/thach-weave-benchmark.mjs 2v1 compare 90 70 10` for ten paired
+seeds. The [design and limits](docs/thach-weave.md) describe the experiment
+in Korean.
+
 ## Carrier recovery
 
 The CV-6 scenario selects the built-in `carrier-landing-v1` recovery in Flight3d

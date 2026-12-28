@@ -13,7 +13,8 @@ const [
 ] = await Promise.all([
   fromCore('src/public/addon-contract.js'),
   fromCore('src/public/headless-addon.js'),
-  fromCore('src/public/addon-testing.js'),
+  fromCore('src/public/addon-testing.js').then(api =>
+    api.planFlightUi ? api : fromCore('src/ui/FlightUiPlanner.js')),
 ]);
 
 const root = new URL('../', import.meta.url);

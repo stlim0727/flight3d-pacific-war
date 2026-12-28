@@ -166,6 +166,30 @@
       "publisher": "pacific",
       "url": "addons/pacific/scenario/cv6-long-final/addon.json",
       "sha256": "63099ec18071df8d386f9254195640167e35b820b22f6535e0fe9a5514271eab"
+    },
+    {
+      "id": "pacific/scenario/thach-weave-2v1",
+      "version": "1.0.0",
+      "title": "Thach Weave 2v1 · Experimental",
+      "publisher": "pacific",
+      "url": "addons/pacific/scenario/thach-weave-2v1/addon.json",
+      "sha256": "7a999cc96f28599ac6f3f4c15d7a758c7ffda0e31ad2459064899b97615d2427"
+    },
+    {
+      "id": "pacific/scenario/thach-weave-2v2",
+      "version": "1.0.0",
+      "title": "Thach Weave 2v2 · Experimental",
+      "publisher": "pacific",
+      "url": "addons/pacific/scenario/thach-weave-2v2/addon.json",
+      "sha256": "645e0933efa32656de37b6cc40ca9f92f0c1ab970e5a1380a78ac7f5d420af11"
+    },
+    {
+      "id": "pacific/scenario/thach-weave-4v4",
+      "version": "1.0.0",
+      "title": "Thach Weave 4v4 · Experimental",
+      "publisher": "pacific",
+      "url": "addons/pacific/scenario/thach-weave-4v4/addon.json",
+      "sha256": "3ae95c927da097566a9ddbf46cb29460627c9593355a85e3da0f1d0a49150bb9"
     }
   ]
 }
