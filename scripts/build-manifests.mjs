@@ -207,6 +207,7 @@ const akagiAaMounts = [
 
 const f6fDogfightProfile = {
   stallSpeedKnots: 84,
+  visualTactic: 'thach-weave',
   reactionSec: { nominal: 0.5, startleMaximum: 1.2 },
   perception: { opticalRangeM: 5000, opticalBearingErrorDeg: 3, contactTtlSec: 1.2 },
   control: { bankLimitDeg: 60, loadLimitG: 7, pitchRateLimitDegS: 20, smoothSeconds: 0.2, vibrationRms: 0.04 },
@@ -218,6 +219,7 @@ const f6fDogfightProfile = {
 
 const a6m2DogfightProfile = {
   stallSpeedKnots: 78,
+  visualTactic: 'visual-engage',
   reactionSec: { nominal: 0.4, startleMaximum: 1 },
   perception: { opticalRangeM: 5500, opticalBearingErrorDeg: 2, contactTtlSec: 1.4 },
   control: { bankLimitDeg: 65, loadLimitG: 6.5, pitchRateLimitDegS: 19, smoothSeconds: 0.18, vibrationRms: 0.035 },
@@ -478,6 +480,7 @@ const manifests = [
         id: 'f6f-hellcat',
         faction: 'USN',
         role: 'Carrier Fighter',
+        capabilities: ['carrier-capable', 'fighter', 'guns', 'propeller', 'tailhook'],
         description: 'Fictionalized Midway 1942 USN carrier fighter equipped with 6× 12.7mm M2 Browning machine guns.',
         gunsight: 'reflector-mk8',
         physics: {
@@ -612,6 +615,7 @@ const manifests = [
         id: 'a6m2-zero',
         faction: 'IJN',
         role: 'Carrier Fighter',
+        capabilities: ['carrier-capable', 'fighter', 'guns', 'propeller', 'tailhook'],
         description: 'Imperial Japanese Navy carrier fighter armed with 2× 20mm Type 99 cannons.',
         gunsight: 'reflector-mk8',
         physics: {
@@ -714,6 +718,7 @@ const manifests = [
         id: 'd3a1-val',
         faction: 'IJN',
         role: 'Carrier Dive Bomber',
+        capabilities: ['bomb', 'carrier-capable', 'dive-bomber', 'guns', 'propeller', 'tailhook'],
         description: 'Midway 1942 IJN carrier dive bomber with fixed 7.7mm cowling and rear carrier guns.',
         gunsight: 'ww2-ring',
         physics: {
@@ -795,6 +800,7 @@ const manifests = [
         id: 'sbd3-dauntless',
         faction: 'USN',
         role: 'Carrier Dive Bomber',
+        capabilities: ['bomb', 'carrier-capable', 'dive-bomber', 'guns', 'propeller', 'tailhook'],
         description: 'Midway 1942 USN carrier dive bomber with forward 12.7mm guns and twin rear 7.7mm guns.',
         gunsight: 'reflector-mk8',
         physics: {

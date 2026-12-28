@@ -14,6 +14,13 @@
     "id": "f6f-hellcat",
     "faction": "USN",
     "role": "Carrier Fighter",
+    "capabilities": [
+      "carrier-capable",
+      "fighter",
+      "guns",
+      "propeller",
+      "tailhook"
+    ],
     "description": "Fictionalized Midway 1942 USN carrier fighter equipped with 6× 12.7mm M2 Browning machine guns.",
     "gunsight": "reflector-mk8",
     "physics": {
